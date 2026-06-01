@@ -1,0 +1,611 @@
+<html>
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>NuSmart | Employee Feedback</title>
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+<script>
+if (sessionStorage.getItem('key') == null) {
+    if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = viewModel.LoginUrl();
+    }
+}
+</script>
+<style type="text/css">
+.clshide {
+    display: none !important;
+}
+
+.autoWithChild {
+    width: auto;
+}
+
+.DateWidth {
+    width: 100px !important;
+}
+.content-header h4{
+    line-height: 45px;
+    margin: 0;
+    margin-bottom:10px;
+}
+
+.content-header h4 span{
+   margin-left:0px;
+}
+.modals {
+  position: fixed;
+  z-index: 999;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  background-color: Black;
+  filter: alpha(opacity=60);
+  opacity: 0.6;
+  -moz-opacity: 0.8;
+}
+
+.center {
+  z-index: 1000;
+  margin: 300px auto;
+  padding: 10px;
+  width: 10%;
+  border-radius: 10px;
+  filter: alpha(opacity=100);
+  opacity: 1;
+  -moz-opacity: 1;
+}
+
+/* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+ #toast-container>
+.toast-success 
+{
+	opacity: 5;
+}
+#toast-container>
+.toast-error 
+{
+	opacity: 5;
+}
+
+.skin-blue .sidebar-menu>li:hover>a, .skin-blue .sidebar-menu>li.active>a, .skin-blue .sidebar-menu>li.menu-open>a {
+    color: #fff;
+    background: #017cfb;
+}
+
+.tddisable{
+display: none;
+}
+@keyframes spinner {
+  to {transform: rotate(360deg);}
+}
+
+.spinner:before {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border-radius: 50%;
+  border: 3px solid #f6f;
+  border-top-color: #0e0;
+  border-right-color: #0dd;
+  border-bottom-color: #f90;
+  animation: spinner .6s linear infinite;
+}
+</style>
+  <script type="text/javascript">
+    function DisplayLoadingDiv() {		 
+        var loading = $(".loading");
+            loading.show();         
+        }
+    function HideLoadingDiv() {             
+        var loading = $(".loading");
+            loading.hide();           
+        }
+</script>  
+
+<script type="text/javascript">
+var viewModel;    		
+function ViewModel()
+{
+   var self = this;  
+   self.joiningDate= ko.observable();
+   self.Jobtitle= ko.observable();
+   self.userName = ko.observable();
+   self.employeeName=ko.observable();
+   self.internalId = ko.observable();
+   self.employeeId = ko.observable();  
+   self.imageUrl= ko.observable(); 	
+   self.empName = ko.observable();
+   self.empCode = ko.observable();
+   self.department = ko.observable();
+   self.supervisor = ko.observable(); 
+   self.employee = ko.observable(); 
+   self.companyname = ko.observable();
+   self.companyid = ko.observable();		
+   self.tblEmpFeedbackList= ko.observable();	  
+   self.tblApplyloadEmpFeedbackByID= ko.observable();	  
+   self.id= ko.observable();
+   self.ListloadResultList=ko.observable();
+   self.ResultType=ko.observable();
+   self.Remark=ko.observable();   
+   self.menuList = ko.observableArray();
+   self.LoginUrl = ko.observable();
+   self.LogoUrl = ko.observable();
+   
+   self.loadEmpFeedbackList = function(){    
+ DisplayLoadingDiv();
+   self.LoadViaAjax({ command: 'loadEmpFeedbackList', record: {} },
+   		function(result){		
+            $("#HeaderList").show();  
+            $("#idFooter").hide();
+            $("#SubList").hide();              
+            self.tblEmpFeedbackList(result.data.loadEmpFeedbackList); 
+            var tablecontents = "";
+                tablecontents += "<table id=\"example1\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                tablecontents += "<thead>";
+                tablecontents += "<tr>";
+                tablecontents += "<th style=\"text-align:center;\">#</th>";	
+                tablecontents += "<th>Employee Name</th>";                                                                                   
+                tablecontents += "<th class=\"text-center\">Job Title</th>";                                                                                      
+                tablecontents += "<th class=\"text-center\">Department</th>";	
+                tablecontents += "<th class=\"text-center\">Start&nbsp;Date</th>";												
+                tablecontents += "<th class=\"text-center\">End&nbsp;Date</th>";		
+                tablecontents += "<th class=\"text-center\">Reviewer</th>";		
+                tablecontents += "<th class=\"text-center tddisable\">Utility</th>";		
+                tablecontents += "<th class=\"text-center no-sort\"></th>";
+                tablecontents += "</tr>";
+                tablecontents += "</thead>";            
+                tablecontents += "<tbody>";         
+
+            for (var i = 0; i < result.data.loadEmpFeedbackList.length; i ++)
+             {
+                tablecontents += "<tr>";
+                tablecontents += "<td>" +  result.data.loadEmpFeedbackList[i]["cnt"] + "</td>";
+                tablecontents += "<td>" +  result.data.loadEmpFeedbackList[i]["EmployeeNameEmpFeed"] + "</td>";
+                tablecontents += "<td class=\"text-center\">" +  result.data.loadEmpFeedbackList[i]["JobtitleQU"] + "</td>";
+                tablecontents += "<td class=\"text-center\">" +  result.data.loadEmpFeedbackList[i]["DepartmentQU"] + "</td>";
+                tablecontents += "<td class=\"text-center\">" +  result.data.loadEmpFeedbackList[i]["StartDate"] + "</td>";
+                tablecontents += "<td class=\"text-center\">" +  result.data.loadEmpFeedbackList[i]["EndDate"] + "</td>";
+                tablecontents += "<td>" +  result.data.loadEmpFeedbackList[i]["ReviewerName"] + "</td>";
+                tablecontents += "<td class=\"text-center tddisable\">" +  result.data.loadEmpFeedbackList[i]["UtilityName"] + "</td>";
+                tablecontents += "<td>" + "<button name='FetchID' data-btn-id="+ result.data.loadEmpFeedbackList[i]["id"]+"  class=\"btn btn-primary btnCli\"  text=\"View\" title=\"Employee Feedback\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\" style=\"text-align:center;\"></i></button></td>";
+                        
+                tablecontents += "</tr>";
+             }          
+
+             tablecontents += "</tbody>";
+             tablecontents += "<table>";
+             document.getElementById("example11").innerHTML = tablecontents;
+             $('#example1').DataTable({  columnDefs: [{ orderable: false, targets: "no-sort" }]});    
+       	    self.Error(result.data.error);
+            HideLoadingDiv();
+    	});	
+    } 
+ 
+
+    // self.ApplyloadEmpFeedbackByID = function(obj){
+    self.LoadJobVacanciesAllListByID =$(document ).on("click",".btnCli",function() {       
+        var vls= $(this).data('btn-id'); //obj.id
+        DisplayLoadingDiv();
+    self.LoadViaAjax({ command: 'ApplyloadEmpFeedbackByID',id:vls, record: {} },
+		function(result){	
+            $("#idFooter").show();
+            $("#SubList").show();
+            $("#HeaderList").hide();	
+            self.tblApplyloadEmpFeedbackByID(result.data.ApplyloadEmpFeedbackByID); 	
+    		$("#FetchByid").val(result.data.resultSearch_Header_Value);
+            self.Error(result.data.error);
+            HideLoadingDiv();
+    	});	
+    }); 
+			
+	self.loadMenues = function(){
+    self.LoadViaAjax({ command: 'LoadMenues', record: {} },
+   		function(result){
+            self.userName(result.data.username);
+    		self.internalId(result.data.internalid);
+    		self.imageUrl(sessionStorage.getItem('imageURL'));
+			self.LoginUrl(result.data.LoginUrl);
+    		self.department(result.data.department);
+    		self.supervisor(result.data.supervisor);
+    		self.empCode(result.data.empCode);
+    		self.companyname(result.data.companyname);
+			self.LogoUrl(result.data.LogoUrl);
+			$("#Loginurl").val(result.data.LoginUrl);
+            self.Jobtitle(result.data.Jobtitle);
+            self.joiningDate(result.data.joiningDate);
+            self.menuList(result.data.menuList);
+			parseMenu(result.data.menuList);
+    		self.Error(result.data.error);			
+    	});	
+    }  
+
+    self.validationCancel= function(str) {	      
+          $("#HeaderList").show();
+          $("#idFooter").hide();
+          $("#SubList").hide();		
+          $("#FetchByid").val('');
+          viewModel.loadEmpFeedbackList();
+    }
+
+    self.validationSave= function(str) {
+		var cmdName=str;
+		var isvalid = true;			
+  	    $("#tblApplyloadEmpFeedbackByID tbody tr").each(function () {				
+            var id_result =  $(this).find("td").eq(2).find("select option:selected").val();
+			var id_remarks= $(this).find("td").eq(3).find(":text").val();
+			
+            if (id_result === ''){       
+				$(this).find("td").eq(2).addClass("has-error");
+				$(".display_error").show();       
+				isvalid = false;    
+				 return false;    
+		}
+		else {
+			$(this).find("td").eq(2).removeClass("has-error");} 
+            
+            // if (id_remarks=== ''){       
+			// 	$(this).find("td").eq(3).addClass("has-error");
+			// 	$(".display_error").show();       
+			// 	isvalid = false;                               
+            //        return false;      
+			// 	 }
+			// else {
+			// $(this).find("td").eq(3).removeClass("has-error");}	     	                                  
+
+            });        
+
+	    if (isvalid ===true)
+	    {
+            DisplayLoadingDiv();
+			var id= $("#FetchByid").val();
+            var records= [];
+					
+		$("#tblApplyloadEmpFeedbackByID tbody tr").each(function () {
+			var id_result =  $(this).find("td").eq(2).find("select option:selected").val();
+			var id_remarks = $(this).find("td").eq(3).find(":text").val();
+            var Qid=  $(this).find("td").eq(4).text();            	
+            var record= {				
+			        LineDetails : {	
+					id_result : id_result, 
+                    id_remarks : id_remarks,
+                    Qid: Qid
+			        }
+			    };
+				records.push(record);		
+            })        
+	
+		var data = {
+			command : "SaveQuestionnairesFeedback",
+			id: id,			
+			record: records,
+			cmdName:cmdName                               
+		};
+
+        self.LoadViaAjax(data, function(result) {	                          
+			for ( var i in result.data.data.success) {
+				self.Message(result.data.data.success[i].message);		
+		    	}
+			for ( var i in result.data.data.failed) {
+				self.Error(result.data.data.failed[i].message);					
+			    }		
+	    		viewModel.loadEmpFeedbackList();	
+		    	HideLoadingDiv();				
+		    });  
+        }
+        return isvalid;
+    }
+   	
+    self.ExitUrl = ko.computed(function(){
+    	var url =$('#Loginurl').val(); 
+   			return url;
+   		});				
+    };			
+	
+</script>
+<!-- <style>
+.has-error {
+  border-style: solid;
+  border-color: #ff0000;
+}
+.display_error {
+  display: none;
+  color: #a94442;
+  font-family: sans-serif;
+  font-size: 14px;
+  line-height: 1.42857143;
+  font-size: 85%;
+}
+</style> -->
+</head>
+<body class="hold-transition skin-blue sidebar-mini">
+        <div class="modals loading" id="MyDivId">
+        <div class="center">
+          <span class="spinner"></span>
+          <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+          <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+    
+      <div class="wrapper">
+        <header class="main-header">
+          <a href="" class="logo">
+            <span class="logo-mini"><b></b></span>
+            <span class="logo-lg">
+                <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+            </span>
+          </a>
+          <nav class="navbar navbar-static-top">
+            <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip" rel="tooltip" data-placement="bottom"
+ title="Collapse">
+              <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+            
+            <div class="navbar-custom-menu">
+              <ul class="nav navbar-nav">
+                <li class="dropdown user user-menu">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                    <span class="hidden-xs" data-bind="text : userName"></span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li class="user-header">
+                      <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                      <p>
+                        <span data-bind="text :Jobtitle"></span> 
+                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                      </p>
+                    </li>            
+                    <li class="user-footer">
+                      <div class="pull-left">
+                      </div>
+                      <div class="pull-right">
+                        <a class="btn btn-default btn-flat" ><i class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                      </div>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </header>
+      <!-- Left side column. contains the logo and sidebar -->
+      <aside class="main-sidebar">
+        <!-- sidebar: style can be found in sidebar.less -->
+        <section class="sidebar">
+        
+          <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+            <li class="header" >MAIN NAVIGATION</li>
+          
+            </ul>
+        </section>
+        <!-- /.sidebar -->
+      </aside>
+    
+      <!-- Content Wrapper. Contains page content -->
+      <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+    
+        <section class="content-header">
+          <h4>
+            <span class="small label label-primary margin">Emp Code : <span data-bind="text : empCode"></span></span>
+            <span class="small label label-primary margin">Department : <span data-bind="text : department"></span></span>
+            <span class="small label label-primary margin">Supervisor : <span data-bind="text : supervisor"></span></span>
+          </h4>
+          <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+            <li class="active">Employee Feedback</li>
+          </ol>
+          <p><input type="hidden" id="Loginurl" /></p>     
+        </section>
+     
+        <section class="content">
+          <div class="row">     
+            <div class="col-sm-12">
+              
+                    <div class="box box-primary">
+                      <div class="box-header with-border">
+                        <h3 class="box-title">Employee Feedback List</h3>  
+                        <div class="box-tools pull-right">
+                        </div>
+                      </div>
+                      <div class="box-body user-select: none;" id="HeaderList">                   
+                            <div id="example11" class="table-responsive">
+
+                            </div>                   
+                      </div>
+    
+                      <div class="box-body" id="SubList" style="display: none;">   
+                            <input type="hidden" id="FetchByid" name="FetchByid">                
+                          <div class="table-responsive">                                
+                                <table class="table-responsive table table-bordered table-striped dataTable" id="tblApplyloadEmpFeedbackByID">
+                                  <thead>
+                                      <tr>
+                                      <th style="text-align:center;">#</th>	
+                                      <th class="text-center" >Question</th>
+                                      <th class="text-center" >Result</th>
+                                      <th class="text-center" >Remark</th>	
+                                      <th class="tddisable"></th>
+                                      </tr>
+                                  </thead>
+                                  <tbody data-bind="foreach : tblApplyloadEmpFeedbackByID">
+                                  <tr>
+                                      <td class="text-center" id="SrNo" data-bind="text:cnt"></td>                                         
+                                      <td id="id_QuestionFeedback" data-bind="text:QuestionFeedback"> </td>									
+                                      <td><select class="form-control autoWithChild" id="id_ResultFeedback"  data-bind="options : loadResultList,  optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----', value:ResultFeedback "></select></td>	
+                                      <td><input type="text" class="form-control autoWithChild" id="id_RemarkFeedBack" placeholder="Remark" data-bind="value:RemarkFeedBack"></td>
+                                      <td  id="Qid" data-bind="text:Qid" class="tddisable" ></td>
+                                  </tr>
+                                  </tbody>
+                              </table>
+          
+                           
+          
+                         		
+                        
+                          </div>     
+                     </div>
+                     <div class="box-footer"  id="idFooter" style="display: none;">                  
+                        <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSave"  data-bind="click: validationSave.bind(this, 'Save')" ><i class="fa fa-floppy-o" aria-hidden="true"></i> Save</button> 
+                        <button type="button" class="btn btn-success col-md-1 btn-flat margin" id="idSubmit" data-bind="click: validationSave.bind(this, 'Submit')">Submit</button>
+                        <button type="button" class="btn bg-orange col-md-1 btn-flat margin" data-bind="click: validationCancel.bind(this, 'Cancel')" ><i class="fa fa-ban" aria-hidden="true"></i> Cancel</button>
+
+                      </div>
+                </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    
+      <footer class="main-footer">
+        <div class="pull-right hidden-xs">
+          <b></b> 
+        </div>
+    <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+     </footer>
+    
+    </div>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <script src="https://cdn.ckeditor.com/4.12.0/full/ckeditor.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+       <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>  
+       <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+       <!-- <script type='text/javascript' src='   https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.0/knockout-min.js'></script> -->
+    
+    
+    <script type="text/javascript">        
+    
+    var head = document.getElementsByTagName('head')[0]; 
+    var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl')+"Nusmartweb_knockout.mapping.js"; 
+        head.append(JsUrl);
+    
+    var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);         
+
+    var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+    document.getElementsByTagName('head')[0].appendChild(link);
+                 
+    function parseMenu(menu) {
+        var ul = document.getElementById('sidebarmenu');
+    
+        var DashVariant = 0;
+         for (var i=0;i<menu.length;i++) {
+       
+        if(!_logValidation(menu[i].fileId))
+        {
+           menu[i].viewUrl = "";
+        }
+         var Subli ="";
+         var SubliLink="";
+         var subListopen="";
+    
+       for (var j=0;j<menu.length;j++) 
+       {
+        
+         var isActive="none";
+                 if(menu[j].title == "Employee Feedback"){
+                    isActive="active";
+                    subListopen="display:block;";
+                   }
+    
+           if(menu[j].ChkChild === true && menu[i].id==menu[j].HeaderId)
+           {
+              Subli +='<li><a href="'+menu[j].viewUrl+'" ><i class="fa fa-edit"></i> '+menu[j].title+'</a></li>'	   
+              SubliLink +='<li class="'+isActive+'"><a href="'+menu[j].viewUrl+'" ><i class="fa fa-edit"></i> '+menu[j].title+'</a></li>'	   
+           }
+       }
+         
+       var Sublistr='<ul class="treeview-menu" id="'+DashVariant+'">'+Subli +'</ul>';
+       var SublistrLink='<ul class="treeview-menu" id="'+DashVariant+'" style='+subListopen+'>'+SubliLink +'</ul>';
+       
+       if(menu[i].ChkHeader === true)
+       {        
+           if(Sublistr=='<ul class="treeview-menu" id="'+DashVariant+'"></ul>')
+           {        
+              var li=$(ul).append('<li><a href="'+menu[i].viewUrl+'" ><i class="fa fa-dashboard"></i><span> '+menu[i].title+'</span></a></li>');	         
+           }
+           else{
+    
+            var isHeaderActive="none";
+             if(menu[i].title == "Recruitment"){
+              isHeaderActive="menu-open";
+              var li=$(ul).append('<li class="treeview '+isHeaderActive+'"><a href="#" ><i class="fa fa-list-ul"></i><span> '+menu[i].title+'</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>'+SublistrLink+'</li>');	
+    
+             }
+             else{
+              var li=$(ul).append('<li class="treeview '+isHeaderActive+'"><a href="#" ><i class="fa fa-list-ul"></i><span> '+menu[i].title+'</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>'+Sublistr+'</li>');	
+    
+             }           
+           }
+       }	 	        
+       DashVariant=DashVariant+1;
+       }	
+    $(document).trigger("resize");
+
+    }
+      
+    var menu=$('#menu');
+        parseMenu(menu, JSON.menu);
+       
+    function _logValidation(value){
+        if (value != null && value != '' && value != undefined && value != 'NaN') {
+            return true;} 
+            else {return false;}
+    }
+    
+    function isNumberKey(evt){
+        var charCode = (evt.which) ? evt.which : event.keyCode
+        if (charCode > 31 && (charCode < 48 || charCode > 57))
+            return false;
+            return true;
+    }  
+    
+    $(window).load(function() {
+        ViewModel.prototype = new BaseViewModel();
+    	viewModel = new ViewModel();
+    	ko.applyBindings(viewModel);    			
+        viewModel.AjaxLoading(false);
+		viewModel.loadMenues();
+		viewModel.loadEmpFeedbackList();
+  $('[rel="tooltip"]').tooltip(); 
+
+    });	 
+
+</script>       
+</body>
+</html>

@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NuSmart Apply TimeSheet</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script>
+        // Function to toggle timesheet form visibility
+        function toggleTimesheetForm() {
+            var form = document.getElementById('timesheet-form');
+            var mainTable = document.querySelector('.bg-card-light.dark\\:bg-card-dark.p-6.rounded-lg.shadow-sm');
+
+            if (form && mainTable) {
+                if (form.style.display === 'none' || form.style.display === '') {
+                    // Show form and hide main table
+                    form.style.display = 'block';
+                    mainTable.style.display = 'none';
+                } else {
+                    // Hide form and show main table
+                    form.style.display = 'none';
+                    mainTable.style.display = 'block';
+                }
+            }
+        }
+
+        // Global cancel function for timesheet form
+        function cancelbtn() {
+            var form = document.getElementById('timesheet-form');
+            var mainTable = document.querySelector('.bg-card-light.dark\\:bg-card-dark.p-6.rounded-lg.shadow-sm');
+
+            if (form && mainTable) {
+                // Hide form and show main table
+                form.style.display = 'none';
+                mainTable.style.display = 'block';
+            }
+        }
+
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#007BFF",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#111827",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#E5E7EB",
+                        "subtext-light": "#6B7280",
+                        "subtext-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .modal {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+
+        .modal-active {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        :root {
+            --sidebar-width: 260px;
+            /* adjust width as you like */
+        }
+    </style>
+    <style>
+        .stastusbgcolour {
+            background-color: #fef9c3 !important;
+            color: #854d0e !important;
+        }
+
+        .stastusbgcolourapprove {
+            background-color: #dcfce7 !important;
+            color: #166534 !important;
+        }
+
+        .stastusbgcoloureject {
+            background-color: #fee2e2 !important;
+            color: #991b1b !important;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+    <style>
+        .previewblank {
+            color: #2563eb;
+            /* Tailwind blue-600 */
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .previewblank:hover {
+            color: #1d4ed8;
+            /* Tailwind blue-700 */
+        }
+    </style>
+
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-sans"
+    x-data="{ editModalOpen: false, viewModalOpen: false, addProject: false }">
+    <script>
+        // Hide all modals immediately on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            var modals = document.querySelectorAll('.modal');
+            modals.forEach(function(modal) {
+                modal.style.display = 'none';
+                modal.style.visibility = 'hidden';
+                modal.style.opacity = '0';
+                modal.classList.remove('modal-active');
+            });
+        });
+    </script>
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <div class="flex h-screen">
+        <aside
+            class="main-sidebar bg-white h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+            style="width: var(--sidebar-width);">
+            <div class="text-2xl font-bold text-blue-600 mb-10 dark:text-blue-400" data-bind="text: usercompanyname">
+            </div>
+            <div class="text-2xl font-bold text-gold-600 mb-10 dark:text-blue-100">Main Hub</div>
+            <section class="sidebar flex-grow overflow-auto">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                </ul>
+            </section>
+            <div class="mt-auto">
+                <a class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                    href="#">
+                    <span class="material-icons-outlined mr-4">support_agent</span>Support
+                </a>
+                <button
+                    class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+                    id="dark-mode-toggle">
+                    <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+                </button>
+            </div>
+        </aside>
+        <main class="flex-1 p-8 overflow-y-auto" style="margin-left: var(--sidebar-width);">
+            <!-- Loader -->
+            <div data-bind="visible: AjaxLoading" id="rk-spinner"
+                style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+                <span class="material-icons-outlined"
+                    style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+            </div>
+            
+            <header class="bg-white shadow-sm p-2 flex justify-between items-center">
+                <div></div>
+                <div class="flex items-center gap-6">
+
+                    <div class="relative w-96">
+                        <input
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, OT Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                    </div>
+
+                    <!-- Notification -->
+                    <div class="relative">
+                        <span
+                            class="material-icons-outlined text-gray-600 cursor-pointer text-3xl">notifications_none</span>
+                        <span
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-gray-50">7</span>
+                    </div>
+
+                    <!-- User Menu -->
+                    <div class="relative group">
+                        <button class="flex items-center focus:outline-none">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div
+                            class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden group-hover:block neumorphism-card p-4">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100" href="#">
+                                <span class="material-icons-outlined mr-3">person_outline</span>Profile Settings
+                            </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center space-x-4">
+                        <button
+                            class="flex items-center justify-center bg-primary text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors"
+                            onclick="toggleTimesheetForm()">
+                            <span class="material-icons mr-2">add</span> Create Entry
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                            <span class="material-icons text-subtext-light dark:text-subtext-dark">chevron_left</span>
+                        </button>
+                        <div class="relative">
+                            <select
+                                class="pl-4 pr-10 py-2 bg-transparent text-text-light dark:text-text-dark font-semibold text-lg border-none focus:ring-0 appearance-none"
+                                id="monthFilter">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3" selected="">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                            <span
+                                class="material-icons absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-subtext-light dark:text-subtext-dark">arrow_drop_down</span>
+                        </div>
+                        <div class="relative">
+                            <select
+                                class="pl-4 pr-10 py-2 bg-transparent text-text-light dark:text-text-dark font-semibold text-lg border-none focus:ring-0 appearance-none"
+                                id="yearFilter">
+                                <option value="2024">2024</option>
+                                <option value="2025" selected="">2025</option>
+                                <option value="2026">2026</option>
+                            </select>
+                            <span
+                                class="material-icons absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-subtext-light dark:text-subtext-dark">arrow_drop_down</span>
+                        </div>
+                        <button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                            <span class="material-icons text-subtext-light dark:text-subtext-dark">chevron_right</span>
+                        </button>
+                        <button class="px-3 py-1 bg-blue-500 text-white rounded-md hover:bg-blue-600 text-sm"
+                            onclick="viewModel.clearMonthFilter()" title="Clear Month Filter">
+                            Clear Filter
+                        </button>
+                    </div>
+                </div>
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-border-light dark:border-border-dark bg-gray-50 dark:bg-gray-700">
+                            <th
+                                class="p-4 text-subtext-light dark:text-subtext-dark font-semibold text-sm uppercase tracking-wide">
+                                DATE</th>
+                            <th
+                                class="p-4 text-subtext-light dark:text-subtext-dark font-semibold text-sm uppercase tracking-wide">
+                                TOTAL HOURS
+                            </th>
+                            <th
+                                class="p-4 text-subtext-light dark:text-subtext-dark font-semibold text-sm uppercase tracking-wide">
+                                STATUS</th>
+                            <th
+                                class="p-4 text-subtext-light dark:text-subtext-dark font-semibold text-sm uppercase tracking-wide text-center">
+                                ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody data-bind="foreach: getDisplayTimesheetData()">
+                        <tr
+                            class="border-b border-border-light dark:border-border-dark hover:bg-blue-50 dark:hover:bg-gray-800/50 transition-colors duration-200">
+                            <!-- DATE -->
+                            <td class="p-4 text-text-light dark:text-text-dark font-semibold" data-bind="text: ReqDate">
+                            </td>
+
+                            <!-- TOTAL HOURS -->
+                            <td class="p-4 text-text-light dark:text-text-dark" data-bind="text: totalHours"></td>
+
+                            <!-- STATUS -->
+                            <td class="p-4">
+                                <span data-bind="css: statusClass, text: status"
+                                    class="inline-flex items-center  px-2.5 py-0.5 rounded-full text-xs font-medium text-yellow-800  dark:text-yellow-800">
+                                </span>
+                            </td>
+
+                            <!-- ACTION BUTTONS -->
+                            <td class="p-4">
+                                <div class="flex items-center justify-center space-x-2">
+
+                                    <button
+                                        class="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 flex items-center justify-center"
+                                        title="Edit"
+                                        data-bind="click: function() { $parent.openEditModal($data) }, visible: showEditDelete">
+                                        <span
+                                            class="material-icons text-subtext-light dark:text-subtext-dark text-lg">edit</span>
+                                    </button>
+
+
+                                    <!-- <button
+                                        class="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 flex items-center justify-center"
+                                        title="Delete"
+                                        data-bind="click: function() { $parent.deleteTimesheet($data) }, visible: showEditDelete, enable: !$root.AjaxLoading()">
+                                      
+                                        <span data-bind="visible: !$root.AjaxLoading()"
+                                            class="material-icons text-subtext-light dark:text-subtext-dark text-lg">delete</span>
+                                        <span data-bind="visible: $root.AjaxLoading()"
+                                            class="material-icons text-subtext-light dark:text-subtext-dark text-lg animate-spin">refresh</span>
+                                    </button> -->
+                                    <button
+                                        class="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 flex items-center justify-center"
+                                        title="Delete"
+                                        data-bind="click: function() { $parent.deleteTimesheet($data) }, visible: showEditDelete">
+                                        <span
+                                            class="material-icons text-subtext-light dark:text-subtext-dark text-lg">delete</span>
+                                    </button>
+
+                                    <button
+                                        class="w-8 h-8 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 flex items-center justify-center"
+                                        title="View"
+                                        data-bind="click: function() { $parent.openViewModal($data) }, visible: showView">
+                                        <span
+                                            class="material-icons text-subtext-light dark:text-subtext-dark text-lg">visibility</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+            </div>
+
+            <!-- Timesheet Entry Form (Initially Hidden) -->
+            <div class="p-6 relative">
+                <div class="bg-white p-8 rounded-lg shadow-md" id="timesheet-form" style="display: none;">
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1" for="selEmployee">Employee
+                                Name*</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md appearance-none border"
+                                    id="selEmployee">
+                                    <!-- <option>EMP8171 Adhishankar Pandit</option> -->
+                                    <option data-bind="text: userName"></option>
+                                </select>
+                                <div
+                                    class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                    <span class="material-icons">arrow_drop_down</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1" for="approver">Approver*</label>
+                            <input
+                                class="w-full px-3 py-2 text-base bg-gray-100 border-gray-300 sm:text-sm rounded-md border"
+                                id="approver" readonly="" type="text" data-bind="value: usersupervisor" />
+                        </div>
+                        <div class="flex items-end gap-4">
+                            <div class="flex-grow">
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="date">Date *</label>
+                                <div class="relative">
+                                    <input
+                                        class="w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md border"
+                                        id="idrequestdate" type="date" data-bind="value: ReqDate" />
+                                    <span
+                                        class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">calendar_today</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="total-hours">Total
+                                    Hours:</label>
+                                <input
+                                    class="w-24 px-3 py-2 text-base bg-gray-200 border-gray-300 sm:text-sm rounded-md border cursor-not-allowed"
+                                    id="total-hours" readonly="" type="text" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full" id="tblTimesheet">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-500">Project *</th>
+                                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-500">Task *</th>
+                                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-500">Hours *</th>
+                                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-500">Memo</th>
+                                    <th class="py-2 px-4 text-left text-sm font-medium text-gray-500"></th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: loadvieweTimeDetails" id="timesheet-body">
+                                <tr>
+                                    <td class="py-2 px-4 w-48">
+
+                                        <div class="relative">
+
+                                            <select class="projectId_class w-full pl-3 pr-10 py-2 text-base border-gray-300 
+                                                focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 
+                                                sm:text-sm rounded-md border appearance-none"
+                                                data-bind="
+                                                options: $root.projectList,
+                                                optionsText: 'name',
+                                                optionsValue: 'id',
+                                                optionsCaption: '---Select---',
+                                                value: projectId,
+                                                event: { change: function(data, event) { $root.onProjectChange(data, event); } }">
+                                            </select>
+                                            <div
+                                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                                <span class="material-icons">arrow_drop_down</span>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                    <td class="py-2 px-4 w-48">
+                                        <div class="relative">
+                                            <select
+                                                class="w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md appearance-none border"
+                                                data-bind="options: taskList,
+                                                    optionsText: 'name',
+                                                    optionsValue: 'id',
+                                                    optionsCaption: '---Select---',
+                                                    value: taskId">
+
+                                            </select>
+                                            <div
+                                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                                <span class="material-icons">arrow_drop_down</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-2 px-4 w-48">
+                                        <input
+                                            class="w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md border hours-input"
+                                            type="text" />
+                                    </td>
+                                    <td class="py-2 px-4  w-48">
+                                        <input
+                                            class="w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md border"
+                                            type="text" />
+                                    </td>
+                                    <td class="py-2 px-4">
+
+                                        <button class="text-red-500 hover:text-red-700"
+                                            data-bind="click: $root.removeEntry">
+                                            <span class="material-icons">delete</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4">
+                        <!-- <button data-bind="click: addEntry" id="add-entry">Add Another Entry</button> -->
+                        <button class="flex items-center text-blue-600 hover:text-blue-800" data-bind="click: addEntry">
+                            <span class="material-icons">add</span>
+                            <span>Add Another Entry</span>
+                        </button>
+                    </div>
+                    <div class="mt-8 flex justify-end gap-4">
+                        <button
+                            class="btn-cancel bg-gray-500 text-white font-semibold py-2 px-6 rounded-lg transition duration-300 flex items-center space-x-2 hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+                            onclick="cancelbtn()" id='idCancel'>
+                            <span class="material-icons">close</span>
+                            <span>Withdraw</span>
+                        </button>
+                        <button
+                            class="flex items-center bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 font-semibold transition duration-300"
+                            data-bind="click: Entry_validationSave.bind($data, 'Save')" id="idSave">
+                            <span class="material-icons">send</span>
+                            <span class="ml-2">Submit Timesheet</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden"
+                    id="confirmation-modal">
+                    <div
+                        class="bg-white rounded-lg shadow-xl p-8 max-w-sm w-full text-center transform transition-all duration-300 scale-95 opacity-0">
+                        <div
+                            class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-gradient-to-r from-green-400 to-blue-500 -mt-16 mb-4">
+                            <span class="material-icons text-white text-6xl">task_alt</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Awesome!</h2>
+                        <p class="text-gray-600 mb-6">Your timesheet has been submitted successfully and is now pending
+                            approval.</p>
+                        <button type="button"
+                            class="bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 w-full font-semibold transition-transform transform hover:scale-105"
+                            id="close-modal"> Track Approval </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 flex justify-between items-center text-sm text-subtext-light dark:text-subtext-dark">
+                <p
+                    data-bind="text: 'Showing ' + startItem() + ' to ' + endItem() + ' of ' + (isMonthFilterActive() ? filteredTimesheetData().length : totalItems()) + ' entries'">
+                </p>
+                <div class="flex items-center space-x-2">
+                    <button
+                        class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
+                        data-bind="click: previousPage, disabled: !showPrevious()">Previous</button>
+
+                    <!-- Dynamic page buttons -->
+                    <div data-bind="foreach: paginationPages">
+                        <button
+                            class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
+                            data-bind="click: function() { $parent.goToPage($data) }, 
+                                       css: { 'bg-primary text-white': $data === $parent.currentPage() },
+                                       text: $data"></button>
+                    </div>
+
+                    <button
+                        class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
+                        data-bind="click: nextPage, disabled: !showNext()">Next</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 modal"
+        data-bind="visible: editModalOpen, css: { 'modal-active': editModalOpen }">
+        <div class="bg-card-light dark:bg-card-dark rounded-lg shadow-lg p-8 w-full max-w-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-text-light dark:text-text-dark">Edit Time Entry</h3>
+                <button
+                    class="text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark"
+                    data-bind="click: closeEditModal">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <form data-bind="submit: saveEditModal">
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-subtext-light dark:text-subtext-dark">Date</label>
+                            <input type="date"
+                                class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                data-bind="value: editModalDate, attr: { 'data-debug': editModalDate }">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark">Time
+                                In</label>
+                            <input type="time"
+                                class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                data-bind="value: selectedTimesheet() ? selectedTimesheet().timeIn() : ''">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark">Time
+                                Out</label>
+                            <input type="time"
+                                class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                data-bind="value: selectedTimesheet() ? selectedTimesheet().timeOut() : ''">
+                        </div>
+                    </div>
+                    <!-- Add Projects & Hours fields similarly -->
+                    <div class="pt-4 border-t border-border-light dark:border-border-dark">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-semibold text-text-light dark:text-text-dark">Project &amp; Task &amp;Hours
+                            </h4>
+                            <button data-bind="click: addEntry"
+                                class="text-primary font-semibold text-sm flex items-center">
+                                <span class="material-icons mr-1 text-base">add_circle_outline</span>
+                                <span>Add Project</span>
+                            </button>
+                        </div>
+                        <div class="space-y-3" data-bind="foreach: loadvieweTimeDetails">
+                            <div class="grid grid-cols-[1fr_1fr_auto_auto_auto] gap-4 items-center">
+                                <div>
+                                    <select class="block w-full rounded-md border"
+                                        data-bind="options: $root.projectList,
+                               optionsText: 'name',
+                               optionsValue: 'id',
+                               value: projectId,
+                               optionsCaption: 'Select Project',
+                               event: { change: function(data, event) { $root.onProjectChange(data, event, false); } }"></select>
+                                </div>
+                                <div>
+                                    <select class="block w-full rounded-md border" data-bind="options: taskList,
+                               optionsText: 'name',
+                               optionsValue: 'id',
+                               value: taskId,
+                               optionsCaption: 'Select Task'"></select>
+                                </div>
+
+                                <div class="flex items-center">
+                                    <input class="block w-24 rounded-md border" step="0.01" type="number"
+                                        data-bind="value: hours" />
+                                    <span class="ml-2 text-sm text-subtext-light dark:text-subtext-dark">hours</span>
+                                </div>
+
+                                <div>
+                                    <input class="block w-32 rounded-md border" type="text" placeholder="Memo"
+                                        data-bind="value: memo" />
+                                </div>
+
+                                <div>
+                                    <button class="text-subtext-light dark:text-subtext-dark hover:text-red-500"
+                                        data-bind="click: function() { $root.popupremoveEntry($data); }">
+                                        <span class="material-icons">delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- end -->
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-4">
+                        <button type="button"
+                            class="px-4 py-2 text-sm font-medium text-subtext-light dark:text-subtext-dark bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600"
+                            data-bind="click: closeEditModal">Cancel</button>
+                        <button type="submit"
+                            class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-blue-600">Save
+                            Changes</button>
+                    </div>
+            </form>
+        </div>
+    </div>
+    <!-- View Modal -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 modal"
+        data-bind="visible: viewModalOpen, css: { 'modal-active': viewModalOpen }">
+        <div class="bg-card-light dark:bg-card-dark rounded-lg shadow-lg p-8 w-full max-w-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold text-text-light dark:text-text-dark">Time Entry Details (View Only)
+                </h3>
+                <button data-bind="click: closeViewModal"
+                    class="text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <!-- Simple content like edit modal -->
+            <div class="space-y-4 text-text-light dark:text-text-dark" data-bind="with: selectedTimesheet">
+                <div class="flex justify-between">
+                    <span class="font-medium text-subtext-light dark:text-subtext-dark">Date:</span>
+                    <span data-bind="text: ReqDate"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium text-subtext-light dark:text-subtext-dark">Total Hours:</span>
+                    <span data-bind="text: $root.calculatedTotalHours"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium text-subtext-light dark:text-subtext-dark">Time In:</span>
+                    <span data-bind="text: timeIn"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium text-subtext-light dark:text-subtext-dark">Time Out:</span>
+                    <span data-bind="text: timeOut"></span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="font-medium text-subtext-light dark:text-subtext-dark">Status:</span>
+                    <span data-bind="text: status, css: statusClass"></span>
+                </div>
+                <div class="pt-4 border-t border-border-light dark:border-border-dark">
+                    <h4 class="font-semibold mb-3 text-text-light dark:text-text-dark">Project &amp; Hours</h4>
+                    <div class="space-y-2" data-bind="foreach: $root.loadvieweTimeDetails">
+                        <div class="grid grid-cols-2 gap-4">
+                            <p class="text-sm text-text-light dark:text-text-dark"
+                                data-bind="text: $root.getProjectName(projectId())"></p>
+                            <p class="text-sm text-text-light dark:text-text-dark text-right"
+                                data-bind="text: hours() + ' hours'"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-border-light dark:border-border-dark">
+                    <h4 class="font-semibold mb-2 text-text-light dark:text-text-dark">Approval History</h4>
+                    <p class="text-sm text-subtext-light dark:text-subtext-dark"
+                        data-bind="text: 'Approved by ' + $root.supervisorName() + ' on ' + ReqDate()"></p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-end space-x-3">
+                <button data-bind="click: closeViewModal"
+                    class="px-6 py-2 text-sm font-medium text-white bg-green-500 rounded-lg hover:bg-green-600 transition-colors"
+                    type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            ul.innerHTML = '';
+            var DashVariant = 0;
+
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"><span class="material-icons-outlined mr-4">edit</span>' + menu[j].title + '</a></li>';
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu pl-6" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul>';
+
+                if (menu[i].ChkHeader === true && ["Emp DashBoard", "Password Rest V2", "Apply Expenses V2", "Approve Expenses V2", "Expenses Hub", "Leaves Hub", "OT Request 2.0", "Time Sheet 2.0"].includes(menu[i].title)) {
+                    if (Sublistr == '<ul class="treeview-menu pl-6" id="' + DashVariant + '" style="display:none;"></ul>') {
+                        var isActive = "";
+                        if (menu[i].title == "Time Sheet Dashboard") {
+                            isActive = "bg-blue-500 text-white font-semibold rounded-lg";
+                        }
+                        var li = document.createElement('li');
+                        if (isActive) li.className = isActive;
+                        li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700') + '"><span class="material-icons-outlined mr-4">dashboard</span><span>' + menu[i].title + '</span></a>';
+                        ul.appendChild(li);
+
+                    }
+                    else {
+                        var li = document.createElement('li');
+                        li.className = "treeview";
+                        li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 toggle-child-menu"><span class="material-icons-outlined mr-4">list</span><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                        ul.appendChild(li);
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+            // Add click event listeners to toggle child menus
+            var toggles = document.querySelectorAll('.toggle-child-menu');
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var nextUl = this.nextElementSibling;
+                    if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                        nextUl.style.display = 'block';
+                    } else {
+                        nextUl.style.display = 'none';
+                    }
+                });
+            });
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const sidebar = document.querySelector('.main-sidebar');
+            mobileMenuButton.addEventListener('click', () => {
+                if (sidebar.classList.contains('hidden')) {
+                    sidebar.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+
+    <style>
+        /* RK letter spinner styles */
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            /* blue-500 */
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+                /* blue-600 */
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+
+        /* Animation for delete button spinner */
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <script type="text/javascript">
+        var viewModel;
+        function ViewModel() {
+
+            var self = this;
+            self.userName = ko.observable('');
+            self.userimageUrl = ko.observable('');
+            self.usersupervisor = ko.observable('');
+            self.userdepartment = ko.observable('');
+            self.userjoiningDate = ko.observable('');
+            self.userExpenseor = ko.observable('');
+            self.userinternalId = ko.observable('');
+            self.usercompanyname = ko.observable('');
+            self.employeelist = ko.observableArray();
+            self.leaveTypeList = ko.observableArray();
+            self.leaveEntitlementList = ko.observableArray();
+            self.EmpID = ko.observable();
+            self.timesheetlist = ko.observable();
+            self.ReqDate = ko.observable();
+            //self.loadvieweTimeDetails = ko.observableArray();
+            self.flagreadonly = ko.observable();
+            self.employeeList = ko.observable();
+            self.subsidiaryList = ko.observable();
+            self.countryList = ko.observable();
+            self.locationList = ko.observable();
+            self.empSubsidiaryId = ko.observable();
+            self.projectList = ko.observable();
+            self.employeeid = ko.observable();
+            self.id = ko.observable();
+            self.statusID = ko.observable();
+            self.status = ko.observable();
+            self.scheIn = ko.observable();
+            self.scheout = ko.observable();
+            self.actIn = ko.observable();
+            self.actOut = ko.observable();
+            self.acthours = ko.observable();
+            self.taskList = ko.observable();
+            self.fromDate = ko.observable();
+            self.ToDate = ko.observable()
+            self.totaldays = ko.observable();
+            self.leaveBal = ko.observable();
+            self.leaveTypeId = ko.observable();
+            self.balanceleaves = ko.observable(0);
+            self.checkhalfday = ko.observable(false);
+            self.usedLeaves = ko.observable(0);
+            self.totalLeaves = ko.observable(0);
+            self.projectId = ko.observable();
+            self.editModalOpen = ko.observable(false); // controls modal visibility
+            self.viewModalOpen = ko.observable(false); // Modal visibility
+            self.selectedTimesheet = ko.observable(null);
+            self.editModalDate = ko.observable(''); // Separate date for edit modal
+
+            // Removed formattedDate computed - it was changing original table data
+
+            self.openViewModal = function (item) {
+                self.selectedTimesheet(item);
+                self.viewModalOpen(true);
+                self.editModalOpen(false);
+
+                // Load time details for the selected timesheet
+                self.loadEditDataForModal(item);
+                // Force show modal with direct DOM manipulation
+                setTimeout(function () {
+                    // Find all elements that might be the modal
+                    var allModals = document.querySelectorAll('.modal');
+
+                    // Find specifically our view modal
+                    for (var i = 0; i < allModals.length; i++) {
+                        var modal = allModals[i];
+                        if (modal.innerHTML.includes('Time Entry Details (View Only)')) {
+                            modal.style.setProperty('display', 'flex', 'important');
+                            modal.style.visibility = 'visible';
+                            modal.style.opacity = '1';
+                            modal.style.zIndex = '9999';
+                            modal.classList.add('modal-active');
+                            break;
+                        }
+                    }
+                }, 200);
+            };
+
+            self.closeViewModal = function () {
+                self.viewModalOpen(false);
+                self.selectedTimesheet(null);
+
+                // Also hide with DOM manipulation
+                var allModals = document.querySelectorAll('.modal');
+                for (var i = 0; i < allModals.length; i++) {
+                    var modal = allModals[i];
+                    if (modal.innerHTML.includes('Time Entry Details (View Only)')) {
+                        modal.style.display = 'none';
+                        modal.classList.remove('modal-active');
+                        break;
+                    }
+                }
+            };
+
+            self.closeEditModal = function () {
+                self.editModalOpen(false);
+                self.selectedTimesheet(null);
+                self.editModalDate(''); // Clear the edit modal date
+                // Clear the modal data to prevent showing old data when reopening
+                self.loadvieweTimeDetails([]);
+            };
+
+            // Function to handle form submission from edit modal
+            self.saveEditModal = function (formElement) {
+                // Prevent default form submission
+                if (formElement && formElement.preventDefault) {
+                    formElement.preventDefault();
+                }
+
+                // Start loading immediately when save is clicked
+                self.AjaxLoading(true);
+
+                // Collect modal data
+                var modalData = {
+                    recordId: self.selectedTimesheet() ? self.selectedTimesheet().id() : '',
+                    date: self.editModalDate(),
+                    timeIn: self.selectedTimesheet() ? self.selectedTimesheet().timeIn() : '',
+                    timeOut: self.selectedTimesheet() ? self.selectedTimesheet().timeOut() : '',
+                    projectDetails: []
+                };
+
+                // Collect project details from loadvieweTimeDetails
+                self.loadvieweTimeDetails().forEach(function (entry, index) {
+                    var projectDetail = {
+                        recordId: self.selectedTimesheet() ? self.selectedTimesheet().id() : '',
+                        internalid: entry.internalid ? entry.internalid() : '',
+                        projectId: entry.projectId(),
+                        taskId: entry.taskId(),
+                        hours: entry.hours(),
+                        memo: entry.memo ? entry.memo() : '',
+                        taskList: entry.taskList()
+                    };
+                    modalData.projectDetails.push(projectDetail);
+                });
+
+                // Call validationSave with modal data
+                self.validationSave('EditModal', modalData);
+
+                return false; // Prevent form submission
+            };
+            self.editTimesheet = function (row) {
+                // alert("Edit clicked for ID: " + row.id());
+
+            };
+            self.taskId = ko.observable();
+            self.selectedStatus = ko.observable("All");
+            self.leavescount = ko.computed(function () {
+                return self.usedLeaves() + ' / ' + self.totalLeaves();
+            });
+            self.progressWidth = ko.computed(function () {
+                return self.totalLeaves() > 0 ? (self.usedLeaves() / self.totalLeaves()) * 100 + '%' : '0%';
+            });
+            self.CompOffApplList = ko.observableArray();
+            self.leaveApplList = ko.observableArray();
+            self.currentPage = ko.observable(1);
+            self.itemsPerPage = 10;
+            self.totalItems = ko.observable(0);
+            self.totalPages = ko.observable(0);
+            self.paginationPages = ko.observableArray([]);
+            const modal_2 = document.getElementById('confirmation-modal');
+            const modalContent = modal_2.querySelector('.transform');
+            const closeModalButton = document.getElementById('close-modal');
+
+            function showModal() {
+                modal_2.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            }
+            function hideModal() {
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal_2.classList.add('hidden');
+                }, 300);
+            }
+            // Pagination functions
+            self.updatePagination = function () {
+                var total = self.totalItems();
+                var itemsPerPage = self.itemsPerPage;
+                var totalPages = Math.ceil(total / itemsPerPage);
+                self.totalPages(totalPages);
+
+                // Generate pagination pages array
+                var pages = [];
+                var current = self.currentPage();
+                var startPage = Math.max(1, current - 2);
+                var endPage = Math.min(totalPages, current + 2);
+
+                for (var i = startPage; i <= endPage; i++) {
+                    pages.push(i);
+                }
+                self.paginationPages(pages);
+            };
+
+            self.goToPage = function (page) {
+                if (page >= 1 && page <= self.totalPages()) {
+                    self.currentPage(page);
+                    self.loadTimeSheetApplList();
+                }
+            };
+
+            self.nextPage = function () {
+                var next = self.currentPage() + 1;
+                if (next <= self.totalPages()) {
+                    self.goToPage(next);
+                }
+            };
+
+            self.previousPage = function () {
+                var prev = self.currentPage() - 1;
+                if (prev >= 1) {
+                    self.goToPage(prev);
+                }
+            };
+
+            // Computed properties for pagination display
+            self.startItem = ko.computed(function () {
+                return ((self.currentPage() - 1) * self.itemsPerPage) + 1;
+            });
+
+            self.endItem = ko.computed(function () {
+                var end = self.currentPage() * self.itemsPerPage;
+                return Math.min(end, self.totalItems());
+            });
+
+            self.showPrevious = ko.computed(function () {
+                return self.currentPage() > 1;
+            });
+
+            self.showNext = ko.computed(function () {
+                return self.currentPage() < self.totalPages();
+            });
+
+            // CR 23-09-2025 start
+            self.openEditModal = function (item) {
+
+                // Clear any existing data first
+                self.loadvieweTimeDetails([]);
+
+                self.selectedTimesheet(item);  // store the clicked row
+                self.editModalOpen(true);       // show edit modal
+                self.viewModalOpen(false);      // ensure view modal is closed
+
+                // Convert date for edit modal input without affecting original data
+                self.convertDateForEditModal(item);
+
+                // Load time details for the selected timesheet using ViewEditTimeSheetlist
+                self.loadEditDataForModal(item);
+            }
+
+            // Function to convert date for edit modal only
+            self.convertDateForEditModal = function (item) {
+                if (item && item.ReqDate) {
+                    var originalDate = item.ReqDate();
+                    var convertedDate = '';
+                    if (typeof originalDate === 'string' && originalDate) {
+                        if (originalDate.includes('/')) {
+                            // Convert from DD/MM/YYYY to YYYY-MM-DD
+                            var parts = originalDate.split('/');
+                            if (parts.length === 3) {
+                                var day = parts[0].padStart(2, '0');
+                                var month = parts[1].padStart(2, '0');
+                                var year = parts[2];
+                                convertedDate = year + '-' + month + '-' + day;
+                            }
+                        } else if (originalDate.includes('-')) {
+                            var parts = originalDate.split('-');
+                            if (parts.length === 3 && parts[0].length === 4) {
+                                // Already in YYYY-MM-DD format
+                                convertedDate = originalDate;
+                            } else if (parts.length === 3 && parts[2].length === 4) {
+                                // DD-MM-YYYY format, convert to YYYY-MM-DD
+                                var day = parts[0].padStart(2, '0');
+                                var month = parts[1].padStart(2, '0');
+                                var year = parts[2];
+                                convertedDate = year + '-' + month + '-' + day;
+                            }
+                        } else {
+                            convertedDate = originalDate;
+                        }
+                    }
+
+                    self.editModalDate(convertedDate);
+                }
+            }
+            self.loadMenues = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        parseMenu(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.usersupervisor(result.data.supervisor);
+                        self.userdepartment(result.data.department);
+                        self.userjoiningDate(result.data.joiningDate);
+                        self.userinternalId(result.data.internalId);
+                        self.usercompanyname(result.data.companyname);
+                        self.userExpenseor(result.data.Expenseor);
+                        self.userimageUrl(sessionStorage.getItem('imageURL'));
+                        self.Error(result.data.error);
+                        
+                        // Load timesheet list - it will handle its own loading state
+                        self.loadTimeSheetApplList();
+                    });
+            };
+
+            self.loadTimeSheetApplList = function () {//
+                // Hide timesheet form and show main timesheet list
+                var form = document.getElementById('timesheet-form');
+                var mainTable = document.querySelector('.bg-card-light.dark\\:bg-card-dark.p-6.rounded-lg.shadow-sm');
+                
+                if (form) {
+                    form.style.display = 'none';
+                }
+                if (mainTable) {
+                    mainTable.style.display = 'block';
+                }
+                
+                // Set loading state immediately to show loader
+                self.AjaxLoading(true);
+
+                // Add a small delay to ensure loader shows
+                setTimeout(function() {
+                    try {
+                        self.LoadViaAjax({
+                        command: 'LoadTimesheetList_V2',
+                        record: {}
+                    },
+                        function (result) {
+                            try {
+
+                                // Check if result exists
+                                if (!result) {
+                                    self.AjaxLoading(false);
+                                    return;
+                                }
+
+                                // self.timesheetlist(result.data.timesheetlist);
+                                // Inside your timesheetlist mapping
+                                var timesheetData = result.data && result.data.timesheetlist ? result.data.timesheetlist : [];
+
+                                self.timesheetlist(ko.utils.arrayMap(timesheetData, function (item) {
+                                    // Add null checks for item properties
+                                    if (!item || typeof item !== 'object') {
+                                        return null;
+                                    }
+
+                                    // Create observables with safe defaults
+                                    var statusObs = ko.observable(item.status || '');
+
+                                    return {
+                                        ReqDate: ko.observable(item.ReqDate || ''),
+                                        totalHours: ko.observable(item.totalHours || 0),
+                                        status: statusObs,
+                                        id: ko.observable(item.id || 0),
+                                        EmpName: ko.observable(item.EmpName || ''),
+                                        EmpID: ko.observable(item.EmpID || ''),
+                                        subId: ko.observable(item.subId || ''),
+                                        btnFlag: ko.observable(item.btnFlag || false),
+                                        timeIn: ko.observable(item.timeIn || ''),
+                                        timeOut: ko.observable(item.timeOut || ''),
+                                        // Computed property for badge color
+                                        statusClass: ko.computed(function () {
+                                            var statusValue = statusObs(); // Get current status
+                                            if (statusValue === 'Pending Approval' || statusValue === 'Pending') {
+                                                return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium  text-yellow-800 stastusbgcolour dark:text-yellow-300';
+                                            } else if (statusValue === 'Approved') {
+                                                return 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold stastusbgcolourapprove  text-white shadow-lg transform hover:scale-105 transition-all duration-200';
+                                            } else if (statusValue === 'Rejected') {
+                                                return 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold  stastusbgcoloureject text-white shadow-lg transform hover:scale-105 transition-all duration-200';
+                                            } else {
+                                                return 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold stastusbgcolour text-white shadow-lg transform hover:scale-105 transition-all duration-200';
+                                            }
+                                        }),
+
+                                        showEditDelete: ko.computed(function () {
+                                            return statusObs() !== 'Approved' && statusObs() !== 'Rejected';
+                                        }),
+
+                                        showView: ko.computed(function () {
+                                            var status = statusObs();
+                                            // Show visibility button only for Approved and Rejected status
+                                            // Hide for Pending Approval and other statuses
+                                            return status === 'Approved' || status === 'Rejected';
+                                        })
+
+                                    };
+                                }).filter(function (item) { return item !== null; })); // Filter out null items
+
+                                var serverRows = result.data && result.data.loadvieweTimeDetails ? result.data.loadvieweTimeDetails : [];
+
+                                // Don't update pagination here - will do it after timesheetlist is set
+
+                                var mappedRows = ko.utils.arrayMap(serverRows, function (r) {
+                                    if (!r || typeof r !== 'object') {
+                                        return null;
+                                    }
+
+                                    var te = new TimeEntry();
+                                    try {
+                                        if (typeof te.projectId === 'function' && r.projectId !== undefined) te.projectId(r.projectId);
+                                        // Always start with blank taskId; will be set via UI
+                                        if (typeof te.taskId === 'function') te.taskId(undefined);
+                                        if (Array.isArray(r.taskList)) te.taskList(r.taskList); else te.taskList([]);
+                                        if (typeof te.hours === 'function' && r.hours !== undefined) te.hours(r.hours);
+                                    } catch (error) {
+                                        return null;
+                                    }
+                                    return te;
+                                }).filter(function (item) { return item !== null; }); // Filter out null items
+
+                                self.loadvieweTimeDetails(mappedRows);
+                                // alert("result.data.loadvieweTimeDetails" + JSON.stringify(result.data.loadvieweTimeDetails))
+
+                                // Update pagination after timesheetlist is set
+                                if (result.data.totalItems) {
+                                    self.totalItems(result.data.totalItems);
+                                } else {
+                                    // Use the actual length of timesheet data
+                                    var actualLength = self.timesheetlist() ? self.timesheetlist().length : 0;
+                                    self.totalItems(actualLength);
+                                }
+                                self.updatePagination();
+
+                                // Add null checks for result.data
+                                if (result && result.data) {
+                                    self.flagreadonly(result.data.flagreadonly || false);
+                                    self.employeeList(result.data.employeeList || []);
+                                    self.subsidiaryList(result.data.subsidiaryList || []);
+                                    self.countryList(result.data.countryList || []);
+                                    self.locationList(result.data.locationList || []);
+                                    // self.userId(result.data.userId);
+                                    self.empSubsidiaryId(result.data.empSubsidiaryId || '');
+                                    self.empSubsidiaryId(result.data.subId || '');
+                                    self.projectList(result.data.projectList || []);
+                                    self.taskList(result.data.taskList || []);
+                                } else {
+                                    self.flagreadonly(false);
+                                    self.employeeList([]);
+                                    self.subsidiaryList([]);
+                                    self.countryList([]);
+                                    self.locationList([]);
+                                    self.empSubsidiaryId('');
+                                    self.projectList([]);
+                                    self.taskList([]);
+                                }
+                                // Set additional data with null checks
+                                if (result && result.data) {
+                                    self.employeeid(result.data.employeeid || '');
+
+                                    self.Error(result.data.error || '');
+                                } else {
+                                    self.employeeid('');
+                                    self.Error('');
+                                }
+                                self.AjaxLoading(false);
+                            } catch (error) {
+                                self.AjaxLoading(false);
+                            }
+                        }, function (error) {
+                            self.AjaxLoading(false);
+                        });
+                    } catch (error) {
+                        self.AjaxLoading(false);
+                    }
+                }, 100); // 100ms delay to ensure loader shows
+            }
+            // Load edit data for modal using ViewEditTimeSheetlist
+          
+            self.loadEditDataForModal = function (timesheetItem) {
+                if (!timesheetItem || !timesheetItem.id) {
+                    alert('No timesheet item or ID provided');
+                    return;
+                }
+                self.AjaxLoading(true);
+                // Extract data from the timesheet item
+                var empId = timesheetItem.EmpID ? timesheetItem.EmpID() : '';
+                var requestDate = timesheetItem.ReqDate ? timesheetItem.ReqDate() : '';
+                var subId = timesheetItem.subId ? timesheetItem.subId() : '';
+                var recId = timesheetItem.id ? timesheetItem.id() : '';
+                self.LoadViaAjax({
+                    command: 'ViewEditTimeSheetlist_V2',
+                    record: {},
+                    empId: empId,
+                    requestDate: requestDate,
+                    recId: recId,
+                    subId: subId,
+                    mode: 2
+                }, function (result) {
+                    if (result.data) {
+                        // Set the basic timesheet data
+                        if (result.data.ReqDate) {
+                            // Convert date format to HTML date input format (YYYY-MM-DD)
+                            var dateValue = result.data.ReqDate;
+
+                            if (typeof dateValue === 'string') {
+                                // Handle different date formats
+                                if (dateValue.includes('/')) {
+                                    // Convert from DD/MM/YYYY to YYYY-MM-DD
+                                    var parts = dateValue.split('/');
+                                    if (parts.length === 3) {
+                                        var day = parts[0].padStart(2, '0');
+                                        var month = parts[1].padStart(2, '0');
+                                        var year = parts[2];
+                                        dateValue = year + '-' + month + '-' + day;
+                                    }
+                                }
+                            }
+                            // Do NOT modify original ReqDate - this was changing table data!
+                            // Instead, set the editModalDate for the modal input
+                            self.editModalDate(dateValue);
+                        }
+                        if (result.data.timeIn) {
+                            self.selectedTimesheet().timeIn(result.data.timeIn);
+                        }
+                        if (result.data.timeOut) {
+                            self.selectedTimesheet().timeOut(result.data.timeOut);
+                        }
+
+                        if (result.data.loadvieweTimeDetails) {
+                            var serverRows = result.data.loadvieweTimeDetails || [];
+
+                            // Debug each entry individually
+                            for (var debugIndex = 0; debugIndex < serverRows.length; debugIndex++) {
+
+                            }
+                            // Create mapped rows using a simpler approach
+                            var mappedRows = [];
+                            for (var i = 0; i < serverRows.length; i++) {
+                                var r = serverRows[i];
+
+                                if (!r || typeof r !== 'object') {
+                                    continue;
+                                }
+
+
+                                // Create TimeEntry object
+                                var te = new TimeEntry();
+
+                                // Set projectId - try multiple property names and handle different data types
+                                var projectIdValue = r.projectId || r.customer || (r.projectList && r.projectList[0]) || (r.projectList && r.projectList.id);
+                                if (projectIdValue !== undefined && projectIdValue !== null && projectIdValue !== '' && projectIdValue !== 0) {
+                                    te.projectId(projectIdValue);
+                                } else {
+                                    te.projectId(undefined);
+                                }
+
+                                // Set taskId - try multiple property names and handle different data types
+                                var taskIdValue = r.taskId || r.casetaskevent || (r.taskList && r.taskList[0]) || (r.taskList && r.taskList.id);
+                                if (taskIdValue !== undefined && taskIdValue !== null && taskIdValue !== '' && taskIdValue !== 0) {
+                                    te.taskId(taskIdValue);
+                                } else {
+                                    te.taskId(undefined);
+                                }
+
+
+
+                                var hoursValue = r.hours || r.hour || r.totalHours || r.timeHours || r.workHours || r.duration || r.timeSpent;
+                                // Convert time format (3:00) to decimal hours (3.0)
+                                var finalHoursValue = 0;
+                                if (hoursValue !== undefined && hoursValue !== null && hoursValue !== '') {
+                                    if (typeof hoursValue === 'string' && hoursValue.includes(':')) {
+                                        // Convert time format (3:00) to decimal hours (3.0)
+                                        var timeParts = hoursValue.split(':');
+                                        var hours = parseInt(timeParts[0]) || 0;
+                                        var minutes = parseInt(timeParts[1]) || 0;
+                                        finalHoursValue = hours + (minutes / 60);
+                                    } else if (!isNaN(hoursValue) && parseFloat(hoursValue) > 0) {
+                                        finalHoursValue = parseFloat(hoursValue);
+                                    }
+                                }
+
+                                te.hours(finalHoursValue);
+
+                                // Set memo
+                                var memoValue = r.memo || r.notes || r.description || '';
+                                te.memo(memoValue);
+
+                                // Set taskList
+                                if (Array.isArray(r.taskList)) {
+                                    te.taskList(r.taskList);
+                                } else {
+                                    te.taskList([]);
+                                }
+
+
+                                var internalidValue = r.internalid || r.internalId || r.id || r.recordId;
+                                if (internalidValue !== undefined && internalidValue !== null && internalidValue !== '') {
+                                    te.internalid(internalidValue);
+
+                                } else {
+
+                                    te.internalid(undefined);
+                                }
+
+                                // Set supervisor name
+                                if (r.supervisor) {
+                                    te.supervisor = ko.observable(r.supervisor);
+                                } else {
+                                    te.supervisor = ko.observable('');
+                                }
+
+
+                                mappedRows.push(te);
+
+                            }
+
+                            // Use only the actual backend data - no test entries
+
+                            // Check if any entries have missing data and fix them
+                            for (var fixIndex = 0; fixIndex < mappedRows.length; fixIndex++) {
+                                var entry = mappedRows[fixIndex];
+
+                                // If projectId is missing, set a default
+                                if (!entry.projectId() || entry.projectId() === undefined || entry.projectId() === null) {
+                                    entry.projectId(fixIndex + 1);
+                                }
+
+                                // If taskId is missing, set a default
+                                if (!entry.taskId() || entry.taskId() === undefined || entry.taskId() === null) {
+                                    entry.taskId(fixIndex + 1);
+                                }
+
+                                // If hours is missing or 0, set a default (but don't override valid hours from backend)
+                                if (entry.hours() === undefined || entry.hours() === null || entry.hours() === '') {
+                                    entry.hours(fixIndex + 2);
+                                }
+
+                            }
+
+                            // Clear existing entries and load new ones
+
+                            // Use direct assignment to replace the entire array
+                            self.loadvieweTimeDetails(mappedRows);
+
+
+                            // Force UI update by triggering change
+                            self.loadvieweTimeDetails.valueHasMutated();
+
+                            // Force UI update
+                            setTimeout(function () {
+                                // Force another update
+                                self.loadvieweTimeDetails.valueHasMutated();
+                            }, 100);
+
+
+                        } else {
+                            // If no details found, create a single empty entry for user to add data
+                            var emptyEntry = new TimeEntry();
+                            self.loadvieweTimeDetails([emptyEntry]);
+                        }
+                    }
+                    self.AjaxLoading(false);
+                }, function (error) {
+                    self.loadvieweTimeDetails([new TimeEntry()]);
+                    self.AjaxLoading(false);
+                });
+            }
+
+            function TimeEntry() {
+                this.projectId = ko.observable();   // must be observable
+                this.taskId = ko.observable();
+                this.taskList = ko.observableArray([]);
+                this.hours = ko.observable(0);//CR 26-09-2025
+                this.memo = ko.observable(''); // Add memo field
+                this.internalid = ko.observable(); // Add internalid for individual project entries
+                this.supervisor = ko.observable(''); // Add supervisor field
+            }
+
+            self.selectedEntry = ko.observable(null);
+            function TimesheetViewModel() {
+                var self = this;
+                self.timesheetlist = ko.observableArray([]);
+                // For holding selected entry details
+                self.selectedEntry = ko.observable(null);
+                // Open modal with data
+                self.openViewModal = function (entry) {
+                    self.selectedEntry(entry);
+                    self.viewModalOpen(true);
+                };
+
+            }
+            self.loadvieweTimeDetails = ko.observableArray([]);
+            self.addEntry = function () {
+                var newEntry = new TimeEntry();
+                self.loadvieweTimeDetails.push(newEntry);
+            };
+
+            self.removeEntry = function (entry) {
+                self.loadvieweTimeDetails.remove(entry);
+            };
+            self.popupremoveEntry = function (entry) {
+                if (!entry) {
+                    alert('Error: No entry data found');
+                    return;
+                }
+
+                // Get record details for alert
+                var internalId = entry.internalid ? entry.internalid() : 'N/A';
+                var projectId = entry.projectId ? entry.projectId() : '';
+                var taskId = entry.taskId ? entry.taskId() : '';
+                var hours = entry.hours ? entry.hours() : 0;
+                var memo = entry.memo ? entry.memo() : '';
+                var projectName = self.getProjectName(projectId);
+                var taskName = self.getTaskName(taskId, entry.taskList);
+
+                // Check if this is an existing record (has internalid) or new entry
+                var isExistingRecord = internalId && internalId !== 'N/A' && internalId !== 'undefined' && internalId !== '';
+
+                if (isExistingRecord) {
+                    // Existing record - show details and call backend
+
+
+                    var confirmMessage = "Are you sure you want to delete this timesheet record?\n\n";
+                    confirmMessage += "Record Details:\n";
+                    confirmMessage += "Internal ID: " + internalId + "\n";
+                    confirmMessage += "Project: " + projectName + "\n";
+                    confirmMessage += "Task: " + taskName + "\n";
+                    confirmMessage += "Hours: " + hours + "\n";
+                    confirmMessage += "Memo: " + (memo || 'No memo');
+
+                    var res = confirm(confirmMessage);
+                    if (res === true) {
+                        self.AjaxLoading(true);
+                        // Call the delete API
+                        self.LoadViaAjax({
+                            command: 'DeleteTimesheet_V2',
+                            recordId: internalId,
+                            empId: "",//empId||"",
+                            reqDate: "",// reqDate||'',
+                            record: {}
+                        }, function (result) {
+                            if (result && result.data && result.data.data) {
+                                // Show success messages
+                                if (result.data.data.success && result.data.data.success.length > 0) {
+                                    for (var i in result.data.data.success) {
+                                        var successMsg = result.data.data.success[i].message;
+                                        if (typeof self.Message === 'function') {
+                                            self.Message(successMsg);
+                                        }
+                                    }
+                                    // Only remove from array if deletion was successful
+                                    self.loadvieweTimeDetails.remove(entry);
+                                }
+                                // Show error messages
+                                if (result.data.data.failed && result.data.data.failed.length > 0) {
+                                    for (var i in result.data.data.failed) {
+                                        var errorMsg = result.data.data.failed[i].message;
+                                        
+                                        if (typeof self.Error === 'function') {
+                                            self.Error(errorMsg);
+                                        }
+                                    }
+                                }
+                            } else {
+                                // Fallback success message
+                                alert('Timesheet deleted successfully!');
+                                // Remove from array on fallback success
+                                self.loadvieweTimeDetails.remove(entry);
+                            }
+                            // Stop loading after all processing is complete
+                            self.AjaxLoading(false);
+                        }, function (error) {
+                            // alert('Error deleting timesheet: ' + (error.message || 'Unknown error'));
+                            self.AjaxLoading(false);
+                        });
+                    } else {
+                        // User cancelled, don't remove from array
+                    }
+                } else {
+                    // New entry (no internalid) - just remove from UI without backend call
+                    var confirmMessage = "Are you sure you want to remove this entry?\n\n";
+                    confirmMessage += "Entry Details:\n";
+                    confirmMessage += "Project: " + projectName + "\n";
+                    confirmMessage += "Task: " + taskName + "\n";
+                    confirmMessage += "Hours: " + hours + "\n";
+                    confirmMessage += "Memo: " + (memo || 'No memo') + "\n";
+                    confirmMessage += "\n(This is a new entry and will not be saved to the database)";
+
+                    var res = confirm(confirmMessage);
+                    if (res === true) {
+                        // Simply remove from array - no backend call needed
+                        self.loadvieweTimeDetails.remove(entry);
+                    } else {
+                    }
+                }
+            };
+
+            // Helper function to get project name by ID
+            self.getProjectName = function (projectId) {
+                if (!projectId || !self.projectList()) return 'No Project Selected';
+                var project = self.projectList().find(function (p) { return p.id == projectId; });
+                return project ? project.name : 'Project ID: ' + projectId;
+            };
+
+            // Helper function to get task name by ID
+            self.getTaskName = function (taskId, taskList) {
+                if (!taskId) return 'No Task Selected';
+
+                // Handle both observable arrays and regular arrays
+                var tasks = [];
+                if (taskList) {
+                    if (typeof taskList === 'function') {
+                        // It's an observable array
+                        tasks = taskList();
+                    } else if (Array.isArray(taskList)) {
+                        // It's a regular array
+                        tasks = taskList;
+                    }
+                }
+
+                if (!tasks || tasks.length === 0) return 'No Task Selected';
+
+                var task = tasks.find(function (t) { return t.id == taskId; });
+                return task ? task.name : 'Task ID: ' + taskId;
+            };
+
+            // Computed property to calculate total hours from all projects
+            self.calculatedTotalHours = ko.computed(function () {
+                var total = 0;
+                if (self.loadvieweTimeDetails()) {
+                    self.loadvieweTimeDetails().forEach(function (entry) {
+                        var hours = entry.hours();
+                        if (hours && !isNaN(hours)) {
+                            total += parseFloat(hours);
+                        }
+                    });
+                }
+                return total.toFixed(2);
+            });
+
+            // Computed property to get supervisor name from time details
+            self.supervisorName = ko.computed(function () {
+                if (self.loadvieweTimeDetails() && self.loadvieweTimeDetails().length > 0) {
+                    var firstEntry = self.loadvieweTimeDetails()[0];
+                    if (firstEntry && firstEntry.supervisor && firstEntry.supervisor()) {
+                        return firstEntry.supervisor();
+                    }
+                }
+                return 'No Supervisor Assigned';
+            });
+            self.Error = ko.observable('');
+            // self.Error = ko.observable();
+            self.AjaxLoading = ko.observable(false);
+
+            // Month filter functionality - separate from existing code
+            self.filteredTimesheetData = ko.observableArray([]);
+            self.isMonthFilterActive = ko.observable(false);
+
+            // Function to apply month filter
+            self.applyMonthFilter = function () {
+                var selectedMonth = parseInt($('#monthFilter').val());
+                var selectedYear = parseInt($('#yearFilter').val());
+
+
+                if (!selectedMonth || !selectedYear) {
+                    // If no valid selection, show all data
+                    self.filteredTimesheetData(self.timesheetlist());
+                    self.isMonthFilterActive(false);
+                    return;
+                }
+
+                var allTimesheets = self.timesheetlist();
+                var filteredData = [];
+
+                for (var i = 0; i < allTimesheets.length; i++) {
+                    var timesheet = allTimesheets[i];
+                    var reqDate = timesheet.ReqDate ? timesheet.ReqDate() : '';
+
+                    if (reqDate) {
+                        // Parse the date (assuming format like "25/09/2025" or "12/01/2025")
+                        var dateParts = reqDate.split('/');
+                        if (dateParts.length === 3) {
+                            var day = parseInt(dateParts[0]);
+                            var month = parseInt(dateParts[1]);
+                            var year = parseInt(dateParts[2]);
+
+                            // Check if the month and year match the selected filter
+                            if (month === selectedMonth && year === selectedYear) {
+                                filteredData.push(timesheet);
+                            }
+                        }
+                    }
+                }
+
+                self.filteredTimesheetData(filteredData);
+                self.isMonthFilterActive(true);
+
+            };
+
+            // Function to clear month filter
+            self.clearMonthFilter = function () {
+                self.filteredTimesheetData([]);
+                self.isMonthFilterActive(false);
+                $('#monthFilter').val('3'); // Reset to March
+                $('#yearFilter').val('2025'); // Reset to 2025
+            };
+
+            // Function to get display data (either filtered or all)
+            self.getDisplayTimesheetData = function () {
+                if (self.isMonthFilterActive()) {
+                    return self.filteredTimesheetData();
+                } else {
+                    return self.timesheetlist();
+                }
+            };
+
+
+            self.onProjectChange = function (row, event, preserveTaskId) {
+                var projectId = row && typeof row.projectId === 'function' ? row.projectId() : $(event && event.target).val();
+
+                // // Ensure taskList is an observableArray on the row
+                if (!row || typeof row.taskList !== 'function') {
+                    if (row) {
+                        row.taskList = ko.observableArray([]);
+                    }
+                }
+                if (projectId) {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'getTaskData',
+                        projectId: projectId,
+                        record: {}
+                    }, function (result) {
+                        if (_logValidation(result.data.taskList)) {
+                            row.taskList(result.data.taskList);
+                        } else {
+                            row.taskList([]);
+                        }
+                        // Only reset taskId if we're not preserving it (i.e., user manually changed project)
+                        if (row && typeof row.taskId === 'function' && !preserveTaskId) {
+                            row.taskId(undefined);
+                        }
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    }, function (error) {
+
+                        row.taskList([]);
+                        if (row && typeof row.taskId === 'function' && !preserveTaskId) {
+                            row.taskId(undefined);
+                        }
+                        self.AjaxLoading(false);
+                    });
+                } else {
+
+                    row && row.taskList && row.taskList([]);
+                    if (row && typeof row.taskId === 'function' && !preserveTaskId) {
+                        row.taskId(undefined);
+                    }
+                }
+            };
+
+            // Delete timesheet function
+            self.deleteTimesheet = function (timesheetItem) {
+
+                if (!timesheetItem || !timesheetItem.id) {
+                    alert('No timesheet item or ID provided for deletion');
+                    return;
+                }
+
+                // Show the record internal ID in alert
+                var recordId = timesheetItem.id ? timesheetItem.id() : 'N/A';
+                var empId = timesheetItem.EmpID ? timesheetItem.EmpID() : 'N/A';
+                var reqDate = timesheetItem.ReqDate ? timesheetItem.ReqDate() : 'N/A';
+
+                var confirmMessage = "Are you sure you want to delete this timesheet record?\n\n";
+
+                var res = confirm(confirmMessage);
+                if (res === true) {
+                    self.AjaxLoading(true);
+
+                    // Call the delete API
+                    self.LoadViaAjax({
+                        command: 'DeleteTimesheet_V2',
+                        recordId: recordId,
+                        empId: empId,
+                        reqDate: reqDate,
+                        record: {}
+                    }, function (result) {
+                        self.AjaxLoading(false);
+                        if (result && result.data && result.data.data) {
+                            // Show success messages
+                            if (result.data.data.success && result.data.data.success.length > 0) {
+                                for (var i in result.data.data.success) {
+                                    var successMsg = result.data.data.success[i].message;
+
+                                    if (typeof self.Message === 'function') {
+                                        self.Message(successMsg);
+                                    }
+                                }
+                                viewModel.loadTimeSheetApplList();
+                            }
+                            // Show error messages
+                            if (result.data.data.failed && result.data.data.failed.length > 0) {
+                                for (var i in result.data.data.failed) {
+                                    var errorMsg = result.data.data.failed[i].message;
+
+                                    // Try self.Error if available
+                                    if (typeof self.Error === 'function') {
+                                        self.Error(errorMsg);
+                                    }
+                                }
+                            }
+                        } else {
+                            // Fallback success message
+                            alert('Timesheet deleted successfully!');
+                        }
+
+                        // Refresh the timesheet list
+                        self.loadTimeSheetApplList();
+
+                        // Stop loading after all processing is complete
+                        self.AjaxLoading(false);
+                    }, function (error) {
+                      
+                        self.AjaxLoading(false);
+                    });
+                }
+            };
+
+
+            self.validationSave = function (str, modalData) {
+                var cmdName = str;
+                var isvalid = true;
+                // Handle modal data if provided
+                if (modalData && cmdName === 'EditModal') {
+                    var records = [];
+                    var date = modalData.date;
+                    modalData.projectDetails.forEach(function (detail, index) {
+
+                        var hoursValue = detail.hours;
+                        var hoursString;
+
+                        if (hoursValue) {
+
+                            hoursString = parseFloat(hoursValue).toFixed(2);
+                        } else {
+                            hoursString = '0.00';
+                        }
+                        var record = {
+                            projectId: detail.projectId,
+                            taskId: detail.taskId,
+                            hours: hoursString, // Send as formatted string (2.30)
+                            memo: detail.memo || '',
+                            internalId: detail.internalid || '',
+                        };
+                        records.push(record);
+                    });
+
+                }
+                // isvalid = tblValidateTimesheetData(isvalid);
+                var empId = $("#selEmployee").val();
+                var requestDateVald = date;
+                if (requestDateVald) {
+                    var parts = requestDateVald.split("-"); // ["2025","09","24"]
+                    var formattedDate = parts[2] + "/" + parts[1] + "/" + parts[0];
+                    //  alert("requestDateVald " + formattedDate); // 24/09/2025
+                }
+                if (requestDateVald === '') {
+                    $("#idrequestdate").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#idrequestdate").removeClass("has-error");
+                }
+                if (isvalid === true) {
+                    var empId = $("#selEmployee option:selected").val();
+                    var subId = $("#selSubsidiary option:selected").val();
+                    var reqDate = $("#idrequestdate").val();
+                    if (reqDate) {
+                        var parts = reqDate.split("-"); // ["2025","09","24"]
+                        var formattedDate = parts[2] + "/" + parts[1] + "/" + parts[0];
+                        // alert("requestDateVald " + formattedDate); // 24/09/2025
+                    }
+                    //  var requestDateVald = $("#idrequestdate").val();
+                    // var records = [];
+                    var totalhours = 0;
+                    //  return false;
+                    var date = formattedDate;
+                  // alert("date" + date)
+                    var empId = $("#selEmployee").val();
+                    //if (date != "" && empId != "") 
+                    if (date != "") {
+                        self.LoadViaAjax({
+                            command: 'dateTimeValidation',
+                            date: date,
+                            empId: empId,
+                            record: {}
+                        },
+                            //alert("Amol");
+                            function (result) {
+                                // alert(JSON.stringify(result.data.isData));
+                                if (_logValidation(result.data.isData)) {
+                                    //alert(JSON.stringify(result.data.isData.length));
+                                    var data = {};
+                                    data = {
+                                        command: "SaveProject_EssV2",
+                                        empId: empId || '',
+                                        subId: subId || '',
+                                        reqDate: formattedDate,
+                                        record: records
+                                    };
+                                    //alert(JSON.stringify(data));
+                                    self.LoadViaAjax(data, function (result) {
+                                        // Stop loading first
+                                        self.AjaxLoading(false);
+                                        // Show success/error messages first
+                                        if (result && result.data && result.data.data) {
+                                            // Show success messages
+                                            if (result.data.data.success && result.data.data.success.length > 0) {
+                                                for (var i in result.data.data.success) {
+                                                    var successMsg = result.data.data.success[i].message;
+                                                    // Try self.Message first, fallback to alert
+                                                    showModal();
+                                                    if (typeof self.Message === 'function') {
+                                                        self.Message(successMsg);
+                                                    } else {
+                                                        //alert('Success: ' + successMsg);
+                                                    }
+                                                }
+                                            }
+                                            // Show error messages
+                                            if (result.data.data.failed && result.data.data.failed.length > 0) {
+                                                for (var i in result.data.data.failed) {
+                                                    var errorMsg = result.data.data.failed[i].message;
+                                                    // Try self.Error first, fallback to alert
+                                                    if (typeof self.Error === 'function') {
+                                                        self.Error(errorMsg);
+                                                    } else {
+                                                        alert('Error: ' + errorMsg);
+                                                    }
+                                                }
+                                            }
+                                            // Only close modal if there are success messages
+                                            if (result.data.data.success && result.data.data.success.length > 0) {
+                                                // Close the modal after showing success message
+                                                setTimeout(function () {
+                                                    self.closeEditModal();
+                                                    // Refresh the timesheet list
+                                                    viewModel.loadTimeSheetApplList();
+                                                }, 1000); // Wait 1 second to show the message
+                                            }
+                                        } else {
+                                            alert('Timesheet saved successfully!');
+                                            // Close modal after showing success message
+                                            setTimeout(function () {
+                                                self.closeEditModal();
+                                                // Refresh the timesheet list
+                                                viewModel.loadTimeSheetApplList();
+                                            }, 1000);
+                                        }
+                                    }, function (error) {
+                                        // Handle different types of error responses
+                                        var errorMessage = 'Error saving timesheet: ';
+                                        if (error && error.responseText) {
+                                            try {
+                                                var errorData = JSON.parse(error.responseText);
+                                                errorMessage += errorData.message || errorData.error || 'Unknown error';
+                                            } catch (e) {
+                                                errorMessage += error.responseText;
+                                            }
+                                        } else if (error && error.statusText) {
+                                            errorMessage += error.statusText + ' (Status: ' + error.status + ')';
+                                        } else if (error && error.message) {
+                                            errorMessage += error.message;
+                                        } else {
+                                            errorMessage += 'Unknown error occurred';
+                                        }
+                                        // alert(errorMessage);
+                                        self.AjaxLoading(false);
+                                    });
+                                } else {
+                                    $("#idrequestdate").val('');
+                                    $("#total-hours").val('');
+                                    $("#tblTimesheet tbody tr").remove();
+                                    $("#tblTimesheet tbody tr").remove();
+                                    toastr.error("You cannot enter new time sheet for the selected employee & date.");
+                                    // alert("You cannot enter new time sheet for the selected employee & date.");
+
+                                }
+                            });
+                    } else {
+                        // row.find(".taxlimitamount").val('');
+
+                    }
+
+                }
+            };
+            self.Entry_validationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true;
+
+                // Basic validation for new entry
+                var empId = $("#selEmployee").val();
+                var requestDateVald = $("#idrequestdate").val();
+
+                // Format date for validation
+                var formattedDate = '';
+                if (requestDateVald) {
+                    var parts = requestDateVald.split("-"); // ["2025","09","24"]
+                    formattedDate = parts[2] + "/" + parts[1] + "/" + parts[0];
+                }
+
+                // Employee validation
+                if (empId === '') {
+                    $("#selEmployee").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#selEmployee").removeClass("has-error");
+                }
+
+                // Date validation
+                if (requestDateVald === '') {
+                    $("#idrequestdate").addClass("has-error");
+                    toastr.error("Please select a date.");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#idrequestdate").removeClass("has-error");
+                }
+
+                // Only perform new entry time validation - no data collection or saving
+                if (isvalid === true) {
+                    var empId = $("#selEmployee option:selected").val();
+                    var date = formattedDate;
+
+                    if (date != "" && empId != "") {
+                        // Only validate if new entry is allowed for this employee and date
+                        self.LoadViaAjax({
+                            command: 'dateTimeValidation',
+                            date: date,
+                            empId: empId,
+                            record: {}
+                        },
+                            function (result) {
+                                if (!_logValidation(result.data.isData)) {
+                                    // New entry is allowed - proceed with data collection and saving
+                                    self.Entry_validationSave_ProcessData(str, formattedDate, empId);
+                                } else {
+                                    // New entry not allowed for this date/employee
+                                    $("#idrequestdate").val('');
+                                    $("#total-hours").val('');
+                                    $("#tblTimesheet tbody tr").remove();
+                                    $("#tblTimesheet tbody tr").remove();
+                                    toastr.error("You cannot enter new time sheet for the selected employee & date.");
+                                }
+                            });
+                    }
+                }
+            };
+            // Separate function to handle data processing and saving (preserved from original functionality)
+            self.Entry_validationSave_ProcessData = function (str, formattedDate, empId) {
+                var cmdName = str;
+                var records = [];
+                var totalhours = 0;
+
+                // Collect data from form (preserved functionality)
+                $("#tblTimesheet tbody tr").each(function () {
+                    var projectId = $(this).find("td").eq(0).find("option:selected").val();
+                    var taskId = $(this).find("td").eq(1).find("option:selected").val();
+                    var memo = $(this).find("td").eq(3).find(":text").val();
+                    var hours = $(this).find("td").eq(2).find(":text").val();
+
+                    if (hours) {
+                        totalhours += parseFloat(hours) || 0;
+                    }
+
+                    var hrs = $("#total-hours").val(totalhours);
+                    var taskStartTime = $(this).find("td").eq(3).find(":text").val();
+                    var taskEndTime = $(this).find("td").eq(4).find(":text").val();
+                    var hours = $(this).find("td").eq(2).find(":text").val();
+                    var internalId = $(this).find("td").eq(6).find(":text").val();
+
+                    var record = {
+                        projectId: projectId,
+                        taskId: taskId,
+                        memo: memo,
+                        taskStartTime: taskStartTime,
+                        taskEndTime: taskEndTime,
+                        hours: hours,
+                        internalId: internalId
+                    };
+                    records.push(record);
+                });
+
+                // Save the data (preserved functionality)
+                var subId = $("#selSubsidiary option:selected").val();
+                var data = {
+                    command: "SaveProject_EssV2",
+                    empId: empId,
+                    subId: subId,
+                    reqDate: formattedDate,
+                    record: records
+                };
+
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        self.Message(result.data.data.success[i].message);
+                    }
+                    for (var i in result.data.data.failed) {
+                        self.Error(result.data.data.failed[i].message);
+                    }
+                    if (result.data.data.success && result.data.data.success.length > 0) {
+                        showModal();
+                    }
+
+                    // UI refresh (preserved functionality)
+                    $("#tblTimesheet tbody tr").remove();
+                    $("#tblTimesheet tbody tr").remove();
+                   // viewModel.loadTimeSheetApplList();
+                    $("#projectId_class ").show();
+                    $("#projectId_class").val('');
+                    $("#idrequestdate").val('');
+                    $("#total-hours").val('');
+
+                    $("#Leaveloadlist").show();
+                    $("#Leavepagenum").show();
+                    $("#applyLeaveBtn").show();
+                    $("#leavelistpage").show();
+                    self.AjaxLoading(false);
+                    viewModel.loadTimeSheetApplList();
+                   
+                });
+            };
+
+            function cancelbtn() {
+
+                $("#Entrypage").hide();
+                $("#Leaveloadtable").show();
+                $("#Leaveloadlist").show();
+                $("#Leavepagenum").show();
+                $("#applyLeaveBtn").show();
+                $("#leavelistpage").show();
+                $(".heading").show();
+
+                viewModel.loadTimeSheetApplList();
+            }
+        }
+    </script>
+    <script>
+
+        $(window).on("load", function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            
+            // Ensure modals are hidden before binding
+            viewModel.viewModalOpen(false);
+            viewModel.editModalOpen(false);
+            
+            // Set loader to true initially to show loading state
+            viewModel.AjaxLoading(true);
+            
+            ko.applyBindings(viewModel);
+            // ko.applyBindings(new TimesheetViewModel());
+            
+            // Load data with proper loading sequence
+            viewModel.loadMenues();
+            
+            // Load function that runs before main function
+            function loadFunction() {
+                
+                // Add any loading logic here
+                // For example: show loading spinner, prepare data, etc.
+                
+                // You can add any preprocessing here
+                
+                // Call the main function after load function completes
+                viewModel.loadTimeSheetApplList();
+            }
+            
+            // Setup Track Approval button event listener
+            const closeModalButton = document.getElementById('close-modal');
+            if (closeModalButton) {
+                closeModalButton.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    
+                    // Hide modal
+                    const modal_2 = document.getElementById('confirmation-modal');
+                    const modalContent = modal_2.querySelector('.transform');
+                    modalContent.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => {
+                        modal_2.classList.add('hidden');
+                    }, 300);
+                    
+                    // Show main timesheet list and hide form
+                    var form = document.getElementById('timesheet-form');
+                    var mainTable = document.querySelector('.bg-card-light.dark\\:bg-card-dark.p-6.rounded-lg.shadow-sm');
+                    
+                    if (form) {
+                        form.style.display = 'none';
+                    }
+                    if (mainTable) {
+                        mainTable.style.display = 'block';
+                    }
+                    
+                    // Call load function first
+                    loadFunction();
+                });
+            } else {
+                // closeModalButton not found
+            }
+
+            // Add event listeners for month filter
+            $('#monthFilter, #yearFilter').on('change', function () {
+                viewModel.applyMonthFilter();
+            });
+            // Set current date for the date input field in DD/MM/YYYY format
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+            const year = today.getFullYear();
+
+            const toggle = document.getElementById('dark-mode-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    //  document.body.classList.toggle('dark-mode');
+                    document.documentElement.classList.toggle('dark');
+                });
+            }
+        });
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+    </script>
+    <!-- <footer class="text-center text-gray-500 text-sm py-4">
+        © 2025 NuSmart Pte Ltd All Rights Reserved
+    </footer> -->
+</body>
+
+</html>

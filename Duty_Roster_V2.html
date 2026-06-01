@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Duty Roster</title>
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+  
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.print.min.css" rel="stylesheet"
+        media="print" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+        <link
+        href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class", 
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF', // A vibrant blue
+                        "background-light": '#F9FAFB',
+                        "background-dark": '#111827',
+                        "card-light": '#FFFFFF',
+                        "card-dark": '#1F2937',
+                        "text-light": '#1F2937',
+                        "text-dark": '#F9FAFB',
+                        "subtext-light": '#6B7280',
+                        "subtext-dark": '#9CA3AF',
+                        "border-light": '#E5E7EB',
+                        "border-dark": '#374151',
+                        'roster-shift': '#F59E0B', // Amber-500
+                        'public-holiday': '#EF4444', // Red-500 for Public Holidays
+                        'subordinate-shift': '#10B981', // Emerald-500
+                    },
+                    fontFamily: {
+                        display: ['Roboto', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: '0.5rem', // 8px
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .border-custom{    border: 1px solid #3c8dbc;}
+        /* RK letter spinner styles */
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            /* blue-500 */
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+                /* blue-600 */
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+
+        .fc-view-container .fc-basic-view .fc-body .fc-row {
+            min-height: 1em !important;
+            height: 70px !important;
+        }
+
+        .fc-toolbar h2 {
+            margin: 0;
+            font-size: 1.125rem;
+            /* line-height: 1.75rem; */
+            font-weight: 600;
+        }
+
+        /* ----- DO NOT change display on table cells ----- */
+        /* Remove any previous rule you added that sets .fc-day-top { display:flex } */
+
+        /* Center the date number horizontally */
+        .fc-day-top .fc-day-number {
+            float: none !important;
+            /* if FC set float:right */
+            display: inline-block !important;
+            margin: 0 auto !important;
+            text-align: center !important;
+            width: auto !important;
+            /* undo any width:100% you added */
+            line-height: 1.1;
+            /* adjust vertical spacing if needed */
+        }
+
+        /* If you want the date number vertically centered inside the cell,
+   keep the td as table-cell and center the inner content instead */
+        .fc-day-top {
+            vertical-align: middle !important;
+            padding: 6px 4px !important;
+            /* adjust spacing */
+        }
+
+        /* Optional: give the day frame a rounded hover look without altering table layout */
+        .fc-daygrid-day-frame,
+        .fc-day-top .fc-day-number {
+            border-radius: 8px;
+        }
+
+        .fc-daygrid-day:hover .fc-daygrid-day-frame {
+            background-color: #f8f9fa;
+        }
+
+        .fc-row .fc-content-skeleton td.fc-day-top {
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+
+        .fc-unthemed .fc-content,
+        .fc-unthemed .fc-divider,
+        .fc-unthemed .fc-list-heading td,
+        .fc-unthemed .fc-list-view,
+        .fc-unthemed .fc-popover,
+        .fc-unthemed .fc-row,
+        .fc-unthemed tbody,
+        .fc-unthemed td,
+        .fc-unthemed th,
+        .fc-unthemed thead {
+            border-color: #ddd;
+            border: 0px;
+            text-align: center;
+        }
+
+        .fc-day-grid-event {
+            background-color: #4da6ff !important;
+            border-color: #318fec !important;
+        }
+
+        .bg-roster-shift {
+    --tw-bg-opacity: 1;
+    background-color:  #4da6ff !important;
+}
+.bg-roster-leave{
+    --tw-bg-opacity: 1;
+    background-color:  #f1c40f !important;
+}
+.bg-public-dr-shift{
+    --tw-bg-opacity: 1;
+    background-color:  #1abc9c !important;
+}
+
+.bg-public-holiday{   --tw-bg-opacity: 1;
+    background-color:  #ff4c4c !important;}
+        .fc-basic-view .fc-body .fc-row {
+            min-height: 1em !important;
+            height: 82px !important;
+        }
+
+        .fc-day-grid-container {
+            overflow: hidden;
+            height: auto !important;
+        }
+
+        .material-icons {
+            font-size: 24px;
+        }
+
+        .flatpickr-calendar {
+            background-color: #FFFFFF;
+            dark: bg-card-dark;
+        }
+
+        [x-cloak] {
+            display: none !important;
+        }
+
+        .calendar-tooltip {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-bottom: 5px;
+            padding: 4px 8px;
+            background-color: #333;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .calendar-day:hover .calendar-tooltip {
+            display: block;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+        }
+
+        .neumorphism-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 6px 6px 12px #e0e0e0, -6px -6px 12px #ffffff;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #3c8dbc;
+        }
+
+        /*   border: 1px solid #3c8dbc; border color added and remove defult is border: 1px solid #e5e7eb; CR 20-11-2025 */
+
+        .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Removed @apply directives and replaced with equivalent styles */
+        .calendar-day {
+            width: 2.5rem;
+            /* w-10 */
+            height: 2.5rem;
+            /* h-10 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            /* rounded-full */
+            font-size: 0.875rem;
+            /* text-sm */
+            position: relative;
+        }
+
+        .calendar-day .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            width: 8rem;
+            /* w-32 */
+            padding: 0.5rem;
+            /* p-2 */
+            margin-top: -4rem;
+            /* -mt-16 */
+            font-size: 0.75rem;
+            /* text-xs */
+            color: #fff;
+            background-color: #2d3748;
+            /* bg-gray-800 */
+            border-radius: 0.375rem;
+            /* rounded-md */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .calendar-day:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .public-holiday {
+            position: relative;
+        }
+
+        .public-holiday::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            /* bottom-1 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            /* w-1.5 */
+            height: 0.375rem;
+            /* h-1.5 */
+            background-color: #ef4444;
+            /* bg-red-500 */
+            border-radius: 9999px;
+            /* rounded-full */
+        }
+
+        .approved-leave {
+            position: relative;
+        }
+
+        .approved-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #22c55e;
+            /* bg-green-500 */
+            border-radius: 9999px;
+        }
+
+        .pending-leave {
+            position: relative;
+        }
+
+        .pending-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #fbbf24;
+            /* bg-yellow-400 */
+            border-radius: 9999px;
+        }
+
+        .today {
+            background-color: #3b82f6;
+            /* bg-blue-500 */
+            color: white;
+            font-size: 0.75rem;
+            /* text-xs */
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+        .sidebar-menu .treeview-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Remove default dropdown indicator styles */
+        .sidebar-menu .toggle-child-menu {
+            cursor: default;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .sidebar-menu .treeview:hover .treeview-menu {
+                display: block !important;
+            }
+
+            .sidebar-menu .treeview.active .treeview-menu {
+                display: block !important;
+            }
+        }
+
+        .previewblank {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .previewblank:hover {
+            color: #1d4ed8;
+        }
+
+        .section-container {
+            /* border: 1px solid #e5e7eb; */
+            border: 1px solid #3c8dbc;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        .punch-in {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .punch-in:hover {
+            background-color: #059669;
+        }
+
+        .punch-out {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .punch-out:hover {
+            background-color: #dc2626;
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+  
+            <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+                <script>
+                    function parseMenu(menu) {
+                        // console.log("parseMenu called with menu:", menu);
+                        var ul = document.getElementById('sidebarmenu');
+                        ul.innerHTML = '';
+                        var DashVariant = 0;
+        
+                        for (var i = 0; i < menu.length; i++) {
+        
+                            if (!_logValidation(menu[i].fileId)) {
+                                menu[i].viewUrl = "";
+                            }
+        
+                            var Subli = "";
+        
+                            for (var j = 0; j < menu.length; j++) {
+                                if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                                    Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                                }
+                            }
+        
+                            var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+        
+                            // if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                            if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                                if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                                    var isActive = "";
+                                    if (menu[i].title == "Dashboard") {
+                                        isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                                    }
+        
+                                    var li = document.createElement('li');
+                                    if (isActive) li.className = isActive;
+                                    li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                                    ul.appendChild(li);
+        
+                                }
+                                else {
+                                    var li = document.createElement('li');
+                                    li.className = "treeview group";
+                                    li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                                    ul.appendChild(li);
+                                }
+                            }
+                            DashVariant = DashVariant + 1;
+                        }
+                        var supportItem = document.createElement('li');
+                        supportItem.innerHTML = `
+            <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+               href="#">
+                <span class="material-icons-outlined mr-4">support_agent</span>
+                Support
+            </a>
+        `;
+        
+                        var darkModeItem = document.createElement('li');
+                        darkModeItem.innerHTML = `
+        <a>  <button
+                    class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+                    id="dark-mode-toggle">
+                    <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+                </button>
+            </a>
+        `;
+        
+                        // Append them to the same UL
+                        ul.appendChild(supportItem);
+                        ul.appendChild(darkModeItem);
+                        $(document).trigger("resize");
+        
+                        // Add click event listeners to toggle child menus
+                        var toggles = document.querySelectorAll('.toggle-child-menu');
+                        toggles.forEach(function (toggle) {
+                            toggle.addEventListener('click', function (e) {
+                                e.preventDefault();
+                                var nextUl = this.nextElementSibling;
+                                if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                                    nextUl.style.display = 'block';
+                                } else {
+                                    nextUl.style.display = 'none';
+                                }
+                            });
+                        });
+        
+                        // Mobile menu toggle
+                        const mobileMenuButton = document.getElementById('mobile-menu-button');
+                        const sidebar = document.querySelector('.main-sidebar');
+                        mobileMenuButton.addEventListener('click', () => {
+                            if (sidebar.classList.contains('hidden')) {
+                                sidebar.classList.remove('hidden');
+                            } else {
+                                sidebar.classList.add('hidden');
+                            }
+                        });
+                    }
+                </script>
+                <main>
+                    <header class="flex justify-between items-center mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-800">Duty Roster</h1>
+
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <div class="relative w-96 mb-w-auto">
+                                <input id="search-input"
+                                    class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                                    placeholder="Search for Payslip, Leave Request..." type="text" />
+                                <span
+                                    class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                                <div id="search-suggestions"
+                                    class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <span
+                                    class="material-icons-outlined text-gray-600 cursor-pointer text-3xl">notifications_none</span>
+                                <span
+                                    class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-gray-50"
+                                    data-bind="text:totalPending"></span>
+                            </div>
+                            <div class="relative">
+                                <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                                    <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                                </button>
+                                <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                                    id="profile-dropdown">
+                                    <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                        <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                            class="w-16 h-16 rounded-full">
+                                        <div>
+                                            <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                            <p class="text-sm text-gray-500">Since</p>
+                                            <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                        </div>
+                                    </div>
+                                    <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                        data-bind="attr: { href:empprofilecheck}">
+                                        <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171513&c=TSTDRV2067005&h=ptNr_1W5v3ypagwONTWptHVCQYZb8QIHePzU9HeWmUMKtQQv" width="26" height="26" alt="myspace"/></span>My Space
+                                    </a>
+                                    <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                    data-bind="attr: { href:menulistchangereq}">
+                                    <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex" width="26" height="26" alt="changereq"/></span>Change Request Form
+                                </a>
+                                <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:menulistorgchart}">
+                                <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR" width="26" height="26" alt="orgchart"/></span>Organizational Chart
+                            </a>
+                                    <div class="border-t mt-2 pt-2">
+                                        <a id="logoutButton"
+                                            class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                            <span class="material-icons-outlined mr-3">logout</span>Logout
+                                        </a>
+        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+
+
+
+            <main class="flex-1 p-0 overflow-y-auto" x-data="{ assignShiftModal: false, updateShiftModal: false, showSubordinates: false, activeTab: 'manual', showPreview: false, subordinates: [
+                        { id: 1, name: 'John Doe', shift: 'Morning (9 AM - 5 PM)', date: '2023-11-20', changed: false },
+                        { id: 2, name: 'Jane Smith', shift: 'Evening (5 PM - 1 AM)', date: '2023-11-20', changed: false },
+                        { id: 3, name: 'Peter Jones', shift: 'Night (1 AM - 9 AM)', date: '2023-11-21', changed: false }
+                    ],
+                    toggleChange(subordinate) {
+                        subordinate.changed = !subordinate.changed;
+                    }
+                }">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center space-x-4">
+                        <!-- Hidden by default -->
+                        <button id="btnUpdateShift" style="display:none" @click="updateShiftModal = true"
+                            class="flex items-center bg-white border border-primary text-primary px-4 py-2 rounded-md hover:bg-primary-dark hover:text-white transition-colors">
+                            <span class="material-icons mr-2">edit</span>
+                            <span>Update Shift</span>
+                        </button>
+
+                        <button id="btnAssignShift" style="display:none" @click="assignShiftModal = true"
+                            class="flex items-center bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors">
+                            <span class="material-icons mr-2">add</span>
+                            <span>Assign Shift</span>
+                        </button>
+
+                    </div>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <div class="w-full bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-md border-custom" x-data="calendar()">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2 hidden">
+                                <h3 class="text-lg font-semibold" x-text="`${months[month]} ${year}`"></h3>
+                                <div class="flex items-center space-x-1">
+                                    <button @click="prevMonth()"
+                                        class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <span class="material-icons">chevron_left</span>
+                                    </button>
+                                    <button @click="nextMonth()"
+                                        class="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <span class="material-icons">chevron_right</span>
+                                    </button>
+                                </div>
+                                <button @click="resetToToday()"
+                                    class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Today</button>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-4 h-4 bg-roster-shift rounded-sm"></div>
+                                    <span class="text-sm">Regular Shift</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-4 h-4 bg-public-dr-shift rounded-sm"></div>
+                                    <span class="text-sm">Duty Roster Shift</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-4 h-4 bg-public-holiday rounded-sm"></div>
+                                    <span class="text-sm">Public Holiday</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-4 h-4 bg-roster-leave rounded-sm"></div>
+                                    <span class="text-sm">Leaves</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 text-center text-sm">
+                           
+                            <!-- Assuming there's a container for the calendar -->
+                            <div id="deptcalendar"></div>
+
+                            <div class="box box-info">
+                                <div class="box-body no-padding" id='divmaincal'>
+
+                                    <div id="calendar"></div>
+                                </div>
+
+                                <div class="box-body no-padding" id='divdeptmaincal'>
+
+                                    <div id="deptcalendar"></div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-md flex flex-col border-custom">
+                        <div id="divSupervisorDuty">
+                            <h3 class="subordinate-shifts-title text-lg font-semibold mb-4">
+                                Today's Subordinate Shifts
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+                                id="divSubordinateShifts">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" x-cloak=""
+                    x-show="assignShiftModal">
+                    <div @click.away="assignShiftModal = false"
+                        class="bg-card-light dark:bg-card-dark rounded-lg shadow-xl w-full max-w-4xl p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-text-light dark:text-text-dark">Assign Shift</h3>
+                        <div class="border-b border-border-light dark:border-border-dark mb-4">
+                            <nav aria-label="Tabs" class="flex space-x-4">
+                                <button
+                                    :class="{ 'border-primary text-primary': activeTab === 'manual', 'border-transparent text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark hover:border-gray-300 dark:hover:border-gray-600': activeTab !== 'manual' }"
+                                    @click="activeTab = 'manual'"
+                                    class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                                    Manual Select
+                                </button>
+                                <button
+                                    :class="{ 'border-primary text-primary': activeTab === 'excel', 'border-transparent text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark hover:border-gray-300 dark:hover:border-gray-600': activeTab !== 'excel' }"
+                                    @click="activeTab = 'excel'"
+                                    class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm">
+                                    Excel Upload
+                                </button>
+                            </nav>
+                        </div>
+                        <div x-show="activeTab === 'manual'">
+                            <form class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                                        for="employee-name">Employee Name</label>
+                                    <select
+                                        class="mt-1 block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+                                        id="rosterEmployeeslist"
+                                        data-bind="options: employeeApprovalList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---All---', attr:{disabled:flagreadonly}"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                                        for="shift">Shift</label>
+                                    <select
+                                        class="mt-1 block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+                                        id="rosterEmployeesshiftlist" onchange="hidecsvpart(this.id);"
+                                        data-bind="options: shiftList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---select---', attr:{disabled:flagreadonly}"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                                        for="date-from">Date From</label>
+                                    <div class="relative mt-1">
+
+                                        <input type="text"
+                                            class="datepicker block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+                                            placeholder="DD/MM/YYYY" id="fromDate"
+                                            data-bind="attr:{disabled:flagreadonly}" style="background: white;" />
+                                        <div
+                                            class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <span
+                                                class="material-icons text-subtext-light dark:text-subtext-dark">calendar_today</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                                        for="date-to">Date To</label>
+                                    <div class="relative mt-1">
+                                        <input type="text"
+                                            class="datepicker block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
+                                            placeholder="DD/MM/YYYY" id="toDate" onchange="validateDate(this.id);"
+                                            data-bind="attr:{disabled:flagreadonly}" style="background: white;" />
+                                        <div
+                                            class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <span
+                                                class="material-icons text-subtext-light dark:text-subtext-dark">calendar_today</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-end pt-4">
+                                    <button @click="assignShiftModal = false"
+                                        class="bg-gray-200 dark:bg-gray-600 text-text-light dark:text-text-dark px-4 py-2 rounded-md mr-2 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                                        type="button"
+                                        data-bind="click: validationCancel.bind(this, 'Cancel')">Cancel</button>
+
+                                    <button type="button"
+                                        class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors h-fit"
+                                        id="btnApprove" data-bind="click: savedutyroster2_new.bind(this, 'New')"><i
+                                            class="fa fa-thumbs-up"></i>
+                                        Save Duty Roster</button>
+
+                                </div>
+                            </form>
+                        </div>
+                        <div x-show="activeTab === 'excel'">
+                            <div class="space-y-4" id="iduploadcsv">
+                                <p class="text-sm text-subtext-light dark:text-subtext-dark">
+                                    Upload an Excel file to assign shifts in bulk.
+                                </p>
+
+                                <!-- 🔹 Drop Zone Added -->
+                                <!-- 🔹 Drop Zone Added -->
+                                <!-- 🔹 Updated Drop Zone with File Name Display -->
+                                <div id="dropZone"
+                                    class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-dashed rounded-md border-border-light dark:border-border-dark transition-colors">
+                                    <div class="space-y-1 text-center" id="dropZoneContent">
+                                        <svg aria-hidden="true"
+                                            class="mx-auto h-12 w-12 text-subtext-light dark:text-subtext-dark"
+                                            fill="none" stroke="currentColor" viewBox="0 0 48 48">
+                                            <path
+                                                d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8"
+                                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                                        </svg>
+
+                                        <div
+                                            class="flex flex-col items-center text-sm text-subtext-light dark:text-subtext-dark">
+                                            <label
+                                                class="relative cursor-pointer bg-card-light dark:bg-card-dark rounded-md font-medium text-primary hover:text-primary-dark focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary"
+                                                for="file_upload">
+                                                <span>Upload a file</span>
+                                                <input type="file" id="file_upload" accept=".xls,.xlsx"
+                                                    onchange="handleFileSelect(event);" style="display:none;" />
+                                            </label>
+
+                                            <!-- File name display area -->
+                                            <div id="fileNameDisplay" class="mt-2 text-green-600 font-medium hidden">
+                                                <span class="material-icons text-sm mr-1">description</span>
+                                                <span id="selectedFileName"></span>
+                                            </div>
+
+                                            <p class="pl-1 mt-2">or drag and drop</p>
+                                        </div>
+
+                                        <p class="text-xs text-subtext-light dark:text-subtext-dark">XLS, XLSX up to
+                                            10MB</p>
+                                    </div>
+                                </div>
+
+                                <textarea id="json-result" style="display:none;height:200px;width:300px;"></textarea>
+                                <button id="btnFilter" type="button" style="display:none"></button>
+                                <div id="excelPreviewContainer" class="mt-4" style="display:none"></div>
+
+                                <!-- Buttons -->
+                                <div class="flex justify-end pt-4">
+                                    <button @click="assignShiftModal = false"
+                                        class="bg-gray-200 dark:bg-gray-600 text-text-light dark:text-text-dark px-4 py-2 rounded-md mr-2 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                                        type="button"
+                                        data-bind="click: validationCancel.bind(this, 'Cancel')">Cancel</button>
+
+                                    <button
+                                        class="bg-primary text-white px-4 py-2 mr-2 rounded-md hover:bg-primary-dark transition-colors"
+                                        type="button" onclick="upload()" id="btnUpload">Submit Review</button>
+
+                                    <button type="button"
+                                        class="hidden bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors"
+                                        id="btnApprove_saveexcel" data-bind="click: savedutyroster2.bind(this, 'New')">
+                                        <i class="fa fa-thumbs-up"></i> Save Duty Roster
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- ✅ Table Section -->
+                            <div class="row" style="overflow-x:auto;" id="#SubList">
+                                <div class="max-h-96 overflow-y-auto border border-border-light dark:border-border-dark rounded-md hidden"
+                                    id="submit-review-table">
+                                    <table class="min-w-full divide-y divide-border-light dark:divide-border-dark"
+                                        id="tblcomponant">
+                                        <thead class="bg-gray-50 dark:bg-gray-800">
+                                            <tr style="background:darkgray;">
+                                                <!-- style="position:sticky; top: 0;" -->
+                                                <th
+                                                    class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider text-center col-md-1 chk_new sorting_disabled">
+                                                    <input type="checkbox" id="chk_new" title="Select ALL">
+                                                </th>
+
+
+                                                <th
+                                                    class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider text-center col-md-3">
+                                                    Employee</th>
+
+                                                <th
+                                                    class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider text-center  col-md-3">
+                                                    Shift</th>
+                                                <th
+                                                    class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-widertext-center  col-md-3">
+                                                    Date</th>
+                                                <!-- Cr 07-12-2023 -->
+                                                <th
+                                                    class="hidden px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider text-center  col-md-3">
+                                                    Shift&nbsp;Type</th>
+                                                <th
+                                                    class="hidden px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider text-center  col-md-3">
+                                                    Shift&nbsp;Category</th>
+                                                <!-- Cr 07-12-2023 -->
+                                                <th
+                                                    class="hidden px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider text-center  col-md-3">
+                                                    Remove</th>
+
+
+                                            </tr>
+                                        </thead>
+                                        <!-- dutyrosterdataf -->
+                                        <tbody data-bind="foreach : dutyrosterdataf"
+                                            class="bg-card-light dark:bg-card-dark divide-y divide-border-light dark:divide-border-dark">
+                                            <tr class="topics">
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                    <input type="checkbox" id="empselction"
+                                                        class="checkbox autoWithChild" name="empselction">
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                    <select id=" iddempslist" name="iddempslist" disabled
+                                                        data-bind="options : employeeApprovalList2, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:Employee_Name"
+                                                        class="form-control"></select>
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                    <select id="idempshfts" name="idempshfts"
+                                                        data-bind="options : shiftList2, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:shiftid"
+                                                        class="form-control"></select>
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                    <div class="input-group">
+                                                        <div class="input-group-addon">
+                                                            <i class="fa fa-calendar"></i>
+                                                        </div>
+                                                        <input type="text"
+                                                            class="autoWithChild DateWidth form-control idpeStartDate"
+                                                            id="idpeStartDate" placeholder="Date"
+                                                            data-bind="value : Employee_Date" readonly disabled>
+                                                    </div>
+                                                </td>
+                                                <!-- Cr 07-12-2023  add shift categiry-->
+                                                <!-- data-bind="options : shifttypes, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:shtype"
+                                                        class="form-control idempshftstype"></select></td> -->
+                                                <td
+                                                    class="hidden px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                    <select id="idempshftstype" name="idempshftstype"
+                                                        data-bind="options : shifttypes, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---'"
+                                                        class="form-control idempshftstype"></select>
+                                                </td>
+                                                <td class="hidden">
+                                                    <!--  data-bind="options : shiftCatList, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:shtcat"
+                                                        class="form-control idempshftcats"></select> -->
+                                                    <select id="idempshftcats" name="idempshftcats"
+                                                        data-bind="options : shiftCatList, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---'"
+                                                        class="form-control idempshftcats"></select>
+                                                </td>
+                                                <!-- Cr 07-12-2023 end -->
+                                                <td style="padding-top: 13px;"
+                                                    class="hidden disabledcss px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                    <a href='javascript:void(0);' id='remove' class='remove'
+                                                        title="Delete " style="color: #f10505;"><span
+                                                            class='glyphicon glyphicon-remove'></span></a>
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" x-cloak=""
+                    x-show="updateShiftModal">
+                    <div @click.away="updateShiftModal = false; showSubordinates = false"
+                        class="bg-card-light dark:bg-card-dark rounded-lg shadow-xl w-full max-w-4xl p-6">
+                        <h3 class="text-xl font-semibold mb-4 text-text-light dark:text-text-dark">Update Subordinate
+                            Shifts</h3>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                                <div class="col-md-2 hidden">
+                                    <label>Employee</label>
+                                    <select class="form-control" id="rosterEmployeeslist_update"
+                                        data-bind="options: employeeApprovalList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---All---', attr:{disabled:flagreadonly}"></select>
+                                </div>
+                                <div class="col-md-2 hidden">
+                                    <label>Shift</label>
+                                    <select class="form-control" id="rosterEmployeesshiftlist_update"
+                                        data-bind="options: shiftList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---select---', attr:{disabled:flagreadonly}"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                                        for="update-date-from">From Date</label>
+                                    <div class="relative mt-1">
+
+                                        <input type="text"
+                                            class="block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm fromDate"
+                                            placeholder="DD/MM/YYYY" id="fromDate_update" style="background: white;" />
+                                        <div
+                                            class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <span
+                                                class="material-icons text-subtext-light dark:text-subtext-dark">calendar_today</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                                        for="update-date-to">To Date</label>
+                                    <div class="relative mt-1">
+
+                                        <input type="text"
+                                            class="block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm todate"
+                                            placeholder="DD/MM/YYYY" id="todate_update"
+                                            onchange="validateDate(this.id);" style="background: white;" />
+                                        <div
+                                            class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                            <span
+                                                class="material-icons text-subtext-light dark:text-subtext-dark">calendar_today</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                    class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors h-fit"
+                                    id="btnFilter" data-bind="click: filterData_update.bind(this, 'New')"><i
+                                        class="fa fa-filter"></i>
+                                    View Duty Roster &nbsp;&nbsp;</button>
+                                <label>&nbsp;</label>
+
+
+                                <div style="padding-top: 10px;padding-left: 10px;" class="hidden">
+                                    <label>&nbsp;</label>
+                                    <button class="btn bg-orange" id="cancelbtn"
+                                        data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                            aria-hidden="true"></i>
+                                        Cancel</button>
+                                </div>
+                            </div>
+                            <div
+                                class="mt-6 max-h-96 overflow-y-auto border border-border-light dark:border-border-dark rounded-md">
+
+                                <table class="table min-w-full divide-y divide-border-light dark:divide-border-dark"
+                                    id="tblcomponant_update">
+
+                                    <thead class="bg-gray-50 dark:bg-gray-800">
+                                        <tr>
+
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider chk_new sorting_disabled">
+                                                <input type="checkbox" id="chk_new" title="Select ALL">
+                                            </th>
+
+
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider">
+                                                Employee</th>
+
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider">
+                                                Shift</th>
+                                            <th
+                                                class="px-6 py-3 text-left text-xs font-medium text-subtext-light dark:text-subtext-dark uppercase tracking-wider">
+                                                Date</th>
+                                            <th style="display: none;" class="text-center  col-md-3">
+                                                id1</th>
+                                            <th style="display: none;" class="text-center  col-md-3">
+                                                id2</th>
+                                            <!-- Cr 07-12-2023  start-->
+                                            <th class="text-center  col-md-3 hidden">
+                                                Shift&nbsp;Type</th>
+                                            <th class="text-center  col-md-3 hidden">
+                                                Shift&nbsp;Category</th>
+                                            <!-- Cr 07-12-2023 end -->
+                                            <th class="text-center  col-md-3">
+                                                Delete</th>
+
+
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tblbody" data-bind="foreach : dutyrosterdatafforupdate"
+                                        class="bg-card-light dark:bg-card-dark divide-y divide-border-light dark:divide-border-dark">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <input type="checkbox" id="empselction"
+                                                    class="checkbox autoWithChild rounded border-gray-300 text-primary shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50"
+                                                    name="empselction">
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                <select id=" iddempslist" name="iddempslist" disabled
+                                                    data-bind="options : employeeApprovalList2, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:empid"
+                                                    class="form-control "></select>
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                <select id="idempshfts" name="idempshfts"
+                                                    data-bind="options : shiftList2, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:dutyshift"
+                                                    class="block w-full rounded-md border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"></select>
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                <div class="input-group">
+                                                    <div class="input-group-addon">
+                                                        <i class="fa fa-calendar"></i>
+                                                    </div>
+                                                    <input type="text"
+                                                        class="autoWithChild DateWidth form-control iddutDate"
+                                                        id="iddutDate" placeholder="Date" data-bind="value : dutydate">
+                                                    <div
+                                                        class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                                        <span
+                                                            class="material-icons text-subtext-light dark:text-subtext-dark text-sm">calendar_today</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="display: none;"><input type="text"
+                                                    class="autoWithChild form-control idscheintid" id="idscheintid"
+                                                    data-bind="value : scheduledrecinternalid">
+                                            </td>
+                                            <td style="display: none;"><input type="text"
+                                                    class="autoWithChild form-control idrosterintid" id="idrosterintid"
+                                                    data-bind="value : rosterrefinternal">
+                                            </td>
+                                            <!-- Cr 07-12-2023 start -->
+                                            <td class="hidden"><select id="idempshftstype" name="idempshftstype"
+                                                    data-bind="options : shifttypes, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:dutyshifttype"
+                                                    class="form-control idempshftstype"></select></td>
+                                            <td class="hidden">
+
+                                                <select id="idempshftcats" name="idempshftcats"
+                                                    data-bind="options : shiftCatList, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:dutyshiftcats"
+                                                    class="form-control idempshftcats"></select>
+                                            </td>
+                                            <!-- Cr 07-12-2023 end -->
+                                            <td style="padding-top: 13px;"
+                                                class="disabledcss px-6 py-4 whitespace-nowrap text-sm font-medium text-text-light dark:text-text-dark">
+                                                <a href="javascript:void(0);" id="remove" class="remove" title="Delete"
+                                                    style="color: #f10505;">
+                                                    <i class="material-icons-outlined">delete</i>
+                                                </a>
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-6">
+                            <button @click="updateShiftModal = false; showSubordinates = false"
+                                class="bg-gray-200 dark:bg-gray-600 text-text-light dark:text-text-dark px-4 py-2 rounded-md mr-2 hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors"
+                                type="button" data-bind="click: validationCancel.bind(this, 'Cancel')">Cancel</button>
+
+                            <button type="button"
+                                class="hidden bg-primary text-white px-4 py-2  mr-2 rounded-md hover:bg-primary-dark transition-colors"
+                                id="btnupdateroster" data-bind="click: UpdateRoster.bind(this, 'New')"><i
+                                    class="fa fa-thumbs-up"></i>
+                                Update Duty Roster</button>
+                            <button type="button"
+                                class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors mr-2 disabled:bg-red-400 disabled:cursor-not-allowed"
+                                id="btnBulkDelete" data-bind="click: bulkDeleteRoster.bind(this)" disabled>
+                                Bulk Delete
+                            </button>
+                            <button @click="updateShiftModal = false; showSubordinates = false"
+                                class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors hidden"
+                                type="button">Update</button>
+                        </div>
+                    </div>
+                </div>
+             
+            </main>
+        </div>
+
+
+
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+        <span class="material-icons-outlined"
+            style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+        </script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.0.1/fullcalendar.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            flatpickr("#fromDate_update", {
+                dateFormat: "d/m/Y",
+            });
+
+            flatpickr("#todate_update", {
+                dateFormat: "d/m/Y",
+            });
+
+            flatpickr("#fromDate", {
+                dateFormat: "d/m/Y",
+            });
+
+            flatpickr("#toDate", {
+                dateFormat: "d/m/Y",
+            });
+
+        });
+
+
+
+
+        /* function assignjoindate(dt) {
+                 //  alert("assignjoindate")
+                 $('#fromDate').datepicker({
+                     startDate: dt,
+                     format: "dd/mm/yyyy",
+                     autoclose: true,
+                     todayHighlight: true,
+                     orientation: "bottom auto"
+                 }).datepicker("setDate", new Date());
+ 
+ 
+             } */
+        // Enhanced checkbox handling with bulk operations
+        jQuery(function ($) {
+            // Master checkbox
+            $('body').on('click', '#chk_new', function () {
+                var isChecked = this.checked;
+                $('.checkbox').prop('checked', isChecked);
+                updateBulkButtonsState();
+            });
+
+            // Individual checkboxes
+            $('body').on('click', '.checkbox', function () {
+                var totalCheckboxes = $(".checkbox").length;
+                var checkedCheckboxes = $(".checkbox:checked").length;
+
+                $("#chk_new").prop("checked", totalCheckboxes === checkedCheckboxes);
+                updateBulkButtonsState();
+                SetdateTable();
+            });
+
+            // Function to update bulk buttons state
+            function updateBulkButtonsState() {
+                var checkedCount = $(".checkbox:checked").length;
+                var bulkDeleteBtn = $("#btnBulkDelete");
+                var bulkUpdateBtn = $("#btnupdateroster");
+
+                if (checkedCount > 0) {
+                    bulkDeleteBtn.prop('disabled', false);
+                    bulkDeleteBtn.html('Bulk Delete (' + checkedCount + ')');
+
+                    // Also enable bulk update button if needed
+                    if (bulkUpdateBtn.length) {
+                        bulkUpdateBtn.removeClass('hidden');
+                    }
+                } else {
+                    bulkDeleteBtn.prop('disabled', true);
+                    bulkDeleteBtn.html('Bulk Delete');
+
+                    // Hide bulk update button if no selection
+                    if (bulkUpdateBtn.length) {
+                        bulkUpdateBtn.addClass('hidden');
+                    }
+                }
+            }
+
+            // Initialize button state on page load
+            setTimeout(updateBulkButtonsState, 100);
+        });
+    </script>
+    <script>
+        // === DRAG & DROP SUPPORT ===
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('file_upload');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-primary');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-primary');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-primary');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                const allowedExtensions = ['.xls', '.xlsx'];
+                const fileName = file.name.toLowerCase();
+
+                if (!allowedExtensions.some(ext => fileName.endsWith(ext))) {
+                    alert('Please upload a valid Excel file (.xls or .xlsx)');
+                    return;
+                }
+
+                // ✅ Assign dropped file to input so your existing functions can access it
+                fileInput.files = files;
+
+                // ✅ Call your existing functions
+                if (typeof disbleshift === 'function') disbleshift(fileInput.id);
+                // Optionally auto-trigger upload if desired:
+                // if (typeof upload === 'function') upload();
+            }
+        });
+    </script>
+
+
+
+    <script>
+
+        $(document).ready(function () {
+            // var menu = $('#menu');
+            // parseMenu(menu, JSON.menu);
+
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            today = dd + '/' + mm + '/' + yyyy;
+
+            $('#idrequestdate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            }).attr('readonly', 'readonly');
+
+            /* $('#fromDate').datepicker({
+                 format: "dd/mm/yyyy",
+                 autoclose: true,
+                 todayHighlight: true,
+                 showButtonPanel: true
+             });
+            $('#toDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true,
+                onClose: function () {
+                    validateDate();
+                }
+            });*/
+
+            $('#idpeStartDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('#idpeEndDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+
+            $(function () {
+                $('#datetimepicker3').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker4').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker1').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker2').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+
+
+
+            $('[rel="tooltip"]').tooltip();
+        });
+
+        function SetdateTable() {
+
+            $('.fromDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.toDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.idpeStartDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+        }
+
+    </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+        document.getElementsByTagName('head')[0].appendChild(link);
+        // Dark mode functionality with event delegation
+        document.addEventListener('click', function (event) {
+            if (event.target.id === 'dark-mode-toggle' || event.target.closest('#dark-mode-toggle')) {
+                document.body.classList.toggle('dark-mode');
+
+                // Optional: Save preference to localStorage
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                localStorage.setItem('darkMode', isDarkMode);
+            }
+        });
+
+        // Optional: Load saved dark mode preference on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedDarkMode = localStorage.getItem('darkMode');
+            if (savedDarkMode === 'true') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+        //download
+        function downloadCalendarImage() {
+            const calendarElement = document.getElementById('deptcalendar');
+
+            // Using html2canvas library to convert calendar to image
+            html2canvas(calendarElement).then(function (canvas) {
+                // Create a new canvas to add a white background
+                const newCanvas = document.createElement('canvas');
+                const context = newCanvas.getContext('2d');
+
+                // Set canvas dimensions to match the calendar's size
+                newCanvas.width = canvas.width;
+                newCanvas.height = canvas.height;
+
+                // Fill the new canvas with white background
+                context.fillStyle = '#FFFFFF'; // White color
+                context.fillRect(0, 0, newCanvas.width, newCanvas.height);
+
+                // Draw the calendar image on the white background
+                context.drawImage(canvas, 0, 0);
+
+                // Convert canvas to data URL
+                const image = newCanvas.toDataURL('image/png');
+
+                // Create a link element to trigger download
+                const link = document.createElement('a');
+                link.href = image;
+                link.download = 'Dutyroster.png';
+                link.click();
+            });
+        }
+
+        // share image
+        function shareCalendarImageOnWhatsApp() {
+            const calendarElement = document.getElementById('deptcalendar');
+            html2canvas(calendarElement).then(function (canvas) {
+                const newCanvas = document.createElement('canvas');
+                const context = newCanvas.getContext('2d');
+                newCanvas.width = canvas.width;
+                newCanvas.height = canvas.height;
+                context.fillStyle = '#FFFFFF'; // White color
+                context.fillRect(0, 0, newCanvas.width, newCanvas.height);
+                context.drawImage(canvas, 0, 0);
+                const image = newCanvas.toDataURL('image/png');
+                const defaultMessage = 'Check out this dutyroster image!';
+                if (navigator.share) {
+                    navigator
+                        .share({
+                            title: 'Share dutyroster Image',
+                            text: defaultMessage,
+                            files: [new File([dataURItoBlob(image)], 'dutyroster.png', { type: 'image/png' })],
+                        })
+                        .then(() => {
+                            console.log('Shared successfully');
+                        })
+                        .catch((error) => {
+                            console.log('Error sharing:', error);
+                        });
+                } else {
+
+                    alert('Your device/browser does not support sharing.');
+                }
+            });
+        }
+
+
+        function dataURItoBlob(dataURI) {
+            const byteString = atob(dataURI.split(',')[1]);
+            const mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+            const ab = new ArrayBuffer(byteString.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteString.length; i++) {
+                ia[i] = byteString.charCodeAt(i);
+            }
+            return new Blob([ab], { type: mimeString });
+        }
+
+
+        // Event listener for the download button
+        $('#downloadCalendarButton').on('click', function () {
+            downloadCalendarImage();
+        });
+
+        $('#shareviawhatsapp').on('click', function () {
+            shareCalendarImageOnWhatsApp();
+        });
+
+
+    </script>
+
+    <script type="text/javascript">
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.userinternalId = ko.observable('');
+            self.userdepartment = ko.observable('');
+            self.userExpenseor = ko.observable('');
+                self.usersupervisor = ko.observable('');
+            self.userId = ko.observable();
+            self.empCode = ko.observable();
+            self.EmpID = ko.observable();
+            self.userjoiningDate = ko.observable('');
+            self.firstname = ko.observable();
+            self.userName = ko.observable();
+            self.userimageUrl = ko.observable('');
+            self.EmpName = ko.observable();
+            self.department = ko.observable();
+            self.departmentName = ko.observable();
+            self.supervisor = ko.observable();
+            self.DepartmentHead = ko.observable();
+            self.Jobtitle = ko.observableArray();
+            self.companyname = ko.observable();
+            self.joiningDate = ko.observable();
+            self.JoiningDate = ko.observable(); // alias if needed
+            self.subsidiaryName = ko.observable();
+            self.empSubsidiaryId = ko.observable();
+            self.locName = ko.observable();
+            self.date = ko.observable();
+            self.visaType = ko.observable();
+            self.fromDate = ko.observable();
+            self.toDate = ko.observable();
+            self.empprofilecheck = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+                self.menulistforsearch = ko.observableArray();
+            // 🏢 Organization / Environment
+            self.subsidiaryList = ko.observableArray();
+            self.countryList = ko.observableArray();
+            self.locationList = ko.observableArray();
+            self.deptList = ko.observableArray();
+            self.EnvironmentType = ko.observable();
+            self.EnvironmentTypeClass = ko.observable();
+
+            // 📅 Duty Roster / Calendar
+            self.loadCalenderList = ko.observable();
+            self.loadempsuperList = ko.observable();
+            self.dutyrosterdataf = ko.observableArray();
+            self.dutyrosterdataf = ko.observable(); // ✅ use array since multiple records
+            self.shiftList = ko.observableArray();
+            self.shiftCatList = ko.observableArray();
+            self.shifttypes = ko.observableArray();
+
+            // 🧾 Timesheets & Approvals
+            self.dutyrosterdatafforupdate = ko.observableArray();
+            self.dutyrosterdatafforupdate = ko.observable();
+
+            self.pendingtimesheetlist = ko.observableArray();
+            self.timesheetlist = ko.observableArray();
+            self.employeeApprovalList = ko.observableArray();
+            self.supervisorForApprovalList = ko.observableArray();
+            self.loadvieweTimeDetails = ko.observable();
+            self.vieweditentrylist = ko.observable();
+
+            // 💼 Projects / Tasks / Vouchers
+            self.projectList = ko.observable();
+            self.taskList = ko.observable();
+            self.VoucherType = ko.observable();
+            self.Purpose = ko.observable();
+            self.Status = ko.observable();
+            self.flagreadonly = ko.observable();
+
+            // 💬 Miscellaneous UI / Config
+            self.menuList = ko.observableArray();
+            self.title = ko.observable();
+            self.FilterByText = ko.observable('Subordinate');
+            self.ReqDate = ko.observable();
+
+            // 🌐 Branding / URLs / Images
+            self.imageURL = ko.observable(sessionStorage.getItem('imageURL'));
+            self.LogoUrl = ko.observable(sessionStorage.getItem('LogoUrl'));
+            self.LoginUrl = ko.observable();
+
+            // 🔒 Other internal
+            self.recordId = ko.observable();
+            self.companyname = ko.observable();
+            self.Error = ko.observable();
+            self.AjaxLoading = ko.observable(false);
+            self.usercompanyname = ko.observable('');
+                // Computed observable to display "JCV & Associates" without ellipsis
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('JCV')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('JCV & Associate') === 0) {
+                            return 'JCV & Associates';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+                self.ackcountpending = ko.observable('');
+                self.selfcountpending = ko.observable('');
+                self.totalPending = ko.computed(function () {
+                    return (parseInt(self.selfcountpending()) || 0) + (parseInt(self.ackcountpending()) || 0);
+                });
+            self.UpdateRoster = function (str) {
+                var check = false;
+                var shiftid = $("#rosterEmployeesshiftlist_update").val(); // Use update field
+                var Schedulddate = $("#fromDate_update").val(); // Use update field
+                var rosterdatalistupdate = [];
+                var tblLength = $("#tblcomponant_update tr").length; // Use update table
+
+                if (tblLength > 0) {
+                    $("#tblcomponant_update tbody tr").each(function () {
+                        var checkdt = $(this).find('td:eq(0) input').is(':checked');
+                        if (checkdt === true) {
+                            var employeeslst = $(this).find("td").eq(1).find("select option:selected").val();
+                            var shiftlst = $(this).find("td").eq(2).find("select option:selected").val();
+                            var date = $(this).find("td").eq(3).find(":text").val();
+                            var scheduledrosterid = $(this).find("td").eq(4).find(":text").val();
+                            var mainrosterid = $(this).find("td").eq(5).find(":text").val();
+                            var Shifttype = $(this).find("td").eq(6).find("select option:selected").val();
+                            var shiftcats = $(this).find("td").eq(7).find("select option:selected").val();
+
+                            // 🗓 Convert date format from YYYY-MM-DD → DD/MM/YYYY before pushing
+                            if (date) {
+                                var parts = date.split("-");
+                                if (parts.length === 3) {
+                                    date = parts[2] + "/" + parts[1] + "/" + parts[0];
+                                }
+                            }
+
+                            var record = {
+                                dutylines: {
+                                    employeeslst: employeeslst,
+                                    shiftlst: shiftlst,
+                                    date: date,
+                                    scheduledrosterid: scheduledrosterid,
+                                    mainrosterid: mainrosterid,
+                                    Shifttype: Shifttype,
+                                    shiftcats: shiftcats
+                                }
+                            };
+                            rosterdatalistupdate.push(record);
+                            check = true;
+                        }
+                    });
+                    var dutyrostdatalistsupdate = rosterdatalistupdate;
+                }
+
+                if (check == true) {
+                    var data = {
+                        command: "UpdateRoster",
+                        record: dutyrostdatalistsupdate,
+                        shiftid: shiftid,
+                        Schedulddate: Schedulddate,
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            $("#btnFilter").click(); // Refresh the data
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                    });
+                } else {
+                    alert("Please Select Atleast One Record...");
+                    return false;
+                }
+            }
+
+            self.Deletescheduledrosterrecfromupdateform = $(document).on('click', '.remove', function () {
+                var trIndex = $(this).closest("tr").index();
+                var schrecid = $(this).closest('tr').find("td").eq(4).find(":text").val();  // find line record internal id
+                if (schrecid > 0) {
+                    var res = confirm("Are you sure you want to delete this record?");
+                    if ((res == true)) {
+                        self.LoadViaAjax({
+                            command: 'Deletescheduledrosterrecfromupdateform',
+                            recordId: schrecid,
+                            record: {}
+                        }, //obj.id
+                            function (result) {
+                                for (var i in result.data.data.success) {
+                                    self.Message(result.data.data.success[i].message);
+                                    $("#btnFilter").click();
+                                }
+                                for (var i in result.data.data.failed) {
+                                    self.Error(result.data.data.failed[i].message);
+                                }
+                            });
+                    } else {
+                        return false;
+                    }
+                }
+            });
+
+            // Bulk Delete functionality
+            self.bulkDeleteRoster = function () {
+                var selectedRecords = [];
+
+                // Collect all checked records
+                $("#tblcomponant_update tbody tr").each(function () {
+                    var isChecked = $(this).find('td:eq(0) input[type="checkbox"]').is(':checked');
+                    if (isChecked) {
+                        var scheduledrecinternalid = $(this).find("td").eq(4).find(":text").val();
+                        var rosterrefinternal = $(this).find("td").eq(5).find(":text").val();
+
+                        if (scheduledrecinternalid && scheduledrecinternalid > 0) {
+                            selectedRecords.push({
+                                scheduledrecinternalid: scheduledrecinternalid,
+                                rosterrefinternal: rosterrefinternal
+                            });
+                        }
+                    }
+                });
+
+                if (selectedRecords.length === 0) {
+                    alert("Please select at least one record to delete.");
+                    return false;
+                }
+
+                var confirmMessage = "Are you sure you want to delete " + selectedRecords.length + " selected record(s)? This action cannot be undone.";
+                if (!confirm(confirmMessage)) {
+                    return false;
+                }
+
+                var data = {
+                    command: "bulkDeleteRoster",
+                    records: selectedRecords
+                };
+
+                self.AjaxLoading(true);
+
+                self.LoadViaAjax(data, function (result) {
+                    self.AjaxLoading(false);
+
+                    if (result && result.data && result.data.data) {
+                        var successCount = result.data.data.success ? result.data.data.success.length : 0;
+                        var failedCount = result.data.data.failed ? result.data.data.failed.length : 0;
+
+                        // Show success messages
+                        if (successCount > 0) {
+                            self.Message("Successfully deleted " + successCount + " record(s).");
+
+                            // Show individual success messages if needed
+                            if (result.data.data.success && result.data.data.success.length > 0) {
+                                for (var i in result.data.data.success) {
+                                    console.log("Success: " + result.data.data.success[i].message);
+                                }
+                            }
+                        }
+
+                        // Show error messages for failed deletions
+                        if (failedCount > 0) {
+                            for (var j in result.data.data.failed) {
+                                self.Error(result.data.data.failed[j].message);
+                            }
+
+                            if (successCount > 0) {
+                                self.Error(failedCount + " record(s) failed to delete. Check console for details.");
+                            } else {
+                                self.Error("All selected records failed to delete.");
+                            }
+                        }
+
+                        // Refresh the data if any records were successfully deleted
+                        if (successCount > 0) {
+                            $("#btnFilter").click();
+                        }
+
+                    } else {
+                        self.Error("Unexpected response from server.");
+                    }
+                }, function (error) {
+                    self.AjaxLoading(false);
+                    self.Error("An error occurred while deleting records.");
+                    console.error("Bulk delete error:", error);
+                });
+            };
+
+
+            self.Employeeslistloadfordutyroster = function () {
+                $("#tblcomponant").show();
+                $("#Formlist").show();
+                self.LoadViaAjax({
+                    command: 'Employeeslistloadfordutyroster',
+                    record: {}
+                },
+                    function (result) {
+                        self.employeeApprovalList(result.data.employeeApprovalList);
+                        self.subsidiaryList(result.data.subsidiaryList);
+                        self.countryList(result.data.countryList);
+                        self.locationList(result.data.locationList);
+                        self.shiftList(result.data.shiftList);
+                        $("#selEmployee").val(result.data.userId);
+                        self.Error(result.data.error);
+                    });
+            }
+            self.filterData_update = function (str) {
+                var empId = $("#rosterEmployeeslist_update").val();
+                var shiftid = $("#rosterEmployeesshiftlist_update").val();
+                var fromDate = $("#fromDate_update").val();
+                var todate = $("#todate_update").val();
+
+                // Debug - check what values are actually being captured
+                console.log("empId:", empId);
+                console.log("shiftid:", shiftid);
+                console.log("fromDate:", fromDate);
+                console.log("todate:", todate);
+
+                SetdateTable();
+
+                // Modified validation - only require From Date and To Date
+                if (fromDate == "" && todate == "") {
+                    alert("Please select From Date and To Date");
+                    return;
+                }
+                if (fromDate == "") {
+                    alert("Please select the From date");
+                    return;
+                }
+                if (todate == "") {
+                    alert("Please select the To date");
+                    return;
+                }
+
+                // Validate date range
+                if (fromDate && todate) {
+                    var from_date = moment(fromDate, "DD/MM/YYYY");
+                    var to_date = moment(todate, "DD/MM/YYYY");
+
+                    if (from_date > to_date) {
+                        alert("To Date should be greater than or equal to From Date");
+                        return;
+                    }
+                }
+
+                // Set flags based on selections
+                var withoutshift = shiftid == "" ? 1 : 0;
+                var withoutshiftallemployees = empId == "" ? 1 : 0;
+                viewModel.AjaxLoading(true);
+
+                self.LoadViaAjax({
+                    command: 'getdutyrosterfilterdataforupdate',
+                    empId: empId || "",
+                    shiftid: shiftid || "",
+                    supervisorId: "",
+                    fromDate: fromDate,
+                    todate: todate,
+                    withoutshift: withoutshift,
+                    withoutshiftallemployees: withoutshiftallemployees,
+                    record: {}
+                }, function (result) {
+                    SetdateTable();
+                    self.dutyrosterdatafforupdate(result.data.dutyrosterdatafforupdate);
+
+                    if (!result.data.dutyrosterdatafforupdate || result.data.dutyrosterdatafforupdate.length === 0) {
+                        alert("Data not available between " + fromDate + " and " + todate);
+                        $("#btnApprove").hide();
+                        $("#btnupdateroster").hide();
+                    } else {
+                        $("#btnApprove").show();
+                        $("#btnupdateroster").show();
+                    }
+
+                });
+                viewModel.AjaxLoading(false);
+
+
+            }
+            // duty roster filter end here
+            // duty roster filter start here
+            self.filterData = function (str) {
+                var empId = $("#rosterEmployeeslist").val();
+                var excelrostorimportdata = $("#json-result").val();
+
+                SetdateTable();
+                // alert("excelrostorimportdata" + excelrostorimportdata);
+                var shiftid = $("#rosterEmployeesshiftlist").val();
+                var supervisorId = "";	//$("#selSupervosorForApproval").val();
+
+                var fromDate = $("#fromDate").val();
+                var toDate = $("#toDate").val();
+
+                if (empId == "" && fromDate == "" && shiftid == "" && excelrostorimportdata == '') {
+
+                    alert("please select employee,shift and date ")
+                    return;
+                }
+                self.LoadViaAjax({
+                    command: 'getdutyrosterfilterdata',
+                    empId: empId,
+                    shiftid: shiftid,
+                    supervisorId: supervisorId,
+                    fromDate: fromDate,
+                    toDate: toDate,
+                    excelrostorimportdata: excelrostorimportdata,
+                    record: {}
+                }, function (result) {
+                    SetdateTable();
+                    self.dutyrosterdataf(result.data.dutyrosterdataf);
+                    // alert("result.data.dutyrosterdataf"+json.stringify(result.data.dutyrosterdataf))
+                    if (result.data.dutyrosterdataf == "") {
+                        alert("Already shift scheduled for those employees" + " " + " " + fromDate + " " + toDate);
+                    }
+                    //   alert("dutyrosterdataf" + JSON.stringify(result.data.dutyrosterdataf));
+
+                });
+
+
+            }
+
+            self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            // Populate searchOptions dynamically from menu data
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                                if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                }else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }     
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }                           
+                           
+
+                            }
+
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+                            self.usercompanyname(result.data.companyname);
+                            // Update title attribute directly after setting company name
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                };
+
+            // duty roster filter end here
+
+            // dutyroster approve
+
+            // dutyroster approve
+            self.savedutyroster2 = function (str) {
+    var check = false;
+    var shiftid = $("#rosterEmployeesshiftlist").val();
+    var empName = $("#rosterEmployeeslist").val(); // may be empty in Excel mode
+    var Schedulddate = $("#fromDate").val();
+    var Schedulddateto = $("#toDate").val();
+    var rosterdatalist = [];
+    var tblLength = $("#tblcomponant tr").length;
+
+    if (tblLength > 0) {
+        $("#tblcomponant tbody tr").each(function () {
+            var checkdt = $(this).find('td:eq(0) input').is(':checked');
+
+            if (checkdt === true) {
+                var employeeslst = $(this).find("td").eq(1).find("select option:selected").val();
+                var shiftlst = $(this).find("td").eq(2).find("select option:selected").val();
+                var date = $(this).find("td").eq(3).find(":text").val();
+                var shifttype = $(this).find("td").eq(4).find("select option:selected").val();
+                var shiftcat = $(this).find("td").eq(5).find("select option:selected").val();
+
+                var record = {
+                    dutylines: {
+                        employeeslst: employeeslst,
+                        shiftlst: shiftlst,
+                        date: date,
+                        shifttype: shifttype,
+                        shiftcat: shiftcat,
+                        shiftid: shiftid,
+                        Schedulddate: Schedulddate,
+                        Schedulddateto: Schedulddateto
+                    }
+                };
+                rosterdatalist.push(record);
+                check = true;
+            }
+        });
+    }
+
+    if (!check) {
+        alert("Please select at least one record before saving.");
+        return false;
+    }
+
+    // 🩵 Auto-fallbacks if header fields are empty
+    if ((!empName || empName === "") && rosterdatalist.length > 0) {
+        empName = rosterdatalist[0].dutylines.employeeslst;
+    }
+    if ((!Schedulddate || Schedulddate === "") && rosterdatalist.length > 0) {
+        Schedulddate = rosterdatalist[0].dutylines.date;
+        Schedulddateto = rosterdatalist[rosterdatalist.length - 1].dutylines.date;
+    }
+
+    var data = {
+        command: "savedutyroster2",
+        empName: empName,
+        record: rosterdatalist,
+        shiftid: shiftid,
+        Schedulddate: Schedulddate,
+        Schedulddateto: Schedulddateto
+    };
+
+    console.log("Sending Excel data:", JSON.stringify(data, null, 2));
+
+    self.LoadViaAjax(data, function (result) {
+        console.log("Server result:", result);
+
+        var payload = result?.data?.data || result?.data;
+
+        if (!payload) {
+            alert("Invalid server response.");
+            return;
+        }
+
+        if (payload.failed && payload.failed.length > 0) {
+            payload.failed.forEach(function (msg) {
+                alert(msg.message);
+            });
+        }
+
+        if (payload.success && payload.success.length > 0) {
+            payload.success.forEach(function (msg) {
+                alert(msg.message || "Duty Roster Saved Successfully.");
+            });
+
+            $("#btnApprove_saveexcel").prop("disabled", true);
+
+            setTimeout(function () {
+                location.reload();
+            }, 2000);
+        }
+    });
+};
+
+    self.savedutyroster2_new = function () {
+    var shiftid = $("#rosterEmployeesshiftlist").val();
+    var empName = $("#rosterEmployeeslist").val();
+    var fromDate = $("#fromDate").val();
+    var toDate = $("#toDate").val();
+
+    if (!empName || !shiftid || !fromDate || !toDate) {
+        alert("Please fill all required fields.");
+        return false;
+    }
+
+    // Convert DD/MM/YYYY to JS Date
+    function parseDate(d) {
+        const parts = d.split('/');
+        return new Date(parts[2], parts[1] - 1, parts[0]);
+    }
+
+    var start = parseDate(fromDate);
+    var end = parseDate(toDate);
+    var dutyLinesArray = [];
+
+    while (start <= end) {
+        var d = ("0" + start.getDate()).slice(-2) + "/" +
+            ("0" + (start.getMonth() + 1)).slice(-2) + "/" +
+            start.getFullYear();
+
+        dutyLinesArray.push({
+            dutylines: {
+                employeeslst: empName,
+                shiftlst: shiftid,
+                date: d,
+                shifttype: "",
+                shiftcat: "",
+                shiftid: shiftid,
+                Schedulddate: fromDate,
+                Schedulddateto: toDate
+            }
+        });
+        start.setDate(start.getDate() + 1);
+    }
+
+    // Data for backend
+    var data = {
+        command: "savedutyroster2",
+        empName: empName,
+        record: dutyLinesArray,
+        shiftid: shiftid,
+        Schedulddate: fromDate,
+        Schedulddateto: toDate
+    };
+
+    console.log("Sending data:", JSON.stringify(data));
+
+    self.LoadViaAjax(data, function (result) {
+        console.log("Server result:", result);
+
+        var payload = result?.data?.data || result?.data;
+
+        if (!payload) {
+            self.Error("Invalid server response");
+            return;
+        }
+
+        if (payload.failed && payload.failed.length > 0) {
+            payload.failed.forEach(function (msg) {
+                alert(msg.message);
+            });
+        }
+
+        if (payload.success && payload.success.length > 0) {
+    payload.success.forEach(function (msg) {
+        alert(msg.message || "Duty Roster Saved Successfully."); // ✅ success alert
+    });
+
+    // ✅ Optional: Hide buttons or disable them
+    $("#btnApprove").prop("disabled", true);
+
+    // ✅ Refresh after 2 seconds
+    setTimeout(function () {
+        location.reload();
+    }, 2000);
+}
+
+    });
+}
+
+   
+            self.loadCalenderListduty = function () {//ok
+                viewModel.AjaxLoading(true);
+                $("#divemployees").hide();
+                $("#divmaincal").show();
+                $("#divdeptmaincal").hide();
+                self.LoadViaAjax({
+                    command: 'loadCalenderListduty',
+                    record: {}
+                },
+                    function (result) {
+                        self.loadempsuperList(result.data.loadempsuperList);
+                        self.Error(result.data.error);
+                        var curSource = new Array();
+                        curSource[0] = result.data.loadCalenderList_dept;
+                        curSource[1] = result.data.loadCalenderList;
+
+                        // alert("curSource[0]-------------->" + JSON.stringify(curSource[0]));
+                        // alert("curSource[1]-------------->" + JSON.stringify(curSource[1]));
+                        $("#divemployees").hide();
+                        $("#idclosechart").hide();
+
+                        if (result.data.loadempsuperList.length > 0) {
+
+                            $("#divemployees").show();
+                        }
+
+
+                        jQuery('#calendar').fullCalendar({
+                            eventSources: [curSource[0]],
+
+                            customButtons: {
+                                add_event: {
+                                    text: '',
+                                    click: function () {
+                                        // alert("Own One");
+                                        $(this).text('')
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar('refetchEvents'); //refetchEvents                 
+                                    }
+                                },
+
+                                details: {
+                                    text: '',
+                                    click: function () {
+                                        //  alert("Subordinate One");
+                                        $(this).text('');
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('refetchEvents');
+                                    }
+
+                                },
+
+                            },
+                            eventLimit: true, // allow "more" link when too many events
+                            eventLimitText: "More", //sets the text for more events
+
+                            header: {
+                                left: 'prev,next',
+                                center: 'title'//,
+                                // right: 'month'
+                                // right: 'month,agendaWeek,agendaDay add_event,details'
+                            },
+
+                            buttonText: {
+                                //   today: 'today',
+                                //   month: 'month'//,
+                                //   week: 'week',
+                                //   day: 'day'
+                            },
+
+                            //  events    : result.data.loadCalenderList,
+                            editable: false,
+                            droppable: false,
+                            displayEventTime: false,
+                            contentHeight: "400",
+                            contentwidth: "400",
+
+
+                        });
+                        viewModel.AjaxLoading(false);
+
+                    });
+
+            }
+            //SUbordinates list
+            self.loadSupervisorSubordinatesDutyList = function () {
+                viewModel.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'loadSupervisorSubordinatesDutyList',
+                    record: {}
+                },
+                    function (result) {
+                        viewModel.AjaxLoading(false);
+
+                        if (result.success && result.data.length > 0) {
+                            // clear previous content
+                            $("#divSubordinateShifts").empty();
+
+                            var today = new Date();
+                            var formattedDate = today.toLocaleDateString('en-GB');
+
+                            var html = "";
+
+                            result.data.forEach(function (shift) {
+                                html += `
+        <div class="p-3 rounded-md bg-gray-50 dark:bg-gray-800/50 border-l-4 border-subordinate-shift mb-2">
+            <p class="font-medium text-text-light dark:text-text-dark">${shift.title.split(" ")[0]}</p>
+            <p class="text-sm text-subtext-light dark:text-subtext-dark">
+                ${shift.title.replace(shift.title.split(" ")[0] + " ", "")}
+            </p>
+        </div>
+    `;
+                            });
+
+                            $("#divSubordinateShifts").html(html);
+                        } else {
+                            $("#divSubordinateShifts").html("<p>No shifts found for today.</p>");
+                        }
+                    });
+            }
+            //
+            self.checkIfSupervisorAndShowButtons = function () {
+                viewModel.AjaxLoading(true);
+
+                self.LoadViaAjax({
+                    command: 'checkIfSupervisor',
+                    record: {}
+                }, function (result) {
+                    viewModel.AjaxLoading(false);
+                    console.log("Supervisor check result:", result);
+
+                    if (result.success && result.data && result.data.data) {
+                        var isSupervisor = result.data.data.isSupervisor;
+
+                        //  alert("Supervisor Check → " + (isSupervisor ? "YES" : "NO"));
+
+                        if (isSupervisor) {
+                            $("#btnAssignShift, #btnUpdateShift").show();
+
+                            self.loadSupervisorSubordinatesDutyList({
+                                userId: result.data.data.userId
+                            });
+                        } else {
+                            $("#btnAssignShift, #btnUpdateShift").hide();
+                        }
+                    } else {
+                        console.warn("Could not verify supervisor role.");
+                        $("#btnAssignShift, #btnUpdateShift").hide();
+                    }
+                });
+            };
+
+            // while loading calender 
+
+            self.loadEmployeewise = function (obj) {//ok
+
+                $("#divmaincal").hide();
+                $("#divdeptmaincal").show();
+                $('#deptcalendar').fullCalendar('destroy');
+                viewModel.AjaxLoading(true);
+                var empsid = $("#idemployees").val();
+                //    alert("empsid-------------->" + empsid);
+                self.LoadViaAjax({
+                    command: 'loadCalenderListduty',
+                    empsid: empsid,
+                    record: {}
+                },
+                    function (result) {
+
+                        self.loadempsuperList(result.data.loadempsuperList);
+                        self.Error(result.data.error);
+                        var curSource = new Array();
+                        curSource[0] = result.data.loadCalenderList_dept;
+                        curSource[1] = result.data.loadCalenderList;
+                        curSource[2] = result.data.loadCalenderList_dept_wise;
+                        alert("curSource[2]-------------->" + JSON.stringify(curSource[2]));
+                        alert("curSource[0]-------------->" + JSON.stringify(curSource[0]));
+                        alert("curSource[1]-------------->" + JSON.stringify(curSource[1]));
+                        $('#deptcalendar').fullCalendar('destroy');
+                        // 'use strict';
+                        //   self.calendar = document.getElementById('calendar').fullCalendar({       
+                        //  self.calendar = $('#calendar').fullCalendar({  
+                        if (_logValidation(empsid)) {
+                            $("#idclosechart").show();
+                            jQuery('#deptcalendar').fullCalendar('refresh');
+                            jQuery('#deptcalendar').fullCalendar({
+                                eventSources: [curSource[2]],
+
+                                customButtons: {
+                                    details1: {
+                                        text: '',
+                                        click: function () {
+                                            $(this).text('');
+                                            //  alert("Employee wise 1");
+                                            $('#deptcalendar').fullCalendar('removeEvents');
+                                            $('#deptcalendar').fullCalendar('removeEventSource', curSource[0]);
+                                            $('#deptcalendar').fullCalendar('removeEventSource', curSource[1]);
+                                            $('#deptcalendar').fullCalendar('removeEventSource', curSource[2]);
+                                            $('#deptcalendar').fullCalendar('addEventSource', curSource[2]);
+                                            $('#deptcalendar').fullCalendar('rerenderEvents')
+                                            $('#deptcalendar').fullCalendar('refetchEvents');
+
+                                        }
+
+                                    }
+
+                                },
+                                eventLimit: true, // allow "more" link when too many events
+                                eventLimitText: "More", //sets the text for more events
+
+                                header: {
+                                    left: 'prev,next',
+                                    center: 'title'//,
+                                    //  right: 'month'
+                                },
+
+                                buttonText: {
+                                    //  today: 'today',
+                                    //  month: 'month'//,
+                                    //  week: 'week',
+                                    //   day: 'day'
+                                },
+
+                                //  events    : result.data.loadCalenderList,
+                                editable: false,
+                                droppable: false,
+                                displayEventTime: false,
+                                contentHeight: "400",
+                                contentwidth: "400",
+
+
+                            });
+                            viewModel.AjaxLoading(false);
+                        } else {
+
+                            $("#divmaincal").show();
+                            $("#divdeptmaincal").hide();
+                            jQuery('#calendar').fullCalendar({
+                                eventSources: [curSource[0]],
+
+                                customButtons: {
+                                    add_event: {
+                                        text: '',
+                                        click: function () {
+                                            //  alert("Own Two");
+                                            $(this).text('')
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                            $('#calendar').fullCalendar('addEventSource', curSource[0]);
+                                            $('#calendar').fullCalendar('refetchEvents'); //refetchEvents                 
+                                        }
+                                    },
+
+                                    details: {
+                                        text: '',
+                                        click: function () {
+                                            //  alert("Subordinate Two");
+                                            $(this).text('');
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                            $('#calendar').fullCalendar('addEventSource', curSource[1]);
+                                            $('#calendar').fullCalendar('refetchEvents');
+                                        }
+
+                                    },
+
+                                },
+                                eventLimit: true, // allow "more" link when too many events
+                                eventLimitText: "More", //sets the text for more events
+
+                                header: {
+                                    left: 'prev,next',
+                                    center: 'title'//,
+                                    //  right: 'month'
+                                },
+
+                                buttonText: {
+                                    // today: 'today',
+                                    //    month: 'month'//,
+                                    //  week: 'week',
+                                    //   day: 'day'
+                                },
+
+                                //  events    : result.data.loadCalenderList,
+                                editable: false,
+                                droppable: false,
+                                displayEventTime: false,
+                                contentHeight: "400",
+                                contentwidth: "400",
+
+
+                            });
+                            viewModel.AjaxLoading(false);
+                        }
+                    });
+
+
+            }
+
+
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+        };
+
+
+        self.validationCancel = function (str) {
+            // $("#Formlist").show();
+            // $("#SubList").hide();
+            $("#tblcomponant").hide();
+
+            $("#rosterEmployeeslist").val('')
+            $("#rosterEmployeesshiftlist").val('')
+            $("#fromDate").val('')
+            $("#toDate").val('')
+            location.reload();
+
+            // window.location = "https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=2178&deploy=1&compid=TSTDRV2067005&ns-at=AAEJ7tMQcoltFUa7dL7eZq4cyrb1xPl0DX8rkGjI84w0amfx97M&file=169598";
+            viewModel.Employeeslistloadfordutyroster();
+        }
+
+        self.ExitUrl = ko.computed(function () {
+            var url = $('#Loginurl').val();
+            return url;
+        });
+
+        function validateDate() {
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+
+            // Run only when both fields have full date values
+            if (fromDate && toDate && fromDate.length >= 10 && toDate.length >= 10) {
+                var from_date = moment(fromDate, "DD/MM/YYYY", true);
+                var to_date = moment(toDate, "DD/MM/YYYY", true);
+
+                // Only proceed if both are valid
+                if (!from_date.isValid() || !to_date.isValid()) {
+                    return; // Still typing incomplete date
+                }
+
+                if (to_date.isBefore(from_date)) {
+                    alert("To Date should be greater than From Date");
+                    $('#toDate').val('');
+                }
+            }
+        }
+
+
+
+
+        function hidecsvpart(id) {
+
+            var shiftid = $("#rosterEmployeesshiftlist").val();
+
+
+
+            if (shiftid != "") {
+
+                $("#iduploadcsv").hide();
+
+            }
+
+
+
+        }
+        function disbleshift(id) {
+
+            var tryuploadfile = $("#file_upload").val();
+
+
+
+            if (tryuploadfile != "") {
+                $("#tblcomponant").show();
+                $("#rosterEmployeesshiftlist").prop('disabled', true);
+                $("#rosterEmployeeslist").prop('disabled', true);
+                $("#divfromDate").prop('disabled', true);
+                $("#divtoDate").prop('disabled', true);
+
+
+            }
+
+
+
+        }
+    </script>
+
+    <script>
+// Add this function to check your event data
+function debugCalendarEvents() {
+    var events = $('#calendar').fullCalendar('clientEvents');
+    console.log('Total events:', events.length);
+    
+    events.forEach(function(event, index) {
+        console.log('Event', index + 1, ':', {
+            title: event.title,
+            start: event.start ? event.start.format() : 'No start',
+            className: event.className,
+            allDay: event.allDay
+        });
+    });
+    
+    // Check specifically for holidays
+    var holidays = events.filter(function(event) {
+        return event.className && event.className.includes('public-holiday');
+    });
+    console.log('Holidays found:', holidays.length);
+}
+
+// Call this after calendar loads
+$('#calendar').fullCalendar('render');
+setTimeout(debugCalendarEvents, 1000);
+
+        function Showcalendar() {
+            $("#divdeptmaincal").hide();
+            $('#divmaincal').show();
+            $("#idemployees").val('');
+            //  $("#divdepartment").hide();
+
+        }
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+    <script>
+
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        window.upload = function () {
+            var files = document.getElementById('file_upload').files;
+            if (files.length == 0) {
+                alert("Please choose any file...");
+                return;
+            }
+
+            var filename = files[0].name;
+            var extension = filename.substring(filename.lastIndexOf(".")).toUpperCase();
+            if (extension == '.XLS' || extension == '.XLSX') {
+                // Parse Excel, but do not show table yet
+                excelFileToJSON(files[0]);
+
+                // Hide table initially until review submit
+                $("#submit-review-table").hide();
+
+                // Show review button (if hidden)
+                $("#btnUpload").removeClass("hidden");
+                $("#btnApprove_saveexcel").addClass("hidden");
+
+            } else {
+                alert("Please select a valid Excel file.");
+            }
+        }
+function handleFileSelect(event) {
+
+    const file = event.target.files[0];
+    if (!file) return;
+
+    // Show file name
+    document.getElementById("fileNameDisplay").classList.remove("hidden");
+    document.getElementById("selectedFileName").innerText = file.name;
+
+    // (Optional) File size check
+    if (file.size > 10 * 1024 * 1024) {
+        alert("File size exceeds 10MB");
+        return;
+    }
+
+    // Continue with your Excel parsing logic...
+}
+
+
+        function excelFileToJSON(file) {
+            var reader = new FileReader();
+            reader.readAsBinaryString(file);
+            reader.onload = function (e) {
+                var data = e.target.result;
+                var workbook = XLSX.read(data, { type: 'binary' });
+                var result = {};
+
+                workbook.SheetNames.forEach(function (sheetName) {
+                    var roa = XLSX.utils.sheet_to_row_object_array(workbook.Sheets[sheetName]);
+                    if (roa.length > 0) {
+                        result[sheetName] = roa;
+                    }
+                });
+
+                // Store JSON result (hidden)
+                var resultEle = document.getElementById("json-result");
+                if (resultEle) {
+                    resultEle.value = JSON.stringify(result, null, 4);
+                    resultEle.style.display = 'none';
+                }
+
+                // Trigger preview generation (legacy flow)
+                var btn = document.getElementById('btnFilter');
+                if (btn) { btn.click(); }
+
+                // ✅ When review is submitted, show the table
+                $("#btnUpload").off("click").on("click", function () {
+                    $("#submit-review-table").show();
+                    $("#btnApprove_saveexcel").removeClass("hidden");
+                });
+            };
+        }
+
+        $(window).on("load", function (event) {
+            event.preventDefault();
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.Employeeslistloadfordutyroster();
+            viewModel.loadCalenderListduty();
+            viewModel.loadSupervisorSubordinatesDutyList();
+            viewModel.checkIfSupervisorAndShowButtons();
+            // moment.suppressDeprecationWarnings = true;
+            $('[rel="tooltip"]').tooltip();
+        });
+        // Legacy-like preview renderer for Excel upload
+        (function () {
+            var btn = document.getElementById('btnFilter');
+            if (!btn) return;
+            // Trigger backend filtering (matches Create Duty Roster flow)
+            btn.addEventListener('click', function () {
+                if (window.viewModel && typeof window.viewModel.filterData === 'function') {
+                    try { window.viewModel.filterData(); } catch (e) { console.log('filterData error', e); }
+                }
+            });
+            btn.addEventListener('click', function () {
+                try {
+                    var raw = document.getElementById('json-result') && document.getElementById('json-result').value;
+                    if (!raw) { return; }
+                    var data = JSON.parse(raw);
+                    var sheetNames = Object.keys(data);
+                    if (!sheetNames.length) { return; }
+                    var rows = data[sheetNames[0]] || [];
+                    if (!rows.length) { return; }
+                    var cols = Object.keys(rows[0]);
+                    var html = '<table class="table table-bordered table-striped"><thead><tr>';
+                    for (var i = 0; i < cols.length; i++) { html += '<th>' + cols[i] + '</th>'; }
+                    html += '</tr></thead><tbody>';
+                    for (var r = 0; r < rows.length; r++) {
+                        html += '<tr>';
+                        for (var c = 0; c < cols.length; c++) { html += '<td>' + (rows[r][cols[c]] == null ? '' : rows[r][cols[c]]) + '</td>'; }
+                        html += '</tr>';
+                    }
+                    html += '</tbody></table>';
+                    var container = document.getElementById('excelPreviewContainer');
+                    if (container) container.innerHTML = html;
+                } catch (ex) { console.log('Preview error', ex); }
+            });
+        })();
+    </script>
+
+    <script type="text/javascript">
+        // for check box
+        jQuery(function ($) {
+            $('body').on('click', '#chk_new', function () {
+                $('.checkbox').prop('checked', this.checked);
+            });
+
+            $('body').on('click', '.checkbox', function () {
+                if ($(".checkbox").length == $(".checkbox:checked").length) {
+                    $("#chk_new").prop("checked", "checked");
+                } else {
+                    $("#chk_new").removeAttr("checked");
+                }
+                SetdateTable();
+            });
+
+        });
+
+        // for remove lines
+
+
+        $(document).on('click', '.remove', function () {
+            var trIndex = $(this).closest("tr").index();
+            if (trIndex > 0) {
+                $(this).closest("tr").remove();
+            } else {
+                var rowCount = $('#tblcomponant  >tbody >tr').length;
+                if (rowCount === 0) {
+                    $('#tblcomponant tbody').append($('#tblcomponant tbody tr:last').clone().find(
+                        "input").val("")
+                        .end());
+                }
+                $(this).closest("tr").remove();
+
+            }
+            SetdateTable();
+        });
+    </script>
+       <script>
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        const searchSuggestions = document.getElementById('search-suggestions');
+
+        // Dynamic search options populated from menu data
+        let searchOptions = [];
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            searchSuggestions.innerHTML = '';
+            if (query) {
+                const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                if (filteredOptions.length > 0) {
+                    filteredOptions.forEach(option => {
+                        const suggestionItem = document.createElement('div');
+                        suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                        suggestionItem.textContent = option.name;
+                        suggestionItem.addEventListener('mousedown', function () {
+                            window.location.href = option.url;
+                        });
+                        searchSuggestions.appendChild(suggestionItem);
+                    });
+                    searchSuggestions.classList.remove('hidden');
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            } else {
+                searchSuggestions.classList.add('hidden');
+            }
+        });
+
+        searchInput.addEventListener('focus', function () {
+            if (this.value) {
+                searchSuggestions.classList.remove('hidden');
+            }
+        });
+
+        searchInput.addEventListener('blur', function () {
+            // Delay hiding to allow click on suggestions
+            setTimeout(() => {
+                searchSuggestions.classList.add('hidden');
+            }, 150);
+        });
+
+        // Show modal on Clock In button click
+        document.getElementById('clockInBtn').addEventListener('click', function () {
+            document.getElementById('shiftModal').classList.remove('hidden');
+        });
+
+        // Hide modal on Cancel button click
+        document.getElementById('cancelShiftBtn').addEventListener('click', function () {
+            document.getElementById('shiftModal').classList.add('hidden');
+        });
+
+        // Function to get current date in DD/MM/YYYY format
+        function getCurrentDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        // Function to get current time in 00:00 AM format
+        function getCurrentTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            hours = String(hours).padStart(2, '0');
+            return `${hours}:${minutes} ${ampm}`;
+        }
+
+    </script>
+    
+</body>
+
+</html>

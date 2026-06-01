@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Credit Card Expense Application List</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <link
+        href="https://11644962.app.netsuite.com/core/media/media.nl?id=37385&c=11644962&h=iooibOgoxcVVX8BC8-8GcDOMTe3n2pCIAyEW_wbeq369HstV&_xt=.css"
+        rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+        }
+
+        .neumorphism-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 6px 6px 12px #e0e0e0, -6px -6px 12px #ffffff;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #3c8dbc;
+        }
+
+        /*   border: 1px solid #3c8dbc; border color added and remove defult is border: 1px solid #e5e7eb; CR 20-11-2025 */
+
+        .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Removed @apply directives and replaced with equivalent styles */
+        .calendar-day {
+            width: 2.5rem;
+            /* w-10 */
+            height: 2.5rem;
+            /* h-10 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            /* rounded-full */
+            font-size: 0.875rem;
+            /* text-sm */
+            position: relative;
+        }
+
+        .calendar-day .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            width: 8rem;
+            /* w-32 */
+            padding: 0.5rem;
+            /* p-2 */
+            margin-top: -4rem;
+            /* -mt-16 */
+            font-size: 0.75rem;
+            /* text-xs */
+            color: #fff;
+            background-color: #2d3748;
+            /* bg-gray-800 */
+            border-radius: 0.375rem;
+            /* rounded-md */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .calendar-day:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .public-holiday {
+            position: relative;
+        }
+
+        .public-holiday::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            /* bottom-1 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            /* w-1.5 */
+            height: 0.375rem;
+            /* h-1.5 */
+            background-color: #ef4444;
+            /* bg-red-500 */
+            border-radius: 9999px;
+            /* rounded-full */
+        }
+
+        .approved-leave {
+            position: relative;
+        }
+
+        .approved-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #22c55e;
+            /* bg-green-500 */
+            border-radius: 9999px;
+        }
+
+        .pending-leave {
+            position: relative;
+        }
+
+        .pending-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #fbbf24;
+            /* bg-yellow-400 */
+            border-radius: 9999px;
+        }
+
+        .today {
+            background-color: #3b82f6;
+            /* bg-blue-500 */
+            color: white;
+            font-size: 0.75rem;
+            /* text-xs */
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+        .sidebar-menu .treeview-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Remove default dropdown indicator styles */
+        .sidebar-menu .toggle-child-menu {
+            cursor: default;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .sidebar-menu .treeview:hover .treeview-menu {
+                display: block !important;
+            }
+
+            .sidebar-menu .treeview.active .treeview-menu {
+                display: block !important;
+            }
+        }
+
+        .previewblank {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .previewblank:hover {
+            color: #1d4ed8;
+        }
+
+        .section-container {
+            /* border: 1px solid #e5e7eb; */
+            border: 1px solid #3c8dbc;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        .punch-in {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .punch-in:hover {
+            background-color: #059669;
+        }
+
+        .punch-out {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .punch-out:hover {
+            background-color: #dc2626;
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        #expenseModal {
+            left: 0;
+        }
+
+        @media (min-width: 768px) {
+            #expenseModal {
+                left: calc(var(--sidebar-width) + 20px);
+            }
+        }
+
+        #expenseModal.active {
+            display: flex;
+        }
+
+        div#explistpage {
+            border: 1px solid #3c8dbc;
+        }
+
+        .expense-list-container {
+            border: 1px solid #3c8dbc;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+
+    <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    if (menu[i].ChkHeader === true && !["My Space", "Organizational Chart", "Emp Changes Request Form V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Approve Expenses") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <main>
+            <header class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 heading">Credit Card Expense Approve Claims</h1>
+
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative w-96 mb-hidden">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:empprofilecheck}">
+                                <span class="material-icons-outlined mr-3">
+                                    person_outline
+                                </span>
+                                <span data-bind="text: profilesetting"></span>
+                            </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="relative w-100 desk-hidden">
+                <input id="search-input-new"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                    placeholder="Search for Payslip, Leave Request..." type="text" />
+                <span
+                    class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                <div id="search-suggestions-new"
+                    class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                </div>
+            </div>
+            <div class="neumorphism-card p-5 mb-4" hidden>
+                <div hidden>
+
+                    <div>
+                        <input type="hidden" id="hdvalue" name="hdvalue">
+                        <input type="hidden" id="hhdjobtype" name="hhdjobtype">
+                        <input type="hidden" id="empcodes" name="empcodes">
+
+                    </div>
+
+
+                </div>
+            </div>
+            <section class="grid grid-cols-1 gap-8">
+                <!-- ravikumar -->
+
+                <div class="flex-1 p-0">
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm" id="explistpage">
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6" id="Exploadlist">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="startDate">Start
+                                    Date</label>
+                                <input type="date"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    id="startDate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="endDate">End
+                                    Date</label>
+                                <input type="date"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    id="endDate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="employeeName">Search
+                                    With Employee
+                                    Name</label>
+                                <input type="text"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    id="employeeName" placeholder="Search employee"
+                                    data-bind="value: employeeNameFilter, valueUpdate: 'input'">
+                            </div>
+
+
+                        </div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex space-x-4">
+                                <button
+                                    class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-yellow-300 hover:bg-yellow-200 active:bg-yellow-300 active:text-yellow-900"
+                                    id="pendingBtn">Pending</button>
+                                <button
+                                    class="px-4 py-2 bg-green-100 text-green-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-green-300 hover:bg-green-200 active:bg-green-300 active:text-green-900"
+                                    id="approvedBtn">Approved</button>
+                                <button
+                                    class="px-4 py-2 bg-red-100 text-red-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-red-300 hover:bg-red-200 active:bg-red-300 active:text-red-900"
+                                    id="rejectedBtn">Rejected</button>
+                            </div>
+                            <!-- <div class="flex items-center space-x-4">
+                                <button
+                                    class="flex items-center justify-center px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700"
+                                    data-bind="click: bulkCreditCardApprove, visible: selectedExpenses().length > 0">
+                                    <span class="material-icons mr-2">check_circle</span>
+                                    Bulk Approve
+                                </button>
+                                <button
+                                    class="flex items-center justify-center px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700"
+                                    data-bind="click: bulkCreditCardReject, visible: selectedExpenses().length > 0">
+                                    <span class="material-icons mr-2">cancel</span>
+                                    Bulk Reject
+                                </button>
+
+                            </div> -->
+                        </div>
+
+                        <div class="expense-list-container">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg">
+                                    <thead class="bg-gray-100">
+                                        <tr>
+                                            <!-- <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200"
+                                                data-bind="visible: filterStatus() === 'Pending Approval'">
+                                                <input type="checkbox" class="rounded"
+                                                    data-bind="checked: selectedExpenses().length > 0 && selectedExpenses().length === paginatedExpenseList().filter(function(item) { return item.approvalstatus === 'Pending Approval'; }).length, click: function() { var pendingItems = paginatedExpenseList().filter(function(item) { return item.approvalstatus === 'Pending Approval'; }); if (selectedExpenses().length === pendingItems.length) { selectedExpenses([]); } else { selectedExpenses(pendingItems.map(function(item) { return item.id; })); } }" />
+                                            </th> -->
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200">
+                                                EMPLOYEE
+                                            </th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200">
+                                                DOCUMENT
+                                            </th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200">
+                                                TRANSACTION DATE
+                                            </th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200">
+                                                AMOUNT
+                                            </th>
+                                            <th
+                                                class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200">
+                                                STATUS
+                                            </th>
+                                            <th
+                                                class="px-4 py-3 text-center text-xs font-semibold text-gray-600 uppercase tracking-wider border-b border-gray-200">
+                                                ACTIONS
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200"
+                                        data-bind="foreach: paginatedExpenseList">
+                                        <tr class="hover:bg-gray-50 transition-colors duration-150"
+                                            data-bind="attr: { 'data-status': approvalstatus.toLowerCase() }">
+                                            <!-- <td class="px-4 py-4 whitespace-nowrap"
+                                                data-bind="visible: $root.filterStatus() === 'Pending Approval'">
+                                                <input type="checkbox" class="rounded"
+                                                    data-bind="checked: $root.selectedExpenses, value: id" />
+                                            </td> -->
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- <img alt="Employee" class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist || 'https://via.placeholder.com/40' }" /> -->
+                                                    <img alt="Employee" class="w-10 h-10 rounded-full mr-4"
+                                                        data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                                    <span class="font-medium text-gray-900"
+                                                        data-bind="text: empname"></span>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="font-medium text-blue-600 hover:underline cursor-pointer btnViewExpenses"
+                                                    data-bind="text: tranid, click: function() {
+                                                        $('#hdvalue').val(id);
+                                                        var expenseData = {
+                                                            exptyptext:exptyptext,
+                                                            id: id,
+                                                            employeeName: empname,
+                                                            documentNo: tranid,
+                                                            date: trandate,
+                                                            headmemo: headmemo,
+                                                            expstatus: approvalstatus,
+                                                            currencyAmt: currency + ' ' + amount
+                                                        };
+                                                        openModal(approvalstatus.toLowerCase(), expenseData);
+                                                    }"></span>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                <span data-bind="text: trandate"></span>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900 font-medium">
+                                                <span data-bind="text: currency + ' ' + amount"></span>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-center">
+                                                <span
+                                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border"
+                                                    data-bind="css: {
+                                                        'bg-yellow-100 text-yellow-800 border-yellow-300': approvalstatus === 'Pending Approval' || approvalstatus === 'Pending Superviser Approval',
+                                                        'bg-green-100 text-green-800 border-green-300': approvalstatus === 'Approved',
+                                                        'bg-red-100 text-red-800 border-red-300': approvalstatus === 'Rejected'
+                                                    }">
+                                                    <span class="material-icons text-sm mr-1"
+                                                        data-bind="text: approvalstatus === 'Pending Approval' || approvalstatus === 'Pending Superviser Approval' ? 'schedule' : approvalstatus === 'Approved' ? 'check_circle' : 'cancel'"></span>
+                                                    <span data-bind="text: approvalstatusText"></span>
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-center">
+                                                <div class="flex justify-center space-x-2"
+                                                    data-bind="visible: approvalstatus === 'Pending Approval'">
+                                                    <button
+                                                        class="text-green-600 hover:text-green-800 btnApproveCreditCardExpenses"
+                                                        data-bind="click: function() { $root.approveCreditCardExpense(id); }"
+                                                        title="Approve">
+                                                        <span class="material-icons">check_circle</span>
+                                                    </button>
+                                                    <button class="text-red-600 hover:text-red-800 btnRejectCreditCardExpenses"
+                                                        data-bind="click: function() { $root.rejectCreditCardExpense(id); }"
+                                                        title="Reject">
+                                                        <span class="material-icons">cancel</span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody data-bind="visible: paginatedExpenseList().length === 0">
+                                        <tr>
+                                            <td data-bind="attr: { colspan: filterStatus() === 'Pending Approval' ? 7 : 6 }"
+                                                class="px-4 py-8 text-center text-gray-500">
+                                                No pending card expense applications found.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6" id="Exppagenum">
+                            <span class="text-sm text-gray-600"
+                                data-bind="text: 'Showing ' + (Math.min((currentPage() - 1) * itemsPerPage + 1, filteredExpenseList().length)) + ' to ' + Math.min(currentPage() * itemsPerPage, filteredExpenseList().length) + ' of ' + filteredExpenseList().length + ' results'"></span>
+                            <div class="flex items-center">
+                                <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                    data-bind="click: function() { if (currentPage() > 1) currentPage(currentPage() - 1); }">Previous</button>
+                                <!-- ko foreach: Array(Math.ceil(filteredExpenseList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                <button class="px-3 py-1 mx-1 rounded-md" data-bind="text: $data,
+                                               css: { 'bg-blue-600 text-white': $root.currentPage() === $data,
+                                                      'bg-gray-200 text-gray-700': $root.currentPage() !== $data },
+                                               click: function() { $root.currentPage($data); }"></button>
+                                <!-- /ko -->
+                                <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                    data-bind="click: function() { if (currentPage() < Math.ceil(filteredExpenseList().length / itemsPerPage)) currentPage(currentPage() + 1); }">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+        </main>
+
+
+        </div>
+        <div class="modal fixed top-0 right-0 bottom-0  bg-opacity-60 items-center justify-center z-50 hidden"
+            id="expenseModal">
+            <div style="overflow-y: auto;" class="bg-white rounded-xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden mx-4">
+                <div
+                    class="flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                    <h3 class="text-2xl font-bold">Credit Card Expense Details</h3>
+                    <button
+                        class="text-white hover:text-blue-200 transition-colors duration-200 p-1 rounded-full hover:bg-blue-800"
+                        onclick="closeModal()">
+                        <span class="material-icons text-2xl">close</span>
+                    </button>
+                </div>
+
+                <!-- Expense Summary Section -->
+                <div class="p-6 bg-gray-50 border-b">
+                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        
+                        <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label
+                                class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Employee</label>
+                            <p class="text-sm font-medium text-gray-800" id="modalEmployeeName">-</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Document
+                                No</label>
+                            <p class="text-sm font-medium text-gray-800" id="modalDocumentNo">-</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Statement Date</label>
+                            <p class="text-sm font-medium text-gray-800" id="modalDate">-</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label
+                                class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Status</label>
+                            <p class="text-sm font-medium" id="modalexpnsStatus">-</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label
+                                class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Amount</label>
+                            <p class="text-sm font-medium text-green-600" id="modalCurrencyAmt">-</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Memo</label>
+                            <p class="text-sm font-medium text-gray-800 truncate" id="modalmemot" title="-">-</p>
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-sm border">
+                            <label
+                                class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Expense Type</label>
+                            <p class="text-sm font-medium text-gray-800" id="modalexptyptext">-</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Travel Expense Overview Section -->
+                <div id="modalTravelSection" class="mt-4 hidden p-6 bg-blue-50/50 border-t border-blue-100">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-1.5 rounded-full mr-3">
+                            <span class="material-icons text-blue-600 text-sm">flight_takeoff</span>
+                        </div>
+                        <h5 class="text-base font-bold text-gray-800">Travel Overview</h5>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Row 1 -->
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Customer</label>
+                            <p class="text-sm font-semibold text-gray-800 break-words leading-tight"
+                                id="modalTravelCustomer">-</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Job
+                                No</label>
+                            <p class="text-sm font-semibold text-gray-800 leading-tight" id="modalTravelJobNo">-</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Destination (Country) From</label>
+                            <p class="text-sm font-semibold text-gray-800 leading-tight" id="modalTravelDestination">-
+                            </p>
+                        </div>
+                          <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Destination (Port) From</label>
+                            <p class="text-sm font-semibold text-gray-800 leading-tight" id="modalTravelDestinationport">-
+                            </p>
+                        </div>
+                         <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Destination (Country) To</label>
+                            <p class="text-sm font-semibold text-gray-800 leading-tight" id="modalTravelDestination_to">-
+                            </p>
+                        </div> 
+                         <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Destination (Port) To</label>
+                            <p class="text-sm font-semibold text-gray-800 leading-tight" id="modalTravelDestination_toport">-
+                            </p>
+                        </div> 
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Out Travel
+                                Details (Flight No)</label>
+                            <p class="text-sm font-semibold text-gray-800 truncate" id="modalTravelDetails" title="-">-
+                            </p>
+                        </div>
+                         <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Out Travel
+                                Details (Date)</label>
+                            <p class="text-sm font-semibold text-gray-800 truncate" id="modalTravelDetailsdate" title="-">-
+                            </p>
+                        </div>
+                         <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Out Travel
+                                Details (Time)</label>
+                            <p class="text-sm font-semibold text-gray-800 truncate" id="modalTravelDetailstime" title="-">-
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Return
+                                Travel Details (Flight No)</label>
+                            <p class="text-sm font-semibold text-gray-800 truncate" id="modalTravelDetailsreturn"
+                                title="-">-
+                            </p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Return
+                                Travel Details (Date)</label>
+                            <p class="text-sm font-semibold text-gray-800 truncate" id="modalTravelDetailsreturndate"
+                                title="-">-
+                            </p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Return
+                                Travel Details (Time)</label>
+                            <p class="text-sm font-semibold text-gray-800 truncate" id="modalTravelDetailsreturntime"
+                                title="-">-
+                            </p>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Out
+                                Date</label>
+                            <p class="text-base font-medium text-gray-800 leading-none mt-1" id="modalTravelOutDate">-
+                            </p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm">
+                            <label
+                                class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Return
+                                Date</label>
+                            <p class="text-base font-medium text-gray-800 leading-none mt-1" id="modalTravelReturnDate">
+                                -</p>
+                        </div>
+                        <div
+                            class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm flex items-center justify-between">
+                            <div>
+                                <label
+                                    class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Hotel
+                                    Days</label>
+                                <p class="text-base font-bold text-gray-800 leading-none" id="modalTravelHotelDays">0
+                                </p>
+                            </div>
+                            <span class="material-icons text-blue-200 text-2xl">hotel</span>
+                        </div>
+                        <div
+                            class="bg-white p-3 rounded-lg border border-blue-200 shadow-sm flex items-center justify-between">
+                            <div>
+                                <label
+                                    class="text-[10px] font-bold text-blue-500 uppercase tracking-wider mb-1 block">Onboard
+                                    Days</label>
+                                <p class="text-base font-bold text-gray-800 leading-none" id="modalTravelOnboardDays">0
+                                </p>
+                            </div>
+                            <span class="material-icons text-blue-200 text-2xl">directions_boat</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-800" hidden id="recid"></p>
+
+
+                <!-- Expense Lines Section -->
+                <div class="p-6">
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                        <span class="material-icons mr-2 text-blue-600">receipt</span>
+                        Credit Card Expense Items
+                    </h4>
+
+                    <div class="overflow-auto max-h-96 border border-gray-200 rounded-lg">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Transaction Date</th>
+                                   <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Category</th>
+                                    <!-- <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Project</th> -->
+                                         <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Department</th>
+                                    <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Expense Description</th>
+                                    <!-- <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Currency</th> -->
+                                         <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Gross Amount (Including GST) - SGD</th>
+                                   
+                                        <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Tax Code</th>
+                                         <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Tax Rate</th>
+                                        <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Amount Before Tax</th>
+                                   
+                                    <th
+                                        class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                                        Attachment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modalLinesTableBody" class="bg-white divide-y divide-gray-200"
+                                data-bind="foreach: childexpensesListlines">
+                                <tr class="hover:bg-gray-50 transition-colors duration-150">
+                                     <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900"
+                                        data-bind="text: expensesDate"></td>
+                                    <td class="px-4 py-3 text-sm text-gray-600" data-bind="text: categoryIdtxt"></td>
+                                    <!-- <td class="px-4 py-3 text-sm text-gray-600" data-bind="text: projectidtxt"></td> -->
+                                     <td class="px-4 py-3 text-sm text-gray-600" data-bind="text: deptIdtxt"></td>
+                                    <!-- <td class="px-4 py-3 text-sm text-gray-600" data-bind="text: currencyIDtxt"></td> -->
+                                      <td class="px-4 py-3 text-sm text-gray-600 max-w-xs truncate"
+                                        data-bind="text: memo, attr: {title: memo}"></td>
+                                    <td class="px-4 py-3 text-sm font-semibold text-green-600" data-bind="text: getgrossamttxt">
+                                    </td>
+                                    <td class="px-4 py-3 text-sm text-gray-600" data-bind="text: gettaxcodetxt"></td>
+                                    <td class="px-4 py-3 text-sm text-gray-600" data-bind="text: gettaxrate"></td>
+                                    <td class="px-4 py-3 text-sm font-semibold text-green-600" data-bind="text: amount">
+                                    </td>
+                                    <td class="px-4 py-3 text-sm">
+                                        <!-- ko if: attchmentFileName && attchmentFileName.trim().length > 0 -->
+                                        <a href="#"
+                                            class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium hover:bg-blue-200 transition-colors duration-200"
+                                            data-bind="attr: { href: attchmentFileurl }, click: function(data, event) { 
+       var url = attchmentFileurl;
+       if (!url) return true;
+       window.open(url, 'AttachmentPopup', 'width=800,height=600,resizable=yes,scrollbars=yes');
+       event.preventDefault();
+       return false;
+   }" title="Download">
+                                            <span class="material-icons text-sm mr-1">file_download</span>
+                                            <span data-bind="text: attchmentFileName" class="max-w-xs truncate"></span>
+                                        </a>
+                                        <!-- /ko -->
+                                        <!-- ko ifnot: attchmentFileName && attchmentFileName.trim().length > 0 -->
+                                        <span class="text-gray-400 italic text-xs">No attachment</span>
+                                        <!-- /ko -->
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Actions Section -->
+                <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3" id="modalActions">
+                    <button id="modalApproveBtn"
+                        class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium flex items-center hidden"
+                        onclick="approveFromModal()">
+                        <span class="material-icons mr-2">check_circle</span>
+                        Approve
+                    </button>
+                    <button id="modalRejectBtn"
+                        class="px-6 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200 font-medium flex items-center hidden"
+                        onclick="rejectFromModal()">
+                        <span class="material-icons mr-2">cancel</span>
+                        Reject
+                    </button>
+                    <button
+                        class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors duration-200 font-medium"
+                        onclick="closeModal()">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+        <script>
+            const modal = document.getElementById('expenseModal');
+            const modalexpnsStatus = document.getElementById('modalexpnsStatus');
+            const modalActions = document.getElementById('modalActions');
+
+            // Elements for dynamic content
+            const modalexptyptext = document.getElementById('modalexptyptext');
+            const modalEmployeeName = document.getElementById('modalEmployeeName');
+            const recid = document.getElementById('recid');
+
+            const modalDocumentNo = document.getElementById('modalDocumentNo');
+            const modalmemot = document.getElementById('modalmemot')
+            const modalDate = document.getElementById('modalDate');
+            const modalCurrencyAmt = document.getElementById('modalCurrencyAmt');
+            const modalAttachment = document.getElementById('modalAttachment');
+
+            // Store current expense ID for approve/reject functions
+            let currentExpenseId = null;
+
+            function openModal(status, expenseData) {
+                modal.classList.add('active');
+                let statusText = '';
+                let statusClass = '';
+
+                const modalApproveBtn = document.getElementById('modalApproveBtn');
+                const modalRejectBtn = document.getElementById('modalRejectBtn');
+
+                // Populate modal with dynamic data if provided
+                if (expenseData) {
+                    currentExpenseId = expenseData.id || null;
+                    recid.textContent = expenseData.id || '';
+
+                    modalexpnsStatus.textContent = expenseData.expstatus || '';
+                    modalEmployeeName.textContent = expenseData.employeeName || '';
+                    modalDocumentNo.textContent = expenseData.documentNo || '';
+                    modalmemot.textContent = expenseData.headmemo || '';
+                    modalDate.textContent = expenseData.date || '';
+                    modalCurrencyAmt.textContent = expenseData.currencyAmt || '';
+                    modalexptyptext.textContent = expenseData.exptyptext || '';
+                }
+
+                // Check if expense status is 'Pending Approval' to show approve/reject buttons
+                const isPendingApproval = expenseData && expenseData.expstatus === 'Pending Approval';
+
+                if (isPendingApproval) {
+                    statusText = 'Pending Approval';
+                    statusClass = 'bg-yellow-100 text-yellow-700';
+                    // Show approve and reject buttons
+                    if (modalApproveBtn) modalApproveBtn.classList.remove('hidden');
+                    if (modalRejectBtn) modalRejectBtn.classList.remove('hidden');
+                } else {
+                    // Hide approve and reject buttons for non-pending statuses
+                    if (modalApproveBtn) modalApproveBtn.classList.add('hidden');
+                    if (modalRejectBtn) modalRejectBtn.classList.add('hidden');
+                }
+
+                if (status === 'approved' || (expenseData && expenseData.expstatus === 'Approved')) {
+                    statusText = 'Approved';
+                    statusClass = 'bg-green-100 text-green-700';
+                } else if (status === 'rejected' || (expenseData && expenseData.expstatus === 'Rejected')) {
+                    statusText = 'Rejected';
+                    statusClass = 'bg-red-100 text-red-700';
+                } else if (status === 'cancelled') {
+                    statusText = 'Cancelled';
+                    statusClass = 'bg-gray-200 text-gray-700';
+                }
+            }
+
+            function approveFromModal() {
+                if (currentExpenseId && viewModel) {
+                    viewModel.approveCreditCardExpense(currentExpenseId);
+                    closeModal();
+                }
+            }
+
+            function rejectFromModal() {
+                if (currentExpenseId && viewModel) {
+                    viewModel.rejectCreditCardExpense(currentExpenseId);
+                    closeModal();
+                }
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+            }
+
+            // Close modal if escape key is pressed
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            // Close modal if clicked outside of it
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        </script>
+
+
+        <!-- ravikumar -->
+        </section>
+
+        <div class="p-8">
+
+
+        </div>
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        </script>
+        <script type="text/javascript">
+            var viewModel;
+            function ViewModel() {
+
+                var self = this;
+                self.userName = ko.observable('');
+                self.menulistforsearch = ko.observableArray();
+                self.empprofilecheck = ko.observable('');
+                self.profilesetting = ko.observable('');
+                self.userimageUrl = ko.observable('');
+                self.listimgurl = ko.observable('');
+                self.usersupervisor = ko.observable('');
+                self.userdepartment = ko.observable('');
+                self.userjoiningDate = ko.observable('');
+                self.userExpenseor = ko.observable('');
+                self.userinternalId = ko.observable('');
+                self.usercompanyname = ko.observable('');
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('JCV')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('JCV & Associate') === 0) {
+                            return 'JCV & Associates';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+                self.employeelist = ko.observableArray();
+                self.EmpID = ko.observable();
+                self.headtranDate = ko.observable();
+                self.approverNew = ko.observable();
+                self.Headmemos = ko.observable();
+
+
+                self.CurrencyList = ko.observableArray();
+                self.DepartmentList = ko.observableArray();
+                self.CategoryList = ko.observableArray();
+                self.projectsList = ko.observableArray();
+                self.ExpenseList = ko.observableArray();
+                self.selectedExpenses = ko.observableArray();
+                self.currentPage = ko.observable(1);
+                self.itemsPerPage = 10;
+                self.filterStatus = ko.observable('Pending Approval');
+
+                self.startDate = ko.observable('');
+                self.endDate = ko.observable('');
+                self.employeeNameFilter = ko.observable('');
+
+                self.filteredExpenseList = ko.computed(function () {
+                    function normalizeDate(d) {
+                        if (!d) return null;
+                        var nd = new Date(d);
+                        nd.setHours(0, 0, 0, 0);
+                        return nd;
+                    }
+
+                    var start = self.startDate() ? normalizeDate(self.startDate()) : null;
+                    var end = self.endDate() ? normalizeDate(self.endDate()) : null;
+                    var employeeFilter = self.employeeNameFilter() ? self.employeeNameFilter().toLowerCase() : '';
+
+                    return self.ExpenseList().filter(function (item) {
+                        var itemDate = parseDate(item.trandate);
+                        if (itemDate) {
+                            itemDate.setHours(0, 0, 0, 0);
+                        }
+                    
+                        var statusFilter = self.filterStatus(); // array expected
+                        var statusMatch = !statusFilter || statusFilter.length === 0 || statusFilter.includes(item.approvalstatus);
+
+                        //var statusMatch = self.filterStatus() === 'All' || item.approvalstatus === self.filterStatus();
+                        var startMatch = !start || (itemDate && itemDate >= start);
+                        var endMatch = !end || (itemDate && itemDate <= end);
+                        var employeeMatch = !employeeFilter || (item.empname && item.empname.toLowerCase().includes(employeeFilter));
+                        return statusMatch && startMatch && endMatch && employeeMatch;
+                    });
+                });
+
+                function parseDate(dateStr) {
+                    if (!dateStr) return null;
+                    var parts = dateStr.split('/');
+                    if (parts.length === 3) {
+                        var dt = new Date(parts[2], parts[1] - 1, parts[0]);
+                        dt.setHours(0, 0, 0, 0);
+                        return dt;
+                    }
+                    var dt = new Date(dateStr);
+                    dt.setHours(0, 0, 0, 0);
+                    return dt;
+                }
+
+                self.paginatedExpenseList = ko.computed(function () {
+                    var list = self.filteredExpenseList();
+                    var start = (self.currentPage() - 1) * self.itemsPerPage;
+                    return list.slice(start, start + self.itemsPerPage);
+                });
+
+                self.approveCreditCardExpense = function (id) {
+
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "UpdateSingleCreditCardExpenseApprove",
+                        recordId: id
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            viewModel.LoadExpenseListApprove();
+                            self.AjaxLoading(false);
+                        }
+
+                        for (var i in result.data.data.failed) {
+
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                    });
+                };
+
+                self.rejectCreditCardExpense = function (id) {
+                    self.AjaxLoading(true); 
+                    var data = {
+                        command: "UpdateSingleCreditCardExpenseReject",
+                        recordId: id
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            viewModel.LoadExpenseListApprove();
+                            self.AjaxLoading(false);
+                        }
+
+                        for (var i in result.data.data.failed) {
+
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                    });
+                };
+
+                self.bulkCreditCardApprove = function () {
+                    if (self.selectedExpenses().length === 0) {
+                        self.Error('Please select at least one credit card expense to approve.');
+                        return;
+                    }
+
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "UpdateBulkCreditCardExpenseApprove",
+                        recordIds: self.selectedExpenses()
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        self.selectedExpenses([]);
+                        viewModel.LoadExpenseListApprove();
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                self.bulkCreditCardReject = function () {
+                    if (self.selectedExpenses().length === 0) {
+                        self.Error('Please select at least one credit card expense to reject.');
+                        return;
+                    }
+
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "UpdateBulkCreditCardExpenseReject",
+                        recordIds: self.selectedExpenses()
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        self.selectedExpenses([]);
+                        viewModel.LoadExpenseListApprove();
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                self.childexpensesList = ko.observableArray();
+                self.childexpensesListlines = ko.observableArray();
+                self.Error = ko.observable('');
+                self.AjaxLoading = ko.observable(false);
+
+                self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                                if (result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                    self.profilesetting(result.data.menuList[j].title);
+                                }
+                            }
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+                            self.usercompanyname(result.data.companyname);
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                };
+                self.LoadExpenseListApprove = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadCreditCardExpenseListApprove',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                self.childexpensesList(result.data.childexpensesList);
+                                self.ExpenseList(result.data.ExpenseList);
+                                self.listimgurl(result.data.imgurllist);
+
+
+                                self.employeelist(result.data.employeelist);
+                                self.EmpID(result.data.EmpID);
+                                self.CategoryList(result.data.CategoryList || []);
+                                self.DepartmentList(result.data.DepartmentList || []);
+                                self.projectsList(result.data.projectsList || []);
+                                self.CurrencyList(result.data.CurrencyList || []);
+                                self.Error(result.data.error);
+                            }
+                            self.AjaxLoading(false);
+
+
+                        });
+
+
+                }
+                self.LoadExpenseListApproveed = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadExpenseListApproveed',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                self.childexpensesList(result.data.childexpensesList);
+                                self.ExpenseList(result.data.ExpenseList);
+
+                                self.Error(result.data.error);
+                            }
+                            self.AjaxLoading(false);
+
+
+                        });
+
+
+                }
+
+                self.ViewExpenses = $(document).on("click", ".btnViewExpenses", function () {
+                    self.AjaxLoading(true);
+                    var vls = $("#hdvalue").val();
+                    //  alert("vls" + vls)
+                    // Clear all line values before loading new data
+                    self.childexpensesListlines([]);
+                    self.LoadViaAjax({
+                        command: 'ViewCreditCardExpensesDetails',
+                        recordId: vls,
+                        mode: 1,
+                        record: {}
+                    },
+                        function (result) {
+
+                            if (result && result.data) {
+                                self.childexpensesListlines(result.data.childexpensesList);
+
+                                // Populate Travel Details in Modal if available
+                                if (result.data.travelDetails) {
+                                    var td = result.data.travelDetails;
+                                    var setContent = function (id, val) {
+                                        var el = document.getElementById(id);
+                                        if (el) el.textContent = val || '-';
+                                    };
+                                    setContent('modalTravelCustomer', td.customer);
+                                    setContent('modalTravelJobNo', td.jobNo);
+                                    setContent('modalTravelDestination', td.destination);
+                                    setContent('modalTravelDestination_to', td.destination_to); 
+                                    setContent('modalTravelDestinationport', td.destinationport);
+                                    setContent('modalTravelDestination_toport', td.destination_toport); 
+                                    setContent('modalTravelOutDate', td.outDate);
+                                    setContent('modalTravelReturnDate', td.returnDate);
+                                    setContent('modalTravelDetails', td.details);
+                                    setContent('modalTravelDetailsdate', td.detailsdate);
+                                    setContent('modalTravelDetailstime', td.detailstime);
+
+                                    setContent('modalTravelDetailsreturn', td.detailsreturn);
+                                    setContent('modalTravelDetailsreturndate', td.detailsreturndate);
+                                    setContent('modalTravelDetailsreturntime', td.detailsreturntime);
+
+                                    setContent('modalTravelHotelDays', td.hotelDays || '0');
+                                    setContent('modalTravelOnboardDays', td.onboardDays || '0');
+
+                                    var section = document.getElementById('modalTravelSection');
+                                    if (section) {
+                                        if (td.customer || td.jobNo) {
+                                            section.classList.remove('hidden');
+                                        } else {
+                                            section.classList.add('hidden');
+                                        }
+                                    }
+                                } else {
+                                    var section = document.getElementById('modalTravelSection');
+                                    if (section) section.classList.add('hidden');
+                                }
+
+                                self.Error(result.data.error);
+                            }
+                            self.AjaxLoading(false);
+                        });
+                });
+
+
+
+
+            }
+
+
+        </script>
+        <script>
+
+            $(window).on("load", function () {
+                if (sessionStorage.getItem('key') == null) {
+                    $('#customModal').show();
+                    $('#modalOkButton').on('click', function () {
+                        $('#customModal').hide();
+                        window.location.href = sessionStorage.getItem('LoginUrl') || 'https://3579395-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1782&deploy=1&compid=3579395_SB1&ns-at=AAEJ7tMQX58d6TWpO_wCrSLz5YPzHTkjdZBd8VMW5G309PrOARo';
+                    });
+                }
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                setTimeout(function () {
+                    if (viewModel.usercompanyname()) {
+                        viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                    }
+                }, 300);
+                viewModel.AjaxLoading(false);
+                viewModel.loadMenues();
+                viewModel.LoadExpenseListApprove();
+
+                $('#pendingBtn').click(function () {
+                    viewModel.LoadExpenseListApprove();
+                    viewModel.filterStatus('Pending Approval');
+                    viewModel.currentPage(1);
+                });
+
+                $('#approvedBtn').click(function () {
+                    viewModel.filterStatus(['Approved','Pending Superviser Approval']);
+                    //viewModel.LoadExpenseListApproveed();
+                    viewModel.currentPage(1);
+                });
+
+                $('#rejectedBtn').click(function () {
+                    viewModel.filterStatus('Rejected');
+                    viewModel.currentPage(1);
+                });
+
+                $('#startDate').on('change', function () {
+                    var start = this.value;
+                    var end = viewModel.endDate();
+                    if (end && new Date(start) > new Date(end)) {
+                        toastr.error('Start date cannot be after end date.');
+                        this.value = viewModel.startDate();
+                        return;
+                    }
+                    viewModel.startDate(start);
+                    viewModel.currentPage(1);
+                });
+
+                $('#endDate').on('change', function () {
+                    var end = this.value;
+                    var start = viewModel.startDate();
+                    if (start && new Date(end) < new Date(start)) {
+                        toastr.error('End date cannot be before start date.');
+                        this.value = viewModel.endDate();
+                        return;
+                    }
+                    viewModel.endDate(end);
+                    viewModel.currentPage(1);
+                });
+
+
+                // Dark mode functionality with event delegation
+                /* Dark mode functionality moved to Nusmart library */
+            });
+
+
+
+
+            // Function to cancel expense entry
+            function cancelExpense() {
+                $("#Entrypage").hide();
+                $("#Exploadtable").show();
+                $("#Exploadlist").show();
+                $("#Exppagenum").show();
+
+                $("#explistpage").show();
+                $(".heading").show();
+                viewModel.LoadExpenseListApprove();
+            }
+
+
+        </script>
+        <script>
+
+
+            function _logValidation(value) {
+                return value != null && value !== '' && value !== undefined && value !== 'NaN';
+            }
+
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+
+
+            // Toggle profile dropdown
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            const searchInputNew = document.getElementById('search-input-new');
+            const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            searchInputNew.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestionsNew.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestionsNew.appendChild(suggestionItem);
+                        });
+                        searchSuggestionsNew.classList.remove('hidden');
+                    } else {
+                        searchSuggestionsNew.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestionsNew.classList.remove('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestionsNew.classList.add('hidden');
+                }, 150);
+            });
+        </script>
+
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+</body>
+
+</html>

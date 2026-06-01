@@ -1,0 +1,872 @@
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>NuSmart | Approve OT Request</title>
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.css" />
+  <script>   if (sessionStorage.getItem('key') == null) {
+      if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = sessionStorage.getItem('LoginUrl');
+        // document.location.href =
+        // "https://8686748.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=619&deploy=1&compid=8686748&h=a433b05a9aec201bca7e"
+      }
+
+    }
+  </script>
+  <style type="text/css">
+    .content-header h4 {
+      line-height: 45px;
+      margin: 0;
+      margin-bottom: 10px;
+    }
+
+    .content-header h4 span {
+      margin-left: 0px;
+    }
+
+    .modals {
+      position: fixed;
+      z-index: 999;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      background-color: Black;
+      filter: alpha(opacity=60);
+      opacity: 0.6;
+      -moz-opacity: 0.8;
+    }
+
+    .center {
+      z-index: 1000;
+      margin: 300px auto;
+      padding: 10px;
+      width: 10%;
+      border-radius: 10px;
+      filter: alpha(opacity=100);
+      opacity: 1;
+      -moz-opacity: 1;
+    }
+
+    /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+    #toast-container>.toast-success {
+      opacity: 5;
+    }
+
+    #toast-container>.toast-error {
+      opacity: 5;
+    }
+
+    .skin-blue .sidebar-menu>li:hover>a,
+    .skin-blue .sidebar-menu>li.active>a,
+    .skin-blue .sidebar-menu>li.menu-open>a {
+      color: #fff;
+      background: #017cfb;
+    }
+
+    @keyframes spinner {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner:before {
+      content: '';
+      box-sizing: border-box;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50px;
+      height: 50px;
+      margin-top: -10px;
+      margin-left: -10px;
+      border-radius: 50%;
+      border: 3px solid #f6f;
+      border-top-color: #0e0;
+      border-right-color: #0dd;
+      border-bottom-color: #f90;
+      animation: spinner .6s linear infinite;
+    }
+  </style>
+  <script type="text/javascript">
+    function DisplayLoadingDiv() {
+      var loading = $(".loading");
+      loading.show();
+    }
+    function HideLoadingDiv() {
+      var loading = $(".loading");
+      loading.hide();
+    }
+    var viewModel;
+    var loginUrl = "";
+    function ViewModel() {
+      var self = this;
+      self.Jobtitle = ko.observableArray();
+      self.menuList = ko.observableArray();
+      self.pendingLeaveApplList = ko.observableArray();
+      self.approvedLeaveApplList = ko.observableArray();
+      self.rejectedLeaveApplList = ko.observableArray();
+      self.userName = ko.observable();
+      self.internalId = ko.observable();
+      self.joiningDate = ko.observable();
+      self.recordId = ko.observable();
+      self.imageUrl = ko.observable();
+      self.imageURL = ko.observable();
+      self.empCode = ko.observable();
+      self.department = ko.observable();
+      self.supervisor = ko.observable();
+      self.companyname = ko.observable();
+      self.LoginUrl = ko.observable();
+      self.LogoUrl = ko.observable();
+      self.id = ko.observable();
+      self.otdate = ko.observable();
+      self.actIn = ko.observable();
+      self.actOut = ko.observable();
+      self.acthours = ko.observable();
+      self.amended = ko.observable();
+      self.scheIn = ko.observable();
+      self.scheout = ko.observable();
+      self.status = ko.observable();
+      self.statusID = ko.observable();
+      self.otreason = ko.observable();
+      self.otreasonbysuper = ko.observable();
+      self.checkpay = ko.observable();
+      self.LoadOTrequestpendingapprove = function () {
+        DisplayLoadingDiv();
+        self.LoadViaAjax({ command: 'LoadOTrequestpendingapprove', record: {} },
+          function (result) {
+            var tablecontents = "";
+            tablecontents += "<table id=\"PendingOTreq\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+            tablecontents += "<thead>";
+            tablecontents += "<tr>";
+            tablecontents += "<th class=\"text-center\">#</th>";
+            tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+            tablecontents += "<th class=\"text-center\">OT&nbsp;Date</th>";
+            tablecontents += "<th class=\"text-center\">Actual&nbsp;OT&nbsp;Hours</th>";
+            tablecontents += "<th class=\"text-center\">Amanded&nbsp;OT&nbsp;Hours</th>";
+            tablecontents += "<th class=\"text-center\">Status</th>";
+            tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+            tablecontents += "</tr>";
+            tablecontents += "</thead>";
+            tablecontents += "<tbody>";
+            for (var i = 0; i < result.data.Pendingforapprove.length; i++) {
+              tablecontents += "<tr>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["cnt"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["EmpName"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["Otdate"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["othours"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["actothrs"] + "</td>";
+              tablecontents += "<td class=\"text-center\"><span class=\"text-center; label label-primary\">" + result.data.Pendingforapprove[i]["status"] + "</span></td>";
+              tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+              tablecontents +=
+                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+              tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+              tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                .Pendingforapprove[i]["id"] +
+                " class=\"btnview btn btn-info form-control\"> View</button> </li>";
+              // if (result.data.Pendingforapprove[i]["statusid"] == "1") {
+              //   tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+              //     .Pendingforapprove[i]["id"] +
+              //     " class=\"btnapprove btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Approve</button> </li>";
+              //   tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+              //     .Pendingforapprove[i]["id"] +
+              //     " class=\"btnreject btn btn-danger form-control\"><i class=\"fa fa-minus-circle\" aria-hidden=\"true\"></i> Reject</button></li>";
+              // }
+              tablecontents += "</ul>";
+              tablecontents += "</div></td>";
+              tablecontents += "</tr>";
+            }
+            tablecontents += "</tbody>";
+            tablecontents += "<table>";
+            document.getElementById("ListPendingOtreqest").innerHTML = tablecontents;
+            //$('#PendingOTreq').DataTable({ columnDefs: [{ orderable: false, targets: "no-sort" }] });
+            $('#PendingOTreq').DataTable({
+              responsive: {
+                details: {
+                  display: DataTable.Responsive.display.modal({
+                    header: function (row) {
+                      var data = row.data();
+                      return 'Details for ' + data[0] + ' ' + data[1];
+                    }
+                  }),
+                  renderer: DataTable.Responsive.renderer.tableAll()
+                }
+              },
+              columnDefs: [{ orderable: false, targets: "no-sort" }]
+            });
+            HideLoadingDiv();
+            self.Error(result.data.error);
+          });
+      }
+      self.LoadOTrequestapproved = function () {
+        DisplayLoadingDiv();
+        self.LoadViaAjax({ command: 'LoadOTrequestapproved', record: {} },
+          function (result) {
+            var tablecontents = "";
+            tablecontents += "<table id=\"ApprovedOTreq\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+            tablecontents += "<thead>";
+            tablecontents += "<tr>";
+            tablecontents += "<th class=\"text-center\">#</th>";
+            tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+            tablecontents += "<th class=\"text-center\">OT&nbsp;Date</th>";
+            tablecontents += "<th class=\"text-center\">Actual&nbsp;OT&nbsp;Hours</th>";
+            tablecontents += "<th class=\"text-center\">Amanded&nbsp;OT&nbsp;Hours</th>";
+            tablecontents += "<th class=\"text-center\">Status</th>";
+            tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+            tablecontents += "</tr>";
+            tablecontents += "</thead>";
+            tablecontents += "<tbody>";
+            for (var i = 0; i < result.data.Pendingforapprove.length; i++) {
+              tablecontents += "<tr>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["cnt"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["EmpName"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["Otdate"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["actothrs"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["othours"] + "</td>";
+              tablecontents += "<td class=\"text-center\"><span class=\"text-center; label label-warning\">" + result.data.Pendingforapprove[i]["status"] + "</span></td>";
+              tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+              tablecontents +=
+                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+              tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+              tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                .Pendingforapprove[i]["id"] +
+                " class=\"btnview btn btn-info form-control\"> View</button> </li>";
+              if (result.data.Pendingforapprove[i]["statusid"] == "1") {
+                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                  .Pendingforapprove[i]["id"] +
+                  " class=\"btnapproveLeave btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Approve</button> </li>";
+                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                  .Pendingforapprove[i]["id"] +
+                  " class=\"btnrejectLeave btn btn-danger form-control\"><i class=\"fa fa-minus-circle\" aria-hidden=\"true\"></i> Reject</button></li>";
+              }
+              tablecontents += "</ul>";
+              tablecontents += "</div></td>";
+              tablecontents += "</tr>";
+            }
+            tablecontents += "</tbody>";
+            tablecontents += "<table>";
+            document.getElementById("ListapprovedOT").innerHTML = tablecontents;
+            // $('#ApprovedOTreq').DataTable({ columnDefs: [{ orderable: false, targets: "no-sort" }] });
+            $('#ApprovedOTreq').DataTable({
+              responsive: {
+                details: {
+                  display: DataTable.Responsive.display.modal({
+                    header: function (row) {
+                      var data = row.data();
+                      return 'Details for ' + data[0] + ' ' + data[1];
+                    }
+                  }),
+                  renderer: DataTable.Responsive.renderer.tableAll()
+                }
+              },
+              columnDefs: [{ orderable: false, targets: "no-sort" }]
+            });
+            HideLoadingDiv();
+            self.Error(result.data.error);
+          });
+      }
+      self.LoadOTrequestRejected = function () {
+        DisplayLoadingDiv();
+        self.LoadViaAjax({ command: 'LoadOTrequestRejected', record: {} },
+          function (result) {
+            var tablecontents = "";
+            tablecontents += "<table id=\"RejectedOTreq\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+            tablecontents += "<thead>";
+            tablecontents += "<tr>";
+            tablecontents += "<th class=\"text-center\">#</th>";
+            tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+            tablecontents += "<th class=\"text-center\">OT&nbsp;Date</th>";
+            tablecontents += "<th class=\"text-center\">Actual&nbsp;OT&nbsp;Hours</th>";
+            tablecontents += "<th class=\"text-center\">Amanded&nbsp;OT&nbsp;Hours</th>";
+            tablecontents += "<th class=\"text-center\">Status</th>";
+            tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+            tablecontents += "</tr>";
+            tablecontents += "</thead>";
+            tablecontents += "<tbody>";
+            for (var i = 0; i < result.data.Pendingforapprove.length; i++) {
+              tablecontents += "<tr>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["cnt"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["EmpName"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["Otdate"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["actothrs"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.Pendingforapprove[i]["othours"] + "</td>";
+              tablecontents += "<td class=\"text-center\"><span class=\"text-center; label label-danger\">" + result.data.Pendingforapprove[i]["status"] + "</span></td>";
+              tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+              tablecontents +=
+                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+              tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+              tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                .Pendingforapprove[i]["id"] +
+                " class=\"btnview btn btn-info form-control\"> View</button> </li>";
+              // if (result.data.Pendingforapprove[i]["statusid"] == "1") {
+              //   tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+              //     .Pendingforapprove[i]["id"] +
+              //     " class=\"btnapproveLeave btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Approve</button> </li>";
+              //   tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+              //     .Pendingforapprove[i]["id"] +
+              //     " class=\"btnrejectLeave btn btn-danger form-control\"><i class=\"fa fa-minus-circle\" aria-hidden=\"true\"></i> Reject</button></li>";
+              // }
+              tablecontents += "</ul>";
+              tablecontents += "</div></td>";
+              tablecontents += "</tr>";
+            }
+            tablecontents += "</tbody>";
+            tablecontents += "<table>";
+            document.getElementById("ListrejectedOT").innerHTML = tablecontents;
+            // $('#RejectedOTreq').DataTable({ columnDefs: [{ orderable: false, targets: "no-sort" }] });
+            $('#RejectedOTreq').DataTable({
+              responsive: {
+                details: {
+                  display: DataTable.Responsive.display.modal({
+                    header: function (row) {
+                      var data = row.data();
+                      return 'Details for ' + data[0] + ' ' + data[1];
+                    }
+                  }),
+                  renderer: DataTable.Responsive.renderer.tableAll()
+                }
+              },
+              columnDefs: [{ orderable: false, targets: "no-sort" }]
+            });
+            HideLoadingDiv();
+            self.Error(result.data.error);
+          });
+      }
+      self.loadMenues = function () {
+        self.LoadViaAjax({ command: 'LoadMenues', record: {} },
+          function (result) {
+            //self.menuList(result.data.menuList);
+            self.userName(result.data.username);
+            self.internalId(result.data.internalid);
+            self.imageURL(sessionStorage.getItem('imageURL'));
+            self.LoginUrl(result.data.LoginUrl);
+            loginUrl = result.data.LoginUrl;
+            self.department(result.data.department);
+            self.supervisor(result.data.supervisor);
+            self.empCode(result.data.empCode);
+            self.companyname(result.data.companyname);
+            self.LogoUrl(result.data.LogoUrl);
+            self.Jobtitle(result.data.Jobtitle);
+            self.joiningDate(result.data.joiningDate);
+            $("#Loginurl").val(result.data.LoginUrl);
+            parseMenu(result.data.menuList);
+            self.Error(result.data.error);
+          });
+      }
+      // view OT
+      self.ViewOtRequestapprove = $(document).on("click", ".btnview", function () {
+
+        $("#SubListlist").hide();
+        $("#SubList").show();
+        var vls = $(this).data('btn-id');
+        $("#hdvalue").val(vls);
+        $('#idapprovebtn').hide();
+        $('#idrejectbtn').hide();
+        DisplayLoadingDiv();
+        self.LoadViaAjax({
+          command: 'ViewOtRequestapprove',
+          record: {},
+          recordId: vls,
+          mode: 1
+        },
+          function (result) {
+            self.otdate(result.data.OTRecord.otdate);
+            self.id(result.data.OTRecord.id);
+            self.actIn(result.data.OTRecord.actIn);
+            self.actOut(result.data.OTRecord.actOut);
+            self.acthours(result.data.OTRecord.actualhours);
+            self.amended(result.data.OTRecord.amended);
+            if (_logValidation(result.data.OTRecord.amended)) {
+              $("#idamended").prop("disabled", true);
+            } else {
+              $("#idamended").prop("disabled", false);
+            }
+            self.scheIn(result.data.OTRecord.scheIn);
+            self.scheout(result.data.OTRecord.scheout);
+            self.status(result.data.OTRecord.status);
+            self.statusID(result.data.OTRecord.statusID);
+            // alert(result.data.OTRecord.statusID)
+            if (result.data.OTRecord.statusID == 1) {
+              $('#idapprovebtn').show();
+              $('#idrejectbtn').show();
+              $('#superotreason').removeAttr("disabled");
+              $('#idamended').removeAttr("disabled");
+            } else {
+              $('#idapprovebtn').hide();
+              $('#idrejectbtn').hide();
+              $('#superotreason').prop("disabled", "disabled");
+              $('#idamended').prop("disabled", "disabled");
+            }
+            self.otreason(result.data.OTRecord.otreason);
+            self.checkpay(result.data.OTRecord.checkpay);
+            self.otreasonbysuper(result.data.OTRecord.otreasonbysuper);
+            self.Error(result.data.error);
+            $("#idotdate").prop("disabled", "disabled");
+            $("#idothours").prop("disabled", "disabled");
+            $("#otreason").prop("disabled", "disabled");
+            $("#idSave").hide();
+            HideLoadingDiv();
+          });
+      });
+      self.approvesingleOT = function () {
+        DisplayLoadingDiv();
+        var LeaveRecordId = [];
+        var record = "";
+        var recId = $("#hdvalue").val();
+        var reason = $("#superotreason").val();
+        var actuallots = $("#idactothours").val();
+        var amendedot = $("#idamended").val();
+        var isvalid = true;
+        if (amendedot > actuallots) {
+          alert("Amended hours should not be greater than actual overtime hours.");
+          $("#idamended").addClass("has-error");
+          $(".display_error").show();
+          isvalid = false;
+        } else {
+          $("#idamended").removeClass("has-error");
+        }
+        if (!_logValidation(amendedot)) {
+          $("#idamended").addClass("has-error");
+          $(".display_error").show();
+          isvalid = false;
+        } else {
+          $("#idamended").removeClass("has-error");
+        }
+        if (isvalid === true) {
+          var data = {
+            command: "approvesingleOT",//12
+            recId: recId,
+            reason: reason,
+            amendedot: amendedot
+          };
+          self.LoadViaAjax(data, function (result) {
+            for (var i in result.data.data.success) {
+              self.Message(result.data.data.success[i].message);
+            }
+            for (var i in result.data.data.failed) {
+              self.Error(result.data.data.failed[i].message);
+            }
+            viewModel.LoadOTrequestpendingapprove();
+            viewModel.LoadOTrequestapproved();
+            viewModel.LoadOTrequestRejected();
+            viewModel.showOTlList();
+            HideLoadingDiv();
+          });
+        } else {
+          HideLoadingDiv();
+        }
+      }
+      self.showOTlList = function () {
+        $("#SubList").hide();
+        $("#SubListlist").show();
+      }
+      self.RejectsingleOT = function () {
+        DisplayLoadingDiv();
+        var LeaveRecordId = [];
+        var record = "";
+        var recId = $("#hdvalue").val();
+        var reason = $("#superotreason").val();
+        var amendedot = $("#idamended").val();
+        var data = {
+          command: "RejectsingleOT",//12
+          recId: recId,
+          reason: reason,
+          amendedot: amendedot
+        };
+        self.LoadViaAjax(data, function (result) {
+          for (var i in result.data.data.success) {
+            self.Message(result.data.data.success[i].message);
+          }
+          for (var i in result.data.data.failed) {
+            self.Error(result.data.data.failed[i].message);
+          }
+          viewModel.LoadOTrequestpendingapprove();
+          viewModel.LoadOTrequestapproved();
+          viewModel.LoadOTrequestRejected();
+          viewModel.showOTlList();
+          HideLoadingDiv();
+        });
+      }
+      self.approveOT = $(document).on("click", ".btnapprove", function () {
+        DisplayLoadingDiv();
+        var recordId = $(this).data('btn-id'); //obj.id;
+        self.LoadViaAjax({ command: 'approveOT', recordId: recordId, record: {} },
+          function (result) {
+            for (var i in result.data.data.success) {
+              self.Message(result.data.data.success[i].message);
+            }
+            for (var i in result.data.data.failed) {
+              self.Error(result.data.data.failed[i].message);
+            }
+            viewModel.LoadOTrequestpendingapprove();
+            viewModel.LoadOTrequestapproved();
+            viewModel.LoadOTrequestRejected();
+            HideLoadingDiv();
+          });
+      });
+      //}
+      //self.rejectCompOff = function(obj){
+      self.rejectOT = $(document).on("click", ".btnreject", function () {
+        DisplayLoadingDiv();
+        var recordId = $(this).data('btn-id'); //obj.id;
+        self.LoadViaAjax({ command: 'rejectOT', recordId: recordId, record: {} },
+          function (result) {
+            for (var i in result.data.data.success) {
+              self.Message(result.data.data.success[i].message);
+            }
+            for (var i in result.data.data.failed) {
+              self.Error(result.data.data.failed[i].message);
+            }
+            viewModel.LoadOTrequestpendingapprove();
+            viewModel.LoadOTrequestapproved();
+            viewModel.LoadOTrequestRejected();
+            HideLoadingDiv();
+          });
+      });
+      //}         
+      self.ExitUrl = ko.computed(function () {
+        var url = $('#Loginurl').val();
+        return url;
+      });
+    };
+  </script>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+  <div class="modals loading" id="MyDivId">
+    <div class="center">
+      <span class="spinner"></span>
+      <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+      <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+    </div>
+  </div>
+  <div class="wrapper">
+    <header class="main-header">
+      <a href="" class="logo">
+        <span class="logo-mini"><b></b></span>
+        <span class="logo-lg">
+          <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+        </span>
+      </a>
+      <nav class="navbar navbar-static-top">
+        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip" rel="tooltip"
+          data-placement="bottom" title="Collapse">
+          <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </a>
+        <div class="navbar-custom-menu">
+          <ul class="nav navbar-nav">
+            <li class="dropdown user user-menu">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                <span class="hidden-xs" data-bind="text : userName"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="user-header">
+                  <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                  <p>
+                    <span data-bind="text :Jobtitle"></span>
+                    <small> Member since <span data-bind="text : joiningDate"></span></small>
+                  </p>
+                </li>
+                <li class="user-footer">
+                  <div class="pull-left">
+                  </div>
+                  <div class="pull-right">
+                    <a id="logoutButton" class="btn btn-default btn-flat"><i class="fa fa-power-off m-r-5 m-l-5"
+                        aria-hidden="true"></i> Sign out</a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <aside class="main-sidebar">
+      <section class="sidebar">
+        <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+          <li class="header">MAIN NAVIGATION</li>
+        </ul>
+      </section>
+    </aside>
+    <div class="content-wrapper">
+      <section class="content-header">
+        <h4>
+          <span class="small label label-primary margin">Emp Code : <span data-bind="text : empCode"></span></span>
+          <span class="small label label-primary margin">Department : <span data-bind="text : department"></span></span>
+          <span class="small label label-primary margin">Supervisor : <span data-bind="text : supervisor"></span></span>
+          <input type="hidden" id="hdvalue" name="hdvalue">
+        </h4>
+        <ol class="breadcrumb">
+          <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+          <li class="active">Approve OT Request</li>
+        </ol>
+        <p><input type="hidden" id="Loginurl" /><input type="hidden" id="ExpSuper" /> </p>
+      </section>
+      <section class="content">
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="box box-primary">
+              <div class="box-header with-border">
+                <h3 class="box-title">Approve OT Request</h3>
+                <div class="box-tools pull-right">
+                </div>
+              </div>
+              <div class="box box-primary" id="SubList" style="display:none;">
+                <div class="box-header with-border">
+                  <h3 class="box-title">OT&nbsp;Request</h3>
+                  <div class="box-tools pull-right">
+                  </div>
+                </div>
+                <div class="box-body" id="SubList">
+                  <div class="col-md-12">
+                    <div class="row">
+                      <div class="col-md-3 form-group">
+                        <label>OT&nbsp;Date&nbsp;: <font color="red"> *</font></label>
+                        <div class="input-group">
+                          <div class="input-group-addon">
+                            <i class="fa fa-calendar"></i>
+                          </div>
+                          <input type="text" class="form-control" placeholder="DD/MM/YYYY" id="idotdate" name="otdate"
+                            data-bind="value:otdate" />
+                        </div>
+                      </div>
+                      <div class="col-md-4 form-group">
+                        <label>Actual&nbsp;IN</label>
+                        <input type="text" disabled class="form-control" id="idotacin" data-bind="value:actIn" />
+                      </div>
+                      <div class="col-md-4 form-group">
+                        <label>Actual&nbsp;Out</label>
+                        <input type="text" disabled class="form-control" id="idotacout" data-bind="value:actOut" />
+                      </div>
+                      <div class="col-md-3 form-group">
+                        <label>Status</label>
+                        <input type="text" disabled class="form-control" id="idotstatus" data-bind="value:status" />
+                      </div>
+                      <div class="col-md-4 form-group">
+                        <label>Schedule&nbsp;IN</label>
+                        <input type="text" disabled class="form-control" id="idschotin" data-bind="value:scheIn" />
+                      </div>
+                      <div class="col-md-4 form-group">
+                        <label>Schedule&nbsp;Out</label>
+                        <input type="text" disabled class="form-control" id="idschotout" data-bind="value:scheout" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="row">
+                      <div class="col-md-2 form-group">
+                        <label>Actual&nbsp;OT-Hours</label>
+                        <input type="text" class="form-control" id="idactothours" data-bind="value:acthours" disabled />
+                      </div>
+                      <div class="col-md-2 form-group">
+                        <label>Amended&nbsp;OT-Hours&nbsp; <font color="red"> *</font></label>
+                        <input type="text" class="form-control" id="idamended" data-bind="value:amended" />
+                      </div>
+                      <div class="col-md-3 form-group">
+                        <label>Employee&nbsp;Reason&nbsp;For&nbsp;OT: <font color="red"> *</font>
+                        </label>
+                        <textarea id="otreason" name="otreason" rows="5" cols="100" class="form-control"
+                          placeholder="OT Reason" data-bind="value:otreason"></textarea>
+                      </div>
+                      <div class="col-md-3 form-group">
+                        <label>Supervisor&nbsp;Remark&nbsp;For&nbsp;OT:
+                        </label>
+                        <textarea id="superotreason" disabled name="superotreason" rows="5" cols="100"
+                          class="form-control" placeholder="OT Remark" data-bind="value:otreasonbysuper"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="box-footer">
+                  <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idapprovebtn"
+                    data-bind="click: approvesingleOT"><i class="fa fa-floppy-o" aria-hidden="true"></i>
+                    Approve</button>
+                  <button class="btn bg-red col-md-1 btn-flat margin" id="idrejectbtn"
+                    data-bind="click: RejectsingleOT"><i class="fa fa-ban" aria-hidden="true"></i>
+                    Reject</button>
+                  <button class="btn bg-orange col-md-1 btn-flat margin" id="idcancelbtn"
+                    data-bind="click: showOTlList"><i class="fa fa-ban" aria-hidden="true"></i>
+                    cancel</button>
+                </div>
+              </div>
+              <div class="box-body" id="SubListlist">
+                <ul class="nav nav-pills">
+                  <li class="active"><a href="#pending" data-toggle="tab">Pending OT Request</a></li>
+                  <li><a href="#approved" data-toggle="tab">Approved OT Request</a></li>
+                  <li><a href="#rejected" data-toggle="tab">Rejected OT Request</a></li>
+                </ul><br>
+                <div class="tab-content">
+                  <div class="tab-pane fade in active" id="pending">
+                    <div id="ListPendingOtreqest" class="table-responsive">
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="approved">
+                    <div id="ListapprovedOT" class="table-responsive">
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="rejected">
+                    <div id="ListrejectedOT" class="table-responsive">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="main-footer">
+      <div class="pull-right hidden-xs">
+        <b></b>
+      </div>
+      <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+    </footer>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+  <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+  <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+  <script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.js"></script>
+  <script src="https://cdn.datatables.net/responsive/3.0.4/js/responsive.dataTables.js"></script>
+  <script type="text/javascript">
+    // document.onkeydown = function (e) {
+
+    //   if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+    //     return false;
+    //   }
+    // }
+    // document.addEventListener('contextmenu', function (e) {
+    //   e.preventDefault();
+    // });
+    var head = document.getElementsByTagName('head')[0];
+    var JsUrl = document.createElement('script');
+    JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+    head.append(JsUrl);
+    var DataExchange = document.createElement('script');
+    DataExchange.src = sessionStorage.getItem('Url');
+    head.append(DataExchange);
+    var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    link.type = 'image/x-icon';
+    link.rel = 'shortcut icon';
+    link.href = sessionStorage.getItem('LogoUrl');
+    document.getElementsByTagName('head')[0].appendChild(link);
+    function parseMenu(menu) {
+      var ul = document.getElementById('sidebarmenu');
+      var DashVariant = 0;
+      for (var i = 0; i < menu.length; i++) {
+        if (!_logValidation(menu[i].fileId)) {
+          menu[i].viewUrl = "";
+        }
+        var Subli = "";
+        var SubliLink = "";
+        var subListopen = "";
+        for (var j = 0; j < menu.length; j++) {
+          var isActive = "none";
+          if (menu[j].title == "Approve OT Request") {
+            isActive = "active";
+            subListopen = "display:block;";
+          }
+          if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+            Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+            SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+          }
+        }
+        var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+        var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' + SubliLink + '</ul>';
+        if (menu[i].ChkHeader === true) {
+          if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+            var li = $(ul).append('<li><a href="' + menu[i].viewUrl + '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+          }
+          else {
+            var isHeaderActive = "none";
+            if (menu[i].title == "Employee Attendance") {
+              isHeaderActive = "menu-open";
+              var li = $(ul).append('<li class="treeview ' + isHeaderActive + '" style="height: auto;"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title + '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' + SublistrLink + '</li>');
+            }
+            else {
+              var li = $(ul).append('<li class="treeview ' + isHeaderActive + '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title + '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' + Sublistr + '</li>');
+            }
+          }
+        }
+        DashVariant = DashVariant + 1;
+      }
+      $(document).trigger("resize");
+    }
+    var menu = $('#menu');
+    parseMenu(menu, JSON.menu);
+    function _logValidation(value) {
+      if (value != null && value != '' && value != undefined && value != 'NaN') {
+        return true;
+      } else {
+        return false;
+      }
+    }
+    function isNumberKey(evt) {
+      var charCode = (evt.which) ? evt.which : event.keyCode
+      if (charCode > 31 && (charCode < 48 || charCode > 57))
+        return false;
+      return true;
+    }
+    $(window).load(function () {
+      ViewModel.prototype = new BaseViewModel();
+      viewModel = new ViewModel();
+      ko.applyBindings(viewModel);
+      viewModel.AjaxLoading(false);
+      viewModel.loadMenues();
+      viewModel.LoadOTrequestpendingapprove();
+      viewModel.LoadOTrequestapproved();
+      viewModel.LoadOTrequestRejected();
+      $('[rel="tooltip"]').tooltip();
+    });
+    // Cr 25-03-2025 new added 
+    $(document).ready(function () {
+      $(document).on("click", ".btnview", function () {
+        $(".dtr-modal").remove();
+      });
+    });
+    $(document).ready(function () {
+      $(document).on("click", ".btnapproveLeave", function () {
+        $(".dtr-modal").remove();
+      });
+    });
+    $(document).ready(function () {
+      $(document).on("click", ".btnrejectLeave", function () {
+        $(".dtr-modal").remove();
+      });
+    });
+    //Cr 25-03-2025     	
+  </script>
+
+</body>
+
+</html>

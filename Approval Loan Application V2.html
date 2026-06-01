@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Loan Request Dashboard - Approver View</title>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Knockout.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.min.js"></script>
+    <!-- toastr CSS and JS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+    <link
+    href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+    rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4F46E5",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#121212",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E1E1E",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F3F4F6",
+                        "subtext-light": "#6B7280",
+                        "subtext-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        display: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+
+        .nav-item:hover .material-symbols-outlined,
+        .nav-item:hover span,
+        .nav-item.active .material-symbols-outlined,
+        .nav-item.active span {
+            color: var(--primary-color);
+        }
+
+        :root {
+            --primary-color: #3B82F6;
+        }
+
+        #bulk-actions {
+            display: none;
+        }
+
+        #bulk-actions.active {
+            display: flex;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Fixed table headers */
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .table-container table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .dark .table-container thead {
+            background-color: #1E1E1E;
+        }
+
+        .dark .table-container thead th {
+            background-color: #1E1E1E;
+            border-bottom-color: #374151;
+        }
+
+        .bg-card-light.dark\:bg-card-dark.p-6.rounded-lg.shadow-sm {
+            border: 1px solid #3c8dbc;
+        }
+
+        div#profile-dropdown {
+            border: 1px solid #3c8dbc;
+        }
+
+        .bg-card-light.dark\:bg-card-dark.rounded-lg.shadow-lg.w-full.max-w-2xl.max-h-\[90vh\].flex.flex-col {
+            border: 1px solid #3c8dbc;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50 bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark"
+    style="--sidebar-width: 280px;">
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+    <main class="overflow-y-auto p-6 md:p-8 flex-1 p-2 ml-0 md:ml-[calc(var(--sidebar-width)+0px)]"
+        style="padding-left: 20px;">
+        <header class="flex justify-between items-center mb-4">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 heading">Loan Approval</h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative w-96 mb-hidden">
+                    <input id="search-input"
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                        placeholder="Search for Payslip, Leave Request..." type="text" />
+                    <span
+                        class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                    <div id="search-suggestions"
+                        class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                        <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                        id="profile-dropdown">
+                        <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                            <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                class="w-16 h-16 rounded-full">
+                            <div>
+                                <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                <p class="text-sm text-gray-500">Since</p>
+                                <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                            </div>
+                        </div>
+                        <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+            data-bind="attr: { href:empprofilecheck}">
+            <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171513&c=TSTDRV2067005&h=ptNr_1W5v3ypagwONTWptHVCQYZb8QIHePzU9HeWmUMKtQQv" width="26" height="26" alt="myspace"/></span>My Space
+        </a>
+        <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+        data-bind="attr: { href:menulistchangereq}">
+        <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex" width="26" height="26" alt="changereq"/></span>Change Request Form
+    </a>
+    <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+    data-bind="attr: { href:menulistorgchart}">
+    <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR" width="26" height="26" alt="orgchart"/></span>Organizational Chart
+</a>
+                        <div class="border-t mt-2 pt-2">
+                            <a id="logoutButton" class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50"
+                                href="#">
+                                <span class="material-icons-outlined mr-3">logout</span>Logout
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+        <div class="relative w-100 desk-hidden">
+            <input id="search-input-new"
+                class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                placeholder="Search for Payslip, Leave Request..." type="text" />
+            <span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+            <div id="search-suggestions-new"
+                class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+            </div>
+        </div>
+        <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm">
+            <div class="flex justify-between items-center mb-4 flex-wrap gap-4">
+                <h3 class="text-xl font-semibold"></h3>
+            </div>
+            <div class="border-b border-border-light dark:border-border-dark">
+                <nav aria-label="Tabs" class="-mb-px flex justify-between items-center">
+                    <div class="flex space-x-2">
+                        <button
+                            class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border font-medium text-sm"
+                            data-bind="css: {
+                                    'bg-yellow-300 text-yellow-900 border-yellow-400': filterStatus() === 'Pending for Approval',
+                                    'bg-yellow-100 text-yellow-800 border-yellow-300 hover:bg-yellow-200': filterStatus() !== 'Pending for Approval'
+                                }" data-tab="pending">Pending</button>
+                        <button
+                            class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border font-medium text-sm"
+                            data-bind="css: {
+                                    'bg-green-300 text-green-900 border-green-400': filterStatus() === 'Approved',
+                                    'bg-green-100 text-green-800 border-green-300 hover:bg-green-200': filterStatus() !== 'Approved'
+                                }" data-tab="approved">Approved</button>
+                        <button
+                            class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border font-medium text-sm"
+                            data-bind="css: {
+                                    'bg-red-300 text-red-900 border-red-400': filterStatus() === 'Reject',
+                                    'bg-red-100 text-red-800 border-red-300 hover:bg-red-200': filterStatus() !== 'Reject'
+                                }" data-tab="rejected">Rejected</button>
+                    </div>
+                    <div class="flex items-center space-x-2" id="bulk-actions">
+                        <button
+                            onclick="viewModel && viewModel.bulkvalidationSave && viewModel.bulkvalidationSave('Approved')"
+                            class="bg-green-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-green-600 disabled:bg-green-300 disabled:cursor-not-allowed font-semibold"
+                            disabled="" id="bulk-approve-btn">
+                            <span class="material-icons">check_circle</span>
+                            <span>Bulk Approve</span>
+                        </button>
+                        <button
+                            onclick="viewModel && viewModel.bulkvalidationSave && viewModel.bulkvalidationSave('Rejected')"
+                            class="bg-red-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-red-600 disabled:bg-red-300 disabled:cursor-not-allowed font-semibold"
+                            disabled="" id="bulk-reject-btn">
+                            <span class="material-icons">cancel</span>
+                            <span>Bulk Reject</span>
+                        </button>
+                    </div>
+                </nav>
+
+            </div>
+            <div class="mt-4">
+                <div class="tab-content active" id="pending-tab">
+                    <div class="flex items-center px-4 py-2 border-b border-border-light dark:border-border-dark">
+                        <input
+                            class="form-checkbox h-5 w-5 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
+                            id="select-all-pending-checkbox" type="checkbox" />
+                        <label class="ml-3 text-sm font-medium text-subtext-light dark:text-subtext-dark"
+                            for="select-all-pending-checkbox">Select All</label>
+                    </div>
+                    <div class="table-container">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-border-light dark:border-border-dark">
+                                    <th class="p-4 w-12"></th>
+                                    <th class="p-4">Document No.</th>
+                                    <th class="p-4">Employee Name</th>
+                                    <th class="p-4">Loan Category</th>
+                                    <th class="p-4">Application Date</th>
+                                    <th class="p-4">Loan Amount</th>
+                                    <th class="p-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: PendingLoanListPaginated">
+                                <tr class="border-b border-border-light dark:border-border-dark" data-status="pending">
+                                    <td class="p-4"><input
+                                            class="form-checkbox h-5 w-5 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600 item-checkbox"
+                                            type="checkbox" data-bind="attr: { 'data-loan-id': id }" /></td>
+                                    <td class="p-4"><button type="button" class="text-primary hover:underline"
+                                            data-bind="text: documentNo, click: $root.openLoanModal, attr: { 'data-loan-id': id }"></button>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <img class="w-10 h-10 rounded-full mr-3"
+                                                data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                            <div class="font-medium text-gray-900" data-bind="text: empName"></div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4" data-bind="text: loanCategory"></td>
+                                    <td class="p-4" data-bind="text: applicationDate"></td>
+                                    <td class="p-4" data-bind="text: formattedLoanAmount"></td>
+                                    <td class="p-4"><span
+                                            data-bind="text: statusDisplay, attr: { class: statusBadgeClass }"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody data-bind="if: PendingLoanList().length === 0">
+                                <tr>
+                                    <td colspan="7" class="p-4 text-center text-subtext-light dark:text-subtext-dark">No
+                                        pending
+                                        loan applications found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-content" id="approved-tab">
+                    <div class="table-container">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-border-light dark:border-border-dark">
+                                    <th class="p-4">Document No.</th>
+                                    <th class="p-4">Employee Name</th>
+                                    <th class="p-4">Loan Category</th>
+                                    <th class="p-4">Application Date</th>
+                                    <th class="p-4">Loan Amount</th>
+                                    <th class="p-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: ApprovedLoanListPaginated">
+                                <tr class="border-b border-border-light dark:border-border-dark" data-status="approved">
+                                    <td class="p-4"><button type="button" class="text-primary hover:underline"
+                                            data-bind="text: documentNo, click: $root.openLoanModal, attr: { 'data-loan-id': id }"></button>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <img class="w-10 h-10 rounded-full mr-3"
+                                                data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                            <div class="font-medium text-gray-900" data-bind="text: empName"></div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4" data-bind="text: loanCategory"></td>
+                                    <td class="p-4" data-bind="text: applicationDate"></td>
+                                    <td class="p-4" data-bind="text: formattedLoanAmount"></td>
+                                    <td class="p-4"><span
+                                            data-bind="text: statusDisplay, attr: { class: statusBadgeClass }"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody data-bind="if: ApprovedLoanList().length === 0">
+                                <tr>
+                                    <td colspan="6" class="p-4 text-center text-subtext-light dark:text-subtext-dark">No
+                                        approved
+                                        loan applications found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-content" id="rejected-tab">
+                    <div class="table-container">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-border-light dark:border-border-dark">
+                                    <th class="p-4">Document No.</th>
+                                    <th class="p-4">Employee Name</th>
+                                    <th class="p-4">Loan Category</th>
+                                    <th class="p-4">Application Date</th>
+                                    <th class="p-4">Loan Amount</th>
+                                    <th class="p-4">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: RejectedLoanListPaginated">
+                                <tr class="border-b border-border-light dark:border-border-dark" data-status="rejected">
+                                    <td class="p-4"><button type="button" class="text-primary hover:underline"
+                                            data-bind="text: documentNo, click: $root.openLoanModal, attr: { 'data-loan-id': id }"></button>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <img class="w-10 h-10 rounded-full mr-3"
+                                                data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                            <div class="font-medium text-gray-900" data-bind="text: empName"></div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4" data-bind="text: loanCategory"></td>
+                                    <td class="p-4" data-bind="text: applicationDate"></td>
+                                    <td class="p-4" data-bind="text: formattedLoanAmount"></td>
+                                    <td class="p-4"><span
+                                            data-bind="text: statusDisplay, attr: { class: statusBadgeClass }"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tbody data-bind="if: RejectedLoanList().length === 0">
+                                <tr>
+                                    <td colspan="6" class="p-4 text-center text-subtext-light dark:text-subtext-dark">No
+                                        rejected
+                                        loan applications found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-4 flex-wrap gap-4">
+                <p class="text-subtext-light dark:text-subtext-dark" data-bind="text: paginationInfo"></p>
+                <div class="flex items-center space-x-2">
+                    <button id="prev-page-btn"
+                        class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md text-subtext-light dark:text-subtext-dark disabled:opacity-50 disabled:cursor-not-allowed"
+                        data-bind="click: goToPreviousPage, enable: canGoPrevious">Previous</button>
+
+                    <!-- Page Numbers -->
+                    <div class="flex items-center space-x-1" data-bind="foreach: getPageNumbers">
+                        <!-- ko if: typeof $data === 'number' -->
+                        <button
+                            class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md text-subtext-light dark:text-subtext-dark hover:bg-primary/10 hover:text-primary min-w-[40px] page-number-btn"
+                            data-bind="text: $data, 
+                                         click: function(data, event) { if (event) { event.preventDefault(); event.stopPropagation(); } var pageNum = typeof data !== 'undefined' ? data : $data; if (typeof pageNum === 'number' && pageNum > 0) { $root.goToPage(pageNum); } return false; },
+                                         attr: { 'data-page': $data },
+                                         css: { 'bg-primary text-white border-primary': $data === $root.getCurrentPage(), 'dark:text-white': $data === $root.getCurrentPage() }"></button>
+                        <!-- /ko -->
+                        <!-- ko if: typeof $data === 'string' -->
+                        <span class="px-2 text-subtext-light dark:text-subtext-dark">...</span>
+                        <!-- /ko -->
+                    </div>
+
+                    <button id="next-page-btn"
+                        class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md text-subtext-light dark:text-subtext-dark hover:bg-primary/10 hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                        data-bind="click: goToNextPage, enable: canGoNext">Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Dynamic Loan Details Modal -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center" id="loan-details-modal"
+        onclick="if(event.target === this) closeLoanModal()">
+        <div class="bg-card-light dark:bg-card-dark rounded-lg shadow-lg w-full max-w-2xl max-h-[90vh] flex flex-col"
+            onclick="event.stopPropagation()">
+            <!-- Header with close button - always visible -->
+            <div
+                class="flex justify-between items-center p-6 pb-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
+                <h3 class="text-xl font-semibold" id="modal-title">Loan Details</h3>
+                <button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                    onclick="closeLoanModal()" title="Close">
+                    <span class="material-icons text-subtext-light dark:text-subtext-dark">close</span>
+                </button>
+            </div>
+            <!-- Scrollable content area -->
+            <div class="overflow-y-auto flex-1 px-6 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="font-semibold">Employee Name:</p>
+                        <p id="modal-emp-name">-</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Loan Category:</p>
+                        <p id="modal-loan-category-display">-</p>
+                        <select id="modal-loan-category"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary hidden">
+                        </select>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Application Date:</p>
+                        <p id="modal-application-date">-</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Loan Amount:</p>
+                        <p id="modal-loan-amount-display">-</p>
+                        <input type="number" id="modal-loan-amount" step="0.01" min="0"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary hidden"
+                            placeholder="Enter loan amount">
+                    </div>
+                    <div>
+                        <p class="font-semibold">Begin Repayment:</p>
+                        <p id="modal-beginpayment-date-display">-</p>
+                        <input type="date" id="modal-beginpayment-date"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary hidden">
+                    </div>
+                    <div>
+                        <p class="font-semibold">Duration EMI:</p>
+                        <p id="modal-duration-emi-display">-</p>
+                        <input type="number" id="modal-duration-emi" step="1" min="1"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary hidden"
+                            placeholder="Enter duration in months">
+                    </div>
+                    <div>
+                        <p class="font-semibold">Interest Rate:</p>
+                        <p id="modal-interest-rate">-</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">EMI Amount:</p>
+                        <p id="modal-emi-amount">-</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Balance Amount:</p>
+                        <p id="modal-balance-amount">-</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold">Status:</p>
+                        <p id="modal-status">-</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="font-semibold">Reason:</p>
+                        <p id="modal-reason-display">-</p>
+                        <textarea id="modal-reason" rows="3"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary hidden"
+                            placeholder="Enter reason or remarks"></textarea>
+                    </div>
+                    <div class="md:col-span-2" id="modal-approve-button-container" style="display: none;">
+                        <button class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 font-semibold"
+                            id="modal-approve-action-btn" onclick="viewEmpLoanPaymentSchedule(this)">
+                            Pay Schedule
+                        </button>
+                    </div>
+                    <!-- Payment Schedule Table -->
+                    <div class="md:col-span-2 mt-6" id="payment-schedule-table-container" style="display: none;">
+                        <div
+                            class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 rounded-t-lg p-4 border-b border-gray-200 dark:border-gray-600">
+                            <h3 class="font-bold text-xl text-gray-900 dark:text-gray-100 flex items-center">
+                                <span class="material-icons mr-2 text-blue-600 dark:text-blue-400">schedule</span>
+                                Payment Schedule
+                            </h3>
+                        </div>
+                        <div class="rounded-b-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <table class="w-full border-collapse bg-white dark:bg-gray-800 table-fixed">
+                                <colgroup>
+                                    <col style="width: 5%;">
+                                    <col style="width: 15%;">
+                                    <col style="width: 18%;">
+                                    <col style="width: 18%;">
+                                    <col style="width: 18%;">
+                                    <col style="width: 26%;">
+                                </colgroup>
+                                <thead>
+                                    <tr class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                                        <th class="px-2 py-2 text-center font-bold text-xs uppercase tracking-wider">#
+                                        </th>
+                                        <th class="px-2 py-2 text-left font-bold text-xs uppercase tracking-wider">EMI
+                                            Date</th>
+                                        <th class="px-2 py-2 text-right font-bold text-xs uppercase tracking-wider">EMI
+                                            Amount</th>
+                                        <th class="px-2 py-2 text-right font-bold text-xs uppercase tracking-wider">
+                                            Interest</th>
+                                        <th class="px-2 py-2 text-right font-bold text-xs uppercase tracking-wider">
+                                            Principal</th>
+                                        <th class="px-2 py-2 text-right font-bold text-xs uppercase tracking-wider">
+                                            Remaining</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-bind="foreach: PayScheduledList">
+                                    <tr
+                                        class="border-b border-gray-200 dark:border-gray-700 hover:bg-blue-50 dark:hover:bg-gray-700 transition-colors duration-150">
+                                        <td class="px-2 py-2 text-center text-gray-900 dark:text-gray-100 font-semibold text-sm"
+                                            data-bind="text: cnt"></td>
+                                        <td class="px-2 py-2 text-gray-900 dark:text-gray-100 text-sm"
+                                            data-bind="text: EMIDate"></td>
+                                        <td class="px-2 py-2 text-right text-gray-900 dark:text-gray-100 font-semibold text-green-600 dark:text-green-400 text-sm"
+                                            data-bind="text: $root.formatNumber(EMIAmount)"></td>
+                                        <td class="px-2 py-2 text-right text-gray-700 dark:text-gray-300 text-sm"
+                                            data-bind="text: $root.formatNumber(LoanIntAmount)"></td>
+                                        <td class="px-2 py-2 text-right text-gray-700 dark:text-gray-300 text-sm"
+                                            data-bind="text: $root.formatNumber(Principle)"></td>
+                                        <td class="px-2 py-2 text-right text-gray-700 dark:text-gray-300 font-medium text-sm"
+                                            data-bind="text: $root.formatNumber(PriLoanAmtRem)"></td>
+                                    </tr>
+                                </tbody>
+                                <!-- ko if: PayScheduledList().length === 0 -->
+                                <tbody>
+                                    <tr>
+                                        <td colspan="6"
+                                            class="px-4 py-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+                                            No payment schedule data available
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <!-- /ko -->
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer with close button - always visible -->
+            <div class="mt-4 flex justify-end space-x-4 p-6 pt-4 border-t border-gray-200 dark:border-gray-700 flex-shrink-0"
+                id="modal-action-buttons">
+                <button
+                    class="bg-gray-200 dark:bg-gray-700 text-text-light dark:text-text-dark px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                    onclick="closeLoanModal()">Close</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Store current loan data globally for approve/reject functions
+        var currentLoanData = null;
+
+        // Dynamic loan modal functions
+        window.openLoanModal = function (loanData) {
+            if (!loanData) {
+                return;
+            }
+
+            // Store loan data globally for approve/reject functions
+            currentLoanData = loanData;
+
+            var modalElement = document.getElementById('loan-details-modal');
+            if (!modalElement) {
+                alert('Modal element not found. Please refresh the page.');
+                return;
+            }
+
+            // Check if status is pending
+            var status = loanData.status || '';
+            var isPending = status.toLowerCase().includes('pending');
+
+            // Populate modal with loan data
+            document.getElementById('modal-title').textContent = 'Loan Details - ' + (loanData.documentNo || loanData.id || 'N/A');
+            document.getElementById('modal-emp-name').textContent = loanData.empName || '-';
+            document.getElementById('modal-application-date').textContent = loanData.applicationDate || '-';
+
+            // Loan Category - editable for pending, display for others
+            if (isPending) {
+                // Hide display, show editable
+                document.getElementById('modal-loan-category-display').style.display = 'none';
+                var loanCategorySelect = document.getElementById('modal-loan-category');
+                loanCategorySelect.style.display = 'block';
+                loanCategorySelect.classList.remove('hidden');
+
+                // Populate dropdown
+                loanCategorySelect.innerHTML = '<option value="">Select Loan Category</option>';
+                if (viewModel && viewModel.LoanCategoryList && viewModel.LoanCategoryList().length > 0) {
+                    var categories = viewModel.LoanCategoryList();
+                    for (var i = 0; i < categories.length; i++) {
+                        var option = document.createElement('option');
+                        option.value = categories[i].value || categories[i].id || categories[i];
+                        option.textContent = categories[i].text || categories[i].name || categories[i];
+                        if (loanData.loanCategory && (option.value == loanData.loanCategory || option.textContent == loanData.loanCategory)) {
+                            option.selected = true;
+                        }
+                        loanCategorySelect.appendChild(option);
+                    }
+                }
+            } else {
+                // Show display, hide editable
+                document.getElementById('modal-loan-category-display').style.display = 'block';
+                document.getElementById('modal-loan-category-display').textContent = loanData.loanCategory || '-';
+                document.getElementById('modal-loan-category').style.display = 'none';
+                document.getElementById('modal-loan-category').classList.add('hidden');
+            }
+
+            // Loan Amount - editable for pending, display for others
+            if (isPending) {
+                document.getElementById('modal-loan-amount-display').style.display = 'none';
+                var loanAmountInput = document.getElementById('modal-loan-amount');
+                loanAmountInput.style.display = 'block';
+                loanAmountInput.classList.remove('hidden');
+                loanAmountInput.value = loanData.loanAmount || '';
+            } else {
+                document.getElementById('modal-loan-amount-display').style.display = 'block';
+                if (loanData.formattedLoanAmount) {
+                    document.getElementById('modal-loan-amount-display').textContent = loanData.formattedLoanAmount;
+                } else if (loanData.loanAmount) {
+                    document.getElementById('modal-loan-amount-display').textContent = '' + parseFloat(loanData.loanAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                } else {
+                    document.getElementById('modal-loan-amount-display').textContent = '0.00';
+                }
+                document.getElementById('modal-loan-amount').style.display = 'none';
+                document.getElementById('modal-loan-amount').classList.add('hidden');
+            }
+
+            // Begin Repayment Date - editable for pending, display for others
+            if (isPending) {
+                document.getElementById('modal-beginpayment-date-display').style.display = 'none';
+                var beginPaymentInput = document.getElementById('modal-beginpayment-date');
+                beginPaymentInput.style.display = 'block';
+                beginPaymentInput.classList.remove('hidden');
+                // Convert date to YYYY-MM-DD format for date input
+                var beginDate = loanData.beginpaymentDate || '';
+                if (beginDate) {
+                    // Handle DD/MM/YYYY format
+                    if (beginDate.indexOf('/') !== -1) {
+                        var parts = beginDate.split('/');
+                        if (parts.length === 3) {
+                            beginDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                        }
+                    }
+                    beginPaymentInput.value = beginDate;
+                }
+            } else {
+                document.getElementById('modal-beginpayment-date-display').style.display = 'block';
+                document.getElementById('modal-beginpayment-date-display').textContent = loanData.beginpaymentDate || '-';
+                document.getElementById('modal-beginpayment-date').style.display = 'none';
+                document.getElementById('modal-beginpayment-date').classList.add('hidden');
+            }
+
+            // Duration EMI - editable for pending, display for others
+            if (isPending) {
+                document.getElementById('modal-duration-emi-display').style.display = 'none';
+                var durationInput = document.getElementById('modal-duration-emi');
+                durationInput.style.display = 'block';
+                durationInput.classList.remove('hidden');
+                durationInput.value = loanData.durationCountEMI || '';
+            } else {
+                document.getElementById('modal-duration-emi-display').style.display = 'block';
+                document.getElementById('modal-duration-emi-display').textContent = (loanData.durationCountEMI || 0) + ' Months';
+                document.getElementById('modal-duration-emi').style.display = 'none';
+                document.getElementById('modal-duration-emi').classList.add('hidden');
+            }
+
+            // Interest Rate (always display)
+            document.getElementById('modal-interest-rate').textContent = (loanData.interestRate || 0) + '%';
+
+            // EMI Amount (always display)
+            if (loanData.emiAmount) {
+                document.getElementById('modal-emi-amount').textContent = '' + parseFloat(loanData.emiAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            } else {
+                document.getElementById('modal-emi-amount').textContent = '0.00';
+            }
+
+            // Balance Amount (always display)
+            if (loanData.balanceAmount) {
+                document.getElementById('modal-balance-amount').textContent = '' + parseFloat(loanData.balanceAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            } else {
+                document.getElementById('modal-balance-amount').textContent = '0.00';
+            }
+
+            // Status with badge
+            var statusHtml = '';
+            var statusClass = '';
+
+            if (status.toLowerCase().includes('pending')) {
+                statusClass = 'px-2 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+            } else if (status.toLowerCase().includes('approved') || status.toLowerCase().includes('approve')) {
+                statusClass = 'px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+            } else if (status.toLowerCase().includes('rejected') || status.toLowerCase().includes('reject')) {
+                statusClass = 'px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+            } else {
+                statusClass = 'px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+            }
+
+            statusHtml = '<span class="' + statusClass + '">' + (status || '-') + '</span>';
+            document.getElementById('modal-status').innerHTML = statusHtml;
+
+            // Reason/Remarks - editable for pending, display for others
+            if (isPending) {
+                document.getElementById('modal-reason-display').style.display = 'none';
+                var reasonTextarea = document.getElementById('modal-reason');
+                reasonTextarea.style.display = 'block';
+                reasonTextarea.classList.remove('hidden');
+                reasonTextarea.value = loanData.reason || loanData.remarks || '';
+            } else {
+                document.getElementById('modal-reason-display').style.display = 'block';
+                document.getElementById('modal-reason-display').textContent = loanData.reason || loanData.remarks || 'N/A';
+                document.getElementById('modal-reason').style.display = 'none';
+                document.getElementById('modal-reason').classList.add('hidden');
+            }
+
+            // Show approve button only for approved loans
+            var approveButtonContainer = document.getElementById('modal-approve-button-container');
+            var isApproved = status.toLowerCase().includes('approved') || status.toLowerCase().includes('approve');
+            if (isApproved && approveButtonContainer) {
+                approveButtonContainer.style.display = 'block';
+                // Store loan ID in button for later use
+                var approveActionBtn = document.getElementById('modal-approve-action-btn');
+                if (approveActionBtn) {
+                    approveActionBtn.setAttribute('data-loan-id', loanData.id || '');
+                }
+            } else if (approveButtonContainer) {
+                approveButtonContainer.style.display = 'none';
+            }
+
+            // Hide payment schedule table when opening a new loan
+            var tableContainer = document.getElementById('payment-schedule-table-container');
+            if (tableContainer) {
+                tableContainer.style.display = 'none';
+            }
+            // Clear the payment schedule list
+            if (viewModel && viewModel.PayScheduledList) {
+                viewModel.PayScheduledList([]);
+            }
+
+            // Action buttons based on status
+            var actionButtonsContainer = document.getElementById('modal-action-buttons');
+            var isPending = status.toLowerCase().includes('pending');
+
+            if (isPending) {
+                actionButtonsContainer.innerHTML =
+                    '<button class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600" onclick="validationSave(\'Approved\')">Approve</button>' +
+                    '<button class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600" onclick="validationSave(\'Rejected\')">Reject</button>' +
+                    '<button class="bg-gray-200 dark:bg-gray-700 text-text-light dark:text-text-dark px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600" onclick="closeLoanModal()">Close</button>';
+            } else {
+                actionButtonsContainer.innerHTML =
+                    '<button class="bg-gray-200 dark:bg-gray-700 text-text-light dark:text-text-dark px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600" onclick="closeLoanModal()">Close</button>';
+            }
+
+            // Show modal
+            modalElement.classList.add('active');
+        }
+
+        function closeLoanModal() {
+            document.getElementById('loan-details-modal').classList.remove('active');
+            // Hide payment schedule table when modal is closed
+            var tableContainer = document.getElementById('payment-schedule-table-container');
+            if (tableContainer) {
+                tableContainer.style.display = 'none';
+            }
+        }
+
+        // Close modal on ESC key press
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' || event.keyCode === 27) {
+                var modal = document.getElementById('loan-details-modal');
+                if (modal && modal.classList.contains('active')) {
+                    closeLoanModal();
+                }
+            }
+        });
+
+        // Global wrapper function for validationSave
+        function validationSave(action) {
+            if (viewModel && typeof viewModel.validationSave === 'function') {
+                viewModel.validationSave(action);
+            } else {
+                alert('ViewModel not available. Please refresh the page.');
+            }
+        }
+
+        const selectAllPendingCheckbox = document.getElementById('select-all-pending-checkbox');
+        const pendingTab = document.getElementById('pending-tab');
+        const bulkActions = document.getElementById('bulk-actions');
+        const bulkApproveBtn = document.getElementById('bulk-approve-btn');
+        const bulkRejectBtn = document.getElementById('bulk-reject-btn');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        function getItemCheckboxes() {
+            return pendingTab.querySelectorAll('.item-checkbox');
+        }
+
+        function updateBulkActionsVisibility() {
+            // Check if we're in pending tab
+            const currentTab = viewModel ? viewModel.currentTab() : 'pending';
+            if (currentTab !== 'pending') {
+                bulkActions.classList.remove('active');
+                return;
+            }
+
+            const itemCheckboxes = getItemCheckboxes();
+            const anyChecked = Array.from(itemCheckboxes).some(cb => cb.checked);
+            if (anyChecked) {
+                bulkActions.classList.add('active');
+                bulkApproveBtn.disabled = false;
+                bulkRejectBtn.disabled = false;
+            } else {
+                bulkActions.classList.remove('active');
+                bulkApproveBtn.disabled = true;
+                bulkRejectBtn.disabled = true;
+            }
+        }
+        function updateBulkActionsState() {
+            // Check if we're in pending tab
+            const currentTab = viewModel ? viewModel.currentTab() : 'pending';
+            if (currentTab !== 'pending') {
+                bulkActions.classList.remove('active');
+                return;
+            }
+
+            const itemCheckboxes = getItemCheckboxes();
+            const anyChecked = Array.from(itemCheckboxes).some(cb => cb.checked);
+            if (anyChecked) {
+                bulkActions.classList.add('active');
+                bulkApproveBtn.disabled = false;
+                bulkRejectBtn.disabled = false;
+            } else {
+                bulkActions.classList.remove('active');
+                bulkApproveBtn.disabled = true;
+                bulkRejectBtn.disabled = true;
+            }
+            const allCheckedInView = itemCheckboxes.length > 0 && Array.from(itemCheckboxes).every(cb => cb.checked);
+            if (selectAllPendingCheckbox) {
+                selectAllPendingCheckbox.checked = allCheckedInView;
+            }
+        }
+        function switchTab(tab) {
+            // Update current tab in viewModel and reset page to 1
+            if (viewModel) {
+                viewModel.currentTab(tab);
+                if (tab === 'pending') {
+                    viewModel.currentPagePending(1);
+                } else if (tab === 'approved') {
+                    viewModel.currentPageApproved(1);
+                } else if (tab === 'rejected') {
+                    viewModel.currentPageRejected(1);
+                }
+            }
+
+            tabBtns.forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('text-primary', 'border-primary');
+                    btn.classList.remove('text-subtext-light', 'dark:text-subtext-dark', 'border-transparent', 'hover:text-gray-700', 'dark:hover:text-gray-300', 'hover:border-gray-300', 'dark:hover:border-gray-700');
+                } else {
+                    btn.classList.remove('text-primary', 'border-primary');
+                    btn.classList.add('text-subtext-light', 'dark:text-subtext-dark', 'border-transparent', 'hover:text-gray-700', 'dark:hover:text-gray-300', 'hover:border-gray-300', 'dark:hover:border-gray-700');
+                }
+            });
+            tabContents.forEach(content => {
+                if (content.id === `${tab}-tab`) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            const bulkActionsContainer = document.getElementById('bulk-actions');
+            const selectAllContainer = document.querySelector('#pending-tab .flex.items-center.px-4');
+            const paginationContainer = document.querySelector('.flex.justify-between.items-center.mt-4');
+            if (tab === 'pending') {
+                // Don't force display, let updateBulkActionsState handle visibility based on checkbox selection
+                if (selectAllContainer) selectAllContainer.style.display = 'flex';
+                updateBulkActionsState();
+                paginationContainer.style.display = 'flex';
+            } else {
+                // Hide bulk actions when not in pending tab
+                bulkActionsContainer.classList.remove('active');
+                if (selectAllContainer) selectAllContainer.style.display = 'none';
+                if (tab === 'approved') {
+                    // Call the function to load approved loans when switching to approved tab
+                    if (viewModel && typeof viewModel.ListEmployeeLoanApproved === 'function') {
+                        viewModel.ListEmployeeLoanApproved();
+                    }
+                }
+                paginationContainer.style.display = 'flex';
+            }
+        }
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchTab(btn.dataset.tab);
+            });
+        });
+        if (selectAllPendingCheckbox) {
+            selectAllPendingCheckbox.addEventListener('change', function () {
+                const isChecked = this.checked;
+                const itemCheckboxes = getItemCheckboxes();
+                itemCheckboxes.forEach(checkbox => {
+                    checkbox.checked = isChecked;
+                });
+                updateBulkActionsVisibility();
+            });
+        }
+
+        // Use event delegation for dynamically generated checkboxes
+        if (pendingTab) {
+            pendingTab.addEventListener('change', function (e) {
+                if (e.target && e.target.classList.contains('item-checkbox')) {
+                    updateBulkActionsVisibility();
+                    const itemCheckboxes = getItemCheckboxes();
+                    const allChecked = itemCheckboxes.length > 0 && Array.from(itemCheckboxes).every(cb => cb.checked);
+                    if (selectAllPendingCheckbox) {
+                        selectAllPendingCheckbox.checked = allChecked;
+                    }
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('pending');
+            updateBulkActionsVisibility();
+        });
+    </script>
+    <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+            <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+            <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+            <div class="flex justify-end">
+                <button id="modalOkButton"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+            </div>
+        </div>
+    </div>
+    <div data-bind="visible: AjaxLoading" id="rk-spinner"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+        <span class="material-icons-outlined"
+            style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+    </div>
+
+    <style>
+        /* RK letter spinner styles */
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            /* blue-500 */
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+                /* blue-600 */
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var viewModel;
+        function ViewModel() {
+            var self = this;
+            self.userName = ko.observable('');
+            self.menulistforsearch = ko.observableArray();
+            self.empprofilecheck = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+            self.userimageUrl = ko.observable('');
+            self.usersupervisor = ko.observable('');
+            self.userdepartment = ko.observable('');
+            self.userjoiningDate = ko.observable('');
+            self.userExpenseor = ko.observable('');
+            self.userinternalId = ko.observable('');
+            self.usercompanyname = ko.observable('');
+            self.displayCompanyName = ko.computed(function () {
+                var fullName = self.usercompanyname() || '';
+                if (fullName && fullName.includes('JCV')) {
+                    // Extract "JCV & Associates" from the full name
+                    var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                    if (match) {
+                        return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                    }
+                    // Fallback: if it starts with "JCV & Associate", return that part
+                    if (fullName.indexOf('JCV & Associate') === 0) {
+                        return 'JCV & Associates';
+                    }
+                }
+                return fullName; // Return full name if pattern doesn't match
+            });
+            self.companyNameTitle = ko.computed(function () {
+                return self.usercompanyname() || '';
+            });
+            // Helper function to update company name title tooltip
+            self.updateCompanyNameTitle = function (companyName) {
+                if (!companyName) return;
+                var attempts = 0;
+                var maxAttempts = 5;
+                var updateTitle = function () {
+                    attempts++;
+                    var companyNameElement = document.getElementById('companyNameDiv');
+                    if (companyNameElement) {
+                        // Use data-tooltip instead of title to prevent native browser tooltip
+                        companyNameElement.setAttribute('data-tooltip', companyName);
+                        // Remove title attribute to prevent native tooltip
+                        companyNameElement.removeAttribute('title');
+                        // Verify it was set
+                        if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    } else if (attempts < maxAttempts) {
+                        setTimeout(updateTitle, 100);
+                    }
+                };
+                setTimeout(updateTitle, 50);
+            };
+            // Subscription to update title attribute directly
+            self.usercompanyname.subscribe(function (newValue) {
+                if (newValue) {
+                    self.updateCompanyNameTitle(newValue);
+                }
+            });
+            self.ListEmployeeLoanData = ko.observableArray();
+            self.PendingLoanList = ko.observableArray();
+            self.ApprovedLoanList = ko.observableArray();
+            self.RejectedLoanList = ko.observableArray();
+            self.selectedLoanData = ko.observable();
+            self.LoanCategoryList = ko.observableArray();
+            self.LoanCategoryListValue = ko.observable();
+            self.EmployeeStatusListValue = ko.observable();
+            self.ApplicationStatusList = ko.observableArray();
+            self.Error = ko.observable('');
+            // self.Error = ko.observable();
+            self.AjaxLoading = ko.observable(false);
+            // Pagination observables
+            self.currentPagePending = ko.observable(1);
+            self.currentPageApproved = ko.observable(1);
+            self.currentPageRejected = ko.observable(1);
+            self.itemsPerPage = ko.observable(10);
+            self.currentTab = ko.observable('pending');
+
+            // Computed filterStatus for button styling
+            self.filterStatus = ko.computed(function () {
+                var tab = self.currentTab();
+                if (tab === 'pending') {
+                    return 'Pending for Approval';
+                } else if (tab === 'approved') {
+                    return 'Approved';
+                } else if (tab === 'rejected') {
+                    return 'Reject';
+                }
+                return '';
+            });
+
+            // Payment Schedule observables
+            self.PayScheduledList = ko.observableArray();
+            self.EmployeeNameValue = ko.observable();
+            self.ApplicationDate = ko.observable();
+            self.LoanAmountValue = ko.observable();
+            self.InterestRateValue = ko.observable();
+            self.DurationCountEMIValue = ko.observable();
+            self.AmountEMIValue = ko.observable();
+            self.ApplicationStatusListValue = ko.observable();
+            self.BeginRepaymentDate = ko.observable();
+            self.EndRepaymentValue = ko.observable();
+            self.RepaidLoanAmountValue = ko.observable();
+            self.BalanceLoanAmountValue = ko.observable();
+            self.memoValue = ko.observable();
+
+            // Helper function to format numbers
+            self.formatNumber = function (value) {
+                if (!value && value !== 0) return '0.00';
+                var num = parseFloat(value);
+                if (isNaN(num)) return '0.00';
+                return num.toFixed(2);
+            };
+
+            // Method to open loan modal from ViewModel
+            // This function is called by Knockout when clicking the document number
+            self.openLoanModal = function (loanData, event) {
+
+
+                // Knockout passes the current item ($data) as first parameter and event as second
+                var data = loanData;
+
+                // If data is not passed, try to get it from context
+                if (!data && this && typeof this === 'object') {
+                    data = this;
+                }
+
+                try {
+                    if (event) {
+                        if (event.preventDefault) event.preventDefault();
+                        if (event.stopPropagation) event.stopPropagation();
+                    }
+
+                    // Check if we have valid loan data
+                    if (!data) {
+                        return;
+                    }
+
+                    if (!data.id && !data.documentNo) {
+                        return;
+                    }
+
+                    // Call the window function to open the modal
+                    if (typeof window.openLoanModal === 'function') {
+                        window.openLoanModal(data);
+                    } else {
+                        alert('Modal function not found. Please refresh the page.');
+                    }
+                } catch (error) {
+                    alert('Error opening modal: ' + error.message);
+                }
+            };
+
+            // Paginated computed observables
+            self.PendingLoanListPaginated = ko.computed(function () {
+                var page = self.currentPagePending();
+                var perPage = self.itemsPerPage();
+                var start = (page - 1) * perPage;
+                var end = start + perPage;
+                return self.PendingLoanList().slice(start, end);
+            });
+
+            self.ApprovedLoanListPaginated = ko.computed(function () {
+                var page = self.currentPageApproved();
+                var perPage = self.itemsPerPage();
+                var start = (page - 1) * perPage;
+                var end = start + perPage;
+                return self.ApprovedLoanList().slice(start, end);
+            });
+
+            self.RejectedLoanListPaginated = ko.computed(function () {
+                var page = self.currentPageRejected();
+                var perPage = self.itemsPerPage();
+                var start = (page - 1) * perPage;
+                var end = start + perPage;
+                return self.RejectedLoanList().slice(start, end);
+            });
+
+            // Pagination info computed observables
+            self.paginationInfoPending = ko.computed(function () {
+                var total = self.PendingLoanList().length;
+                if (total === 0) return 'No entries found';
+                var page = self.currentPagePending();
+                var perPage = self.itemsPerPage();
+                var start = (page - 1) * perPage + 1;
+                var end = Math.min(page * perPage, total);
+                return `Showing ${start} to ${end} of ${total} entries`;
+            });
+
+            self.paginationInfoApproved = ko.computed(function () {
+                var total = self.ApprovedLoanList().length;
+                if (total === 0) return 'No entries found';
+                var page = self.currentPageApproved();
+                var perPage = self.itemsPerPage();
+                var start = (page - 1) * perPage + 1;
+                var end = Math.min(page * perPage, total);
+                return `Showing ${start} to ${end} of ${total} entries`;
+            });
+            self.paginationInfoRejected = ko.computed(function () {
+                var total = self.RejectedLoanList().length;
+                if (total === 0) return 'No entries found';
+                var page = self.currentPageRejected();
+                var perPage = self.itemsPerPage();
+                var start = (page - 1) * perPage + 1;
+                var end = Math.min(page * perPage, total);
+                return `Showing ${start} to ${end} of ${total} entries`;
+            });
+
+            // Computed observable for current pagination info
+            self.paginationInfo = ko.computed(function () {
+                var tab = self.currentTab();
+                if (tab === 'pending') {
+                    return self.paginationInfoPending();
+                } else if (tab === 'approved') {
+                    return self.paginationInfoApproved();
+                } else if (tab === 'rejected') {
+                    return self.paginationInfoRejected();
+                }
+                return 'No entries found';
+            });
+
+            // Check if previous button should be disabled
+            self.canGoPrevious = ko.computed(function () {
+                var tab = self.currentTab();
+                if (tab === 'pending') {
+                    return self.currentPagePending() > 1;
+                } else if (tab === 'approved') {
+                    return self.currentPageApproved() > 1;
+                } else if (tab === 'rejected') {
+                    return self.currentPageRejected() > 1;
+                }
+                return false;
+            });
+
+            // Check if next button should be disabled
+            self.canGoNext = ko.computed(function () {
+                var tab = self.currentTab();
+                var total, currentPage;
+                if (tab === 'pending') {
+                    total = self.PendingLoanList().length;
+                    currentPage = self.currentPagePending();
+                } else if (tab === 'approved') {
+                    total = self.ApprovedLoanList().length;
+                    currentPage = self.currentPageApproved();
+                } else if (tab === 'rejected') {
+                    total = self.RejectedLoanList().length;
+                    currentPage = self.currentPageRejected();
+                } else {
+                    return false;
+                }
+                var totalPages = Math.ceil(total / self.itemsPerPage());
+                return currentPage < totalPages;
+            });
+
+            // Navigation functions
+            self.goToPreviousPage = function () {
+                var tab = self.currentTab();
+                if (tab === 'pending' && self.currentPagePending() > 1) {
+                    self.currentPagePending(self.currentPagePending() - 1);
+                } else if (tab === 'approved' && self.currentPageApproved() > 1) {
+                    self.currentPageApproved(self.currentPageApproved() - 1);
+                } else if (tab === 'rejected' && self.currentPageRejected() > 1) {
+                    self.currentPageRejected(self.currentPageRejected() - 1);
+                }
+            };
+
+            self.goToNextPage = function () {
+                var tab = self.currentTab();
+                var total, currentPage;
+                if (tab === 'pending') {
+                    total = self.PendingLoanList().length;
+                    currentPage = self.currentPagePending();
+                    var totalPages = Math.ceil(total / self.itemsPerPage());
+                    if (currentPage < totalPages) {
+                        self.currentPagePending(currentPage + 1);
+                    }
+                } else if (tab === 'approved') {
+                    total = self.ApprovedLoanList().length;
+                    currentPage = self.currentPageApproved();
+                    var totalPages = Math.ceil(total / self.itemsPerPage());
+                    if (currentPage < totalPages) {
+                        self.currentPageApproved(currentPage + 1);
+                    }
+                } else if (tab === 'rejected') {
+                    total = self.RejectedLoanList().length;
+                    currentPage = self.currentPageRejected();
+                    var totalPages = Math.ceil(total / self.itemsPerPage());
+                    if (currentPage < totalPages) {
+                        self.currentPageRejected(currentPage + 1);
+                    }
+                }
+            };
+
+            // Get current page number
+            self.getCurrentPage = ko.computed(function () {
+                var tab = self.currentTab();
+                if (tab === 'pending') {
+                    return self.currentPagePending();
+                } else if (tab === 'approved') {
+                    return self.currentPageApproved();
+                } else if (tab === 'rejected') {
+                    return self.currentPageRejected();
+                }
+                return 1;
+            });
+
+            // Get total pages
+            self.getTotalPages = ko.computed(function () {
+                var tab = self.currentTab();
+                var total;
+                if (tab === 'pending') {
+                    total = self.PendingLoanList().length;
+                } else if (tab === 'approved') {
+                    total = self.ApprovedLoanList().length;
+                } else if (tab === 'rejected') {
+                    total = self.RejectedLoanList().length;
+                } else {
+                    return 1;
+                }
+                return Math.max(1, Math.ceil(total / self.itemsPerPage()));
+            });
+
+            // Generate page numbers array for display
+            self.getPageNumbers = ko.computed(function () {
+                var currentPage = self.getCurrentPage();
+                var totalPages = self.getTotalPages();
+                var pages = [];
+
+                if (totalPages <= 7) {
+                    // Show all pages if 7 or fewer
+                    for (var i = 1; i <= totalPages; i++) {
+                        pages.push(i);
+                    }
+                } else {
+                    // Show first page
+                    pages.push(1);
+
+                    if (currentPage > 3) {
+                        pages.push('...');
+                    }
+                    // Show pages around current page
+                    var start = Math.max(2, currentPage - 1);
+                    var end = Math.min(totalPages - 1, currentPage + 1);
+                    for (var i = start; i <= end; i++) {
+                        pages.push(i);
+                    }
+                    if (currentPage < totalPages - 2) {
+                        pages.push('...');
+                    }
+                    // Show last page
+                    pages.push(totalPages);
+                }
+                return pages;
+            });
+            // Function to go to a specific page
+            self.goToPage = function (pageNumber) {
+                if (typeof pageNumber === 'string' || pageNumber < 1) return;
+
+                var tab = self.currentTab();
+                var totalPages = self.getTotalPages();
+
+                if (pageNumber > totalPages) return;
+
+                if (tab === 'pending') {
+                    self.currentPagePending(pageNumber);
+                } else if (tab === 'approved') {
+                    self.currentPageApproved(pageNumber);
+                } else if (tab === 'rejected') {
+                    self.currentPageRejected(pageNumber);
+                }
+            };
+
+            self.loadMenues = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        parseMenu(result.data.menuList);
+                        self.menulistforsearch(result.data.menuList);
+                        searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                        for (var j = 0; j < result.data.menuList.length; j++) {
+                            if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                }else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }     
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }
+                        }
+                        self.userName(result.data.username);
+                        self.usersupervisor(result.data.supervisor);
+                        self.userdepartment(result.data.department);
+                        self.userjoiningDate(result.data.joiningDate);
+                        self.userinternalId(result.data.internalId);
+                        self.usercompanyname(result.data.companyname);
+
+                        self.usercompanyname(result.data.companyname);
+                        if (result.data.companyname) {
+                            self.updateCompanyNameTitle(result.data.companyname);
+                        }
+                        self.userExpenseor(result.data.Expenseor);
+                        self.userimageUrl(sessionStorage.getItem('imageURL'));
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+            };
+            self.ListEmployeeLoan = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({ command: 'ApproverLoadEmplLoanApplList_V2', cmdName: 'Pending', record: {} },//ApproverLoadEmplLoanApplList_V2
+                    function (result) {
+                        self.LoanCategoryList(result.data.LoadLoanCategoryList)
+                        self.ApplicationStatusList(result.data.LoadApplicationStatusList)
+                        self.EmployeeStatusListValue(result.data.EmployeeStatusListValue)
+                        var loanpendingListData = result.data.ListEmployeeLoan;
+                        // Populate pending loans only (backend returns pending loans when cmdName: 'Pending')
+                        var pendingLoans = [];
+                        if (loanpendingListData && loanpendingListData.length > 0) {
+                            loanpendingListData.forEach(function (loan) {
+                                // Format the data
+                                var formattedLoan = {
+                                    id: loan.id || '',
+                                    documentNo: loan.id || 'N/A',
+                                    empName: loan.EmpName || '',
+                                    loanCategory: loan.LoanCategory || '',
+                                    applicationDate: loan.ApplicationDate || '',
+                                    beginpaymentDate: loan.BeginRepayment || '',
+                                    loanAmount: loan.LoanAmount || 0,
+                                    durationCountEMI: loan.DurationCountEMI || 0,
+                                    interestRate: loan.InterestRate || 0,
+                                    emiAmount: loan.EMIAmtMonth || 0,
+                                    balanceAmount: loan.BalanceAmt || 0,
+                                    status: loan.status || '',
+                                    btnFlag: loan.btnFlag || 'false',
+                                    imgurllist: loan.imgurllist || '',
+                                };
+
+                                if (formattedLoan.applicationDate) {
+                                    var dateStr = formattedLoan.applicationDate;
+                                    // Check if date is in DD/MM/YYYY format
+                                    if (dateStr.indexOf('/') !== -1) {
+                                        var parts = dateStr.split('/');
+                                        if (parts.length === 3) {
+                                            // Convert DD/MM/YYYY to YYYY-MM-DD
+                                            formattedLoan.applicationDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                                        } else {
+                                            // Try parsing as is
+                                            var date = new Date(dateStr);
+                                            if (!isNaN(date.getTime())) {
+                                                formattedLoan.applicationDate = date.toISOString().split('T')[0];
+                                            }
+                                        }
+                                    } else {
+                                        // Try parsing as standard date
+                                        var date = new Date(dateStr);
+                                        if (!isNaN(date.getTime())) {
+                                            formattedLoan.applicationDate = date.toISOString().split('T')[0];
+                                        }
+                                    }
+                                }
+                                if (formattedLoan.beginpaymentDate) {
+                                    var dateStr = formattedLoan.beginpaymentDate;
+                                    // Check if date is in DD/MM/YYYY format
+                                    if (dateStr.indexOf('/') !== -1) {
+                                        var parts = dateStr.split('/');
+                                        if (parts.length === 3) {
+                                            // Convert DD/MM/YYYY to YYYY-MM-DD
+                                            formattedLoan.beginpaymentDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                                        } else {
+                                            // Try parsing as is
+                                            var date = new Date(dateStr);
+                                            if (!isNaN(date.getTime())) {
+                                                formattedLoan.beginpaymentDate = date.toISOString().split('T')[0];
+                                            }
+                                        }
+                                    } else {
+                                        // Try parsing as standard date
+                                        var date = new Date(dateStr);
+                                        if (!isNaN(date.getTime())) {
+                                            formattedLoan.beginpaymentDate = date.toISOString().split('T')[0];
+                                        }
+                                    }
+                                }
+
+                                // Format amount
+                                if (formattedLoan.loanAmount) {
+                                    formattedLoan.formattedLoanAmount = '' + parseFloat(formattedLoan.loanAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                } else {
+                                    formattedLoan.formattedLoanAmount = '0.00';
+                                }
+                                // Format status badge - Display the exact status from backend (loan.status)
+                                formattedLoan.statusBadgeClass = 'px-2 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+                                formattedLoan.statusDisplay = formattedLoan.status; // Use exact status from backend
+                                pendingLoans.push(formattedLoan);
+                            });
+                        }
+                        self.PendingLoanList(pendingLoans);
+                        // Reset to page 1 when loading new data
+                        self.currentPagePending(1);
+                        // Update pagination after data loads
+                        if (typeof updateBulkActionsState === 'function') {
+                            updateBulkActionsState();
+                        }
+                        self.AjaxLoading(false);
+                        self.Error(result.data.error);
+                    });
+            }
+            self.ListEmployeeLoanApproved = function () {
+                self.AjaxLoading(true);
+                $("#HeaderList").show();
+                $("#SubList").hide();
+                self.LoadViaAjax({ command: 'ApproverLoadEmplLoanApplList_V2', cmdName: 'Approved', record: {} },//ApproverLoadEmplLoanApplList_V2
+                    function (result) {
+                        var approvedLoanData_List = result.data.ListEmployeeLoan;
+                        // Populate approved loans
+                        var approvedLoans = [];
+                        if (approvedLoanData_List && approvedLoanData_List.length > 0) {
+                            approvedLoanData_List.forEach(function (loan) {
+                                var formattedLoan = {
+                                    id: loan.id || '',
+                                    documentNo: loan.id || 'N/A',
+                                    empName: loan.EmpName || '',
+                                    loanCategory: loan.LoanCategory || '',
+                                    applicationDate: loan.ApplicationDate || '',
+                                    beginpaymentDate: loan.BeginRepayment || '',
+                                    loanAmount: loan.LoanAmount || 0,
+                                    durationCountEMI: loan.DurationCountEMI || 0,
+                                    interestRate: loan.InterestRate || 0,
+                                    emiAmount: loan.EMIAmtMonth || 0,
+                                    balanceAmount: loan.BalanceAmt || 0,
+                                    status: loan.status || '',
+                                    btnFlag: loan.btnFlag || 'false',
+                                    imgurllist: loan.imgurllist || '',
+                                };
+
+                                if (formattedLoan.applicationDate) {
+                                    var dateStr = formattedLoan.applicationDate;
+                                    // Check if date is in DD/MM/YYYY format
+                                    if (dateStr.indexOf('/') !== -1) {
+                                        var parts = dateStr.split('/');
+                                        if (parts.length === 3) {
+                                            // Convert DD/MM/YYYY to YYYY-MM-DD
+                                            formattedLoan.applicationDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                                        } else {
+                                            // Try parsing as is
+                                            var date = new Date(dateStr);
+                                            if (!isNaN(date.getTime())) {
+                                                formattedLoan.applicationDate = date.toISOString().split('T')[0];
+                                            }
+                                        }
+                                    } else {
+                                        // Try parsing as standard date
+                                        var date = new Date(dateStr);
+                                        if (!isNaN(date.getTime())) {
+                                            formattedLoan.applicationDate = date.toISOString().split('T')[0];
+                                        }
+                                    }
+                                }
+                                if (formattedLoan.beginpaymentDate) {
+                                    var dateStr = formattedLoan.beginpaymentDate;
+                                    // Check if date is in DD/MM/YYYY format
+                                    if (dateStr.indexOf('/') !== -1) {
+                                        var parts = dateStr.split('/');
+                                        if (parts.length === 3) {
+                                            // Convert DD/MM/YYYY to YYYY-MM-DD
+                                            formattedLoan.beginpaymentDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                                        } else {
+                                            // Try parsing as is
+                                            var date = new Date(dateStr);
+                                            if (!isNaN(date.getTime())) {
+                                                formattedLoan.beginpaymentDate = date.toISOString().split('T')[0];
+                                            }
+                                        }
+                                    } else {
+                                        // Try parsing as standard date
+                                        var date = new Date(dateStr);
+                                        if (!isNaN(date.getTime())) {
+                                            formattedLoan.beginpaymentDate = date.toISOString().split('T')[0];
+                                        }
+                                    }
+                                }
+
+                                if (formattedLoan.loanAmount) {
+                                    formattedLoan.formattedLoanAmount = '' + parseFloat(formattedLoan.loanAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                } else {
+                                    formattedLoan.formattedLoanAmount = '0.00';
+                                }
+
+                                formattedLoan.statusBadgeClass = 'px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+                                formattedLoan.statusDisplay = formattedLoan.status || 'Approved';
+                                approvedLoans.push(formattedLoan);
+                            });
+                        }
+
+                        self.ApprovedLoanList(approvedLoans);
+                        // Reset to page 1 when loading new data
+                        self.currentPageApproved(1);
+                        self.AjaxLoading(false);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.ListEmployeeLoanRejected = function () {
+                self.AjaxLoading(true);
+                $("#HeaderList").show();
+                $("#SubList").hide();
+                self.LoadViaAjax({ command: 'ApproverLoadEmplLoanApplList_V2', cmdName: 'Rejected', record: {} },//ApproverLoadEmplLoanApplList_V2
+                    function (result) {
+                        var rejectLoanData_List = result.data.ListEmployeeLoan;
+                        var rejectedLoans = [];
+                        if (rejectLoanData_List && rejectLoanData_List.length > 0) {
+                            rejectLoanData_List.forEach(function (loan) {
+                                var formattedLoan = {
+                                    id: loan.id || '',
+                                    documentNo: loan.id || 'N/A',
+                                    empName: loan.EmpName || '',
+                                    loanCategory: loan.LoanCategory || '',
+                                    applicationDate: loan.ApplicationDate || '',
+                                    beginpaymentDate: loan.BeginRepayment || '',
+                                    loanAmount: loan.LoanAmount || 0,
+                                    durationCountEMI: loan.DurationCountEMI || 0,
+                                    interestRate: loan.InterestRate || 0,
+                                    emiAmount: loan.EMIAmtMonth || 0,
+                                    balanceAmount: loan.BalanceAmt || 0,
+                                    status: loan.status || '',
+                                    btnFlag: loan.btnFlag || 'false',
+                                    imgurllist: loan.imgurllist || '',
+                                };
+                                if (formattedLoan.applicationDate) {
+                                    var dateStr = formattedLoan.applicationDate;
+                                    // Check if date is in DD/MM/YYYY format
+                                    if (dateStr.indexOf('/') !== -1) {
+                                        var parts = dateStr.split('/');
+                                        if (parts.length === 3) {
+
+                                            formattedLoan.applicationDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                                        } else {
+                                            var date = new Date(dateStr);
+                                            if (!isNaN(date.getTime())) {
+                                                formattedLoan.applicationDate = date.toISOString().split('T')[0];
+                                            }
+                                        }
+                                    } else {
+                                        // Try parsing as standard date
+                                        var date = new Date(dateStr);
+                                        if (!isNaN(date.getTime())) {
+                                            formattedLoan.applicationDate = date.toISOString().split('T')[0];
+                                        }
+                                    }
+                                }
+                                if (formattedLoan.beginpaymentDate) {
+                                    var dateStr = formattedLoan.beginpaymentDate;
+                                    // Check if date is in DD/MM/YYYY format
+                                    if (dateStr.indexOf('/') !== -1) {
+                                        var parts = dateStr.split('/');
+                                        if (parts.length === 3) {
+                                            // Convert DD/MM/YYYY to YYYY-MM-DD
+                                            formattedLoan.beginpaymentDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                                        } else {
+                                            // Try parsing as is
+                                            var date = new Date(dateStr);
+                                            if (!isNaN(date.getTime())) {
+                                                formattedLoan.beginpaymentDate = date.toISOString().split('T')[0];
+                                            }
+                                        }
+                                    } else {
+                                        // Try parsing as standard date
+                                        var date = new Date(dateStr);
+                                        if (!isNaN(date.getTime())) {
+                                            formattedLoan.beginpaymentDate = date.toISOString().split('T')[0];
+                                        }
+                                    }
+                                }
+                                if (formattedLoan.loanAmount) {
+                                    formattedLoan.formattedLoanAmount = '' + parseFloat(formattedLoan.loanAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                } else {
+                                    formattedLoan.formattedLoanAmount = '0.00';
+                                }
+                                formattedLoan.statusBadgeClass = 'px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300';
+                                formattedLoan.statusDisplay = formattedLoan.status || 'Rejected';
+                                rejectedLoans.push(formattedLoan);
+                            });
+                        }
+                        self.RejectedLoanList(rejectedLoans);
+                        self.currentPageRejected(1);
+                        self.AjaxLoading(false);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true;
+                var id = currentLoanData ? currentLoanData.id : '';
+                var documentNo = currentLoanData ? currentLoanData.documentNo : '';
+                var empName = currentLoanData ? currentLoanData.empName : '';
+                var applicationDate = currentLoanData ? currentLoanData.applicationDate : '';
+                var interestRate = currentLoanData ? currentLoanData.interestRate : '';
+                var emiAmount = currentLoanData ? currentLoanData.emiAmount : '';
+                var balanceAmount = currentLoanData ? currentLoanData.balanceAmount : '';
+                var status = currentLoanData ? currentLoanData.status : '';
+                var btnFlag = currentLoanData ? currentLoanData.btnFlag : '';
+
+                var loanCategorySelect = document.getElementById('modal-loan-category');
+                var loanAmountInput = document.getElementById('modal-loan-amount');
+                var beginPaymentInput = document.getElementById('modal-beginpayment-date');
+                var durationInput = document.getElementById('modal-duration-emi');
+                var reasonTextarea = document.getElementById('modal-reason');
+
+
+                var isEditableMode = loanCategorySelect && !loanCategorySelect.classList.contains('hidden') && loanCategorySelect.style.display !== 'none';
+
+                // Loan Category - read from select if editable, otherwise from display or currentLoanData
+                var loanCategory = '';
+                if (isEditableMode && loanCategorySelect) {
+                    var selectedOption = loanCategorySelect.options[loanCategorySelect.selectedIndex];
+                    loanCategory = selectedOption ? (selectedOption.value || selectedOption.textContent) : '';
+                } else {
+                    var loanCategoryDisplay = document.getElementById('modal-loan-category-display');
+                    loanCategory = loanCategoryDisplay ? loanCategoryDisplay.textContent.trim() : (currentLoanData ? currentLoanData.loanCategory : '');
+                }
+
+                // Loan Amount - read from input if editable, otherwise from display or currentLoanData
+                var loanAmount = '';
+                var formattedLoanAmount = '';
+                if (isEditableMode && loanAmountInput && loanAmountInput.type === 'number') {
+                    loanAmount = loanAmountInput.value || '';
+                    formattedLoanAmount = loanAmount ? '' + parseFloat(loanAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+                } else {
+                    var loanAmountDisplay = document.getElementById('modal-loan-amount-display');
+                    var loanAmountText = loanAmountDisplay ? loanAmountDisplay.textContent.trim().replace('$', '').replace(/,/g, '') : '';
+                    loanAmount = loanAmountText || (currentLoanData ? currentLoanData.loanAmount : '');
+                    formattedLoanAmount = currentLoanData ? currentLoanData.formattedLoanAmount : '';
+                }
+
+                // Begin Repayment Date - read from input if editable, otherwise from display or currentLoanData
+                var beginpaymentDate = '';
+                if (isEditableMode && beginPaymentInput && beginPaymentInput.type === 'date') {
+                    beginpaymentDate = beginPaymentInput.value || '';
+                } else {
+                    var beginPaymentDisplay = document.getElementById('modal-beginpayment-date-display');
+                    beginpaymentDate = beginPaymentDisplay ? beginPaymentDisplay.textContent.trim() : (currentLoanData ? currentLoanData.beginpaymentDate : '');
+                }
+
+                // Duration EMI - read from input if editable, otherwise from display or currentLoanData
+                var durationCountEMI = '';
+                if (isEditableMode && durationInput && durationInput.type === 'number') {
+                    durationCountEMI = durationInput.value || '';
+                } else {
+                    var durationDisplay = document.getElementById('modal-duration-emi-display');
+                    var durationText = durationDisplay ? durationDisplay.textContent.trim().replace(' Months', '').replace(' Month', '') : '';
+                    durationCountEMI = durationText || (currentLoanData ? currentLoanData.durationCountEMI : '');
+                }
+
+                // Reason/Remarks - read from textarea if editable, otherwise from display or currentLoanData
+                var reason = '';
+                if (isEditableMode && reasonTextarea && reasonTextarea.tagName === 'TEXTAREA') {
+                    reason = reasonTextarea.value || '';
+                } else {
+                    var reasonDisplay = document.getElementById('modal-reason-display');
+                    reason = reasonDisplay ? reasonDisplay.textContent.trim() : (currentLoanData ? (currentLoanData.reason || currentLoanData.remarks || '') : '');
+                }
+
+                /// return false;
+                if (isvalid === true) {
+                    self.AjaxLoading(true);
+                    var records = [];
+                    var data = { command: "ApprRejectEmplLoanAppl", id: id, records: records, cmdName: cmdName, ApplicationDate: applicationDate, LoanCategory: loanCategory, LoanAmount: loanAmount, DurationCountEMI: durationCountEMI, ApplicationStatus: status, BeginRepayment: beginpaymentDate, Memo: reason };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        viewModel.ListEmployeeLoan();
+                        viewModel.ListEmployeeLoanApproved();
+                        viewModel.ListEmployeeLoanRejected();
+                        closeLoanModal();
+                        self.AjaxLoading(false);
+
+                    });
+
+                }
+                return isvalid;
+            }
+            self.bulkvalidationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true
+                // Get all checked checkboxes and extract document numbers
+                var pendingTab = document.getElementById('pending-tab');
+                var selectedDocumentNumbers = [];
+
+                if (pendingTab) {
+                    var checkedCheckboxes = pendingTab.querySelectorAll('.item-checkbox:checked');
+
+                    checkedCheckboxes.forEach(function (checkbox) {
+                        // Find the parent row
+                        var row = checkbox.closest('tr');
+                        if (row) {
+                            // Find the document number button in the same row
+                            var docNoButton = row.querySelector('button[data-loan-id]');
+                            if (docNoButton) {
+                                var docNo = docNoButton.textContent.trim();
+                                if (docNo) {
+                                    selectedDocumentNumbers.push(docNo);
+                                }
+                            }
+                        }
+                    });
+                }
+                //alert(selectedDocumentNumbers);
+                //  return false;
+                if (isvalid === true) {
+                    self.AjaxLoading(true);
+                    var records = [];
+                    var data = { command: "BulkApprRejectEmplLoanAppl_V2", id: selectedDocumentNumbers, records: records, cmdName: cmdName };
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        viewModel.ListEmployeeLoan();
+                        viewModel.ListEmployeeLoanApproved();
+                        viewModel.ListEmployeeLoanRejected();
+                        closeLoanModal();
+                        self.AjaxLoading(false);
+
+                    });
+                }
+                return isvalid;
+            }
+
+
+
+        }
+
+        // Global function for viewing employee loan payment schedule
+        function viewEmpLoanPaymentSchedule(button) {
+            if (!viewModel) {
+                alert("Error: viewModel is not initialized");
+                return;
+            }
+            var vls = $(button).data('loan-id') || $(button).data('btn-id');
+            // alert("vls"+vls);
+            viewModel.AjaxLoading(true);
+            viewModel.LoadViaAjax({ command: 'EmployeeLoanEMISchedule_V2', record: {}, id: vls },
+                function (result) {
+                    // Set payment schedule list - ensure it's an array
+                    var scheduleList = result.data.PayScheduledList || [];
+                    if (!Array.isArray(scheduleList)) {
+                        scheduleList = [];
+                    }
+                    viewModel.PayScheduledList(scheduleList);
+
+                    // Show the payment schedule table if data exists
+                    var tableContainer = document.getElementById('payment-schedule-table-container');
+                    if (tableContainer) {
+                        if (scheduleList && scheduleList.length > 0) {
+                            tableContainer.style.display = 'block';
+                        } else {
+                            tableContainer.style.display = 'none';
+                        }
+                    }
+
+                    viewModel.EmployeeNameValue(result.data.loademployeeList)
+                    viewModel.ApplicationDate(result.data.ApplicationDate)
+                    viewModel.LoanCategoryListValue(result.data.LoanCategory)
+                    //viewModel.EmployeeStatusListValue(result.data.)
+                    viewModel.LoanAmountValue(result.data.LoanAmount)
+                    viewModel.InterestRateValue(result.data.InterestRate)
+                    viewModel.DurationCountEMIValue(result.data.DurationCountEMI)
+                    viewModel.AmountEMIValue(result.data.EMIAmtMonth)
+                    viewModel.ApplicationStatusListValue(result.data.Applicationstatus)
+                    viewModel.BeginRepaymentDate(result.data.BeginRepayment)
+                    viewModel.EndRepaymentValue(result.data.EndRepayment)
+                    viewModel.RepaidLoanAmountValue(result.data.RepaidLoanAmount)
+                    viewModel.BalanceLoanAmountValue(result.data.BalanceLoanAmount)
+                    viewModel.memoValue(result.data.Memo)
+                    viewModel.Error(result.data.error);
+                    viewModel.AjaxLoading(false);
+                });
+        };
+    </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <script>
+        $(window).on("load", function () {
+            if (sessionStorage.getItem('key') == null) {
+                $('#customModal').show();
+                $('#modalOkButton').on('click', function () {
+                    $('#customModal').hide();
+                    window.location.href = sessionStorage.getItem('LoginUrl') || 'https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1495&deploy=1&compid=11644962&ns-at=AAEJ7tMQbj2l5DX9kI3uKC1fGXtyfkq0U9KEsHyA7P4ab3gVSSM';
+                });
+            }
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+
+            ko.applyBindings(viewModel);
+            setTimeout(function () {
+                if (viewModel.usercompanyname()) {
+                    viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                }
+            }, 300);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.ListEmployeeLoan();
+            viewModel.ListEmployeeLoanApproved();
+            viewModel.ListEmployeeLoanRejected();
+
+            // Add event delegation for document number clicks in pending table (backup method)
+            $(document).on('click', '#pending-tab button[data-loan-id]', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var loanId = $(this).attr('data-loan-id');
+                var pendingLoans = viewModel.PendingLoanList();
+                var clickedLoan = pendingLoans.find(function (loan) {
+                    return loan.id == loanId || loan.documentNo == loanId;
+                });
+                if (clickedLoan && typeof window.openLoanModal === 'function') {
+                    window.openLoanModal(clickedLoan);
+                }
+            });
+
+            // Add event delegation for document number clicks in approved table (backup method)
+            $(document).on('click', '#approved-tab button[data-loan-id]', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var loanId = $(this).attr('data-loan-id');
+                var approvedLoans = viewModel.ApprovedLoanList();
+                var clickedLoan = approvedLoans.find(function (loan) {
+                    return loan.id == loanId || loan.documentNo == loanId;
+                });
+                if (clickedLoan && typeof window.openLoanModal === 'function') {
+                    window.openLoanModal(clickedLoan);
+                }
+            });
+
+            // Add event delegation for document number clicks in rejected table (backup method)
+            $(document).on('click', '#rejected-tab button[data-loan-id]', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var loanId = $(this).attr('data-loan-id');
+                var rejectedLoans = viewModel.RejectedLoanList();
+                var clickedLoan = rejectedLoans.find(function (loan) {
+                    return loan.id == loanId || loan.documentNo == loanId;
+                });
+                if (clickedLoan && typeof window.openLoanModal === 'function') {
+                    window.openLoanModal(clickedLoan);
+                }
+            });
+            // Add event delegation for pagination buttons (fallback if Knockout binding fails)
+            $(document).on('click', '#prev-page-btn', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (viewModel && typeof viewModel.goToPreviousPage === 'function') {
+                    viewModel.goToPreviousPage();
+                }
+            });
+            $(document).on('click', '#next-page-btn', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (viewModel && typeof viewModel.goToNextPage === 'function') {
+                    viewModel.goToNextPage();
+                }
+            });
+
+            // Add event delegation for page number buttons
+            $(document).on('click', '.page-number-btn', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var pageNumber = parseInt($(this).attr('data-page')) || parseInt($(this).text().trim());
+                if (viewModel && typeof viewModel.goToPage === 'function' && !isNaN(pageNumber) && pageNumber > 0) {
+                    viewModel.goToPage(pageNumber);
+                }
+            });
+
+            //dark mode colour functionalities
+            /*  const toggle = document.getElementById('dark-mode-toggle');
+              const savedTheme = localStorage.getItem('theme');
+              if (savedTheme === 'dark') {
+                  document.documentElement.classList.add('dark');
+              } else if (savedTheme === 'light') {
+                  document.documentElement.classList.remove('dark');
+              }
+              if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                  document.documentElement.classList.add('dark');
+                  localStorage.setItem('theme', 'dark');
+              }
+              if (toggle) {
+                  toggle.addEventListener('click', () => {
+                      const isDark = document.documentElement.classList.toggle('dark');
+                      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                  });
+              }
+              */
+
+
+            // Dark mode functionality with event delegation
+            document.addEventListener('click', function (event) {
+                if (event.target.id === 'dark-mode-toggle' || event.target.closest('#dark-mode-toggle')) {
+                    document.body.classList.toggle('dark-mode');
+
+                    // Optional: Save preference to localStorage
+                    const isDarkMode = document.body.classList.contains('dark-mode');
+                    localStorage.setItem('darkMode', isDarkMode);
+                }
+            });
+
+            // Optional: Load saved dark mode preference on page load
+            document.addEventListener('DOMContentLoaded', function () {
+                const savedDarkMode = localStorage.getItem('darkMode');
+                if (savedDarkMode === 'true') {
+                    document.body.classList.add('dark-mode');
+                }
+            });
+        });
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+
+
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        const searchSuggestions = document.getElementById('search-suggestions');
+
+        const searchInputNew = document.getElementById('search-input-new');
+        const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+        // Dynamic search options populated from menu data
+        let searchOptions = [];
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            searchSuggestions.innerHTML = '';
+            if (query) {
+                const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                if (filteredOptions.length > 0) {
+                    filteredOptions.forEach(option => {
+                        const suggestionItem = document.createElement('div');
+                        suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                        suggestionItem.textContent = option.name;
+                        suggestionItem.addEventListener('mousedown', function () {
+                            window.location.href = option.url;
+                        });
+                        searchSuggestions.appendChild(suggestionItem);
+                    });
+                    searchSuggestions.classList.remove('hidden');
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            } else {
+                searchSuggestions.classList.add('hidden');
+            }
+        });
+
+        searchInput.addEventListener('focus', function () {
+            if (this.value) {
+                searchSuggestions.classList.remove('hidden');
+            }
+        });
+
+        searchInput.addEventListener('blur', function () {
+            // Delay hiding to allow click on suggestions
+            setTimeout(() => {
+                searchSuggestions.classList.add('hidden');
+            }, 150);
+        });
+
+        searchInputNew.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            searchSuggestionsNew.innerHTML = '';
+            if (query) {
+                const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                if (filteredOptions.length > 0) {
+                    filteredOptions.forEach(option => {
+                        const suggestionItem = document.createElement('div');
+                        suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                        suggestionItem.textContent = option.name;
+                        suggestionItem.addEventListener('mousedown', function () {
+                            window.location.href = option.url;
+                        });
+                        searchSuggestionsNew.appendChild(suggestionItem);
+                    });
+                    searchSuggestionsNew.classList.remove('hidden');
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            } else {
+                searchSuggestionsNew.classList.add('hidden');
+            }
+        });
+
+        searchInputNew.addEventListener('focus', function () {
+            if (this.value) {
+                searchSuggestionsNew.classList.remove('hidden');
+            }
+        });
+
+        searchInputNew.addEventListener('blur', function () {
+            // Delay hiding to allow click on suggestions
+            setTimeout(() => {
+                searchSuggestionsNew.classList.add('hidden');
+            }, 150);
+        });
+    </script>
+    <script>
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            ul.innerHTML = '';
+            var DashVariant = 0;
+
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                for (var j = 0; j < menu.length; j++) {
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                    }
+                }
+                var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+                if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                    if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                        var isActive = "";
+                        if (menu[i].title == "Time Sheet Entry V2") {
+                            isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                        }
+                        var li = document.createElement('li');
+                        if (isActive) li.className = isActive;
+                        li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                        ul.appendChild(li);
+                    }
+                    else {
+                        var li = document.createElement('li');
+                        li.className = "treeview group";
+                        li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                        ul.appendChild(li);
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+
+
+            var supportItem = document.createElement('li');
+            supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+            var darkModeItem = document.createElement('li');
+            darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+            // Append them to the same UL
+            ul.appendChild(supportItem);
+            ul.appendChild(darkModeItem);
+            $(document).trigger("resize");
+            // Add click event listeners to toggle child menus
+            var toggles = document.querySelectorAll('.toggle-child-menu');
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var nextUl = this.nextElementSibling;
+                    if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                        nextUl.style.display = 'block';
+                    } else {
+                        nextUl.style.display = 'none';
+                    }
+                });
+            });
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const sidebar = document.querySelector('.main-sidebar');
+            mobileMenuButton.addEventListener('click', () => {
+                if (sidebar.classList.contains('hidden')) {
+                    sidebar.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

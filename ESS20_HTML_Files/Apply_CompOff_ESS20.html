@@ -1,0 +1,977 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>NuSmart | Apply CompOff</title>
+	<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+	<link rel="stylesheet" type="text/css"
+		href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+	<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+
+	<style type="text/css">
+	
+		.content-header h4 {
+			line-height: 45px;
+			margin: 0;
+			margin-bottom: 10px;
+		}
+
+
+
+		.modals {
+			position: fixed;
+			z-index: 999;
+			height: 100%;
+			width: 100%;
+			top: 0;
+			background-color: Black;
+			filter: alpha(opacity=60);
+			opacity: 0.6;
+			-moz-opacity: 0.8;
+		}
+
+		.table-condensed {
+			font-size: 14px;
+		}
+
+		.center {
+			z-index: 1000;
+			margin: 300px auto;
+			padding: 10px;
+			width: 10%;
+			border-radius: 10px;
+			filter: alpha(opacity=100);
+			opacity: 1;
+			-moz-opacity: 1;
+		}
+
+		.has-error {
+			border-style: solid;
+			border-color: #ff0000;
+		}
+
+		.spinner:before {
+			content: '';
+			box-sizing: border-box;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 50px;
+			height: 50px;
+			margin-top: -10px;
+			margin-left: -10px;
+			border-radius: 50%;
+			border: 3px solid #f6f;
+			border-top-color: #0e0;
+			border-right-color: #0dd;
+			border-bottom-color: #f90;
+			animation: spinner .6s linear infinite;
+		}
+
+		@keyframes spinner {
+			0% {
+				transform: rotate(0deg);
+			}
+
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+
+		
+		/* @media (max-width: 768px) {
+			.box {
+				margin: 5px;
+			}
+
+			.btn {
+				width: 100%;
+				margin-bottom: 10px;
+			}
+		} */
+
+		/* @media (max-width: 576px) {
+			.content-header h4 {
+				font-size: 18px;
+			}
+		}*/
+	</style> 
+
+	<script>
+		if (sessionStorage.getItem('key') == null) {
+			if (confirm("Session has been expired. Please login again.")) {
+				window.location.href = sessionStorage.getItem('LoginUrl');
+			}
+		}
+	</script>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+	<div class="modals loading" id="MyDivId">
+		<div class="center">
+			<span class="spinner"></span>
+		</div>
+	</div>
+
+	<div class="wrapper">
+		<header class="main-header">
+			<a href="" class="logo">
+				<span class="logo-mini"><b></b></span>
+				<span class="logo-lg">
+					<img data-bind="attr : { src : LogoUrl}" alt="logo" />
+				</span>
+			</a>
+			<nav class="navbar navbar-static-top">
+				<a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+					rel="tooltip" data-placement="bottom" title="Collapse">
+					<span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+					<span class="icon-bar"></span>
+				</a>
+				<div class="navbar-custom-menu">
+					<ul class="nav navbar-nav">
+						<li class="dropdown user user-menu">
+							<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+								<img data-bind="attr : { src : imageUrl}" class="user-image" alt="User  Image">
+								<span class="hidden-xs" data-bind="text : userName"></span>
+							</a>
+							<ul class="dropdown-menu">
+								<li class="user-header">
+									<img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User  Image">
+									<p>
+										<span data-bind="text :Jobtitle"></span>
+										<small> Member since <span data-bind="text : joiningDate"></span></small>
+									</p>
+								</li>
+								<li class="user-footer">
+									<div class="pull-right">
+										<a id="logoutButton" class="btn btn-default btn-flat"><i
+												class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+									</div>
+								</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+
+		<aside class="main-sidebar">
+			<section class="sidebar">
+				<ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+					<li class="header">MAIN NAVIGATION</li>
+				</ul>
+			</section>
+		</aside>
+
+		<div class="content-wrapper">
+			<section class="content-header">
+				<h4>
+					<span class="small label label-primary margin">Emp Code : <span
+							data-bind="text : empCode"></span></span>
+					<span class="small label label-primary margin">Department : <span
+							data-bind="text : department"></span></span>
+					<span class="small label label-primary margin">Supervisor : <span
+							data-bind="text : supervisor"></span></span>
+
+					<input type="hidden" id="hdvalue" name="hdvalue">
+					<input type="hidden" id="expurls" name="expurls">
+				</h4>
+				<ol class="breadcrumb">
+					<li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+					<li class="active">Apply Compoff</li>
+				</ol>
+			</section>
+
+			<section class="content">
+				<div class="row">
+					<div class="col-sm-12">
+						<div class="box box-primary" id="compofflist">
+							<div class="box-header with-border">
+								<h3 class="box-title">Apply CompOff</h3>
+								<div class="box-tools pull-right">
+									<button type="button" class="btn btn-success" id="idNew"
+										data-bind="click: validationNew.bind(this, 'New')"><i class="fa fa-plus"></i>
+										Add New</button>
+								</div>
+							</div>
+							<div class="box-body">
+								<div id="ListBind" class="table-responsive">
+								</div>
+							</div>
+						</div>
+
+						<div class="box box-primary" id="SubList" style="display:none;">
+							<div class="box-header with-border">
+								<h3 class="box-title">Apply CompOff</h3>
+							</div>
+							<div class="box-body">
+								<div class="col-md-12">
+									<div class="row">
+										<div class="col-md-3 form-group">
+											<label>Compoff&nbsp;Date&nbsp;: <font color="red"> *</font></label>
+											<div class="input-group">
+												<div class="input-group-addon">
+													<i class="fa fa-calendar"></i>
+												</div>
+												<input type="text" class="form-control" placeholder="DD/MM/YYYY"
+													id="CompOffapplyDate" name=" CompOffapplyDate"
+													data-bind="value : date" />
+											</div>
+										</div>
+										<div class="col-md-3 form-group" style="display: none;">
+											<label> Half Day</label>
+											<input type="checkbox" autocomplete="off" id="firstHalfDay"
+												name="firstHalfDay" data-bind="checked: fromHalfDate" />
+										</div>
+										<div class="col-md-6 form-group">
+											<label>Comp Off&nbsp;Reason&nbsp;: <font color="red"> *</font></label>
+											<textarea id="CompOffreason" name="CompOffreason" rows="5" cols="100"
+												class="form-control" placeholder="Comp Off Reason"
+												data-bind="value : reason"></textarea>
+										</div>
+									</div>
+
+									<div class="row" style="display: none;">
+										<div class="col-md-3" id="divchilddoument" >
+											<label>Document&nbsp;:</label>
+											<input type="file" class="form-control btn btn-success" id="uploadDoc"
+												onchange="handleFiles(this.files)" name="uploadDoc" />
+											<span>
+												<font color="red">
+													Supported&nbsp;Files:-&nbsp;pdf,doc,jpeg&nbsp;
+													File size&nbsp;should be&nbsp;lessthan&nbsp;10&nbsp;MB
+												</font>
+											</span>
+										</div>
+
+										<div class="col-md-6 form-group" id='divpreview' style="display: none;">
+											<label>Preview Document&nbsp;:</label>
+											<a data-bind="attr: { href : fileUrl}" id="lnkprview" target="_blank"></a>
+											<!-- data-bind="attr: { href : fileUrl}"  -->
+										</div>
+									</div>
+
+									<div class="row" style="display: none;">
+										<!-- style="display: none;" -->
+										<div class="col-md-5">
+											<textarea rows="5" cols="40" id="fileData" name="fileData"></textarea>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="box-footer">
+								<button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSave"
+									data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+										aria-hidden="true"></i>
+									Save</button>
+
+								<button class="btn bg-orange col-md-1 btn-flat margin"
+									data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+										aria-hidden="true"></i>
+									Cancel</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<footer class="main-footer">
+			<div class="pull-right hidden-xs">
+				<b></b>
+			</div>
+			<strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+		</footer>
+	</div>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+	<script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+	<script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+	<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+	<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+	<script type='text/javascript'
+		src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+	<script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+	<script type='text/javascript'
+		src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+	<script type='text/javascript'
+		src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+	<script type='text/javascript'
+		src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+
+	<script type="text/javascript">
+		var head = document.getElementsByTagName('head')[0];
+		var JsUrl = document.createElement('script');
+		JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+		head.append(JsUrl);
+
+		var DataExchange = document.createElement('script');
+		DataExchange.src = sessionStorage.getItem('Url');
+		head.append(DataExchange);
+
+		var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+		link.type = 'image/x-icon';
+		link.rel = 'shortcut icon';
+		link.href = sessionStorage.getItem('LogoUrl');
+		document.getElementsByTagName('head')[0].appendChild(link);
+
+		function _logValidation(value) {
+			return value != null && value != '' && value != undefined && value != 'NaN';
+		}
+
+		$(window).load(function () {
+			ViewModel.prototype = new BaseViewModel();
+			viewModel = new ViewModel();
+			ko.applyBindings(viewModel);
+			viewModel.AjaxLoading(false);
+			viewModel.loadMenues();
+			viewModel.LoadCompOffApplList();
+		});
+
+		$(document).ready(function () {
+			$('[rel="tooltip"]').tooltip();
+		});
+
+		function assignjoindate(dt) {
+			//  alert("assignjoindate")
+			$('#CompOffapplyDate').datepicker({
+				startDate: dt,
+				format: "dd/mm/yyyy",
+				autoclose: true,
+				todayHighlight: true,
+				orientation: "bottom auto"
+			}).datepicker("setDate", new Date());
+
+
+		}
+		function handleFiles(f) {
+			// alert("onchange");
+			var expurlsuite = $("#expurls").val();
+			var o = [];
+			var f1 = [];
+			var today = new Date();
+			//var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+			var date = today.getDate() + '-' + (today.getMonth() + 1) + '-' + today.getFullYear();
+			var time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+			var dateTime = date + time;
+
+			var image = document.getElementById('uploadDoc').files[0].type;
+			var fileName = document.getElementById('uploadDoc').value.toLowerCase();
+			//alert('FileName1' + "  " + fileName);
+			f1 = fileName.split('.');
+			var f11 = f1[0];
+			var ext = (fileName.substring(fileName.indexOf(".") + 0));
+			//alert('f1'+f1);
+			// alert('f11' + f11);
+			// alert('ext' + ext);
+
+			fileName = (f11 + dateTime + ext);
+
+			// alert('fileNamemodified' + "  " + fileName);
+
+			var userfilename = fileName.replace(/^.*[\\\/]/, '');
+			//   alert('userfname' + "  " + userfilename); // blank.pdf
+
+			$('#hduserfile').val(userfilename);
+
+			var checkimg = image.toLowerCase();
+			var filetype = checkimg.split('/')[1];
+			var FileSize = document.getElementById('uploadDoc').files[0].size;
+			if (_logValidation(FileSize)) {
+				FileSize = FileSize / 1024;
+			}
+			var maxSize = "10000";
+
+			// alert(fileName.endsWith('.xlsx'));
+			// if (checkimg.match(/(\.zip|\.ZIP|\.jpg|\.JPG|\.jpeg|\.JPEG|\.pdf|\.PDF|\.docx|\.DOCX)$/)) {
+			if (!fileName.endsWith('.xlsx') && !fileName.endsWith('.xls') && !fileName.endsWith('.ZIP') && !fileName.endsWith('.zip') && !fileName.endsWith('.PNG') && !fileName.endsWith('.png')) {
+
+				if (FileSize < maxSize) {
+					for (var i = 0; i < f.length; i++) {
+						var fd = new FormData();
+
+						fd.append('uploadFile', f[0]);
+						$.ajax({
+							url: expurlsuite + "&flag=" + "Cleave",
+							//  url:"https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=customscript_file_upload_ess_suitelet&deploy=customdeploy_file_upload_ess_suitelet&compid=TSTDRV2067005&h=3a56ec73781f67be7697&flag=leave",
+							method: 'POST',
+							data: fd,
+							contentType: false,
+							processData: false,
+							beforeSend: function () {
+								DisplayLoadingDiv();
+							},
+							success: function (data) {
+								console.log(data);
+								var jsonR = JSON.parse(data);
+								console.log(jsonR.fileId);
+								$("#fileData").val(jsonR.fileId);
+
+								HideLoadingDiv();
+							}
+						});
+
+
+
+					}
+				} else {
+					alert('Warning!\n File should be lees than 10 MB');
+					$('#uploadDoc').val('');
+				}
+			} else {
+				alert("Please Select Valid Format");
+
+			}
+		}
+		$(document).ready(function () {
+			$(document).on("click", ".btnview", function () {
+				$(".dtr-modal").remove(); 
+			});
+		});
+		$(document).ready(function () {
+			$(document).on("click", ".btnedit", function () {
+				$(".dtr-modal").remove(); 
+			});
+		});
+		$(document).ready(function () {
+			$(document).on("click", ".btndelete", function () {
+				$(".dtr-modal").remove(); 
+			});
+		});
+
+	</script>
+	<script type="text/javascript">
+		function DisplayLoadingDiv() {
+			var loading = $(".loading");
+			loading.show();
+		}
+
+		function HideLoadingDiv() {
+			var loading = $(".loading");
+			loading.hide();
+		}
+
+
+		var viewModel;
+		var loginUrl = "";
+		function ViewModel() {
+			var self = this;
+			self.Jobtitle = ko.observable();
+			self.CompOffApplList = ko.observableArray();
+			self.userName = ko.observable();
+			self.internalId = ko.observable();
+			self.userid = ko.observable();
+			self.fileName = ko.observable();
+			self.fileUrl = ko.observable();
+			self.date = ko.observable();
+			self.imageUrl = ko.observable();
+			self.empName = ko.observable();
+			self.joiningDate = ko.observable();
+			self.recordId = ko.observable();
+			self.leaveBal = ko.observable();
+			self.intitlementId = ko.observable();
+			self.reason = ko.observable();
+			self.fromHalfDate = ko.observable();
+			self.imageUrl = ko.observable();
+			self.empCode = ko.observable();
+			self.department = ko.observable();
+			self.supervisor = ko.observable();
+			self.menuList = ko.observableArray();
+
+			self.leaveApplicationRecord = ko.observable();
+			self.companyname = ko.observable();
+			self.LoginUrl = ko.observable();
+			self.LogoUrl = ko.observable();
+			self.finalapproved = ko.observable();
+			self.rejectedby = ko.observable();
+			self.nextapprover = ko.observable();
+			self.employeelist = ko.observable();
+			self.LoadCompOffApplList = function () {
+
+				DisplayLoadingDiv();
+				$("#compofflist").show();
+				$("#SubList").hide();
+				self.LoadViaAjax({
+					command: 'LoadCompOffApplList',
+					record: {}
+				},
+					function (result) {
+						//self.employeelist(result.data.employeelist);//Cr 19-02-2025
+						//self.nextapprover(result.data.nextapprover);
+						self.fileUrl(result.data.fileUrl);
+						self.fileName(result.data.fileName);
+						$("#expurls").val(result.data.expuploadurl);
+						var tablecontents = "";
+						tablecontents +=
+							"<table id=\"tblCompOffApplList\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+						tablecontents += "<thead>";
+						tablecontents += "<tr>";
+						tablecontents += "<th style=\"text-align:center;\">#</th>";
+						tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+						tablecontents += "<th class=\"text-center\">Date</th>";
+						tablecontents += "<th>Employee</th>";
+						tablecontents += "<th>Note</th>";
+						tablecontents += "<th class=\"text-center\">Status</th>";
+						tablecontents += "<th style=\"display:none\" class=\"col-xs-2\">ID</th>";
+						tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+						tablecontents += "</tr>";
+						tablecontents += "</thead>";
+						tablecontents += "<tbody>";
+						for (var i = 0; i < result.data.CompOffApplList.length; i++) {
+							var kk = result.data.CompOffApplList[i]["cnt"] + 1;
+							var approvalstatusColor = result.data.CompOffApplList[i]["statusid"] == 4 ?
+								"label label-success" :
+								result.data.CompOffApplList[i]["statusid"] == 1 ? "label label-warning" :
+									result.data.CompOffApplList[i]["statusid"] == 7 ? "label label-warning" :
+										result.data.CompOffApplList[i]["statusid"] == 6 ? "label label-warning" :
+											result.data.CompOffApplList[i]["statusid"] == 11 ? "label label-warning" :
+												"label label-danger";
+
+
+							var btnhideshow = "display:block";
+							if (result.data.CompOffApplList[i]["status"] == "Approved") {
+								btnhideshow = "display:none"
+							}
+							tablecontents += "<tr>";
+
+							tablecontents += "<td class=\"text-center  \">" + kk + "</td>";
+							tablecontents += "<td class=\"text-center\">" + result.data.CompOffApplList[i][
+								"docNo"
+							] + "</td>";
+							tablecontents += "<td class=\"text-center\">" + result.data.CompOffApplList[i][
+								"Compoffdate"
+							] + "</td>";
+							tablecontents += "<td>" + result.data.CompOffApplList[i]["EmpName"] + "</td>";
+							tablecontents += "<td>" + result.data.CompOffApplList[i]["Note"] + "</td>";
+							tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+								approvalstatusColor + "\" style=\"font-size: 10px;\">" +
+								result.data.CompOffApplList[i]["status"] + "</span></td>";
+							tablecontents += "<td style=\"display:none\">" + result.data.CompOffApplList[i][
+								"id"
+							] + "</td>";
+							tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+							tablecontents +=
+								"<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+							tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+							tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+								.CompOffApplList[i]["id"] +
+								" class=\"btnview btn btn-info form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></li>";
+							if (result.data.CompOffApplList[i]["btnFlag"] != false) {
+								tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+									.data.CompOffApplList[i]["id"] +
+									" class=\"btnedit btn btn-primary form-control\"><i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"></i> Edit</button> </li>";
+								tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+									.data.CompOffApplList[i]["id"] +
+									" class=\"btndelete btn btn-danger form-control\" name=\"itemDel0\"><i class=\"fa fa-trash fa-1x\" aria-hidden=\"true\"></i> Delete</button></li>";
+							}
+							tablecontents += "</ul>";
+							tablecontents += "</div></td>";
+							tablecontents += "</tr>";
+						}
+						tablecontents += "</tbody>";
+						tablecontents += "<table>";
+						document.getElementById("ListBind").innerHTML = tablecontents;
+						var ListBind = document.getElementById("ListBind");
+						if (result.data.CompOffApplList.length == 1) {
+							ListBind.classList.remove("table-responsive");
+
+						} else {
+							ListBind.classList.add("table-responsive");
+
+						}
+						// $('#tblCompOffApplList').DataTable({
+						// 	responsive: true,
+						// 	columnDefs: [{
+						// 		orderable: false,
+						// 		targets: "no-sort"
+						// 	}]
+						// });
+						// $('#tblCompOffApplList').DataTable({
+						//     responsive: {
+						//         details: {
+						//             display: DataTable.Responsive.display.modal({
+						//                 header: function (row) {
+						//                     var data = row.data();
+						//                     return 'Details for ' + data[0] + ' ' + data[1];
+						//                 }
+						//             }),
+						//             renderer: DataTable.Responsive.renderer.tableAll({
+						//                 tableClass: 'table'
+						//             })
+						//         }
+						//     }
+						// });
+						$('#tblCompOffApplList').DataTable({
+							responsive: {
+								details: {
+									display: DataTable.Responsive.display.modal({
+										header: function (row) {
+											var data = row.data();
+											return 'Details for ' + data[0] + ' ' + data[1];
+										}
+									}),
+									renderer: DataTable.Responsive.renderer.tableAll({
+										tableClass: 'table'
+									})
+								}
+							}
+						});
+						HideLoadingDiv();
+						self.Error(result.data.error);
+					});
+			}
+			self.ViewCompOFFApplication = $(document).on("click", ".btnview", function () {
+
+				$("#compofflist").hide();
+				$("#SubList").show();
+				var vls = $(this).data('btn-id');
+				// alert("vls"+vls)
+				$("#hdvalue").val(vls);
+
+				DisplayLoadingDiv();
+				self.LoadViaAjax({
+					command: 'ViewCompOFFApplication',
+					record: {},
+					recordId: vls,
+					mode: 1
+				},
+					function (result) {
+
+						self.date(result.data.leaveAppl.date);
+						self.reason(result.data.leaveAppl.reason);
+						self.fromHalfDate(result.data.leaveAppl.fromHalfDate);
+						self.recordId(result.data.leaveAppl.id);
+						self.finalapproved(result.data.leaveAppl.FinalApprover);
+						self.rejectedby(result.data.leaveAppl.RejectedBy);
+						self.nextapprover(result.data.leaveAppl.nextapprover);
+						//self.fileUrl(result.data.leaveAppl.fileUrl);
+						self.fileName(result.data.leaveAppl.fileName);
+						$("#fileData").val(result.data.leaveAppl.Comp_attach_id);
+						if (result.data.leaveAppl.fileName) {
+							$("#divpreview").show();
+							$("#lnkprview").text(result.data.leaveAppl.fileName);
+						} else {
+							$("#divpreview").hide();
+						}
+
+						//  $("#hdvalue").val(result.data.leaveAppl.id)
+						self.Error(result.data.error);
+						$("#CompOffapplyDate").prop("disabled", true);
+						$("#CompOffreason").prop("disabled", true);
+						$("#divchilddoument").hide();
+
+						HideLoadingDiv();
+						$("#idSave").hide();
+
+
+					});
+			});
+			self.EdirCompOFFApplication = $(document).on("click", ".btnedit", function () {
+
+				$("#compofflist").hide();
+				$("#SubList").show();
+				var vls = $(this).data('btn-id');
+				$("#hdvalue").val(vls);
+
+				DisplayLoadingDiv();
+				self.LoadViaAjax({
+					command: 'ViewCompOFFApplication',
+					record: {},
+					recordId: vls,
+					mode: 2
+				},
+					function (result) {
+						$("#divchilddoument").show();
+						//  $("#hdvalue").val(result.data.leaveAppl.id)
+						self.date(result.data.leaveAppl.date);
+						self.reason(result.data.leaveAppl.reason);
+						self.recordId(result.data.leaveAppl.id);
+						self.fromHalfDate(result.data.leaveAppl.fromHalfDate);
+						// self.finalapproved(result.data.leaveAppl.FinalApprover);
+						// self.rejectedby(result.data.leaveAppl.RejectedBy);
+						// self.nextapprover(result.data.leaveAppl.nextapprover);
+						//self.fileUrl(result.data.leaveAppl.fileUrl);
+						self.fileName(result.data.leaveAppl.fileName);
+						$("#fileData").val(result.data.leaveAppl.Comp_attach_id);
+						if (result.data.leaveAppl.fileName) {
+							$("#divpreview").show();
+							$("#lnkprview").text(result.data.leaveAppl.fileName);
+
+						} else {
+							$("#divpreview").hide();
+						}
+						self.Error(result.data.error);
+						$("#CompOffreason").removeAttr("disabled");
+						$("#CompOffapplyDate").removeAttr("disabled");
+						HideLoadingDiv();
+						$("#idSave").show();
+						$("#idSave").text('Update');
+
+					});
+			});
+			self.DeleteCompOffLeaveApplication = $(document).on("click", ".btndelete", function () {
+				var res = confirm("Are you sure you want to delete this record?");
+				if ((res == true)) {
+					DisplayLoadingDiv();
+					var vls = $(this).data('btn-id');
+					self.LoadViaAjax({
+						command: 'DeleteCompOffLeaveApplication',
+						id: vls,
+						record: {}
+					}, //obj.id
+						function (result) {
+							for (var i in result.data.data.success) {
+								self.Message(result.data.data.success[i].message);
+							}
+							for (var i in result.data.data.failed) {
+								self.Error(result.data.data.failed[i].message);
+							}
+							viewModel.LoadCompOffApplList();
+							HideLoadingDiv();
+						});
+				} else {
+					return false;
+				}
+			});
+
+			self.loadMenues = function () {
+				self.LoadViaAjax({
+					command: 'LoadMenues',
+					record: {}
+				},
+					function (result) {
+
+						self.menuList(result.data.menuList);
+						self.userName(result.data.username);
+						self.internalId(result.data.internalid);
+						self.userid(result.data.userid);
+						self.imageUrl(sessionStorage.getItem('imageURL'));
+						self.LoginUrl(result.data.LoginUrl);
+						// loginUrl = result.data.LoginUrl;
+						self.department(result.data.department);
+						self.supervisor(result.data.supervisor);
+						self.empCode(result.data.empCode);
+						self.companyname(result.data.companyname);
+						self.LogoUrl(result.data.LogoUrl);
+						self.Jobtitle(result.data.Jobtitle);
+						self.joiningDate(result.data.joiningDate);
+						// $("#Loginurl").val(result.data.LoginUrl);
+						//  parseMenu(result.data.menuList);
+						var jDate = result.data.joiningDate;
+						var from = jDate.split("/");
+						var f = new Date(from[2], from[1] - 1, from[0]);
+						var dt = f.getDate() + "/" + (f.getMonth() + 1) + "/" + f.getFullYear();
+						if (dt) {
+							assignjoindate(dt);
+						}
+						// parseMenu(result.data.menuList);
+						var root = createTreeView(result.data.menuList);
+						CreateUlTreeView(root.sort(function (a, b) {
+							return a.sequense - b.sequense
+						}), document.getElementById("sidebarmenu"));
+
+						var url = window.location;
+						$('ul.sidebar-menu a').filter(function () {
+							return this.href != url;
+						}).parent().removeClass('active');
+						$('ul.sidebar-menu a').filter(function () {
+							return this.href == url;
+						}).parent().addClass('active');
+
+						$('ul.treeview-menu a').filter(function () {
+							return this.href == url;
+						}).parentsUntil(".sidebar-menu > .treeview-menu").addClass('active menu-open');
+						$(document).trigger("resize");
+
+						self.Error(result.data.error);
+					});
+			}
+			function createTreeView(location) {
+				var tree = [],
+					object = {},
+					parent,
+					child;
+
+				for (var i = 0; i < location.length; i++) {
+					parent = location[i];
+
+					object[parent.id] = parent;
+					object[parent.id]["children"] = [];
+				}
+
+				for (var id in object) {
+					if (object.hasOwnProperty(id)) {
+						child = object[id];
+						// i made some changes here incase some element is missing so you dont get error and just append th tree insetad 
+						if (child.HeaderId && object[child["HeaderId"]]) {
+							object[child["HeaderId"]]["children"].push(child);
+						} else {
+							tree.push(child);
+						}
+					}
+				}
+				return tree;
+			}
+			// here is how you build your UL treeview recursively
+			function CreateUlTreeView(items, parent) {
+				debugger;
+				var ul = document.createElement("ul");
+				ul.setAttribute("class", "treeview-menu");
+				if (parent)
+					items.forEach(function (x) {
+						if (x.ChkHeader == true) {
+							if (x.children.length != 0) {
+								var li = document.createElement("li");
+								li.setAttribute("class", "treeview")
+								li.setAttribute("id", x.id)
+								li.innerHTML = '<a href="#" ><i class="fa fa-list-ul"></i><span> ' + x.title +
+									'</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>'
+							} else {
+								var li = document.createElement("li");
+								li.setAttribute("id", x.id)
+								li.innerHTML = '<a href="' + x.viewUrl +
+									'" ><i class="fa fa-dashboard"></i><span> ' + x.title +
+									'</span></a>';
+							}
+						} else {
+							var li = document.createElement("li");
+							li.setAttribute("id", x.id)
+
+							if (!_logValidation(x.fileId)) {
+								li.setAttribute("class", "treeview");
+								li.innerHTML = '<a href="#" ><i class="fa fa-circle-o"></i> ' + x.title +
+									'  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span></a>';
+							} else {
+								li.innerHTML = '<a href="' + x.viewUrl + '" ><i class="fa fa-edit"></i> ' + x
+									.title + '</a>';
+							}
+						}
+
+						if (x.children && x.children.length > 0) {
+							CreateUlTreeView(x.children, li);
+						}
+
+						if (x.ChkHeader == true) {
+							parent.append(li);
+						} else {
+							parent.appendChild(ul);
+							ul.append(li);
+						}
+
+					});
+
+				return ul;
+			}
+			self.validationNew = function (str) {
+				$("#compofflist").hide();
+				$("#divpreview").hide();
+				$("#divchilddoument").show();
+
+				$("#SubList").show();
+				$("#hdvalue").val('');
+				$("#idSave").show();
+				$("#CompOffapplyDate").removeAttr("disabled");
+				$("#CompOffreason").removeAttr("disabled");
+				$("#CompOffapplyDate").removeClass("has-error");
+				$("#CompOffreason").removeClass("has-error");
+				$("#CompOffapplyDate").val('');
+				$("#CompOffapplyDate").val('');
+				$("#CompOffreason").val('');
+				$("#firstHalfDay").prop("checked", false);
+				$("#idSave").text('Save');
+			}
+			self.validationCancel = function (str) {
+				$("#compofflist").show();
+				$("#SubList").hide();
+				$("#hdvalue").val('')
+				viewModel.LoadCompOffApplList();
+			}
+			self.ExitUrl = ko.computed(function () {
+				var url = $('#Loginurl').val();
+				return url;
+			});
+			self.validationSave = function (str) {
+				var cmdName = str;
+				var isvalid = true;
+				var id = $("#hdvalue").val();
+				var compoffDate = $("#CompOffapplyDate").val();
+				//  alert("compoffDate"+compoffDate)
+				var compreason = $("#CompOffreason").val();
+				var filedata = $("#fileData").val();
+
+				if (compoffDate === '') {
+					$("#CompOffapplyDate").addClass("has-error");
+					$(".display_error").show();
+					isvalid = false;
+					return false;
+				} else {
+					$("#CompOffapplyDate").removeClass("has-error");
+				}
+				if (compreason === '') {
+					$("#CompOffreason").addClass("has-error");
+					$(".display_error").show();
+					isvalid = false;
+					return false;
+				} else {
+					$("#CompOffreason").removeClass("has-error");
+				}
+				if (isvalid === true) {
+					DisplayLoadingDiv();
+					var records = [];
+					var recordData = {
+						id: id,
+						applyDate: compoffDate,
+						filedata: filedata,
+						firstHalfDay: $("#firstHalfDay").prop('checked') == true ? "T" : "F",
+						reason: compreason
+					};
+					var data = {};
+					var data = {
+						command: "SaveCompOffLeaveApplication",
+						rec: recordData,
+						id: id
+					};
+					self.LoadViaAjax(data, function (result) {
+						for (var i in result.data.data.success) {
+							self.Message(result.data.data.success[i].message);
+						}
+						for (var i in result.data.data.failed) {
+							self.Error(result.data.data.failed[i].message);
+						}
+						viewModel.LoadCompOffApplList();
+						HideLoadingDiv();
+					});
+
+				}
+				return isvalid;
+			}
+		};
+	</script>
+</body>
+
+</html>

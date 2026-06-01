@@ -1,0 +1,1481 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Acknowledgement Form</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        td {
+
+            word-wrap: break-word;
+        }
+
+
+        table {
+            text-align: left;
+            position: relative;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 0.25rem;
+        }
+
+        tr.red th {
+            background: red;
+            color: white;
+        }
+
+        td {
+
+            word-wrap: break-word;
+        }
+
+        th {
+            background: white;
+            position: sticky;
+            top: 0;
+            /* Don't forget this, required for the stickiness */
+            box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        .tddisable {
+            display: none;
+        }
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        .display_error {
+            display: none;
+            color: #a94442;
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            font-size: 85%;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+        @media (max-width: 768px) {
+            .acknoledge_revietab {
+                display: block;
+                white-space: nowrap;
+                position: relative;
+            }
+            .acknoledge_revietab th:nth-child(2),
+            .acknoledge_revietab td:nth-child(2) {
+                position: sticky;
+                left: 0px;
+                z-index: 2;
+            }
+            .acknoledge_revietab th:nth-child(3),
+            .acknoledge_revietab td:nth-child(3) {
+                position: sticky;
+                left: 120px;
+                z-index: 3;
+            }
+            .acknoledge_revietab thead th {
+                position: sticky;
+                top: 0;
+                background: #fff;
+            }
+            .acknoledge_revietab th,
+            .acknoledge_revietab td {
+                padding: 4px 2px;
+                background: #fff;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+    </script>
+
+    <script>
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.joiningDate = ko.observable();
+            self.menuList = ko.observableArray();
+            self.lmr_emp_name = ko.observable();
+            self.lmr_Jobtitle = ko.observable();
+            self.Jobtitle = ko.observable();
+            self.userName = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.employee = ko.observable();
+            self.companyname = ko.observable();
+            self.companyid = ko.observable();
+            self.tblloadSelfRating = ko.observable();
+            self.tblloadCompetencyAssessment = ko.observable();
+            self.tblloadDevelopment = ko.observable();
+            self.tblloadReviewerRatingList = ko.observable();
+            self.Rid = ko.observable();
+            self.ListTrainingType = ko.observable();
+            self.ListTrainingNeeds = ko.observable();
+            self.ListModeofTraining = ko.observable();
+            self.ListSelfRating = ko.observable();
+            self.total_amt = ko.observable();
+            self.rating_total_amt = ko.observable();
+            self.total_MANAGER_rat = ko.observable();
+            self.KRA_total_amt = ko.observable();
+            self.AppraisalName = ko.observable();
+            self.reviewer_total = ko.observable();
+            self.band = ko.observable();
+            self.rever_check = ko.observable();
+            self.box = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.Empstatuslist = ko.observable();
+            self.typeofappcyclename = ko.observable();
+            self.flagreadonly = ko.observable();
+            self.empstatusid = ko.observable();
+            self.thirdreviewer_total = ko.observable();
+            self.selfremarks = ko.observable();
+            self.firstreviwerremark = ko.observable();
+            self.secondreviwerremark = ko.observable();
+            self.thirdreviwerremark = ko.observable();
+            self.firststreviewertaingchechked = ko.observable();
+            self.secndreviwerratingchecked = ko.observable();
+            self.thirdreviweratingcompleted = ko.observable();
+
+            self.firstrevername = ko.observable();
+            self.scndrevirername = ko.observable();
+            self.thirdrviewrname = ko.observable();
+            self.comment = ko.observable();
+            self.iddate = ko.observable();
+
+            self.startdate = ko.observable();
+            self.enddate = ko.observable();
+            self.firstempstatus = ko.observable();
+            self.secondempstatus = ko.observable();
+            self.thirdempstatus = ko.observable();
+            self.finalempstatus = ko.observable();
+            self.selfachivement = ko.observable();
+            self.firstachivement = ko.observable();
+            self.secondachivement = ko.observable();
+            self.thirdachivement = ko.observable();
+            self.ThirdSelfAchievementID = ko.observable();
+
+            self.selfband = ko.observable();
+            self.firstreviwerrband = ko.observable();
+            self.secondreviwerband = ko.observable();
+            self.thirdreviwerband = ko.observable();
+            self.loadacknowldgelist = function () {
+                $(".idSubList").hide();
+                $(".idFooter").hide();
+                $(".idHeaderList").show();
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'loadacknowldgelist',
+                    record: {}
+                },
+                    function (result) {
+                        //self.tblloadReviewerRatingList(result.data.loadReviewerRatingList);            
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"example1\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th style=\"text-align:center;\">ID</th>";
+                        tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+                        tablecontents += "<th class=\"text-center\">Appraisal&nbsp;Cycle</th>";
+                        // tablecontents +=
+                        //     "<th class=\"text-center\">Type&nbsp;of&nbsp;Appraisal&nbsp;Cycle</th>";
+                        tablecontents += "<th class=\"text-center\">Start&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">End&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">View</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadReviewerRatingList.length; i++) {
+                            var approvalstatusColor = result.data.loadReviewerRatingList[i]["statusID"] ==
+                                0 ? "label label-info" :
+                                result.data.loadReviewerRatingList[i]["statusID"] ==
+                                    1 ? "label label-success" :
+
+                                    tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.loadReviewerRatingList[
+                                i]["Appid"] + "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["EmployeeName"] +
+                                "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["AppraisalCycle"] +
+                                "</td>";
+                            // tablecontents += "<td>" + result.data.loadReviewerRatingList[i][
+                            //         "Apprisalcycletype"
+                            //     ] +
+                            //     "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["appstartdate"] +
+                                "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["appenddate"] +
+                                "</td>";
+
+                            tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                approvalstatusColor +
+                                "\">" + result.data.loadReviewerRatingList[i]["Status"] + "</span></td>";
+
+                            tablecontents += "<td class=\"text-center\">" +
+                                "<button name='FetchID' data-btn-id=" + result.data.loadReviewerRatingList[i][
+                                "Rid"
+                                ] +
+                                "  class=\"btn btn-primary btnCli\"  text=\"Apply\" title=\"3rd Reviewer Rating\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\" style=\"text-align:center;\"></i></button></td>";
+
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("example11").innerHTML = tablecontents;
+                        $('#example1').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for: ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+                    });
+            }
+
+            //self.ApplyRevRat= function(obj){
+            self.loadacknlwdgelistbyid = $(document).on("click", ".btnCli", function () {
+                var vls = $(this).data('btn-id');
+                //alert("recid"+vls);
+                DisplayLoadingDiv();
+
+                self.LoadViaAjax({
+                    command: 'loadacknlwdgelistbyid',
+                    Rid: vls,
+                    rever_check: '',
+                    record: {}
+                },
+                    function (result) {
+
+                        $(".idSubList").show();
+                        $(".idFooter").show();
+                        $(".idHeaderList").hide();
+                        self.tblloadSelfRating(result.data.loadSelfRating);
+                        self.startdate(result.data.startdate);
+                        self.enddate(result.data.enddate);
+                        self.ThirdSelfAchievementID(result.data.ThirdSelfAchievementID);
+                        self.firststreviewertaingchechked(result.data.firststreviewertaingchechked);
+                        self.secndreviwerratingchecked(result.data.secndreviwerratingchecked);
+                        self.thirdreviweratingcompleted(result.data.thirdreviweratingcompleted);
+                        self.lmr_emp_name(result.data.lmr_emp_name);
+                        self.lmr_Jobtitle(result.data.lmr_Jobtitle);
+                        self.AppraisalName(result.data.AppraisalName);
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.typeofappcyclename(result.data.typeofappcyclename);
+                        self.rating_total_amt(result.data.rating_total_amt);
+                        self.band(result.data.band);
+                        self.firstrevername(result.data.firstrevername);
+                        self.scndrevirername(result.data.scndrevirername);
+                        self.thirdrviewrname(result.data.thirdrviewrname);
+
+                        self.selfachivement(result.data.selfachivement);
+                        self.firstachivement(result.data.firstachivement);
+                        self.secondachivement(result.data.secondachivement);
+                        self.thirdachivement(result.data.thirdachivement);
+                        self.selfremarks(result.data.selfremarks);
+                        self.firstreviwerremark(result.data.firstreviwerremark);
+                        self.secondreviwerremark(result.data.secondreviwerremark);
+                        self.thirdreviwerremark(result.data.thirdreviwerremark);
+                        self.comment(result.data.comment);
+                        self.iddate(result.data.iddate);
+                        self.firstempstatus(result.data.firstempstatus);
+                        self.secondempstatus(result.data.secondempstatus);
+                        self.thirdempstatus(result.data.thirdempstatus);
+                        self.finalempstatus(result.data.finalempstatus);
+                        self.selfband(result.data.selfband);
+                        self.firstreviwerrband(result.data.firstreviwerrband);
+                        self.secondreviwerband(result.data.secondreviwerband);
+                        self.thirdreviwerband(result.data.thirdreviwerband);
+
+                        $("#firstempstatus").hide();
+                        $("#secondempstatus").hide();
+                        $("#thirdempstaus").hide();
+                        if (result.data.typeofappcycle == '3') {
+                            $("#firstempstatus").show();
+                            $("#secondempstatus").show();
+                            $("#thirdempstaus").show();
+                            $("#finalempstatus").show();
+                        } else {
+                            $("#firstempstatus").hide();
+                            $("#secondempstatus").hide();
+                            $("#thirdempstaus").hide();
+                            $("#finalempstatus").hide();
+                        }
+
+
+                        if (!_logValidation(result.data.iddate)) {
+                            var abc = moment(new Date()).format("DD/MM/YYYY hh:mm:ss a");
+                            $("#iddate").val(abc);
+                        }
+
+                        $("#comment").removeAttr("disabled");
+
+                        if (result.data.selfkrachecked === false) {
+                            $("#kracollapse").hide();
+                        }
+                        if (result.data.firststreviewertaingchechked === false) {
+                            $("#firstrevcollpase").hide();
+                        }
+                        if (result.data.secndreviwerratingchecked === false) {
+                            $("#secondcollapse").hide();
+                        }
+                        if (result.data.thirdreviweratingcompleted === false) {
+                            $("#thirdcollapse").hide();
+                        }
+                        if (result.data.ackwdgmentdone === true) {
+                            $("#idSave").hide();
+                            $("#comment").attr('disabled', 'disabled');
+                        } else {
+                            $("#idSave").show();
+                            $("#comment").removeAttr("disabled");
+                        }
+
+                        $("#FetchByRid").val(vls);
+                        $("#hdapprisaltype").val(result.data.typeofappcycle);
+                        $("#hdempid").val(result.data.emp_id);
+
+
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            });
+
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            self.validationCancel = function (str) {
+                DisplayLoadingDiv();
+                $("#FetchByRid").val('');
+                viewModel.loadacknowldgelist();
+                HideLoadingDiv();
+            }
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true;
+
+                if (isvalid === true) {
+                    DisplayLoadingDiv();
+                    var Rids = $("#FetchByRid").val();
+                    var curentdate = $("#iddate").val();
+                    var comment = $("#comment").val();
+                    var data = {
+                        command: "SaveAcknowldgement",
+                        Rids: Rids,
+                        curentdate: curentdate,
+                        comment: comment
+
+                    };
+
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        viewModel.loadacknowldgelist();
+                        HideLoadingDiv();
+                    });
+                }
+                return isvalid;
+            }
+        };
+    </script>
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+            <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+            <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" title="Collapse"
+                    data-toggle="tooltip" rel="tooltip" data-placement="bottom">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <input type="hidden" id="hdvalue" name="hdvalue">
+                    <input type="hidden" id="hdapprisaltype" name="hdapprisaltype">
+                    <input type="hidden" id="hdempid" name="hdempid">
+                    <input type="hidden" id="FetchByRid" name="FetchByRid">
+
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Acknowledgement Form</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Acknowledgement Form</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+
+                            <div class="box-body user-select: none; idHeaderList" id="idHeaderList">
+                                <div id="example11" class="table-responsive">
+                                </div>
+                            </div>
+
+                            <div class="box-body user-select: none; idSubList" id="HeaderList" style="display: none;">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>Employee&nbsp;Name:-</label>
+                                            <input type="text" disabled class="form-control" id="idempname"
+                                                data-bind="value: lmr_emp_name" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Appraisal Cycle:-</label>
+                                            <input type="text" disabled class="form-control" id="idappcycle"
+                                                data-bind="value: AppraisalName" />
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Start&nbsp;Date:-</label>
+                                            <input type="text" disabled class="form-control" id="idstartdate"
+                                                data-bind="value: startdate" />
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>End Date:-</label>
+                                            <input type="text" disabled class="form-control" id="idendadate"
+                                                data-bind="value: enddate" />
+                                        </div>
+
+
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-3 form-group" style="display: none;">
+                                            <label>Final&nbsp;Rating:</label>
+                                            <input type="text" disabled class="form-control" id="idendadate"
+                                                data-bind="value: rating_total_amt" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Band:</label>
+                                            <input type="text" disabled class="form-control" id="band"
+                                                data-bind="value: band" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group" id='finalempstatus'>
+                                            <label>Final&nbsp;Employee&nbsp;Status:</label>
+                                            <input type="text" disabled class="form-control" id="finalempstatus"
+                                                data-bind="value: finalempstatus" />
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <br>
+
+
+
+
+                                <div class="panel panel-info">
+                                    <div class="panel-body">
+                                        <ul class="nav nav-pills">
+
+                                            <li style="font-weight: bold" class="active" id="kracollapse"><a
+                                                    href="#idDeclaration" data-toggle="tab"
+                                                    style="font-family: Source Sans Pro;">Set Kra & Self Rating</a></li>
+                                            <li id="firstrevcollpase" style="font-weight: bold"><a
+                                                    style="font-family: Source Sans Pro;" href="#idInvDeclaration"
+                                                    data-toggle="tab">1st Reviewer Rating</a>
+
+                                            </li>
+                                            <li id="secondcollapse" style="font-weight: bold"><a
+                                                    style="font-family: Source Sans Pro;" href="#idsecondreviwer"
+                                                    data-toggle="tab">2nd Reviewer Rating</a>
+
+                                            </li>
+                                            <li id="thirdcollapse" style="font-weight: bold"><a
+                                                    style="font-family: Source Sans Pro;" href="#idthirdreviewer"
+                                                    data-toggle="tab">3rd Reviewer Rating</a>
+
+                                            </li>
+                                            <li id="fourthcollapse" style="font-weight: bold"><a
+                                                    style="font-family: Source Sans Pro;" href="#idoverallreamrk"
+                                                    data-toggle="tab">Overall Remarks</a>
+
+                                            </li>
+                                        </ul>
+                                        <div class="tab-content" style="padding: 1;">
+                                            <div class="tab-pane fade in active" id="idDeclaration">
+                                                <div class="box-body" id="delarationList">
+                                                    <div class="row">
+                                                        <div class="form-group col-md-3" style="display: none;">
+                                                            <label for="selfachivement">Self&nbsp;Rating:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="selfachivement" data-bind="value : selfachivement">
+                                                        </div>
+
+                                                        <div class="form-group col-md-3">
+                                                            <label for="selfband">Band:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="selfband" data-bind="value : selfband">
+                                                        </div>
+                                                        <!-- <div class="col-md-4">
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">Self&nbsp;Rating:</label>
+                                                            <span id="avgrate"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : selfachivement"> </span>
+                                                        </div>
+
+                                                        <div class="col-md-4">
+                                                            <label style="font-family: Source Sans Pro;">Band:</label>
+                                                            <span id="avgrate"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning" data-bind="text : selfband">
+                                                            </span>
+                                                        </div> -->
+
+                                                    </div>
+
+                                                    <div class="col-md-12 table-responsive"
+                                                        style="max-height: 500px;">
+                                                        <table style="width: 100%;"
+                                                            class="acknoledge_revietab table-responsive table table-bordered table-striped dataTable"
+                                                            id="loadSelfRating">
+                                                            <thead>
+
+                                                                <tr style=" background: cadetblue;">
+                                                                    <th style="text-align:center;">ID</th>
+                                                                    <th class="text-center">KRA
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        KPI
+                                                                    </th>
+
+                                                                    <th class="text-center">Self&nbsp;Remark</th>
+                                                                    <th class="text-center">
+                                                                        Self&nbsp;Achievement</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach : tblloadSelfRating">
+                                                                <tr>
+                                                                    <td style="text-align:center;"
+                                                                        data-bind="text :id_kra" id="id_kra"></td>
+                                                                    <td id="KeyResultArea"
+                                                                        data-bind="text : KeyResultArea"> </td>
+                                                                    <td id="id_KeyPerformanceInd"
+                                                                        data-bind="text : KeyPerformanceIndicators">
+                                                                    </td>
+
+
+                                                                    <td><textarea id="id_RemarkSelf" rows="2" cols="3"
+                                                                            class="form-control" disabled
+                                                                            style="width:200px ;" maxlength="300"
+                                                                            data-bind="value : RemarkSelf"></textarea>
+                                                                    </td>
+                                                                    <td class="text-center" id="id_SelfAchievement"
+                                                                        data-bind="text: SelfAchievement"></td>
+
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="idInvDeclaration">
+                                                <div class="box-body" id="delarationList">
+                                                    <div class="col-md-12">
+                                                        <div class="row">
+                                                            <div class="form-group col-md-3">
+                                                                <label for="Reviewer">1st&nbsp;Reviewer:</label>
+                                                                <input type="Reviewer" class="form-control" readonly
+                                                                    style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                    id="Reviewer" data-bind="value : firstrevername">
+                                                            </div>
+
+                                                            <div class="form-group col-md-3" style="display: none;">
+                                                                <label
+                                                                    for="rating">1st&nbsp;Reviewer&nbsp;Rating:</label>
+                                                                <input type="text" class="form-control" readonly
+                                                                    style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                    id="Reviewer" data-bind="value : firstachivement">
+                                                            </div>
+
+                                                            <div class="form-group col-md-3">
+                                                                <label for="band">Band:</label>
+                                                                <input type="text" class="form-control" readonly
+                                                                    style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                    id="band" data-bind="value : firstreviwerrband">
+                                                            </div>
+
+                                                            <div class="form-group col-md-3" id='firstempstatus'>
+                                                                <label
+                                                                    for="firstreviwerrband">Employee&nbsp;Status:</label>
+                                                                <input type="text" class="form-control" readonly
+                                                                    style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                    id="band" data-bind="value :firstempstatus ">
+                                                            </div>
+                                                            <!-- <div class="col-md-3 form-group">
+
+                                                                <div class="form-group">
+                                                                    <label
+                                                                        style="font-family: Source Sans Pro;">1st&nbsp;Reviewer:</label>
+                                                                    <span id="name1"
+                                                                        style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                        class="label label-warning form-control"
+                                                                        data-bind="text : firstrevername"> </span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-3 form-group">
+                                                                <label
+                                                                    style="font-family: Source Sans Pro;">1st&nbsp;Reviewer&nbsp;Rating:</label>
+                                                                <span id="avgrate1"
+                                                                    style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                    class="label label-warning form-control"
+                                                                    data-bind="text : firstachivement"> </span>
+                                                            </div>
+
+                                                            <div class="col-md-3 form-group">
+                                                                <label
+                                                                    style="font-family: Source Sans Pro;">Band:</label>
+                                                                <span id="avgrate"
+                                                                    style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                    class="label label-warning form-control"
+                                                                    data-bind="text : firstreviwerrband"> </span>
+                                                            </div>
+
+                                                            <div class="col-md-3 form-group" id='firstempstatus'>
+                                                                <label
+                                                                    style="font-family: Source Sans Pro;">Employee&nbsp;Status:</label>
+                                                                <span id="empstatus1"
+                                                                    style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                    class="label label-warning form-control"
+                                                                    data-bind="text : firstempstatus"> </span>
+                                                            </div> -->
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12 table-responsive"
+                                                        style="max-height: 500px;">
+                                                        <table style="width: 100%;"
+                                                            class="acknoledge_revietab table-responsive table table-bordered table-striped dataTable"
+                                                            id="tblfirstreviewer">
+                                                            <thead>
+
+
+                                                                <tr style=" background: cadetblue;">
+                                                                    <th style="text-align:center;">ID</th>
+                                                                    <th class="text-center">KRA
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        KPI
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        1st&nbsp;Reviewer&nbsp;Remark</th>
+                                                                    <th class="text-center">
+                                                                        1st&nbsp;Reviewer&nbsp;Rating&nbsp;</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach : tblloadSelfRating">
+                                                                <tr>
+                                                                    <td style="text-align:center;"
+                                                                        data-bind="text :id_kra" id="id_kra"></td>
+                                                                    <td id="KeyResultArea"
+                                                                        data-bind="text : KeyResultArea"> </td>
+                                                                    <td id="id_KeyPerformanceInd"
+                                                                        data-bind="text : KeyPerformanceIndicators">
+                                                                    </td>
+                                                                    <td class="text-center"><textarea
+                                                                            id="id_ManagerRemark" rows="2" cols="3"
+                                                                            class="form-control" disabled
+                                                                            style="width:200px ;" maxlength="300"
+                                                                            data-bind="value : ManagerRemark"></textarea>
+                                                                    </td>
+
+                                                                    <td class="text-center" id="id_ManagerAchievement"
+                                                                        data-bind="text: ManagerAchievement"></td>
+
+
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="tab-pane fade" id="idsecondreviwer">
+                                                <div class="box-body" id="delarationList">
+                                                    <div class="row">
+                                                        <div class="form-group col-md-3">
+                                                            <label for="scndrevirername">2nd&nbsp;Reviewer:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="scndrevirername"
+                                                                data-bind="value : scndrevirername">
+                                                        </div>
+                                                        <div class="form-group col-md-3" style="display: none;">
+                                                            <label
+                                                                for="secondachivement">2nd&nbsp;Reviewer&nbsp;Rating:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="secondachivement"
+                                                                data-bind="value : secondachivement">
+                                                        </div>
+                                                        <div class="form-group col-md-3">
+                                                            <label for="secondachivement">Band:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="secondreviwerband"
+                                                                data-bind="value : secondreviwerband">
+                                                        </div>
+                                                        <div class="form-group col-md-3" id='secondempstatus'>
+                                                            <label for="secondempstatus">Employee&nbsp;Status:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="secondempstatus"
+                                                                data-bind="value : secondempstatus">
+                                                        </div>
+                                                        <!-- <div class="col-md-3">
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">2nd&nbsp;Reviewer:</label>
+                                                            <span id="name2"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : scndrevirername"> </span>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">2nd&nbsp;Reviewer&nbsp;Rating:</label>
+                                                            <span id="avgrate2"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : secondachivement"> </span>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <label style="font-family: Source Sans Pro;">Band:</label>
+                                                            <span id="avgrate"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : secondreviwerband"> </span>
+                                                        </div>
+                                                        <div class="col-md-3" id='secondempstatus'>
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">Employee&nbsp;Status:</label>
+                                                            <span id="empstatus1"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : secondempstatus"> </span>
+                                                        </div> -->
+                                                    </div>
+                                                    <div class="col-md-12 table-responsive"
+                                                        style="max-height: 500px;">
+                                                        <table style="width: 100%;"
+                                                            class="acknoledge_revietab table-responsive table table-bordered table-striped dataTable"
+                                                            id="tblsecondreviewer">
+                                                            <thead>
+                                                                <!-- <tr>
+                                                                    <th style="text-align:center;"
+                                                                        style="font-family: Source Sans Pro;">2nd&nbsp;
+                                                                        Reviewer:</th>
+                                                                    <th class="text-center"
+                                                                        style="font-family: Source Sans Pro;"
+                                                                        data-bind="text : scndrevirername">
+                                                                    </th>
+                                                                    <th style="text-align:center;" style="font-family: Source Sans Pro;">Avg&nbsp;Rating
+                                                                    </th>
+                                                                    <th class="text-center"
+                                                                        style="font-family: Source Sans Pro;"
+                                                                        data-bind="text : secondachivement"></th>
+                                                                    <th class="text-center"></th>
+                                                                    <th class="text-center">
+                                                                    </th>
+                                                                </tr> -->
+
+                                                                <tr style=" background: cadetblue;">
+                                                                    <th style="text-align:center;">ID</th>
+                                                                    <th class="text-center">KRA
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        KPI
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        2nd&nbsp;Reviewer&nbsp;Remark</th>
+                                                                    <th class="text-center">
+                                                                        2nd&nbsp;Reviewer&nbsp;Rating&nbsp;</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach : tblloadSelfRating">
+                                                                <tr>
+                                                                    <td style="text-align:center;"
+                                                                        data-bind="text :id_kra" id="id_kra"></td>
+                                                                    <td id="KeyResultArea"
+                                                                        data-bind="text : KeyResultArea"> </td>
+                                                                    <td id="id_KeyPerformanceInd"
+                                                                        data-bind="text : KeyPerformanceIndicators">
+                                                                    </td>
+
+
+                                                                    <td><textarea id="id_ReviewerRemark" rows="2"
+                                                                            cols="3" class="form-control"
+                                                                            style="width:200px ;" maxlength="300"
+                                                                            data-bind="value : ReviewerRemark"
+                                                                            disabled></textarea>
+                                                                    </td>
+
+                                                                    <td class="text-center" id="id_ReviewerAchievement"
+                                                                        data-bind="text: ReviewerAchievement"></td>
+
+
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="tab-pane fade" id="idthirdreviewer">
+                                                <div class="box-body" id="delarationList">
+                                                    <div class="row">
+                                                        <div class="form-group col-md-3">
+                                                            <label for="thirdrviewrname">3rd&nbsp;Reviewer:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="thirdrviewrname"
+                                                                data-bind="value : thirdrviewrname">
+                                                        </div>
+
+                                                        <div class="form-group col-md-3" style="display: none;">
+                                                            <label
+                                                                for="thirdachivement">3rd&nbsp;Reviewer&nbsp;Rating:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="thirdachivement"
+                                                                data-bind="value : thirdachivement">
+                                                        </div>
+                                                        <div class="form-group col-md-3">
+                                                            <label for="thirdreviwerband">Band:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="thirdreviwerband"
+                                                                data-bind="value : thirdreviwerband">
+                                                        </div>
+
+                                                        <div class="form-group col-md-3" id='thirdempstaus'>
+                                                            <label for="thirdempstatus">Employee&nbsp;Status:</label>
+                                                            <input type="text" class="form-control" readonly
+                                                                style="border: none;outline:none;background: transparent;color: #f39c12;font-weight: bold;padding: 0%;"
+                                                                id="thirdempstatus" data-bind="value : thirdempstatus">
+                                                        </div>
+                                                        <!-- <div class="col-md-3">
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">3rd&nbsp;Reviewer:</label>
+                                                            <span id="name3"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : thirdrviewrname"> </span>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">3rd&nbsp;Reviewer&nbsp;Rating:</label>
+                                                            <span id="avgrate3"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : thirdachivement"> </span>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <label style="font-family: Source Sans Pro;">Band:</label>
+                                                            <span id="avgrate"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : thirdreviwerband"> </span>
+                                                        </div>
+                                                        <div class="col-md-3" id='thirdempstaus'>
+                                                            <label
+                                                                style="font-family: Source Sans Pro;">Employee&nbsp;Status:</label>
+                                                            <span id="empstatus1"
+                                                                style="font-family: Source Sans Pro;font-size: smaller;"
+                                                                class="label label-warning"
+                                                                data-bind="text : thirdempstatus"> </span>
+                                                        </div> -->
+                                                    </div>
+                                                    <br>
+                                                    <div class="col-md-12 table-responsive"
+                                                        style="max-height: 500px;">
+                                                        <table style="width: 100%;"
+                                                            class="acknoledge_revietab table-responsive table table-bordered table-striped "
+                                                            id="tblsecondreviewer">
+                                                            <thead>
+                                                                <!-- <tr>
+                                                                    <th style="text-align:center;"
+                                                                        style="font-family: Source Sans Pro;">3rd&nbsp;
+                                                                        Reviewer:</th>
+                                                                    <th class="text-center"
+                                                                        style="font-family: Source Sans Pro;"
+                                                                        data-bind="text : thirdrviewrname">
+                                                                    </th>
+                                                                    <th style="text-align:center;" style="font-family: Source Sans Pro;">Avg&nbsp;Rating
+                                                                    </th>
+                                                                    <th class="text-center"
+                                                                        style="font-family: Source Sans Pro;"
+                                                                        data-bind="text : thirdachivement"></th>
+                                                                    <th class="text-center"></th>
+                                                                    <th class="text-center">
+                                                                    </th>
+                                                                </tr> -->
+                                                                <tr style=" background: cadetblue;">
+                                                                    <th style="text-align:center;">ID</th>
+                                                                    <th class="text-center">KRA
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        KPI
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        3rd&nbsp;Reviewer&nbsp;Remark</th>
+                                                                    <th class="text-center">
+                                                                        3rd&nbsp;Reviewer&nbsp;Rating
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach : tblloadSelfRating">
+                                                                <tr>
+
+                                                                    <td style="text-align:center;"
+                                                                        data-bind="text :id_kra" id="id_kra"></td>
+                                                                    <td id="KeyResultArea"
+                                                                        data-bind="text : KeyResultArea"> </td>
+                                                                    <td id="id_KeyPerformanceInd"
+                                                                        data-bind="text : KeyPerformanceIndicators">
+                                                                    </td>
+                                                                    <td><textarea id="id_3rdReviewerRemark" rows="2"
+                                                                            cols="3" class="form-control" disabled
+                                                                            style="width:200px ;" maxlength="300"
+                                                                            data-bind="value : ThirdReviewerRemark"></textarea>
+                                                                    </td>
+                                                                    <td class="text-center"
+                                                                        id="id_3rdReviewerAchievement"
+                                                                        data-bind="text: ThirdSelfAchievementID"></td>
+
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="tab-pane fade" id="idoverallreamrk">
+                                                <div class="box-body" id="delarationList">
+                                                    <div class="row">
+                                                        <div class="col-md-5 form-group">
+                                                            <label>Self&nbsp;Remarks:-</label>
+                                                            <textarea id="idselfremarks" cols="80" rows="3"
+                                                                class="form-control" data-bind="value : selfremarks"
+                                                                disabled></textarea>
+                                                        </div>
+                                                        <div class="col-md-1 form-group"></div>
+                                                        <div class="col-md-5 form-group">
+                                                            <label>1st&nbsp;Reviewer&nbsp;Remarks:-</label>
+                                                            <textarea id="idfirstreviwerremark" cols="80" rows="3"
+                                                                class="form-control"
+                                                                data-bind="value : firstreviwerremark"
+                                                                disabled></textarea>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row">
+                                                        <div class="col-md-5 form-group">
+                                                            <label>2nd&nbsp;Reviewer&nbsp;Remarks:-</label>
+                                                            <textarea id="idsecondreviwerremark" cols="80" rows="3"
+                                                                class="form-control"
+                                                                data-bind="value : secondreviwerremark"
+                                                                disabled></textarea>
+                                                        </div>
+                                                        <div class="col-md-1 form-group"></div>
+                                                        <div class="col-md-5 form-group">
+                                                            <label>3rd&nbsp;Reviewer&nbsp;Remarks:-</label>
+
+                                                            <textarea id="idthirdreviwerremark" cols="80" rows="3"
+                                                                class="form-control"
+                                                                data-bind="value : thirdreviwerremark"
+                                                                disabled></textarea>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-info">
+                                    <div class="panel-body">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <span class="small label label-primary margin"
+                                                        style=" font-size: inherit;">Appraisee's Acknowledgement :
+                                                        <span></span></span>
+                                                </div>
+
+                                            </div>
+                                            <br>
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <span style=" font-size: inherit;"><b>I have read and acknowledged
+                                                            the
+                                                            appraisal</b>
+                                                        <span></span></span>
+                                                </div>
+
+                                            </div>
+                                            <br>
+                                            <!-- <div class="row">
+                                                <div class="col-md-4">
+                                                    <span style=" font-size: inherit;"><b>Acknowledged: YES
+                                                        </b>
+                                                        <span></span></span>
+                                                </div>
+
+                                            </div> -->
+
+                                            <br>
+                                            <div class="row">
+                                                <div class="col-md-3 form-group">
+                                                    <label>Date:-</label>
+                                                    <input type="text" disabled class="form-control" id="iddate"
+                                                        data-bind="value : iddate" />
+                                                </div>
+                                                <!-- 
+                                                <div class="col-md-3 form-group">
+                                                    <label>Appraisee&nbsp;Response:-</label>
+                                                    <textarea name="comment" id="comment" cols="80" rows="5" 
+                                                        data-bind="value : comment"></textarea>
+                                                </div> -->
+                                            </div>
+
+                                            <div class="row">
+
+                                                <div class="col-md-6 form-group">
+                                                    <label>Appraisee&nbsp;Response:-</label>
+                                                    <textarea name="comment" id="comment" cols="80" rows="5"
+                                                        class="form-control" data-bind="value : comment"></textarea>
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
+
+
+
+
+
+                            <div class="box-footer idFooter" id="idFooter">
+
+                                <button type="button" class="btn btn-primary  btn-flat margin" id="idSave"
+                                    data-bind="click: validationSave.bind(this, 'Acknowledgement')"><i
+                                        class="fa fa-floppy-o" aria-hidden="true"></i> Acknowledge </button>
+
+                                <button type="button" class="btn bg-orange  btn-flat margin"
+                                    data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                        aria-hidden="true"></i> Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+    <script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+
+                    var isActive = "none";
+                    if (menu[j].title == "Reviewer Rating") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+
+                        var isHeaderActive = "none";
+                        if (menu[i].title == "PMS") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadacknowldgelist();
+            $('[rel="tooltip"]').tooltip();
+
+        });
+        // CR 10-03-2025 new added
+        $(document).ready(function () {
+            $(document).on("click", ".btnCli", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // CR 10-03-2025 end
+    </script>
+
+</body>
+
+</html>

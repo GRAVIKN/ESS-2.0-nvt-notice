@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NuSmart Subordinates Calendar</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/knockout@3.5.1/build/output/knockout-latest.min.js"></script>
+    <link
+    href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+    rel="stylesheet" />
+
+    <style>
+          /* Hover dropdown styles */
+          .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        } 
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+        .sidebar-menu .treeview-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Remove default dropdown indicator styles */
+        .sidebar-menu .toggle-child-menu {
+            cursor: default;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .sidebar-menu .treeview:hover .treeview-menu {
+                display: block !important;
+            }
+
+            .sidebar-menu .treeview.active .treeview-menu {
+                display: block !important;
+            }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+        }
+
+        .neumorphism-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 6px 6px 12px #e0e0e0, -6px -6px 12px #ffffff;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e5e7eb;
+        }
+
+        .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-hr-approval-pending {
+            background-color: #FB8C00;
+            color: #FFFFFF;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Removed @apply directives and replaced with equivalent styles */
+        .calendar-day {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            /* rounded-full */
+            font-size: 0.875rem;
+            /* text-sm */
+            position: relative;
+            min-height: 2.5rem;
+            /* Ensure minimum height */
+        }
+
+        .calendar-day .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            width: 8rem;
+            /* w-32 */
+            padding: 0.5rem;
+            /* p-2 */
+            margin-top: -4rem;
+            /* -mt-16 */
+            font-size: 0.75rem;
+            /* text-xs */
+            color: #fff;
+            background-color: #2d3748;
+            /* bg-gray-800 */
+            border-radius: 0.375rem;
+            /* rounded-md */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .calendar-day:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .public-holiday {
+            position: relative;
+        }
+
+        .public-holiday::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            /* bottom-1 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            /* w-1.5 */
+            height: 0.375rem;
+            /* h-1.5 */
+            background-color: #ef4444;
+            /* bg-red-500 */
+            border-radius: 9999px;
+            /* rounded-full */
+        }
+
+        .approved-leave {
+            position: relative;
+        }
+
+        .approved-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #22c55e;
+            /* bg-green-500 */
+            border-radius: 9999px;
+        }
+
+        .pending-leave {
+            position: relative;
+        }
+
+        .pending-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #fbbf24;
+            /* bg-yellow-400 */
+            border-radius: 9999px;
+        }
+
+        .today {
+            background-color: #eab308;
+            /* bg-yellow-500 */
+            color: black;
+            font-size: 0.75rem;
+            /* text-xs */
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .calendar-day {
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.75rem;
+            }
+
+            .grid-cols-7 {
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+            }
+
+            .calendar-grid {
+                overflow-x: auto;
+            }
+
+            .table-responsive {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 0;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: calc(100vh - 2rem);
+            min-height: auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            margin: auto;
+            position: relative;
+        }
+
+        .modal-content>div {
+            padding: 1.5rem;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .modal-content>div>.grid {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .modal-content>div>.flex.justify-end {
+            flex-shrink: 0;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .modal {
+                padding: 0.5rem;
+            }
+
+            .modal-content {
+                max-height: calc(100vh - 1rem);
+                width: 95%;
+            }
+
+            .modal-content>div {
+                padding: 1rem;
+            }
+        }
+
+        /* Ensure scrollbar is visible */
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Form input styles */
+        .input-field-readonly {
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            background-color: #f9fafb;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+
+        .input-field {
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            width: 100%;
+            font-size: 0.875rem;
+        }
+
+        .input-field-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field-icon input {
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+            width: 100%;
+            font-size: 0.875rem;
+        }
+
+        .input-field-icon span {
+            position: absolute;
+            right: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Disabled input fields styling to match readonly */
+        .input-field:disabled,
+        .input-field-icon input:disabled {
+            background-color: #f9fafb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        div#calendartrack {
+            border: 1px solid #3c8dbc;
+        }
+
+        div#attendancetarck {
+            border: 1px solid #3c8dbc;
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        /* Ensure tooltips work properly */
+        #companyNameDiv {
+            position: relative;
+            pointer-events: auto;
+        }
+
+        /* Prevent native browser tooltip */
+        #companyNameDiv[title] {
+            position: relative;
+        }
+
+        /* Custom tooltip using data-tooltip attribute */
+        #companyNameDiv[data-tooltip]:hover::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            bottom: 100%;
+            border: 6px solid transparent;
+            border-bottom-color: #1d3b62;
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        #companyNameDiv[data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 0;
+            top: calc(100% + 6px);
+            background: #1d3b62;
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5), 0 4px 8px rgba(0, 0, 0, 0.15);
+            pointer-events: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+            min-width: max-content;
+            animation: tooltipFadeIn 0.2s ease-out;
+        }
+
+        @keyframes tooltipFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        div#profile-dropdown {
+            border: 1px solid #3c8dbc;
+        }
+
+        .modelcolor {
+            border: 2px solid #3c8dbc;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+    class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+    style="width: var(--sidebar-width);">
+    <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white"
+        data-bind="text: displayCompanyName" style="cursor: help;"></div>
+    <hr />
+
+    <section class="sidebar flex-grow overflow-auto">
+        <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+        </ul>
+    </section>
+
+</aside>
+
+    <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+        <script>
+            function _logValidation(value) {
+                return value != null && value !== '' && value !== undefined && value !== 'NaN';
+            }
+
+
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "My Attendance") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                // Mobile menu toggle
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+                // Add click event listeners to toggle child menus using event delegation
+                // Remove old listeners first to prevent duplicates
+                var ul = document.getElementById('sidebarmenu');
+                if (ul) {
+                    // Use event delegation instead of adding listeners to each element
+                    ul.addEventListener('click', function (e) {
+                        if (e.target.closest('.toggle-child-menu')) {
+                            e.preventDefault();
+                            var toggle = e.target.closest('.toggle-child-menu');
+                            var nextUl = toggle.nextElementSibling;
+                            if (nextUl && nextUl.tagName === 'UL') {
+                                nextUl.style.display = nextUl.style.display === 'none' || nextUl.style.display === '' ? 'block' : 'none';
+                            }
+                        }
+                    });
+                }
+            }
+        </script>
+
+        <div>
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Subordinates Calendar</h1>
+                    <p class="text-gray-500">Track and manage your team's attendance and requests..</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 w-full md:w-auto">
+                    <div class="relative w-96">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:empprofilecheck}">
+                                <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171513&c=TSTDRV2067005&h=ptNr_1W5v3ypagwONTWptHVCQYZb8QIHePzU9HeWmUMKtQQv" width="26" height="26" alt="myspace"/></span>My Space
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                            data-bind="attr: { href:menulistchangereq}">
+                            <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex" width="26" height="26" alt="changereq"/></span>Change Request Form
+                        </a>
+                        <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                        data-bind="attr: { href:menulistorgchart}">
+                        <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR" width="26" height="26" alt="orgchart"/></span>Organizational Chart
+                    </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="neumorphism-card p-5 mb-4" hidden>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Employee Name</p>
+                        <p class="font-semibold text-gray-800" data-bind="text: userName"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Supervisor</p>
+                        <p class="font-semibold text-blue-800" data-bind="text: usersupervisor"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Department</p>
+                        <p class="font-semibold text-pink-800" data-bind="text: userdepartment"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Expense Approver</p>
+                        <p class="font-semibold text-pink-800" data-bind="text: userExpenseor"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 p-1 overflow-y-auto">
+                <!--   <div class="flex-1 p-8 overflow-y-auto"> -->
+                <header class="flex justify-between items-center mb-8">
+
+
+                </header>
+                <!-- Ravikumar -->
+                <div class="bg-white p-6 rounded-2xl shadow-md" id="calendartrack">
+
+                    <div class="mb-6">
+                        <h2 class="text-xl font-semibold text-gray-700 mb-4">Team's Calendar</h2>
+
+
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
+                            <div class="flex-1 max-w-md">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Employee Name<span class="text-red-500">*</span>
+                                </label>
+                                <select id="idemplist" name="idemplist"
+                                    data-bind="options: employeelist, optionsText: 'name', optionsValue: 'id', optionsCaption: '---All---', enable: employeelist().length > 0"
+                                    onchange="viewModel.loadAttendanceList()"
+                                    class="form-input w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white disabled:bg-gray-100 disabled:cursor-not-allowed">
+                                </select>
+                            </div>
+
+
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-2 text-gray-600">
+                                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200"
+                                        id="prev-month" title="Previous Month">
+                                        <span class="material-icons text-gray-600">chevron_left</span>
+                                    </button>
+                                    <span
+                                        class="font-medium text-gray-800 px-3 py-1 bg-gray-50 rounded-lg min-w-[120px] text-center"
+                                        id="month-year">October 2023</span>
+                                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200"
+                                        id="next-month" title="Next Month">
+                                        <span class="material-icons text-gray-600">chevron_right</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 text-center font-medium text-gray-500 border-b">
+                        <div class="py-3">Sun</div>
+                        <div class="py-3">Mon</div>
+                        <div class="py-3">Tue</div>
+                        <div class="py-3">Wed</div>
+                        <div class="py-3">Thu</div>
+                        <div class="py-3">Fri</div>
+                        <div class="py-3">Sat</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-px bg-gray-200" id="calendar-grid">
+                    </div>
+                    <div class="mt-4 flex justify-end space-x-4 text-sm text-gray-600">
+                        <div class="flex items-center"><span
+                                class="w-3 h-3 bg-green-500 rounded-full mr-2"></span>Present</div>
+                        <div class="flex items-center"><span
+                                class="w-3 h-3 bg-orange-400 rounded-full mr-2"></span>Leave</div>
+                        <div class="flex items-center"><span
+                                class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Missed Punch</div>
+                        <div class="flex items-center"><span class="w-3 h-3 bg-red-500 rounded-full mr-2"></span>Absent
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-white p-6 rounded-2xl shadow-md" id="attendancetarck">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Subordinates Requests</h3>
+
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap items-center gap-2 mb-4 p-4 bg-gray-50 rounded-lg">
+                        <span class="text-sm font-medium text-gray-600 mr-2">Filter by Status:</span>
+                        <button
+                            class="filter-btn flex items-center justify-center px-3 py-1.5 text-sm text-white bg-blue-600 rounded-md hover:bg-blue-700 active"
+                            data-filter="all">
+                            <span class="material-icons mr-1 text-sm">all_inclusive</span>
+                            All
+                        </button>
+                        <button
+                            class="filter-btn flex items-center justify-center px-3 py-1.5 text-sm text-white bg-yellow-600 rounded-md hover:bg-yellow-700"
+                            data-filter="pending">
+                            <span class="material-icons mr-1 text-sm">schedule</span>
+                            Pending
+                        </button>
+                        <button
+                            class="filter-btn flex items-center justify-center px-3 py-1.5 text-sm text-white bg-green-600 rounded-md hover:bg-green-700"
+                            data-filter="approved">
+                            <span class="material-icons mr-1 text-sm">check_circle</span>
+                            Approved
+                        </button>
+                        <button
+                            class="filter-btn flex items-center justify-center px-3 py-1.5 text-sm text-white bg-red-600 rounded-md hover:bg-red-700"
+                            data-filter="rejected">
+                            <span class="material-icons mr-1 text-sm">cancel</span>
+                            Rejected
+                        </button>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center space-x-4 mb-4" data-bind="visible: shouldShowBulkActions">
+                        <button
+                            class="flex items-center justify-center px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700"
+                            id="bulkApproveBtn">
+                            <span class="material-icons mr-2">check_circle</span>
+                            Bulk Approve
+                        </button>
+                        <button
+                            class="flex items-center justify-center px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700"
+                            id="bulkRejectBtn">
+                            <span class="material-icons mr-2">cancel</span>
+                            Bulk Reject
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3" scope="col" data-bind="visible: shouldShowBulkActions">
+                                        <input type="checkbox" id="selectAllCheckbox"
+                                            class="w-4 h-4 text-blue-600 bg-white-100 border-gray-300 rounded focus:ring-blue-500">
+                                    </th>
+                                    <th class="px-6 py-3" scope="col">Name</th>
+                                    <th class="px-6 py-3" scope="col">In Date</th>
+                                    <th class="px-6 py-3" scope="col">Out Date</th>
+                                    <th class="px-6 py-3" scope="col">working Hours</th>
+                                    <th class="px-6 py-3" scope="col">Shift</th>
+                                    <th class="px-6 py-3" scope="col">In Time</th>
+                                    <th class="px-6 py-3" scope="col">Out Time</th>
+                                    <th class="px-6 py-3" scope="col">Reason</th>
+                                    <th class="px-6 py-3" scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach: emp_Mp_List">
+                                <!-- ko if: $parent.shouldShowRow($data) -->
+                                <tr class="bg-white border-b">
+                                    <td class="px-6 py-4" data-bind="visible: $parent.shouldShowBulkActions">
+                                        <!-- ko if: $parent.shouldShowCheckbox($data) -->
+                                        <input type="checkbox"
+                                            class="w-4 h-4 text-blue-600 bg-white-100 border-gray-300 rounded focus:ring-blue-500 row-checkbox"
+                                            data-bind="attr: { value: id }, checked: $parent.selectedItems">
+                                        <!-- /ko -->
+                                        <!-- ko ifnot: $parent.shouldShowCheckbox($data) -->
+                                        <div class="w-4 h-4 flex items-center justify-center">
+                                            <span class="material-icons text-gray-400 text-sm">lock</span>
+                                        </div>
+                                        <!-- /ko -->
+                                    </td>
+                                    <td class="px-6 py-4 font-medium text-gray-900" data-bind="text: empnm"></td>
+                                    <td class="px-6 py-4 font-medium text-gray-900" data-bind="text: InDate"></td>
+                                    <td class="px-6 py-4 font-medium text-gray-900" data-bind="text: OutDate"></td>
+
+                                    <td class="px-6 py-4" data-bind="text: WorkHours"></td>
+                                    <td class="px-6 py-4" data-bind="text: Shift"></td>
+                                    <td class="px-6 py-4" data-bind="text: InTime"></td>
+                                    <td class="px-6 py-4" data-bind="text: OutTime"></td>
+                                    <td class="px-6 py-4" data-bind="text: Reason"></td>
+                                    <td class="px-6 py-4">
+                                        <span class="text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full"
+                                            data-bind="text: StatusTxt, css: $parent.getStatusClass(StatusTxt)"></span>
+                                    </td>
+                                </tr>
+                                <!-- /ko -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Ravikumar -->
+            </div>
+            <footer class="text-center text-gray-500 text-sm py-4">
+                © 2024 NuSmart Pte Ltd All Rights Reserved
+            </footer>
+
+            <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+                <div
+                    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                    <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                    <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                    <div class="flex justify-end">
+                        <button id="modalOkButton"
+                            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                    </div>
+                </div>
+            </div>
+    </main>
+
+    <div data-bind="visible: AjaxLoading" id="rk-spinner"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+
+        <span class="material-icons-outlined"
+            style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+    </div>
+
+
+    <style>
+        /* RK letter spinner styles */
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            /* blue-500 */
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+                /* blue-600 */
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+    </script>
+    <script type="text/javascript">
+        var viewModel;
+        function ViewModel() {
+
+            var self = this;
+            self.userName = ko.observable('');
+            self.menulistforsearch = ko.observableArray();
+            self.empprofilecheck = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+            self.userimageUrl = ko.observable('');
+            self.attendanceData = ko.observableArray([]);
+            self.emp_Mp_List = ko.observableArray([]);
+            self.emp_check_Mp_data = ko.observableArray([]);
+            self.employeelist = ko.observableArray([]);
+            self.shifttxt = ko.observable('');
+            self.shiftin = ko.observable('');
+            self.shiftout = ko.observable('');
+            self.clockintym = ko.observable('');
+            self.clockouttym = ko.observable('');
+            self.workedhours = ko.observable('');
+            self.checksts = ko.observable('');
+
+            self.usersupervisor = ko.observable('');
+            self.userdepartment = ko.observable('');
+            self.userjoiningDate = ko.observable('');
+            self.userExpenseor = ko.observable('');
+            self.userinternalId = ko.observable('');
+            self.usercompanyname = ko.observable('');
+              // Computed observable to display "JCV & Associates" without ellipsis
+              self.displayCompanyName = ko.computed(function () {
+                var fullName = self.usercompanyname() || '';
+                if (fullName && fullName.includes('JCV')) {
+                    // Extract "JCV & Associates" from the full name
+                    var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                    if (match) {
+                        return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                    }
+                    // Fallback: if it starts with "JCV & Associate", return that part
+                    if (fullName.indexOf('JCV & Associate') === 0) {
+                        return 'JCV & Associates';
+                    }
+                }
+                return fullName; // Return full name if pattern doesn't match
+            });
+            self.companyNameTitle = ko.computed(function () {
+                return self.usercompanyname() || '';
+            });
+            // Helper function to update company name title tooltip
+            self.updateCompanyNameTitle = function (companyName) {
+                if (!companyName) return;
+                var attempts = 0;
+                var maxAttempts = 5;
+                var updateTitle = function () {
+                    attempts++;
+                    var companyNameElement = document.getElementById('companyNameDiv');
+                    if (companyNameElement) {
+                        // Use data-tooltip instead of title to prevent native browser tooltip
+                        companyNameElement.setAttribute('data-tooltip', companyName);
+                        // Remove title attribute to prevent native tooltip
+                        companyNameElement.removeAttribute('title');
+                        // Verify it was set
+                        if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    } else if (attempts < maxAttempts) {
+                        setTimeout(updateTitle, 100);
+                    }
+                };
+                setTimeout(updateTitle, 50);
+            };
+            // Subscription to update title attribute directly
+            self.usercompanyname.subscribe(function (newValue) {
+                if (newValue) {
+                    self.updateCompanyNameTitle(newValue);
+                }
+            });
+
+            self.Error = ko.observable('');
+            self.Message = ko.observable('');
+            self.AjaxLoading = ko.observable(false);
+            self.selectedMp = ko.observableArray();
+            self.selectedItems = ko.observableArray();
+            self.currentMonth = ko.observable(new Date().getMonth());
+            self.currentYear = ko.observable(new Date().getFullYear());
+            self.loadMenues = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        parseMenu(result.data.menuList);
+                        self.menulistforsearch(result.data.menuList);
+                        searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                        for (var j = 0; j < result.data.menuList.length; j++) {
+                        if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                }else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }     
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }   
+                        }
+                        self.userName(result.data.username);
+                        self.usersupervisor(result.data.supervisor);
+                        self.userdepartment(result.data.department);
+                        self.userjoiningDate(result.data.joiningDate);
+                        self.userinternalId(result.data.internalId);
+
+                        self.usercompanyname(result.data.companyname);
+                        // Update title attribute directly after setting company name
+                        if (result.data.companyname) {
+                            self.updateCompanyNameTitle(result.data.companyname);
+                        }
+                        self.userExpenseor(result.data.Expenseor);
+
+                        self.userimageUrl(sessionStorage.getItem('imageURL'));
+
+
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+            };
+
+            self.loadAttendanceList = function () {
+                self.AjaxLoading(true);
+                var subdatauid = $("#idemplist option:selected").val() || "";
+                self.LoadViaAjax({
+                    command: 'loadAttendanceList_of_subordinates',
+                    subornateid: subdatauid,
+                    record: {}
+                },
+                    function (result) {
+                        self.employeelist(result.data.employeelist);
+                        self.Error(result.data.error);
+                        var date = new Date();
+                        var nowdate = new Date(date);
+                        var monthStartDay = new Date(nowdate.getFullYear(), nowdate.getMonth(), 1);
+                        var monthEndDay = new Date(nowdate.getFullYear(), nowdate.getMonth() + 1, 0);
+
+                        var start_month = monthStartDay.getMonth() + 1;
+                        var start_year = monthStartDay.getFullYear();
+
+
+                        var curSource = new Array();
+
+                        curSource[0] = result.data.loadattndlist;
+                        curSource[1] = result.data.loadempmissentrielsList;
+                        curSource[2] = result.data.loadtrainingdetaillist;
+
+                        // Store attendance data for calendar rendering
+                        self.attendanceData(result.data.loadattndlist || []);
+
+                        // Re-render the simple calendar with dynamic data
+                        renderCalendar(currentMonth, currentYear, self.attendanceData());
+
+                        self.Load_emp_misspunch_req_list(subdatauid)
+
+                        self.AjaxLoading(false);
+                    });
+
+            }
+
+            self.Load_emp_misspunch_req_list = function (subdata) {
+
+                self.AjaxLoading(true);
+
+                self.LoadViaAjax({
+                    command: 'Load_emp_misspunch_req_list',
+                    subornateid: subdata,
+                    record: {}
+                },
+                    function (result) {
+
+                        self.emp_Mp_List(result.data.loadempmissentrielsList);
+
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+
+            }
+
+            self.getStatusClass = function (statusTxt) {
+                if (statusTxt && statusTxt.toLowerCase().includes('pending')) return 'bg-yellow-100 text-yellow-800';
+                if (statusTxt && statusTxt.toLowerCase().includes('approved')) return 'bg-green-100 text-green-800';
+                if (statusTxt && statusTxt.toLowerCase().includes('rejected')) return 'bg-red-100 text-red-800';
+                return 'bg-gray-100 text-gray-800';
+            };
+
+            // Filter functionality
+            self.currentFilter = ko.observable('all');
+
+            // Computed observable to check if pending filter is active and there are pending items
+            self.shouldShowBulkActions = ko.computed(function () {
+                if (self.currentFilter() !== 'pending') {
+                    return false;
+                }
+
+                // Access observables to create dependencies
+                const currentMonth = self.currentMonth();
+                const currentYear = self.currentYear();
+                const empList = self.emp_Mp_List();
+
+                // Check if there are any pending items visible in the table
+                const pendingItems = empList.filter(function (item) {
+                    return self.shouldShowRow(item);
+                });
+
+                return pendingItems.length > 0;
+            });
+
+            self.shouldShowRow = function (item) {
+                // Filter by status
+                const filter = self.currentFilter();
+                let statusMatch = false;
+                if (filter === 'all') {
+                    statusMatch = true;
+                } else {
+                    const statusTxt = item.StatusTxt ? item.StatusTxt.toLowerCase() : '';
+                    if (filter === 'pending' && statusTxt.includes('pending')) statusMatch = true;
+                    if (filter === 'approved' && statusTxt.includes('approved')) statusMatch = true;
+                    if (filter === 'rejected' && statusTxt.includes('rejected')) statusMatch = true;
+                }
+
+                if (!statusMatch) return false;
+
+                // Filter by month/year
+                const selectedMonth = self.currentMonth();
+                const selectedYear = self.currentYear();
+
+                // Helper function to parse date from various formats
+                function parseDate(dateString) {
+                    if (!dateString) return null;
+
+                    // Try DD/MM/YYYY format
+                    let parts = dateString.split('/');
+                    if (parts.length === 3) {
+                        const day = parseInt(parts[0], 10);
+                        const month = parseInt(parts[1], 10) - 1; // Month is 0-indexed
+                        const year = parseInt(parts[2], 10);
+                        if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+                            return new Date(year, month, day);
+                        }
+                    }
+
+                    // Try DD-MM-YYYY format
+                    parts = dateString.split('-');
+                    if (parts.length === 3) {
+                        const day = parseInt(parts[0], 10);
+                        const month = parseInt(parts[1], 10) - 1;
+                        const year = parseInt(parts[2], 10);
+                        if (!isNaN(day) && !isNaN(month) && !isNaN(year)) {
+                            return new Date(year, month, day);
+                        }
+                    }
+
+                    // Try YYYY-MM-DD format
+                    if (parts.length === 3) {
+                        const year = parseInt(parts[0], 10);
+                        const month = parseInt(parts[1], 10) - 1;
+                        const day = parseInt(parts[2], 10);
+                        if (!isNaN(day) && !isNaN(month) && !isNaN(year) && year > 1000) {
+                            return new Date(year, month, day);
+                        }
+                    }
+
+                    // Try standard Date parsing as fallback
+                    const parsedDate = new Date(dateString);
+                    if (!isNaN(parsedDate.getTime())) {
+                        return parsedDate;
+                    }
+
+                    return null;
+                }
+
+                // Parse InDate
+                const inDate = parseDate(item.InDate);
+
+                // Parse OutDate
+                const outDate = parseDate(item.OutDate);
+
+                // Check if InDate matches the selected month/year
+                if (inDate && !isNaN(inDate.getTime())) {
+                    if (inDate.getMonth() === selectedMonth && inDate.getFullYear() === selectedYear) {
+                        return true;
+                    }
+                }
+
+                // Check if OutDate matches the selected month/year
+                if (outDate && !isNaN(outDate.getTime())) {
+                    if (outDate.getMonth() === selectedMonth && outDate.getFullYear() === selectedYear) {
+                        return true;
+                    }
+                }
+
+                // If no valid date matches, don't show the row
+                return false;
+            };
+
+            self.shouldShowCheckbox = function (item) {
+                const statusTxt = item.StatusTxt ? item.StatusTxt.toLowerCase() : '';
+                // Hide checkbox for approved or rejected items
+                return !statusTxt.includes('approved') && !statusTxt.includes('rejected');
+            };
+
+            self.applyFilter = function (filterType) {
+                self.currentFilter(filterType);
+                // Force re-evaluation of computed observables
+                self.emp_Mp_List.valueHasMutated();
+            };
+
+            self.Fetch_Emp_Mp_data = function (date) {
+
+                self.AjaxLoading(true);
+
+                self.LoadViaAjax({
+                    command: 'Fetch_Emp_Mp_data',
+                    recorddate: date
+                },
+                    function (result) {
+                        if (!result.data.check_Mp_data || result.data.check_Mp_data.length === 0) {
+                            toastr.error("There is no data");
+                            self.AjaxLoading(false);
+                            return;
+                        }
+
+                        self.emp_check_Mp_data(result.data.check_Mp_data);
+                        self.shifttxt(result.data.check_Mp_data[0].Shift) || "";
+                        self.shiftin(result.data.check_Mp_data[0].Schin) || "";
+                        self.shiftout(result.data.check_Mp_data[0].Schout) || "";
+                        self.workedhours(result.data.check_Mp_data[0].WorkHours) || "";
+                        self.checksts(result.data.check_Mp_data[0].Status) || "";
+
+                        self.clockintym(self.convertTo24Hour(result.data.check_Mp_data[0].InTime)) || "";
+                        self.clockouttym(self.convertTo24Hour(result.data.check_Mp_data[0].OutTime)) || "";
+                        $("#hdvalue").val(result.data.check_Mp_data[0].id);
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+
+            }
+            self.bulkApprove = function () {
+                if (self.selectedItems().length === 0) {
+                    toastr.error('Please select at least one attendance request to approve.');
+                    return;
+                }
+                //alert("self.selectedItems()" + self.selectedItems());
+                // return;
+                self.AjaxLoading(true);
+                var data = {
+                    command: "bulk_mp_approve",
+                    recordIds: self.selectedItems()
+                };
+
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        toastr.success(result.data.data.success[i].message);
+                    }
+                    for (var i in result.data.data.failed) {
+                        toastr.error(result.data.data.failed[i].message);
+                    }
+                    self.selectedItems([]);
+                    viewModel.Load_emp_misspunch_req_list();
+                    self.AjaxLoading(false);
+                });
+            };
+
+
+            self.bulkReject = function () {
+                if (self.selectedItems().length === 0) {
+                    toastr.error('Please select at least one attendance request to reject.');
+                    return;
+                }
+                self.AjaxLoading(true);
+                var data = {
+                    command: "bulk_mp_reject",
+                    recordIds: self.selectedItems()
+                };
+
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        toastr.success(result.data.data.success[i].message);
+                    }
+                    for (var i in result.data.data.failed) {
+                        toastr.error(result.data.data.failed[i].message);
+                    }
+                    self.selectedItems([]);
+                    viewModel.Load_emp_misspunch_req_list();
+                    self.AjaxLoading(false);
+                });
+            };
+
+
+        }
+
+
+    </script>
+    <script>
+
+        $(window).on("load", function () {
+            if (sessionStorage.getItem('key') == null) {
+                $('#customModal').show();
+                $('#modalOkButton').on('click', function () {
+                    $('#customModal').hide();
+                    window.location.href = sessionStorage.getItem('LoginUrl') || 'https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1495&deploy=1&compid=11644962&ns-at=AAEJ7tMQbj2l5DX9kI3uKC1fGXtyfkq0U9KEsHyA7P4ab3gVSSM';
+                });
+            }
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            setTimeout(function () {
+                if (viewModel.usercompanyname()) {
+                    viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                }
+            }, 300);
+            viewModel.AjaxLoading(false);
+            // Sync initial month/year with calendar
+            viewModel.currentMonth(window.currentMonth);
+            viewModel.currentYear(window.currentYear);
+            viewModel.loadMenues();
+            viewModel.loadAttendanceList();
+            viewModel.Load_emp_misspunch_req_list();
+
+   // Dark mode functionality with event delegation
+   document.addEventListener('click', function (event) {
+                if (event.target.id === 'dark-mode-toggle' || event.target.closest('#dark-mode-toggle')) {
+                    document.body.classList.toggle('dark-mode');
+
+                    // Optional: Save preference to localStorage
+                    const isDarkMode = document.body.classList.contains('dark-mode');
+                    localStorage.setItem('darkMode', isDarkMode);
+                }
+            });
+
+            // Enhanced Select all checkbox functionality with better Knockout.js integration
+            function initializeSelectAll() {
+                const $selectAllCheckbox = $('#selectAllCheckbox');
+                const $tableBody = $('tbody[data-bind="foreach: emp_Mp_List"]');
+
+                // Remove any existing event handlers to prevent duplicates
+                $selectAllCheckbox.off('change.selectAll');
+                $tableBody.off('change.rowCheckboxes');
+
+                // Handle select all checkbox click
+                $selectAllCheckbox.on('change.selectAll', function () {
+                    const isChecked = $(this).is(':checked');
+                    const $rowCheckboxes = $tableBody.find('.row-checkbox');
+
+                    if ($rowCheckboxes.length === 0) return;
+
+                    // Update Knockout.js observable array
+                    if (isChecked) {
+                        // Select all items
+                        const allIds = $rowCheckboxes.map(function () {
+                            return $(this).val();
+                        }).get();
+                        viewModel.selectedItems(allIds);
+                    } else {
+                        // Deselect all items
+                        viewModel.selectedItems([]);
+                    }
+
+                    // Update individual checkboxes
+                    $rowCheckboxes.prop('checked', isChecked);
+
+                    // Trigger change event for any other listeners
+                    $rowCheckboxes.trigger('change');
+                });
+
+                // Handle individual checkbox changes using event delegation
+                $tableBody.on('change.rowCheckboxes', '.row-checkbox', function () {
+                    const $this = $(this);
+                    const isChecked = $this.is(':checked');
+                    const checkboxValue = $this.val();
+                    const $rowCheckboxes = $tableBody.find('.row-checkbox');
+                    const totalBoxes = $rowCheckboxes.length;
+
+                    if (totalBoxes === 0) {
+                        $selectAllCheckbox.prop('indeterminate', false).prop('checked', false);
+                        return;
+                    }
+
+                    // Update Knockout.js observable array
+                    let currentSelected = viewModel.selectedItems();
+                    if (isChecked) {
+                        if (currentSelected.indexOf(checkboxValue) === -1) {
+                            currentSelected.push(checkboxValue);
+                            viewModel.selectedItems(currentSelected);
+                        }
+                    } else {
+                        const index = currentSelected.indexOf(checkboxValue);
+                        if (index > -1) {
+                            currentSelected.splice(index, 1);
+                            viewModel.selectedItems(currentSelected);
+                        }
+                    }
+
+                    // Update select all checkbox state
+                    const $checkedBoxes = $rowCheckboxes.filter(':checked');
+                    const checkedCount = $checkedBoxes.length;
+
+                    if (checkedCount === 0) {
+                        // None checked
+                        $selectAllCheckbox.prop('indeterminate', false).prop('checked', false);
+                    } else if (checkedCount === totalBoxes) {
+                        // All checked
+                        $selectAllCheckbox.prop('indeterminate', false).prop('checked', true);
+                    } else {
+                        // Some checked
+                        $selectAllCheckbox.prop('indeterminate', true).prop('checked', false);
+                    }
+                });
+
+                // Sync Knockout.js observable with DOM on initialization
+                function syncCheckboxesWithObservable() {
+                    const currentSelected = viewModel.selectedItems();
+                    const $rowCheckboxes = $tableBody.find('.row-checkbox');
+
+                    $rowCheckboxes.each(function () {
+                        const $checkbox = $(this);
+                        const checkboxValue = $checkbox.val();
+                        const isSelected = currentSelected.indexOf(checkboxValue) > -1;
+                        $checkbox.prop('checked', isSelected);
+                    });
+
+                    // Update select all checkbox state
+                    const totalBoxes = $rowCheckboxes.length;
+                    const checkedCount = $rowCheckboxes.filter(':checked').length;
+
+                    if (totalBoxes === 0) {
+                        $selectAllCheckbox.prop('indeterminate', false).prop('checked', false);
+                    } else if (checkedCount === 0) {
+                        $selectAllCheckbox.prop('indeterminate', false).prop('checked', false);
+                    } else if (checkedCount === totalBoxes) {
+                        $selectAllCheckbox.prop('indeterminate', false).prop('checked', true);
+                    } else {
+                        $selectAllCheckbox.prop('indeterminate', true).prop('checked', false);
+                    }
+                }
+
+                // Initial sync
+                syncCheckboxesWithObservable();
+
+                // Watch for changes in the selectedItems observable
+                if (viewModel.selectedItems.subscribe) {
+                    viewModel.selectedItems.subscribe(function () {
+                        // Small delay to ensure DOM is updated
+                        setTimeout(syncCheckboxesWithObservable, 50);
+                    });
+                }
+            }
+
+            // Initialize select all functionality
+            initializeSelectAll();
+
+            // Re-initialize when data changes (Knockout.js updates)
+            if (typeof viewModel !== 'undefined' && viewModel.emp_Mp_List) {
+                // Watch for changes in the emp_Mp_List observable array
+                viewModel.emp_Mp_List.subscribe(function (newValue) {
+                    // Small delay to ensure DOM is updated
+                    setTimeout(function () {
+                        initializeSelectAll();
+                    }, 100);
+                });
+            }
+
+            // Add click event handler for bulk approve button
+            const bulkApproveBtn = document.getElementById('bulkApproveBtn');
+            if (bulkApproveBtn) {
+                bulkApproveBtn.addEventListener('click', function () {
+                    // Call the bulkApprove function from the viewModel
+                    if (typeof viewModel !== 'undefined' && viewModel.bulkApprove) {
+                        viewModel.bulkApprove();
+                    }
+                });
+            }
+
+            // Add click event handler for bulk reject button
+            const bulkRejectBtn = document.getElementById('bulkRejectBtn');
+            if (bulkRejectBtn) {
+                bulkRejectBtn.addEventListener('click', function () {
+                    // Call the bulkReject function from the viewModel
+                    if (typeof viewModel !== 'undefined' && viewModel.bulkReject) {
+                        viewModel.bulkReject();
+                    }
+                });
+            }
+
+            // Add click event handlers for filter buttons
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const filterType = this.getAttribute('data-filter');
+
+                    // Remove active class from all buttons
+                    filterButtons.forEach(function (btn) {
+                        btn.classList.remove('active');
+                    });
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Apply filter using viewModel
+                    if (typeof viewModel !== 'undefined' && viewModel.applyFilter) {
+                        viewModel.applyFilter(filterType);
+                    }
+                });
+            });
+
+
+
+
+
+
+        });
+    </script>
+    <script>
+        // Dynamic calendar rendering script
+        (function () {
+            const calendarGrid = document.getElementById('calendar-grid');
+            const monthYearLabel = document.getElementById('month-year');
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+
+            // Attendance status colors and titles
+            const statusClasses = {
+                Present: 'bg-green-500',
+                Leave: 'bg-orange-400',
+                'Missed Punch': 'bg-yellow-500',
+                Absent: 'bg-red-500',
+                None: ''
+            };
+
+            let currentDate = new Date();
+            window.currentMonth = currentDate.getMonth();
+            window.currentYear = currentDate.getFullYear();
+            let attendanceData = [];
+
+            function daysInMonth(month, year) {
+                return new Date(year, month + 1, 0).getDate();
+            }
+
+            function firstDayOfMonth(month, year) {
+                return new Date(year, month, 1).getDay();
+            }
+
+            // Function to get status from event
+            // function getStatusFromEvent(event) {
+            //     if (event.backgroundColor) {
+            //         if (event.backgroundColor === "#008000") return "Absent";
+            //         else if (event.backgroundColor === "#FF5733") return "Present";
+            //         else if (event.backgroundColor === "#800000") return "Holiday";
+            //         else if (event.backgroundColor === "#0000FF") return "Leave";
+            //         else return "Missed Punch";
+            //     }
+            //     // If no color, use Status
+            //     if (event.Status === "A") return "Absent";
+            //     else if (event.Status === "L") return "Leave";
+            //     else if (event.Status === "P") return "Present";
+            //     else if (event.Status === "H") return "Holiday";
+            //     else return "Missed Punch";
+            // }
+            function getStatusFromEvent(event) {
+                // Prioritize Status field over backgroundColor
+                if (event.Status === "A") return "Absent";
+                else if (event.Status === "L") return "Leave";
+                else if (event.Status === "P") return "Present";
+                else if (event.Status === "H") return "Holiday";
+
+                // If no Status, use backgroundColor as fallback
+                if (event.backgroundColor) {
+                    if (event.backgroundColor === "#008000") return "Present"; // Green = Present
+                    else if (event.backgroundColor === "#FF5733") return "Absent"; // Red = Absent
+                    else if (event.backgroundColor === "#800000") return "Holiday";
+                    else if (event.backgroundColor === "#0000FF") return "Leave";
+                    else return "Missed Punch";
+                }
+
+                // Default to Missed Punch if neither Status nor backgroundColor is available
+                return "Missed Punch";
+            }
+
+            // Function to get attendance event for a specific day
+            function getAttendanceEvent(day, month, year, data) {
+                for (let event of data) {
+                    if (event.start) {
+                        // Parse date in DD/MM/YYYY format
+                        let parts = event.start.split('/');
+                        if (parts.length === 3) {
+                            const eventDate = new Date(parts[2], parts[1] - 1, parts[0]);
+                            if (eventDate.getDate() === day && eventDate.getMonth() === month && eventDate.getFullYear() === year) {
+                                return event;
+                            }
+                        } else {
+                            // Fallback to default parsing
+                            const eventDate = new Date(event.start);
+                            if (eventDate.getDate() === day && eventDate.getMonth() === month && eventDate.getFullYear() === year) {
+                                return event;
+                            }
+                        }
+                    }
+                }
+                return null;
+            }
+
+            window.renderCalendar = function (month, year, data) {
+                attendanceData = data || [];
+                calendarGrid.innerHTML = '';
+                const totalDays = daysInMonth(month, year);
+                const firstDay = firstDayOfMonth(month, year);
+
+                // Update month-year label
+                const monthNames = [
+                    'January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'
+                ];
+                monthYearLabel.textContent = monthNames[month] + ' ' + year;
+
+                // Sync ViewModel month/year observables
+                if (typeof viewModel !== 'undefined') {
+                    viewModel.currentMonth(month);
+                    viewModel.currentYear(year);
+                }
+
+                // Fill empty slots before first day
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'bg-gray-50';
+                    calendarGrid.appendChild(emptyCell);
+                }
+
+                // Fill days with attendance status
+                for (let day = 1; day <= totalDays; day++) {
+                    const dayCell = document.createElement('div');
+                    dayCell.className = 'bg-white p-2 relative calendar-day';
+
+                    const daySpan = document.createElement('span');
+                    daySpan.className = 'font-semibold';
+                    daySpan.textContent = day;
+                    dayCell.appendChild(daySpan);
+
+                    // Get event for the day
+                    const event = getAttendanceEvent(day, month, year, attendanceData);
+                    if (event) {
+                        const status = getStatusFromEvent(event);
+                        if (status !== 'None') {
+                            const statusDot = document.createElement('span');
+                            statusDot.className = `absolute bottom-2 right-2 w-2.5 h-2.5 rounded-full ${statusClasses[status]}`;
+                            statusDot.title = status;
+                            dayCell.appendChild(statusDot);
+                        }
+
+                        // Add tooltip
+                        const tooltip = document.createElement('div');
+                        tooltip.className = 'tooltip';
+                        let content = '';
+                        if (event.title === "ESS Attendance Details" || event.title === "Biometric Attendance Details" || event.title === "Swipe Attendance Details") {
+                            content = `<b>ID:</b> ${event.id}<br><b>Name:</b> ${event.empname}<br><b>In Time:</b> ${event.location}<br><b>Out Time:</b> ${event.description}<br><b>Status:</b> ${event.Status}<br><b>NetHours:</b> ${event.NetHours}<br><b>Shift:</b> ${event.shiftname}`;
+                        } else if (event.title === "Miss-Punch Details") {
+                            content = `<b>ID:</b> ${event.id}<br><b>Name:</b> ${event.empname}<br><b>In Time:</b> ${event.location}<br><b>Out Time:</b> ${event.description}<br><b>Status:</b> ${event.Status}`;
+                        } else if (event.title === "Training Details") {
+                            content = `<b>ID:</b> ${event.id}<br><b>Name:</b> ${event.empname}<br><b>Training Title:</b> ${event.trainingTitle}<br><b>Start Time:</b> ${event.starttime}<br><b>End Time:</b> ${event.endtime}<br><b>Trainer:</b> ${event.trainername}`;
+                        }
+                        tooltip.innerHTML = content;
+                        dayCell.appendChild(tooltip);
+                    }
+
+                    // Highlight today
+                    const today = new Date();
+                    if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                        dayCell.classList.add('today');
+                    }
+
+                    calendarGrid.appendChild(dayCell);
+                }
+
+                // Fill empty slots after last day to complete grid (42 cells total for 6 weeks)
+                const totalCells = firstDay + totalDays;
+                const cellsToAdd = totalCells <= 35 ? 35 - totalCells : 42 - totalCells;
+                for (let i = 0; i < cellsToAdd; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'bg-gray-50';
+                    calendarGrid.appendChild(emptyCell);
+                }
+            };
+
+            prevMonthBtn.addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                // Update ViewModel month/year observables
+                if (typeof viewModel !== 'undefined') {
+                    viewModel.currentMonth(currentMonth);
+                    viewModel.currentYear(currentYear);
+                    // Force re-evaluation of table rows
+                    viewModel.emp_Mp_List.valueHasMutated();
+                }
+                renderCalendar(currentMonth, currentYear, attendanceData);
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                // Update ViewModel month/year observables
+                if (typeof viewModel !== 'undefined') {
+                    viewModel.currentMonth(currentMonth);
+                    viewModel.currentYear(currentYear);
+                    // Force re-evaluation of table rows
+                    viewModel.emp_Mp_List.valueHasMutated();
+                }
+                renderCalendar(currentMonth, currentYear, attendanceData);
+            });
+
+            // Initial render with empty data
+            renderCalendar(currentMonth, currentYear, []);
+        })();
+    </script>
+    <script>
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+
+
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        const searchSuggestions = document.getElementById('search-suggestions');
+
+        // Dynamic search options populated from menu data
+        let searchOptions = [];
+
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+            searchSuggestions.innerHTML = '';
+            if (query) {
+                const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                if (filteredOptions.length > 0) {
+                    filteredOptions.forEach(option => {
+                        const suggestionItem = document.createElement('div');
+                        suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                        suggestionItem.textContent = option.name;
+                        suggestionItem.addEventListener('mousedown', function () {
+                            window.location.href = option.url;
+                        });
+                        searchSuggestions.appendChild(suggestionItem);
+                    });
+                    searchSuggestions.classList.remove('hidden');
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            } else {
+                searchSuggestions.classList.add('hidden');
+            }
+        });
+
+        searchInput.addEventListener('focus', function () {
+            if (this.value) {
+                searchSuggestions.classList.remove('hidden');
+            }
+        });
+
+        searchInput.addEventListener('blur', function () {
+            // Delay hiding to allow click on suggestions
+            setTimeout(() => {
+                searchSuggestions.classList.add('hidden');
+            }, 150);
+        });
+    </script>
+
+
+</body>
+
+</html>

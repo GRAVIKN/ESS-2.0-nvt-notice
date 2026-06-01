@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Loan Request Dashboard</title>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Knockout.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.min.js"></script>
+  <!-- toastr CSS and JS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <link
+    href="https://11644962.app.netsuite.com/core/media/media.nl?id=37385&c=11644962&h=iooibOgoxcVVX8BC8-8GcDOMTe3n2pCIAyEW_wbeq369HstV&_xt=.css"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#4F46E5",
+            "background-light": "#F8F9FA",
+            "background-dark": "#121212",
+            "card-light": "#FFFFFF",
+            "card-dark": "#1E1E1E",
+            "text-light": "#1F2937",
+            "text-dark": "#F3F4F6",
+            "subtext-light": "#6B7280",
+            "subtext-dark": "#9CA3AF",
+            "border-light": "#E5E7EB",
+            "border-dark": "#374151"
+          },
+          fontFamily: {
+            display: ["Poppins", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .modal {
+      display: none;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .dark-mode {
+      background-color: #1a202c;
+      color: #e2e8f0;
+    }
+
+    .dark-mode .neumorphism-card {
+      background-color: #2d3748;
+      box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+      border-color: #4a5568;
+    }
+
+    .dark-mode .neumorphism-card:hover {
+      box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+    }
+
+    .dark-mode .text-gray-800 {
+      color: #e2e8f0;
+    }
+
+    .dark-mode .text-gray-600 {
+      color: #a0aec0;
+    }
+
+    .dark-mode .text-gray-500 {
+      color: #718096;
+    }
+
+    .dark-mode .bg-white {
+      background-color: #2d3748;
+    }
+
+    .dark-mode .bg-gray-50 {
+      background-color: #1a202c;
+    }
+
+    .dark-mode .border-gray-200 {
+      border-color: #4a5568;
+    }
+
+    .dark-mode .hover\:bg-gray-100:hover {
+      background-color: #4a5568;
+    }
+
+    .sidebar-menu .header {
+      color: #FFD700;
+      /* gold color */
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+
+    .section-container {
+      border: 1px solid #e5e7eb;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      background-color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+
+    .dark-mode .section-container {
+      border-color: #4a5568;
+      background-color: #2d3748;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+
+
+
+    /* Hover dropdown styles */
+    .sidebar-menu .treeview {
+      position: relative;
+    }
+
+    .sidebar-menu .treeview:hover .treeview-menu {
+      display: block !important;
+    }
+
+    .group:hover .group-hover\:opacity-100 {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .group:hover .group-hover\:scale-100 {
+      transform: scale(1);
+    }
+
+    .group:hover~main {
+      filter: blur(4px);
+    }
+
+
+    .header-shadow {
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-20px) scale(0.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .slide-in {
+      animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ==== Custom Scrollbar for Sidebar ==== */
+    .sidebar {
+      scrollbar-width: thin;
+      /* Firefox */
+      scrollbar-color: #90a4ae #1f2937;
+      /* thumb color | track color */
+    }
+
+    /* Chrome, Edge, Safari */
+    .sidebar::-webkit-scrollbar {
+      width: 8px;
+      /* slim scrollbar */
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: #1f2937;
+      /* dark gray background */
+      border-radius: 10px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: #64748b;
+      /* light slate thumb */
+      border-radius: 10px;
+      border: 2px solid #1f2937;
+      /* gives spacing around thumb */
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+      /* lighter on hover */
+    }
+
+    /* Light mode adjustments */
+    :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-color: #f1f1f1;
+    }
+
+    :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+
+    /* Dark Mode Scrollbar */
+    .dark-mode .sidebar::-webkit-scrollbar-track {
+      background: #2d3748;
+    }
+
+    .dark-mode .sidebar::-webkit-scrollbar-thumb {
+      background: #4a5568;
+    }
+
+    .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+      background: #718096;
+    }
+
+    .dark-mode .sidebar {
+      scrollbar-color: #4a5568 #2d3748;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+    }
+
+    .nav-item:hover .material-symbols-outlined,
+    .nav-item:hover span,
+    .nav-item.active .material-symbols-outlined,
+    .nav-item.active span {
+      color: var(--primary-color);
+    }
+
+    :root {
+      --primary-color: #3B82F6;
+    }
+
+    /* Loan Entry Form Styles */
+    #LoanEntrypage {
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    #LoanEntrypage.hidden {
+      display: none !important;
+    }
+
+    #loanListContainer {
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    /* Button Styles */
+    .btn-submit {
+      background-color: #10B981 !important;
+      /* Green color */
+      color: white !important;
+      border: none !important;
+    }
+
+    .btn-submit:hover {
+      background-color: #059669 !important;
+      /* Darker green on hover */
+    }
+
+    .btn-cancel {
+      background-color: #6B7280 !important;
+      /* Gray color */
+      color: white !important;
+      border: none !important;
+    }
+
+    .btn-cancel:hover {
+      background-color: #4B5563 !important;
+      /* Darker gray on hover */
+    }
+
+    /* Adjust main content to account for fixed sidebar */
+    main {
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+      min-height: 100vh;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .main-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .main-sidebar:not(.hidden) {
+        transform: translateX(0);
+      }
+    }
+
+    div#loanListContainer {
+      border: 1px solid #3c8dbc;
+    }
+
+    /* .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4.gap-6.mb-8 {
+      border: 1px solid #3c8dbc;
+    } */
+
+    .bg-card-light.dark\:bg-card-dark.p-6.rounded-lg.shadow-sm {
+      border: 1px solid #3c8dbc;
+    }
+
+    .bg-card-light.dark\:bg-card-dark.rounded-lg.shadow-lg.p-8.w-full.max-w-2xl {
+      border: 1px solid #3c8dbc;
+    }
+
+    .bg-white.p-6.rounded-lg.shadow-lg {
+      border: 1px solid #3c8dbc;
+    }
+
+    div#profile-dropdown {
+      border: 1px solid #3c8dbc;
+    }
+  </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+  <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+    <span class="material-icons-outlined text-3xl">menu</span>
+  </button>
+  <aside
+    class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+    style="width: var(--sidebar-width);">
+    <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+      data-bind="text: displayCompanyName" style="cursor: help;"></div>
+    <hr />
+    <section class="sidebar flex-grow overflow-auto">
+      <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+      </ul>
+    </section>
+
+  </aside>
+  <main class="flex-1 overflow-y-auto p-6 md:p-8">
+
+    <header class="flex justify-between items-center mb-4">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-800 heading">Employee Loan/Advance Application List</h1>
+        <h1 class="text-3xl font-bold text-gray-800 heading_loan_entry">Loan Entry-Log</h1>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="relative w-96 mb-hidden">
+          <input id="search-input"
+            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+            placeholder="Search for Payslip, Leave Request..." type="text" />
+          <span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+          <div id="search-suggestions"
+            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+          </div>
+        </div>
+
+        <div class="relative">
+          <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+          </button>
+          <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+            id="profile-dropdown">
+            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+              <img data-bind="attr : { src : userimageUrl}" alt="User avatar" class="w-16 h-16 rounded-full">
+              <div>
+                <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                <p class="text-sm text-gray-500">Since</p>
+                <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+              </div>
+            </div>
+            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+              data-bind="attr: { href:empprofilecheck}">
+              <span class="material-icons-outlined mr-3">person_outline</span>Profile Settings
+            </a>
+            <div class="border-t mt-2 pt-2">
+              <a id="logoutButton" class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                <span class="material-icons-outlined mr-3">logout</span>Logout
+              </a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </header>
+    <div class="relative w-100 desk-hidden">
+      <input id="search-input-new"
+        class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+        placeholder="Search for Payslip, Leave Request..." type="text" />
+      <span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+      <div id="search-suggestions-new"
+        class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+      </div>
+    </div>
+    <div class="flex justify-end mb-4">
+      <button class="bg-primary text-white px-4 py-3 rounded-lg flex items-center space-x-2 hover:bg-primary/90"
+        onclick="showLoanEntryForm()">
+        <span class="material-icons">add</span>
+        <span>Add New</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm">
+        <div class="flex items-center">
+          <div class="p-3 bg-blue-100 dark:bg-blue-900/50 rounded-full">
+            <span class="material-icons text-blue-500">request_page</span>
+          </div>
+          <div class="ml-4">
+            <p class="text-subtext-light dark:text-subtext-dark">Total Requests</p>
+            <p class="text-2xl font-semibold" data-bind="text: ListEmployeeLoanData().length"></p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm">
+        <div class="flex items-center">
+          <div class="p-3 bg-green-100 dark:bg-green-900/50 rounded-full">
+            <span class="material-icons text-green-500">check_circle</span>
+          </div>
+          <div class="ml-4">
+            <p class="text-subtext-light dark:text-subtext-dark">Approved Loans</p>
+            <p class="text-2xl font-semibold" data-bind="text: $root.getLoanCountByStatus('approved')"></p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm">
+        <div class="flex items-center">
+          <div class="p-3 bg-yellow-100 dark:bg-yellow-900/50 rounded-full">
+            <span class="material-icons text-yellow-500">hourglass_empty</span>
+          </div>
+          <div class="ml-4">
+            <p class="text-subtext-light dark:text-subtext-dark">Pending Loans</p>
+            <p class="text-2xl font-semibold" data-bind="text: $root.getLoanCountByStatus('pending')"></p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm">
+        <div class="flex items-center">
+          <div class="p-3 bg-red-100 dark:bg-red-900/50 rounded-full">
+            <span class="material-icons text-red-500">cancel</span>
+          </div>
+          <div class="ml-4">
+            <p class="text-subtext-light dark:text-subtext-dark">Rejected Loans</p>
+            <p class="text-2xl font-semibold" data-bind="text: $root.getLoanCountByStatus('rejected')"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-sm" id="loanListContainer">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-4 space-y-4 md:space-y-0 md:space-x-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="relative">
+
+            <select id="statusfilter" name="statusfilter"
+              data-bind="options: ApplicationStatusList, optionsText: 'name', optionsValue: 'id' , optionsCaption: 'All Status', value: selectedStatusFilter"
+              class="form-select w-full md:w-auto bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark rounded-md pr-8">
+            </select>
+          </div>
+          <div class="relative">
+
+            <select id="loancategoryfilter" name="loancategoryfilter"
+              data-bind="options: LoanCategoryList, optionsText: 'name', optionsValue: 'id' , optionsCaption: 'All Loan Types', value: selectedLoanCategoryFilter"
+              class="form-select w-full md:w-auto bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark rounded-md pr-8">
+            </select>
+          </div>
+          <div class="relative">
+            <input
+              class="form-input bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark rounded-md"
+              type="date" data-bind="value: selectedDateFilter" />
+          </div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <label class="text-subtext-light dark:text-subtext-dark whitespace-nowrap" for="search">Search:</label>
+          <input
+            class="form-input bg-card-light dark:bg-card-dark border-border-light dark:border-border-dark rounded-md"
+            id="search" type="text" />
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="border-b border-border-light dark:border-border-dark">
+              <th class="p-4">Document No.</th>
+              <th class="p-4">Loan type</th>
+              <th class="p-4">Application Date</th>
+              <th class="p-4">Loan Amount</th>
+              <th class="p-4">Duration EMI</th>
+              <th class="p-4">Interest Rate</th>
+              <th class="p-4">EMI Amount</th>
+              <th class="p-4">Balance Amount</th>
+              <th class="p-4">Status</th>
+            </tr>
+          </thead>
+          <tbody data-bind="foreach: PaginatedLoanData">
+            <tr class="border-b border-border-light dark:border-border-dark">
+              <td class="p-4">
+                <button class="text-primary hover:underline" data-bind="text: id"
+                  onclick="viewModel && viewModel.openLoanModalById && viewModel.openLoanModalById(this.innerText); return false;"></button>
+              </td>
+              <td class="p-4" data-bind="text: LoanCategory"></td>
+              <td class="p-4" data-bind="text: ApplicationDate"></td>
+              <td class="p-4" data-bind="text: $parent.formatCurrency(LoanAmount)"></td>
+              <td class="p-4" data-bind="text: DurationCountEMI + ' Months'"></td>
+              <td class="p-4" data-bind="text: InterestRate + '%'"></td>
+              <td class="p-4" data-bind="text: $parent.formatCurrency(EMIAmtMonth)"></td>
+              <td class="p-4" data-bind="text: $parent.formatCurrency(BalanceAmt)"></td>
+              <td class="p-4">
+                <span data-bind="text: status, css: $parent.getStatusClass(status)"
+                  class="px-2 py-1 text-xs font-medium rounded-full"></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-between items-center mt-4 flex-wrap gap-4">
+        <p class="text-subtext-light dark:text-subtext-dark" data-bind="text: paginationInfo">
+        </p>
+        <div class="flex items-center space-x-2">
+          <button
+            class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md text-subtext-light dark:text-subtext-dark disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/10 hover:text-primary"
+            data-bind="click: goToPreviousPage, disabled: isPreviousDisabled">Previous</button>
+          <button
+            class="px-3 py-1 border border-border-light dark:border-border-dark rounded-md text-subtext-light dark:text-subtext-dark disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/10 hover:text-primary"
+            data-bind="click: goToNextPage, disabled: isNextDisabled">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loan Entry Form -->
+    <div class="p-0 hidden" id="LoanEntrypage">
+      <div class="bg-white p-6 rounded-lg shadow-lg">
+        <!-- <h2 class="text-xl font-semibold text-[var(--gray-800)] mb-6">Loan Entry-Log</h2> -->
+        <input type="hidden" id="hdvalue" />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-[var(--gray-700)] mb-1">Employee ID | Name
+              <span class="text-red-500">*</span></label>
+
+            <input class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md" id="idEmployeeName"
+              type="text" disabled />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-[var(--gray-700)] mb-1" for="idotdate">Application
+              Date <span class="text-red-500">*</span></label>
+            <input class="w-full bg-white-100 p-2 border border-gray-300 sm:text-sm rounded-md" id="idotdate"
+              type="date" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-[var(--gray-700)] mb-1" for="approver">Loan
+              Type <span class="text-red-500">*</span></label>
+            <select id="idLoanCategory" name="idLoanCategory"
+              data-bind="options: LoanCategoryList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:LoanCategoryListValue"
+              class="w-full bg-white-100 p-2 border border-gray-300 sm:text-sm rounded-md">
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-[var(--gray-700)] mb-1" for="leavetyp">Employment Status<span
+                class="text-red-500">*</span></label>
+            <input class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md" id="idEmployeeStatus"
+              type="text" data-bind="value:EmployeeStatusListValue" disabled />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Requested Loan Amount<span
+                class="text-red-500">*</span></label>
+            <input class="w-full bg-white-100 p-2 border border-gray-300 sm:text-sm rounded-md" id="idLoanAmount"
+              type="text" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="headmemos">Interest Rate (%)</label>
+            <input type="text" class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md"
+              id="idInterestRate" rows="3" disabled />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="to-date">Repayment Tenure<span
+                class="text-red-500">*</span></label>
+            <div class="relative">
+              <input type="text" class="w-full bg-white-100 p-2 border border-gray-300 sm:text-sm rounded-md"
+                id="idDurationCountEMI" rows="3" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="to-date">EMI Amount </label>
+            <div class="relative">
+              <input type="text" class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md"
+                id="idAmountEMI" rows="3" disabled />
+            </div>
+          </div>
+          <div class="">
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="to-date">
+              Application Status<span class="text-red-500"></span>
+            </label>
+            <div class="relative">
+              <select id="idApplicationStatus" name="idApplicationStatus"
+                data-bind="options: ApplicationStatusList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:ApplicationStatusListValue"
+                class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md" disabled>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="total-days">Repayment Start Date</label>
+            <input type="date" class="w-full bg-white-100 p-2 border border-gray-300 sm:text-sm rounded-md"
+              id="idBeginRepayment" />
+            <!--  value="0" data-bind="value: totaldays" -->
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="otreason">Total Repaid Amount</label>
+            <input type="text" class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md" disabled
+              id="idRepaidLoanAmount" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="otreason">Repayment End Date</label>
+            <input type="text" class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md" disabled
+              id="idEndRepayment" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="otreason">Outstanding Loan Balance</label>
+            <input type="text" class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md" disabled
+              id="idBalanceLoanAmount" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1" for="otreason">Reason for Loan</label>
+            <textarea class="w-full bg-white-100 p-2 border border-gray-300 sm:text-sm rounded-md" id="idmemo"
+              rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="flex space-x-6 mb-6">
+
+        <div id="buttonsContainer" class="w-full">
+          <div class="flex justify-between items-center mt-4">
+            <div class="flex space-x-4">
+              <button type="button"
+                class="btn-submit text-white font-semibold py-2 px-6 rounded-md transition duration-300 flex items-center space-x-2"
+                id='idSave' onclick="viewModel && viewModel.validationSave && viewModel.validationSave('Save')">
+                <span class="material-icons">send</span>
+                <span>Submit-It</span>
+              </button>
+              <button
+                class="btn-cancel bg-gray-500 text-white font-semibold py-2 px-6 rounded-md transition duration-300 flex items-center space-x-2 hover:bg-gray-600"
+                onclick="cancelLoanEntry()" id='idCancel'>
+                <span class="material-icons">close</span>
+                <span>Withdraw</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Dynamic Loan Modal -->
+  <div class="modal fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center" id="loanModal">
+    <div class="bg-card-light dark:bg-card-dark rounded-lg shadow-lg p-8 w-full max-w-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-semibold"
+          data-bind="text: 'Loan Details - ' + (selectedLoanData() ? selectedLoanData().id : '')"></h3>
+        <button class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700" onclick="closeModal('loanModal')">
+          <span class="material-icons text-subtext-light dark:text-subtext-dark">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-bind="if: selectedLoanData">
+        <div>
+          <p class="font-semibold">Loan Type:</p>
+          <!-- Show select dropdown if status is pending -->
+          <select
+            data-bind="options: $root.LoanCategoryList, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: $root.LoanCategoryListValue, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark"></select>
+          <!-- Show text if status is not pending -->
+          <p data-bind="text: selectedLoanData().LoanCategory, visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">Application Date:</p>
+          <input type="date" id="idApplicationDate"
+            data-bind="value: $root.EditApplicationDate, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark" />
+          <p data-bind="text: selectedLoanData().ApplicationDate, visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">Requested Loan Amount:</p>
+          <input type="number" id="idLoanAmount"
+            data-bind="value: $root.EditLoanAmount, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark"
+            step="0.01" />
+          <p data-bind="text: formatCurrency(selectedLoanData().LoanAmount), visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">Repayment Tenure:</p>
+          <input type="number" id="idDurationCountEMI"
+            data-bind="value: $root.EditDurationEMI, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark"
+            placeholder="Months" />
+          <p data-bind="text: selectedLoanData().DurationCountEMI + ' Months', visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">Interest Rate:</p>
+          <input type="number" id="idInterestRate"
+            data-bind="value: $root.EditInterestRate, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark"
+            step="0.01" placeholder="%" />
+          <p data-bind="text: selectedLoanData().InterestRate + '%', visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">EMI Amount:</p>
+          <input type="number" id="idEMIAmount" data-bind="value: $root.EditEMIAmount, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark"
+            step="0.01" />
+          <p data-bind="text: formatCurrency(selectedLoanData().EMIAmtMonth), visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">Balance Amount:</p>
+          <input type="number" id="idBalanceAmount"
+            data-bind="value: $root.EditBalanceAmount, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark bg-gray-100"
+            step="0.01" disabled />
+          <p data-bind="text: formatCurrency(selectedLoanData().BalanceAmt), visible: !$root.isPendingStatus()"></p>
+        </div>
+        <div>
+          <p class="font-semibold">Status:</p>
+          <p>
+            <span data-bind="text: selectedLoanData().status, css: getStatusClass(selectedLoanData().status)"
+              class="px-2 py-1 text-xs font-medium rounded-full"></span>
+          </p>
+        </div>
+        <div class="md:col-span-2">
+          <p class="font-semibold">Reason:</p>
+          <textarea id="idReason" data-bind="value: $root.EditReason, visible: $root.isPendingStatus()"
+            class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-card-light dark:bg-card-dark"
+            rows="3" placeholder="Enter reason..."></textarea>
+          <p data-bind="text: selectedLoanData().Reason || 'No reason provided', visible: !$root.isPendingStatus()"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end space-x-4" data-bind="if: selectedLoanData">
+        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90"
+          data-bind="visible: $root.isPendingStatus()"
+          onclick="viewModel && viewModel.validationUpdate && viewModel.validationUpdate('Update')">Update</button>
+        <button
+          class="bg-gray-200 dark:bg-gray-700 text-text-light dark:text-text-dark px-4 py-2 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600"
+          onclick="closeModal('loanModal')">Close</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+    }
+  </script>
+
+  <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+    <div
+      class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+      <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+      <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+      <div class="flex justify-end">
+        <button id="modalOkButton" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+      </div>
+    </div>
+  </div>
+  <div data-bind="visible: AjaxLoading" id="rk-spinner"
+    style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+    <span class="material-icons-outlined"
+      style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+  </div>
+
+  <style>
+    /* RK letter spinner styles */
+    #rk-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      font-size: 3rem;
+      color: #3b82f6;
+      /* blue-500 */
+      height: 100px;
+      user-select: none;
+      letter-spacing: 0.5rem;
+      animation: rk-spin 1.5s linear infinite;
+    }
+
+    @keyframes rk-spin {
+      0% {
+        transform: rotate(0deg);
+        color: #3b82f6;
+      }
+
+      50% {
+        transform: rotate(180deg);
+        color: #2563eb;
+        /* blue-600 */
+      }
+
+      100% {
+        transform: rotate(360deg);
+        color: #3b82f6;
+      }
+    }
+  </style>
+  <script type="text/javascript">
+    var head = document.getElementsByTagName('body')[0];
+    var DataExchange = document.createElement('script');
+    DataExchange.src = sessionStorage.getItem('Url');
+    head.append(DataExchange);
+
+    var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    link.type = 'image/x-icon';
+    link.rel = 'shortcut icon';
+    link.href = sessionStorage.getItem('LogoUrl');
+    document.getElementsByTagName('head')[0].appendChild(link);
+  </script>
+  <script type="text/javascript">
+    var viewModel;
+    function ViewModel() {
+
+      var self = this;
+      self.userName = ko.observable('');
+      self.menulistforsearch = ko.observableArray();
+      self.empprofilecheck = ko.observable('');
+      self.userimageUrl = ko.observable('');
+      self.usersupervisor = ko.observable('');
+      self.userdepartment = ko.observable('');
+      self.userjoiningDate = ko.observable('');
+      self.userExpenseor = ko.observable('');
+      self.userinternalId = ko.observable('');
+      self.usercompanyname = ko.observable('');
+      self.displayCompanyName = ko.computed(function () {
+        var fullName = self.usercompanyname() || '';
+        if (fullName && fullName.includes('JCV')) {
+          // Extract "JCV & Associates" from the full name
+          var match = fullName.match(/JCV\s*&\s*Associates?/i);
+          if (match) {
+            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+          }
+          // Fallback: if it starts with "JCV & Associate", return that part
+          if (fullName.indexOf('JCV & Associate') === 0) {
+            return 'JCV & Associates';
+          }
+        }
+        return fullName; // Return full name if pattern doesn't match
+      });
+      self.companyNameTitle = ko.computed(function () {
+        return self.usercompanyname() || '';
+      });
+      // Helper function to update company name title tooltip
+      self.updateCompanyNameTitle = function (companyName) {
+        if (!companyName) return;
+        var attempts = 0;
+        var maxAttempts = 5;
+        var updateTitle = function () {
+          attempts++;
+          var companyNameElement = document.getElementById('companyNameDiv');
+          if (companyNameElement) {
+            // Use data-tooltip instead of title to prevent native browser tooltip
+            companyNameElement.setAttribute('data-tooltip', companyName);
+            // Remove title attribute to prevent native tooltip
+            companyNameElement.removeAttribute('title');
+            // Verify it was set
+            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+              setTimeout(updateTitle, 100);
+            }
+          } else if (attempts < maxAttempts) {
+            setTimeout(updateTitle, 100);
+          }
+        };
+        setTimeout(updateTitle, 50);
+      };
+      // Subscription to update title attribute directly
+      self.usercompanyname.subscribe(function (newValue) {
+        if (newValue) {
+          self.updateCompanyNameTitle(newValue);
+        }
+      });
+      self.ListEmployeeLoanData = ko.observableArray();
+      self.selectedLoanData = ko.observable();
+      self.Error = ko.observable('');
+      // self.Error = ko.observable();
+      self.AjaxLoading = ko.observable(false);
+      self.EmployeeNameValue = ko.observable();
+      self.LoanCategoryList = ko.observableArray();
+      self.LoanCategoryListValue = ko.observable();
+      self.ApplicationStatusList = ko.observableArray();
+      self.EmployeeStatusListValue = ko.observable();
+
+      // Editable fields for pending status
+      self.EditApplicationDate = ko.observable('');
+      self.EditLoanAmount = ko.observable('');
+      self.EditDurationEMI = ko.observable('');
+      self.EditInterestRate = ko.observable('');
+      self.EditEMIAmount = ko.observable('');
+      self.EditBalanceAmount = ko.observable('');
+      self.EditReason = ko.observable('');
+      self.ApplicationStatusListValue = ko.observable();
+
+      // Filter observables
+      self.selectedStatusFilter = ko.observable('');
+      self.selectedLoanCategoryFilter = ko.observable('');
+      self.selectedDateFilter = ko.observable('');
+
+      // Pagination observables
+      self.currentPage = ko.observable(1);
+      self.itemsPerPage = ko.observable(10);
+
+      // Computed filtered list based on filters
+      self.FilteredLoanData = ko.computed(function () {
+        var allData = self.ListEmployeeLoanData() || [];
+        var statusFilter = self.selectedStatusFilter();
+        var categoryFilter = self.selectedLoanCategoryFilter();
+        var dateFilter = self.selectedDateFilter();
+
+        return allData.filter(function (item) {
+          // Status filter
+          if (statusFilter && statusFilter !== '') {
+            var itemStatus = (item.status || '').toLowerCase().trim();
+            // Find status object from ApplicationStatusList
+            var statusObj = ko.utils.arrayFirst(self.ApplicationStatusList(), function (s) {
+              return String(s.id) === String(statusFilter);
+            });
+            if (statusObj) {
+              var statusName = (statusObj.name || '').toLowerCase().trim();
+              // Handle "pending for approval" case - match both "pending" and "pending for approval"
+              if (statusName.includes('pending')) {
+                if (itemStatus !== 'pending' && itemStatus !== 'pending for approval') {
+                  return false;
+                }
+              } else if (itemStatus !== statusName) {
+                return false;
+              }
+            } else {
+
+              return false;
+            }
+          }
+
+          // Loan Category filter
+          if (categoryFilter && categoryFilter !== '') {
+            var categoryObj = ko.utils.arrayFirst(self.LoanCategoryList(), function (c) {
+              return String(c.id) === String(categoryFilter);
+            });
+            if (categoryObj && item.LoanCategory !== categoryObj.name) {
+              return false;
+            } else if (!categoryObj) {
+              // If category object not found and filter is set, exclude item
+              return false;
+            }
+          }
+
+          // Date filter
+          if (dateFilter && dateFilter !== '') {
+            var itemDate = self.normalizeDate(item.ApplicationDate);
+            if (itemDate !== dateFilter) {
+              return false;
+            }
+          }
+
+          return true;
+        });
+      });
+
+      // Computed paginated list - shows only items for current page
+      self.PaginatedLoanData = ko.computed(function () {
+        var filteredData = self.FilteredLoanData() || [];
+        var startIndex = (self.currentPage() - 1) * self.itemsPerPage();
+        var endIndex = startIndex + self.itemsPerPage();
+        return filteredData.slice(startIndex, endIndex);
+      });
+
+      // Computed for total pages
+      self.totalPages = ko.computed(function () {
+        var filteredData = self.FilteredLoanData() || [];
+        return Math.ceil(filteredData.length / self.itemsPerPage());
+      });
+
+      // Computed for pagination info text
+      self.paginationInfo = ko.computed(function () {
+        var filteredData = self.FilteredLoanData() || [];
+        var totalItems = filteredData.length;
+        var currentPage = self.currentPage();
+        var itemsPerPage = self.itemsPerPage();
+        var startIndex = (currentPage - 1) * itemsPerPage + 1;
+        var endIndex = Math.min(currentPage * itemsPerPage, totalItems);
+
+        if (totalItems === 0) {
+          return 'Showing 0 entries';
+        }
+        return 'Showing ' + startIndex + ' to ' + endIndex + ' of ' + totalItems + ' entries';
+      });
+
+      // Computed to check if previous button should be disabled
+      self.isPreviousDisabled = ko.computed(function () {
+        return self.currentPage() <= 1;
+      });
+
+      // Computed to check if next button should be disabled
+      self.isNextDisabled = ko.computed(function () {
+        return self.currentPage() >= self.totalPages();
+      });
+
+      // Function to go to next page
+      self.goToNextPage = function () {
+        if (!self.isNextDisabled()) {
+          self.currentPage(self.currentPage() + 1);
+        }
+      };
+
+      // Function to go to previous page
+      self.goToPreviousPage = function () {
+        if (!self.isPreviousDisabled()) {
+          self.currentPage(self.currentPage() - 1);
+        }
+      };
+
+      // Reset to page 1 when filters change
+      self.selectedStatusFilter.subscribe(function () {
+        self.currentPage(1);
+      });
+      self.selectedLoanCategoryFilter.subscribe(function () {
+        self.currentPage(1);
+      });
+      self.selectedDateFilter.subscribe(function () {
+        self.currentPage(1);
+      });
+
+      // Computed to check if status is pending
+      self.isPendingStatus = ko.computed(function () {
+        if (self.selectedLoanData()) {
+          var status = (self.selectedLoanData().status || '').toLowerCase();
+          return status === 'pending' || status === 'pending for approval';
+        }
+        return false;
+      });
+      self.ListEmployeeLoan = function () {
+        $(".heading_loan_entry").hide();
+        self.ApplicationStatusListValue('')
+        self.AjaxLoading(true);
+        self.LoadViaAjax({ command: 'LoadEmployeeLoanApplicationList', record: {} }, //ok
+          function (result) {
+            self.EmployeeNameValue(result.data.loademployeeList)
+            self.LoanCategoryList(result.data.LoadLoanCategoryList)
+            self.ApplicationStatusList(result.data.LoadApplicationStatusList)
+            self.EmployeeStatusListValue(result.data.EmployeeStatusListValue)//result.data.ListEmployeeLoan
+            self.ApplicationStatusListValue(result.data.Applicationstatus)
+            // Normalize records to ensure expected fields exist
+            var normalized = (result.data.ListEmployeeLoan || []).map(function (item) {
+              item.ApplicationDate = item.ApplicationDate || item.Application_Date || item.appDate || '';
+              // Store a normalized date for display consistency if needed later
+              item.ApplicationDateDisplay = self.normalizeDate(item.ApplicationDate);
+              return item;
+            });
+            self.ListEmployeeLoanData(normalized)
+            // HideLoadingDiv();
+            self.AjaxLoading(false);
+            self.Error(result.data.error);
+          });
+      }
+
+      // Helper function to format currency
+      self.formatCurrency = function (amount) {
+        if (!amount) return '';
+        // return '$' + parseFloat(amount).toLocaleString('en-US',
+        return '' + parseFloat(amount).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      };
+      self.normalizeDate = function (dateValue) {
+        if (!dateValue) return '';
+        // If already in YYYY-MM-DD
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) return dateValue;
+        try {
+          // Handle formats like DD/MM/YYYY or MM/DD/YYYY or ISO strings
+          var d;
+          if (typeof dateValue === 'string' && dateValue.indexOf('/') > -1) {
+            var parts = dateValue.split('/');
+            // Guess DD/MM/YYYY if first part > 12
+            var dayFirst = parseInt(parts[0], 10) > 12;
+            var day = dayFirst ? parts[0] : parts[1];
+            var month = dayFirst ? parts[1] : parts[0];
+            var year = parts[2];
+            d = new Date(parseInt(year, 10), parseInt(month, 10) - 1, parseInt(day, 10));
+          } else {
+            d = new Date(dateValue);
+          }
+          if (isNaN(d.getTime())) return '';
+          var yyyy = d.getFullYear();
+          var mm = String(d.getMonth() + 1).padStart(2, '0');
+          var dd = String(d.getDate()).padStart(2, '0');
+          return yyyy + '-' + mm + '-' + dd;
+        } catch (e) { return ''; }
+      };
+
+      // Convert a date string to DD/MM/YYYY (backend expects this)
+      self.formatToDDMMYYYY = function (dateValue) {
+        if (!dateValue) return '';
+        // If input is already DD/MM/YYYY, return as-is
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateValue)) return dateValue;
+        // If input is HTML date (YYYY-MM-DD)
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+          var parts = dateValue.split('-');
+          return parts[2] + '/' + parts[1] + '/' + parts[0];
+        }
+        // Fallback: try to parse and reformat
+        var d = new Date(dateValue);
+        if (isNaN(d.getTime())) return '';
+        var dd = String(d.getDate()).padStart(2, '0');
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var yyyy = d.getFullYear();
+        return dd + '/' + mm + '/' + yyyy;
+      };
+
+      // Helper function to get status CSS classes
+      self.getStatusClass = function (status) {
+        if (!status) return 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300';
+
+        var statusLower = status.toLowerCase();
+        switch (statusLower) {
+          case 'approved':
+            return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300';
+          case 'pending for approval':
+            return 'bg-yellow-100 text-yellow-800  dark:text-yellow-300';
+          case 'pending':
+            return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+          case 'rejected':
+            return 'bg-red-100 text-red-800 dark:text-red-300';
+          default:
+            return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300';
+        }
+      };
+
+      // Function to open loan modal with dynamic data
+      self.openLoanModal = function (loanData) {
+        self.selectedLoanData(loanData);
+        var hd = document.getElementById('hdvalue');
+        if (hd) { hd.value = (loanData && loanData.id) ? loanData.id : ''; }
+        // Set the initial value of loan category for pending status
+        if (loanData && loanData.status && (loanData.status.toLowerCase() === 'pending' || loanData.status.toLowerCase() === 'pending for approval')) {
+          // Find the matching category ID from LoanCategoryList
+          var category = ko.utils.arrayFirst(self.LoanCategoryList(), function (cat) {
+            return cat.name === loanData.LoanCategory;
+          });
+          if (category) {
+            self.LoanCategoryListValue(category.id);
+          }
+        }
+        // Initialize all editable fields
+        self.EditApplicationDate(self.normalizeDate(loanData.ApplicationDate) || '');
+        self.EditLoanAmount(loanData.LoanAmount || '');
+        self.EditDurationEMI(loanData.DurationCountEMI || '');
+        self.EditInterestRate(loanData.InterestRate || '');
+        self.EditEMIAmount(loanData.EMIAmtMonth || '');
+        self.EditBalanceAmount(loanData.BalanceAmt || '');
+        self.EditReason(loanData.Reason || '');
+
+        document.getElementById('loanModal').classList.add('active');
+      };
+
+      // Open modal by document id (simpler for inline onclick)
+      self.openLoanModalById = function (docId) {
+        var match = ko.utils.arrayFirst(self.ListEmployeeLoanData(), function (item) {
+          return String(item.id) === String(docId);
+        });
+        if (match) {
+          self.openLoanModal(match);
+        }
+      };
+      // Helper function to count loans by status
+      self.getLoanCountByStatus = function (status) {
+        if (!self.ListEmployeeLoanData()) return 0;
+        return self.ListEmployeeLoanData().filter(function (loan) {
+          var loanStatus = (loan.status || '').toLowerCase();
+          var compareStatus = status.toLowerCase();
+
+          // Handle "pending for approval" case
+          if (compareStatus === 'pending') {
+            return loanStatus === 'pending for approval' || loanStatus === 'pending';
+          }
+          return loanStatus === compareStatus;
+        }).length;
+      };
+
+      self.loadMenues = function () {
+        self.AjaxLoading(true);
+        self.LoadViaAjax({
+          command: 'LoadMenues',
+          record: {}
+        },
+          function (result) {
+            parseMenu(result.data.menuList);
+            self.menulistforsearch(result.data.menuList);
+            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+            for (var j = 0; j < result.data.menuList.length; j++) {
+              if (result.data.menuList[j].title == "My Profile V2") {
+                self.empprofilecheck(result.data.menuList[j].viewUrl)
+              }
+            }
+
+            self.userName(result.data.username);
+            self.usersupervisor(result.data.supervisor);
+            self.userdepartment(result.data.department);
+            self.userjoiningDate(result.data.joiningDate);
+            self.userinternalId(result.data.internalId);
+
+            self.usercompanyname(result.data.companyname);
+            if (result.data.companyname) {
+              self.updateCompanyNameTitle(result.data.companyname);
+            }
+            self.userExpenseor(result.data.Expenseor);
+            self.userimageUrl(sessionStorage.getItem('imageURL'));
+            self.Error(result.data.error);
+            self.AjaxLoading(false);
+          });
+      };
+      self.validationSave = function (str) {
+        var cmdName = str;
+        var isvalid = true;
+        var id = (self.selectedLoanData && self.selectedLoanData() && self.selectedLoanData().id)
+          || ($("#hdvalue").length ? $("#hdvalue").val() : '')
+          || '';
+        var ApplicationDate = self.formatToDDMMYYYY($("#idotdate").val());
+        var LoanCategory = $("#idLoanCategory option:selected").val();
+        var LoanAmount = $("#idLoanAmount").val();
+        var DurationCountEMI = $("#idDurationCountEMI").val();
+        var ApplicationStatus = self.ApplicationStatusListValue();
+        var ApplicationStatus = $("#idApplicationStatus").val();
+        var BeginRepayment = self.formatToDDMMYYYY($("#idBeginRepayment").val());
+        var Memo = $("#idmemo").val();
+
+        if ($("#idotdate").val() == "") {
+          alert("Please Select Date");
+          $("#idotdate").focus();
+          isvalid = false;
+          return false;
+        }
+        else if (($("#idLoanCategory option:selected").val() == "") || $("#idLoanCategory option:selected").val() == null) {
+          toastr.error("Please select valid Loan type ");
+          $("#idLoanCategory").focus();
+          isvalid = false;
+          return false;
+        }
+        else if ($("#idLoanAmount").val() == "") {
+          toastr.error("Please Enter Valid Loan Amount");
+          $("#idLoanAmount").focus();
+          isvalid = false;
+          return false;
+        }
+        else if (($("#idDurationCountEMI").val() == "") || (parseInt(DurationCountEMI) == parseInt("0"))) {
+          toastr.error("Please Enter Valid Duration Count EMI (max 60)");
+          $("#idDurationCountEMI").focus();
+          isvalid = false;
+          return false;
+        }
+        else if (parseInt(DurationCountEMI) > parseInt("60")) {
+          toastr.error("Please Enter Valid Duration Count EMI (max 60)");
+          $("#idDurationCountEMI").focus();
+          isvalid = false;
+          return false;
+        }
+        else if ($("#idBeginRepayment").val() == "") {
+          toastr.error("Please Enter Valid Begin Repayment");
+          $("#idBeginRepayment").focus();
+          isvalid = false;
+          return false;
+        }
+
+        else if ((ApplicationStatus == "") || ApplicationStatus == null) {
+          toastr.error("Please select valid Application Status");
+          $("#idApplicationStatus").focus();
+          isvalid = false;
+          return false;
+        }
+        //alert("ApplicationStatus"+ApplicationStatus);
+        if (isvalid === true) {
+          self.AjaxLoading(true);
+          //ok
+          var data = { command: "SaveEmployeeLoanApplication_V2", id: id, cmdName: cmdName, ApplicationDate: ApplicationDate, LoanCategory: LoanCategory, LoanAmount: LoanAmount, DurationCountEMI: DurationCountEMI, ApplicationStatus: ApplicationStatus, BeginRepayment: BeginRepayment, Memo: Memo };
+          self.LoadViaAjax(data, function (result) {
+            for (var i in result.data.data.success) {
+              self.Message(result.data.data.success[i].message);
+            }
+            for (var i in result.data.data.failed) {
+              self.Error(result.data.data.failed[i].message);
+            }
+            //$("#tblItem tbody tr").remove(); 
+            viewModel.ListEmployeeLoan();
+            self.AjaxLoading(false);
+            // Return to dashboard/list view after successful save
+            try { cancelLoanEntry(); } catch (e) { }
+          });
+        }
+        return isvalid;
+      }
+      self.validationUpdate = function (str) {
+        var cmdName = str;
+        var isvalid = true;
+        var id = self.selectedLoanData()?.id || '';
+        var ApplicationDate = self.formatToDDMMYYYY(self.EditApplicationDate() || $("#idApplicationDate").val());
+        var LoanCategory = self.LoanCategoryListValue() || $("#idLoanCategory").val();
+        var LoanAmount = self.EditLoanAmount() || $("#idLoanAmount").val();
+        var DurationCountEMI = self.EditDurationEMI() || $("#idDurationCountEMI").val();
+        var InterestRate = self.EditInterestRate() || $("#idInterestRate").val();
+        var EMIAmount = self.EditEMIAmount() || $("#idEMIAmount").val();
+        var BalanceAmount = self.EditBalanceAmount() || $("#idBalanceAmount").val();
+        var Reason = self.EditReason() || $("#idReason").val();
+        if (!ApplicationDate) {
+          alert("Please select Application Date");
+          isvalid = false;
+          return false;
+        }
+        if (!LoanCategory) {
+          alert("Please select Loan Type");
+          isvalid = false;
+          return false;
+        }
+        if (!LoanAmount || LoanAmount === '') {
+          alert("Enter Loan Amount");
+          isvalid = false;
+          return false;
+        }
+        // if (!DurationCountEMI || DurationCountEMI > 60) {
+        //   alert("Enter valid EMI duration (max 60)");
+        //   isvalid = false;
+        //   return false;
+        // }
+        if (isvalid === true) {
+          self.AjaxLoading(true);
+          //ok
+          var data = {
+            command: "SaveEmployeeLoanApplication_V2",
+            id: id,
+            cmdName: cmdName,
+            ApplicationDate: ApplicationDate,
+            LoanCategory: LoanCategory,
+            LoanAmount: LoanAmount,
+            DurationCountEMI: DurationCountEMI,
+            InterestRate: InterestRate,
+            EMIAmount: EMIAmount,
+            BalanceAmount: BalanceAmount,
+            Reason: Reason
+          };
+          self.LoadViaAjax(data, function (result) {
+            for (var i in result.data.data.success) {
+              self.Message(result.data.data.success[i].message);
+            }
+            for (var i in result.data.data.failed) {
+              self.Error(result.data.data.failed[i].message);
+            }
+            //$("#tblItem tbody tr").remove(); 
+            closeModal('loanModal');
+            viewModel.ListEmployeeLoan();
+
+            self.AjaxLoading(false);
+            // Return to dashboard/list view after successful save
+            try { cancelLoanEntry(); } catch (e) { }
+          });
+        }
+        return isvalid;
+      }
+    }
+  </script>
+  <script>
+
+    $(window).on("load", function () {
+      if (sessionStorage.getItem('key') == null) {
+        $('#customModal').show();
+        $('#modalOkButton').on('click', function () {
+          $('#customModal').hide();
+          window.location.href = sessionStorage.getItem('LoginUrl') || 'https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1495&deploy=1&compid=11644962&ns-at=AAEJ7tMQbj2l5DX9kI3uKC1fGXtyfkq0U9KEsHyA7P4ab3gVSSM';
+        });
+      }
+      ViewModel.prototype = new BaseViewModel();
+      viewModel = new ViewModel();
+      ko.applyBindings(viewModel);
+      setTimeout(function () {
+        if (viewModel.usercompanyname()) {
+          viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+        }
+      }, 300);
+      viewModel.AjaxLoading(false);
+      viewModel.loadMenues();
+      viewModel.ListEmployeeLoan();
+      const today = new Date();
+      const day = String(today.getDate()).padStart(2, '0');
+      const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+      const year = today.getFullYear();
+
+      //dark mode colour functionalities
+      const toggle = document.getElementById('dark-mode-toggle');
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+      if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+
+      }
+
+      // Dark mode functionality with event delegation
+      document.addEventListener('click', function (event) {
+        if (event.target.id === 'dark-mode-toggle' || event.target.closest('#dark-mode-toggle')) {
+          document.body.classList.toggle('dark-mode');
+
+          // Optional: Save preference to localStorage
+          const isDarkMode = document.body.classList.contains('dark-mode');
+          localStorage.setItem('darkMode', isDarkMode);
+        }
+      });
+
+      // Optional: Load saved dark mode preference on page load
+      document.addEventListener('DOMContentLoaded', function () {
+        const savedDarkMode = localStorage.getItem('darkMode');
+        if (savedDarkMode === 'true') {
+          document.body.classList.add('dark-mode');
+        }
+      });
+    });
+    function clearLeaveFormFields() {
+      $("#headmemos").val('');
+      $("#from-date").val('');
+      $("#to-date").val('');
+      $("#priviewdoc").hide();
+      $("#attachmentSection").hide();
+      $("#idschotin").val('');
+      $("#idschotout").val('');
+      $("#idotacin").val('');
+      $("#idotacout").val('');
+      $("#idothours").val('');
+      $("#idamendad").val('');
+      $("#idotstatus").val('');
+      $("#idotstatus").val('');
+      $("#idotdate").val('');
+      $("#otreason").val('');
+      selectedFiles = [];
+      uploadedFileIds = [];
+      // updateFileList();
+      // Clear observables for disabled fields 
+      viewModel.EmpID('');
+      viewModel.nextapprove('');
+      viewModel.balanceleaves(0);
+      viewModel.totaldays('');
+      viewModel.fromDate('');
+      viewModel.ToDate('');
+      viewModel.Headmemos('');
+      viewModel.attaches('');
+      viewModel.attachesurl('');
+    }
+    function cancelbtn() {
+      clearLeaveFormFields();
+      closeModal();
+      $("#Entrypage").hide();
+      $("#Leaveloadtable").show();
+      $("#Leaveloadlist").show();
+      $("#Leavepagenum").show();
+      $("#applyLeaveBtn").show();
+      $("#leavelistpage").show();
+      $(".heading").show();
+      $(".heading_loan_entry").hide();
+
+
+      viewModel.ListEmployeeLoan();
+    }
+    // Function to show loan entry form
+    function showLoanEntryForm() {
+      $(".heading").hide();
+      $(".heading_loan_entry").show();
+      // Hide the statistics cards div
+      document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4.gap-6.mb-8').style.display = 'none';
+
+      // Hide the loan list table
+      document.getElementById('loanListContainer').style.display = 'none';
+
+      // Show the loan entry form
+      document.getElementById('LoanEntrypage').classList.remove('hidden');
+
+      // Clear form fields
+      clearLoanEntryFormFields();
+      var hd = document.getElementById('hdvalue');
+      if (hd) { hd.value = ''; }
+
+      // Set today's date as default for application date
+      const today = new Date();
+      const formattedDate = today.toISOString().split('T')[0];
+      document.getElementById('idotdate').value = formattedDate;
+      document.getElementById('idApplicationStatus').value = 1;
+
+      // Set employee name and status from viewModel if available
+      if (viewModel && viewModel.EmployeeNameValue) {
+        document.getElementById('idEmployeeName').value = viewModel.EmployeeNameValue() || '';
+      }
+      if (viewModel && viewModel.EmployeeStatusListValue) {
+        document.getElementById('idEmployeeStatus').value = viewModel.EmployeeStatusListValue() || '';
+      }
+    }
+
+    // Function to cancel loan entry and return to list
+    function cancelLoanEntry() {
+      // Hide the loan entry form
+      document.getElementById('LoanEntrypage').classList.add('hidden');
+      // Show the statistics cards div
+      document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4.gap-6.mb-8').style.display = 'grid';
+      // Show the loan list table
+      document.getElementById('loanListContainer').style.display = 'block';
+      // Clear form fields
+      clearLoanEntryFormFields();
+    }
+    // Function to clear loan entry form fields
+    function clearLoanEntryFormFields() {
+      document.getElementById('idEmployeeName').value = '';
+      document.getElementById('idotdate').value = '';
+      document.getElementById('idLoanCategory').value = '';
+      document.getElementById('idEmployeeStatus').value = '';
+      document.getElementById('idLoanAmount').value = '';
+      document.getElementById('idInterestRate').value = '';
+      document.getElementById('idDurationCountEMI').value = '';
+      document.getElementById('idAmountEMI').value = '';
+      document.getElementById('idBeginRepayment').value = '';
+      document.getElementById('idRepaidLoanAmount').value = '';
+    }
+    function _logValidation(value) {
+      if (value != null && value != '' && value != undefined && value != 'NaN') {
+        return true;
+      } else {
+        return false;
+      }
+    }
+    function toggleProfileDropdown() {
+      const dropdown = document.getElementById('profile-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+
+
+    // Toggle profile dropdown
+    function toggleProfileDropdown() {
+      const dropdown = document.getElementById('profile-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('search-input');
+    const searchSuggestions = document.getElementById('search-suggestions');
+
+    const searchInputNew = document.getElementById('search-input-new');
+    const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+    // Dynamic search options populated from menu data
+    let searchOptions = [];
+
+    searchInput.addEventListener('input', function () {
+      const query = this.value.toLowerCase();
+      searchSuggestions.innerHTML = '';
+      if (query) {
+        const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+        if (filteredOptions.length > 0) {
+          filteredOptions.forEach(option => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+            suggestionItem.textContent = option.name;
+            suggestionItem.addEventListener('mousedown', function () {
+              window.location.href = option.url;
+            });
+            searchSuggestions.appendChild(suggestionItem);
+          });
+          searchSuggestions.classList.remove('hidden');
+        } else {
+          searchSuggestions.classList.add('hidden');
+        }
+      } else {
+        searchSuggestions.classList.add('hidden');
+      }
+    });
+
+    searchInput.addEventListener('focus', function () {
+      if (this.value) {
+        searchSuggestions.classList.remove('hidden');
+      }
+    });
+
+    searchInput.addEventListener('blur', function () {
+      // Delay hiding to allow click on suggestions
+      setTimeout(() => {
+        searchSuggestions.classList.add('hidden');
+      }, 150);
+    });
+
+    searchInputNew.addEventListener('input', function () {
+      const query = this.value.toLowerCase();
+      searchSuggestionsNew.innerHTML = '';
+      if (query) {
+        const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+        if (filteredOptions.length > 0) {
+          filteredOptions.forEach(option => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+            suggestionItem.textContent = option.name;
+            suggestionItem.addEventListener('mousedown', function () {
+              window.location.href = option.url;
+            });
+            searchSuggestionsNew.appendChild(suggestionItem);
+          });
+          searchSuggestionsNew.classList.remove('hidden');
+        } else {
+          searchSuggestionsNew.classList.add('hidden');
+        }
+      } else {
+        searchSuggestionsNew.classList.add('hidden');
+      }
+    });
+
+    searchInputNew.addEventListener('focus', function () {
+      if (this.value) {
+        searchSuggestionsNew.classList.remove('hidden');
+      }
+    });
+
+    searchInputNew.addEventListener('blur', function () {
+      // Delay hiding to allow click on suggestions
+      setTimeout(() => {
+        searchSuggestionsNew.classList.add('hidden');
+      }, 150);
+    });;
+
+  </script>
+  <script>
+    function parseMenu(menu) {
+      var ul = document.getElementById('sidebarmenu');
+      ul.innerHTML = '';
+      var DashVariant = 0;
+
+      for (var i = 0; i < menu.length; i++) {
+
+        if (!_logValidation(menu[i].fileId)) {
+          menu[i].viewUrl = "";
+        }
+        var Subli = "";
+
+        for (var j = 0; j < menu.length; j++) {
+          if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+          }
+        }
+        var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+        if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+          if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+            var isActive = "";
+            if (menu[i].title == "Time Sheet Entry V2") {
+              isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+            }
+            var li = document.createElement('li');
+            if (isActive) li.className = isActive;
+            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+            ul.appendChild(li);
+          }
+          else {
+            var li = document.createElement('li');
+            li.className = "treeview group";
+            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+            ul.appendChild(li);
+          }
+        }
+        DashVariant = DashVariant + 1;
+      }
+
+
+
+
+      var supportItem = document.createElement('li');
+      supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+      var darkModeItem = document.createElement('li');
+      darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+      // Append them to the same UL
+      ul.appendChild(supportItem);
+      ul.appendChild(darkModeItem);
+      $(document).trigger("resize");
+      // Add click event listeners to toggle child menus
+      var toggles = document.querySelectorAll('.toggle-child-menu');
+      toggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function (e) {
+          e.preventDefault();
+          var nextUl = this.nextElementSibling;
+          if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+            nextUl.style.display = 'block';
+          } else {
+            nextUl.style.display = 'none';
+          }
+        });
+      });
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const sidebar = document.querySelector('.main-sidebar');
+      mobileMenuButton.addEventListener('click', () => {
+        if (sidebar.classList.contains('hidden')) {
+          sidebar.classList.remove('hidden');
+        } else {
+          sidebar.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,2929 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Apply Leave </title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                // window.location.href = viewModel.LoginUrl();
+                // alert(sessionStorage.getItem('LoginUrl'));
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        a:link {
+            color: red;
+        }
+
+        /* visited link */
+        a:visited {
+            color: rgba(9, 0, 128, 0.932);
+        }
+
+        /* mouse over link */
+        a:hover {
+            color: rgb(230, 19, 19);
+        }
+
+        /* selected link */
+        a:active {
+            color: rgb(255, 0, 221);
+        }
+
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+
+            margin-left: 0px;
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .table-condensed {
+            font-size: 14px;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+height: 100%;
+width: 100%;
+} */
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .box {
+                margin: 5px;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .leave_entitlement_view th:first-child,
+            .leave_entitlement_view td:first-child {
+                position: sticky;
+                left: 0;
+                background-color: #f8f9fa;
+                z-index: 1;
+            }
+
+            .leave_entitlement_view {
+                font-size: 12px;
+            }
+
+            .leave_entitlement_view th,
+            .leave_entitlement_view td {
+                padding: 8px 4px;
+
+            }
+
+
+
+        }
+
+        @media (max-width: 576px) {
+            .content-header h4 {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+    </script>
+
+    <script>
+        function validateDate(id) {
+
+            var fromDate = $('#fromDate').val();
+            var toDate = $('#toDate').val();
+
+            if (document.getElementById("firstHalfDay").checked == false && document.getElementById("lastHalfDay")
+                .checked == false) {
+                if (fromDate != "" && toDate != "") {
+
+                    var from_date = moment(fromDate, "DD/MM/YYYY");
+                    var to_date = moment(toDate, "DD/MM/YYYY");
+
+                    if (from_date <= to_date) {
+
+                    } else {
+                        alert("To Date Should be greater than from date");
+                        if (id == 'fromDate') {
+                            $('#fromDate').val("");
+                            $('#totDays').val("");
+                        }
+                        if (id == 'toDate') {
+                            $('#toDate').val("");
+
+                            $('#totDays').val("");
+                        }
+
+                    }
+                    // if (to_date < from_date)
+                    // {
+                    //     alert("To Date Should be Greater  than From date");
+                    //     $('#toDate').val("");
+                    // }
+
+                    // var frmDate = fromDate.split("/");
+                    // var tDate = toDate.split("/");
+                    // var frmDates = new Date(frmDate[2], frmDate[1], frmDate[0]); //Year, Month, Date
+                    // var tDates = new Date(tDate[2], tDate[1], tDate[0]);
+                    // if (frmDates <= tDates) {
+
+                    // } else {
+                    //     alert("To Date Should be greater than from date");
+                    //     $('#toDate').val("");
+                    // }
+                    //$('#totDays').val("");
+                }
+                if (toDate == "") {//Cr 21-02-2025
+                    $('#totDays').val("");
+                }
+
+
+            } else {
+
+                // halfdayenabledisablefromdate();
+                //  halfdayenabledisabletodate();
+            }
+        }
+    </script>
+
+    <script type="text/javascript">
+        function parseDate(input) {
+            var parts = input.split('-');
+            // new Date(year, month [, day [, hours[, minutes[, seconds[, ms]]]]])
+            return new Date(parts[0], parts[1] - 1, parts[2]); // Note: months are 0-based
+        }
+
+
+        function getCountOf(date1, date2, dayToSearch) {
+
+            var dateObj1 = parseDate(date1);
+            var dateObj2 = parseDate(date2);
+
+            var count = 0;
+
+            var week = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+            var dayIndex = week.indexOf(dayToSearch);
+
+            while (dateObj1.getTime() <= dateObj2.getTime()) {
+                if (dateObj1.getDay() == dayIndex) {
+                    count++
+                }
+
+                dateObj1.setDate(dateObj1.getDate() + 1);
+            }
+
+            return count;
+        }
+    </script>
+
+    <script type="text/javascript">
+        function calculateDays(id) {
+            //alert('calculateDays');
+            var appliedDays = '';
+            var Leavetype = $('#leaveType').val();
+            if (Leavetype) {
+                var fDate = $("#fromDate").val();
+                var tDate = $("#toDate").val();
+                var holidayCnt = 0;
+                var leaveBal = $('#leaveBal').val();
+                leaveBal = parseFloat(leaveBal);
+                if (_logValidation(fDate)) {
+                    var startDate = $("#fromDate").val() == "" ? new Date() : $("#fromDate").val();
+                    var sdt = startDate.split("/");
+                    startDate = sdt[1] + "/" + sdt[0] + "/" + sdt[2];
+                    var StartDate = sdt[2] + "-" + sdt[1] + "-" + sdt[0];
+                    var firstDate = new Date(startDate);
+                    var fDateIsWE = firstDate.getDay();
+                    //alert("StartDate====="+StartDate)
+                }
+                if (_logValidation(tDate)) {
+                    var endDate = $("#toDate").val() == "" ? (sdt[0] + "/" + sdt[1] + "/" + sdt[2]) : $("#toDate")
+                        .val();
+                    var edt = endDate.split("/");
+                    endDate = edt[1] + "/" + edt[0] + "/" + edt[2];
+                    var EndDate = edt[2] + "-" + edt[1] + "-" + edt[0];
+                    var secondDate = new Date(endDate);
+                    var tDateIsWE = secondDate.getDay();
+                    var toDate = secondDate.getDate();
+                    var dt = (secondDate.getMonth() + 1) + "/" + secondDate.getDate() + "/" + secondDate.getFullYear();
+                }
+                var x = document.getElementById("holidayList");
+
+                var currentDate = new Date(startDate);
+                var Array = [];
+                var Array2 = [];
+                var Sunday = document.getElementById("sunday").innerHTML;
+                if (Sunday == 'false') {
+                    Array.push('Sun');
+                }
+                var Monday = document.getElementById("monday").innerHTML;
+                if (Monday == 'false') {
+                    Array.push('Mon');
+                }
+                var Tuesday = document.getElementById("tuesday").innerHTML;
+                if (Tuesday == 'false') {
+                    Array.push('Tue');
+                }
+                var Wednesday = document.getElementById("wednesday").innerHTML;
+                if (Wednesday == 'false') {
+                    Array.push('Wed');
+                }
+                var Thursday = document.getElementById("thursday").innerHTML;
+                if (Thursday == 'false') {
+                    Array.push('Thu');
+                }
+                var Friday = document.getElementById("friday").innerHTML;
+                if (Friday == 'false') {
+                    Array.push('Fri');
+                }
+                var Saturday = document.getElementById("saturday").innerHTML;
+                if (Saturday == 'false') {
+                    Array.push('Sat');
+                }
+
+                var Hlf_Sunday = document.getElementById("Hlf_Sunday").innerHTML;
+
+                if (Hlf_Sunday == 'true') {
+                    Array2.push('Sun');
+                }
+                var Hlf_Monday = document.getElementById("Hlf_Monday").innerHTML;
+                if (Hlf_Monday == 'true') {
+                    Array2.push('Mon');
+                }
+                var Hlf_Tuesday = document.getElementById("Hlf_Tuesday").innerHTML;
+                if (Hlf_Tuesday == 'true') {
+                    Array2.push('Tue');
+                }
+                var Hlf_Wednesday = document.getElementById("Hlf_Wednesday").innerHTML;
+                if (Hlf_Wednesday == 'true') {
+                    Array2.push('Wed');
+                }
+                var Hlf_Thursday = document.getElementById("Hlf_Thursday").innerHTML;
+                if (Hlf_Thursday == 'true') {
+                    Array2.push('Thu');
+                }
+                var Hlf_Friday = document.getElementById("Hlf_Friday").innerHTML;
+                if (Hlf_Friday == 'true') {
+                    Array2.push('Fri');
+                }
+                var Hlf_Saturday = document.getElementById("Hlf_Saturday").innerHTML;
+                if (Hlf_Saturday == 'true') {
+                    Array2.push('Sat');
+                }
+                //half satturday and sunday End here
+                //  alert(Array)
+                var date1 = StartDate;
+                var date2 = EndDate;
+
+                var DaysCount = 0;
+
+                if (_logValidation(date1) && _logValidation(date2)) {
+                    for (var i in Array) {
+                        var count = getCountOf(date1, date2, Array[i]);
+                        DaysCount = DaysCount + parseFloat(count);
+                    }
+                }
+                var DaysCount2 = 0;
+                if (_logValidation(date1) && _logValidation(date2)) {
+                    for (var i in Array2) {
+                        var count2 = getCountOf(date1, date2, Array2[i]);
+                        DaysCount2 = DaysCount2 + parseFloat(count2);
+                        DaysCount2 = DaysCount2 * 0.5;
+                    }
+                    // alert(DaysCount2 * 0.5);
+                }
+
+                /*END BY PRASANNA HOLIDAY DATE*/
+
+                var between = [];
+
+                while (currentDate <= secondDate) {
+                    between.push(new Date(currentDate));
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                var isvalid = false;
+                if (id == 'fromDate') {
+                    var isvalidatedate = validatecalendardate(id, fDate);
+                    var from_date = moment(fDate, "DD/MM/YYYY");
+                    for (i = 1; i < x.length; i++) {
+                        var holiday_Date = x.options[i].text;
+                        holiday_Date = moment(holiday_Date, "DD/MM/YYYY");
+                        var sameholidaydate = moment(holiday_Date).isSame(from_date, 'day');
+                        if (sameholidaydate == true) {
+                            alert("Selected Date is Holiday.");
+                            $("#fromDate").val("");
+                            $("#totDays").val("");
+                            isvalid = true;
+                        }
+                    }
+                    if (fDateIsWE == 0 && Sunday == 'false' && Hlf_Sunday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        //  $("#fromDate").focus();
+                        //  return false;
+                    } else if (fDateIsWE == 1 && Monday == 'false' && Hlf_Monday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#fromDate").focus();
+                        // return false;
+                    } else if (fDateIsWE == 2 && Tuesday == 'false' && Hlf_Tuesday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        //  $("#fromDate").focus();
+                        // return false;
+                    } else if (fDateIsWE == 3 && Wednesday == 'false' && Hlf_Wednesday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#fromDate").focus();
+                        // return false;
+                    } else if (fDateIsWE == 4 && Thursday == 'false' && Hlf_Thursday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#fromDate").focus();
+                        // return false;
+                    } else if (fDateIsWE == 5 && Friday == 'false' && Hlf_Friday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#fromDate").focus();
+                        // return false;
+                    } else if (fDateIsWE == 6 && Saturday == 'false' && Hlf_Saturday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        //  $("#fromDate").focus();
+                        //  return false;
+                    } else if (isvalidatedate == false) {
+                        alert("Selected date is not between Leave Calender Date.");
+                        $("#fromDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        return false;
+                    }
+                }
+
+                if (id == 'toDate') {
+                    var isvalidatedate = validatecalendardate(id, tDate);
+                    var to_date = moment(tDate, "DD/MM/YYYY");
+                    for (i = 1; i < x.length; i++) {
+                        var holiday_Date = x.options[i].text;
+                        holiday_Date = moment(holiday_Date, "DD/MM/YYYY");
+                        var sameholidaydate = moment(holiday_Date).isSame(to_date, 'day');
+                        if (sameholidaydate == true) {
+                            alert("Selected Date is Holiday.");
+                            $("#fromDate").val("");
+                            $("#totDays").val("");
+                            isvalid = true;
+                        }
+                    }
+                    if (tDateIsWE == 0 && Sunday == 'false' && Hlf_Sunday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        //  $("#toDate").focus();
+                        //return false;
+                    } else if (tDateIsWE == 1 && Monday == 'false' && Hlf_Monday == 'F') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#toDate").focus();
+                        //return false;
+                    } else if (tDateIsWE == 2 && Tuesday == 'false' && Hlf_Tuesday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#toDate").focus();
+                        // return false;
+                    } else if (tDateIsWE == 3 && Wednesday == 'false' && Hlf_Wednesday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#toDate").focus();
+                        // return false;
+                    } else if (tDateIsWE == 4 && Thursday == 'false' && Hlf_Thursday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        //  $("#toDate").focus();
+                        // return false;
+                    } else if (tDateIsWE == 5 && Friday == 'false' && Hlf_Friday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#toDate").focus();
+                        // return false;
+                    } else if (tDateIsWE == 6 && Saturday == 'false' && Hlf_Saturday == 'false') {
+                        alert("Selected Date is Weekend.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        // $("#toDate").focus();
+                        //return false;
+                    } else if (isvalidatedate == false) {
+                        alert("Selected date is not between Leave Calender Date.");
+                        $("#toDate").val("");
+                        $("#totDays").val("");
+                        isvalid = true;
+                        return false;
+                    }
+                }
+                if (isvalid == false) {
+                    if (_logValidation(fDate) && _logValidation(tDate)) {
+                        var leave_from_date = moment(fDate, "DD/MM/YYYY");
+                        var leave_to_date = moment(tDate, "DD/MM/YYYY");
+
+                        for (i = 1; i < x.length; i++) {
+                            var holidayDate = x.options[i].text;
+                            holidayDate = moment(holidayDate, "DD/MM/YYYY"); // Sat Jul 02 2022 00:00:00 GMT+0530
+                            var datestr = holidayDate.toString();
+                            var arr1 = datestr.split(' ');
+                            var arr2 = arr1[0];
+                            var arr3 = Array[0];
+                            var arr4 = Array[1];
+                            //  Array2.push(arr1[0]);
+                            // alert(Array2); // This for Holiday day
+                            //  alert(Array);// this for Weekoff day
+                            var boolfirstdate = holidayDate.isBetween(leave_from_date, leave_to_date, 'days', true);
+                            //arr2 != Array
+                            if (boolfirstdate == true && arr2 != arr4 && arr2 != arr3) {
+                                holidayCnt++;
+
+                            } else if (boolfirstdate == true && arr2 == arr4 && arr2 == arr3) {
+                                holidayCnt++;
+                            }
+                            // rrk123
+                        }
+                        var x = days_between(firstDate, secondDate) + 1;
+                        appliedDays = x - DaysCount - holidayCnt; // added by venpu on 28/12/17
+                        // var appliedDays = calcBusinessDays(firstDate,secondDate)-holidayCnt;
+                        appliedDays = appliedDays + DaysCount2;
+                        if ($("#firstHalfDay").prop("checked") == true) {
+                            appliedDays = appliedDays - 0.5;
+                        }
+                        if ($("#lastHalfDay").prop("checked") == true) {
+                            appliedDays = appliedDays - 0.5;
+                        }
+                        appliedDays = parseFloat(appliedDays);
+                        //alert("appliedDays"+appliedDays);
+                        if (appliedDays >= 3) {
+                            $("#divchilddoument").show();
+                            // $("#divpreview").show();
+                        } else {
+                            $("#divchilddoument").hide();
+                            //  $("#divpreview").hide();
+                        }
+
+                        if (appliedDays <= leaveBal) {
+                            $("#totDays").val(appliedDays);
+                        } else {
+                            var checkBal = $("#checkBal").val();
+
+                            if (checkBal == "true") {
+                                alert("Remaining Leaves Are Less Then Applied Leave Days.");
+                                $("#toDate").val("");
+                                $("#totDays").val("");
+                                $("#toDate").focus();
+                                return false;
+                            } else {
+                                $("#totDays").val(appliedDays);
+                                //alert("appliedDays1"+appliedDays);
+                                return true;
+                            }
+                        }
+                    }
+                    /*ADDED BY PARIKSHIT DATE*/
+                    if (($("#fromDate").val()) == ($("#toDate").val())) //added by parikshit
+                    {
+                        //alert('in if');
+
+                        if (document.getElementById("lastHalfDay").checked == true) {
+
+                            // $("#firstHalfDay").prop("disabled", true);
+                            // $("#lastHalfDay").removeAttr("disabled");
+                        } else {
+                            //$("#firstHalfDay").removeAttr("disabled");
+                        }
+
+                        if (document.getElementById("firstHalfDay").checked == true) {
+                            // $("#lastHalfDay").prop("disabled", true);
+                            // $("#firstHalfDay").removeAttr("disabled");
+                        } else {
+                            // $("#lastHalfDay").removeAttr("disabled");
+                        }
+
+
+                        if (document.getElementById("lastHalfDay").checked == true && document.getElementById(
+                            "firstHalfDay").checked == true) {
+                            var newTotDays = 1;
+                            $('#totDays').val(newTotDays);
+
+                        } else if (document.getElementById("lastHalfDay").checked == false && document.getElementById(
+                            "firstHalfDay").checked == true) {
+                            var newTotDays = 0.5;
+                            $('#totDays').val(newTotDays);
+                        } else if (document.getElementById("lastHalfDay").checked == true && document.getElementById(
+                            "firstHalfDay").checked == false) {
+                            var newTotDays = 0.5;
+                            $('#totDays').val(newTotDays);
+                        } else if (document.getElementById("lastHalfDay").checked == false && document.getElementById(
+                            "firstHalfDay").checked == false) {
+                            var newTotDays = 1;
+                            $('#totDays').val(newTotDays);
+
+                        }
+                    } else {
+                        //alert('in calculate days else');
+                        // $("#firstHalfDay").removeAttr("disabled");
+                        // $("#lastHalfDay").removeAttr("disabled");
+                    }
+
+                    if (($("#fromDate").val()) == ($("#toDate").val())) //added by parikshit
+                    {
+                        //alert(fDateIsWE);
+                        //alert(document.getElementById("Hlf_Saturday").innerHTML);
+                        if (tDateIsWE == 0 && Sunday == 'false' && Hlf_Sunday == 'true') {
+                            $('#totDays').val(0.5);
+                        } else if (tDateIsWE == 1 && Sunday == 'false' && Hlf_Monday == 'true') {
+                            $('#totDays').val(0.5);
+                        }
+                        else if (tDateIsWE == 2 && Sunday == 'false' && Hlf_Tuesday == 'true') {
+                            $('#totDays').val(0.5);
+                        } else if (tDateIsWE == 3 && Sunday == 'false' && Hlf_Wednesday == 'true') {
+                            $('#totDays').val(0.5);
+                        } else if (tDateIsWE == 4 && Sunday == 'false' && Hlf_Thursday == 'true') {
+                            $('#totDays').val(0.5);
+                        } else if (tDateIsWE == 5 && Sunday == 'false' && Hlf_Friday == 'true') {
+                            $('#totDays').val(0.5);
+                        } else if (tDateIsWE == 6 && Sunday == 'false' && Hlf_Saturday == 'true') {
+                            $('#totDays').val(0.5);
+                        }
+
+                    }
+
+                    var isweeklyoff = $("#hdweeklyoff").val();
+                    if (isweeklyoff === true) {
+                        if (_logValidation(fDate) && _logValidation(tDate)) {
+
+                            var leavefromdate = moment(fDate, 'DD/MM/YYYY').format('YYYY/MM/DD');
+                            var leavetodate = moment(tDate, 'DD/MM/YYYY').format('YYYY/MM/DD');
+                            var date1 = new Date(leavefromdate);
+                            var date2 = new Date(leavetodate);
+                            // To calculate the time difference of two dates 
+                            var Difference_In_Time = date2.getTime() - date1.getTime();
+                            // To calculate the no. of days between two dates 
+                            var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+                            // alert(Difference_In_Days);
+                            Difference_In_Days = Difference_In_Days + 1;
+                            $("#totDays").val(Difference_In_Days);
+                            //alert("deffentDays"+Difference_In_Days);
+                        }
+                    }
+
+
+                }
+            }
+            else {
+                $("#fromDate").val('');
+                $("#toDate").val('');
+            }
+        }
+        function validatecalendardate(id, applieddate) {
+            var isdatevalid = false;
+
+            var calstartdate = $("#hdcalendarstartdate").val();
+            var calenddate = $("#hdcalendarenddate").val();
+            //calstartdate = moment(calstartdate, "DD/MM/YYYY");//18-02-2025
+            //calenddate = moment(calenddate, "DD/MM/YYYY");//18-02-2025
+            calstartdate = moment(calstartdate);
+            calenddate = moment(calenddate);
+            var apply_leave_date = moment(applieddate, "DD/MM/YYYY");
+            var boolfirstdate = apply_leave_date.isBetween(calstartdate, calenddate, 'days', true);
+            var samestartdate = apply_leave_date.isSame(calstartdate, 'day');
+            var sameenddate = apply_leave_date.isSame(calenddate, 'day');
+            if (boolfirstdate || samestartdate || sameenddate) {
+                isdatevalid = true;
+            }
+            return isdatevalid;
+        }
+
+        function days_between(date1, date2) {
+            // The number of milliseconds in one day
+            var ONE_DAY = 1000 * 60 * 60 * 24
+            // Convert both dates to milliseconds
+            var date1_ms = date1.getTime()
+            var date2_ms = date2.getTime()
+            // Calculate the difference in milliseconds
+            var difference_ms = Math.abs(date1_ms - date2_ms)
+            // Convert back to days and return
+            return Math.round(difference_ms / ONE_DAY)
+
+        }
+
+        function Firsthalfdaycalculation() {
+            if (document.getElementById("firstHalfDay").checked == true) {
+                if (($("#fromDate").val()) == ($("#toDate").val())) //added by parikshit
+                {
+                    // $("#lastHalfDay").prop("disabled", true);//Cr 21-02-2025
+                    $("#toampm").val($("#fromampm").val());
+                }
+            } else {
+                //$("#lastHalfDay").removeAttr("disabled");
+            }
+            if (_logValidation($("#fromDate").val()) && document.getElementById("firstHalfDay").checked == true) {
+                var oneDate = moment($("#fromDate").val(), 'DD/MM/YYYY');
+                var fromdayName = oneDate.format('dddd');
+                if (fromdayName == 'Saturday') {
+                    alert('Half day not allowed at Saturday');
+                    // $('#firstHalfDay').prop('checked', false);//Cr 21-02-2025
+                    return false;
+                }
+            }
+            if (document.getElementById("firstHalfDay").checked == true) {
+
+                if (($("#fromDate").val()) == ($("#toDate").val())) {
+
+                    //$("#lastHalfDay").prop("disabled", true);//Cr 21-02-2025
+                }
+            } else {
+                // $("#lastHalfDay").removeAttr("disabled");//Cr 21-02-2025
+            }
+
+            if (($("#fromDate").val()) == ($("#toDate").val())) {
+                if (document.getElementById("lastHalfDay").checked == true && document.getElementById("firstHalfDay")
+                    .checked == true) {
+                    var newTotDays = 1;
+                    $('#totDays').val(newTotDays);
+                } else if (document.getElementById("lastHalfDay").checked == false && document.getElementById(
+                    "firstHalfDay").checked == true) {
+                    var newTotDays = 0.5;
+                    $('#totDays').val(newTotDays);
+                } else if (document.getElementById("lastHalfDay").checked == true && document.getElementById(
+                    "firstHalfDay").checked == false) {
+                    var newTotDays = 0.5;
+                    $('#totDays').val(newTotDays);
+                } else if (document.getElementById("lastHalfDay").checked == false && document.getElementById(
+                    "firstHalfDay").checked == false) {
+                    var newTotDays = 1;
+                    $('#totDays').val(newTotDays);
+                }
+            } else {
+                if (document.getElementById("firstHalfDay").checked == true) {
+
+                    if ($('#totDays').val()) {
+                        var totDays = $('#totDays').val()
+
+                        var newTotDays = parseFloat(totDays) - parseFloat(0.5)
+                        $('#totDays').val(newTotDays);
+                    }
+                } else {
+                    $('#totDays').val('');
+                    calculateDays("fromDate");
+
+                }
+            }
+
+            if ($("#firstHalfDay").prop("checked") == true && !_logValidation($("#totDays").val())) {
+
+                $('#totDays').val(0.5);
+            }
+
+            if ($("#firstHalfDay").prop("checked") == true && !_logValidation($("#toDate").val())) {
+
+                $('#totDays').val('');
+            }
+            // CR 21-02-2025
+            if (!$("#firstHalfDay").prop("checked")) {
+                $("#toDate").val("");
+                $("#totDays").val("");
+                $("#fromampm").val("");
+                $("#toampm").val("");
+            }
+            // CR 21-2-2025
+
+        }
+
+        function Secondalfdaycalculation() {
+
+
+            if (document.getElementById("lastHalfDay").checked == true) {
+
+                if (($("#fromDate").val()) == ($("#toDate").val())) {
+                    //$("#firstHalfDay").prop("disabled", true);//Cr 21-02-2025
+
+                    $("#fromampm").val($("#toampm").val());
+                }
+            } else {
+                //$("#firstHalfDay").removeAttr("disabled");//Cr 21-02-2025
+            }
+
+
+            if (_logValidation($("#toDate").val()) && document.getElementById("lastHalfDay").checked == true) {
+                var endate = moment($("#toDate").val(), 'DD/MM/YYYY');
+                var todayName = endate.format('dddd');
+                if (todayName == 'Saturday') {
+                    alert('Half Day not allowed at Saturday');
+                    $('#lastHalfDay').prop('checked', false);
+                    return false;
+                }
+            }
+
+            if (document.getElementById("lastHalfDay").checked == true) {
+
+                if (($("#fromDate").val()) == ($("#toDate").val())) //added by parikshit
+                {
+                    // $("#firstHalfDay").prop("disabled", true);//Cr 21-02-2025
+                }
+            } else {
+                //$("#firstHalfDay").removeAttr("disabled");//Cr 21-02-2025
+            }
+
+            if (($("#fromDate").val()) == ($("#toDate").val())) //added by parikshit
+            {
+                if (document.getElementById("lastHalfDay").checked == true && document.getElementById("firstHalfDay")
+                    .checked == true) {
+                    var newTotDays = 1;
+                    $('#totDays').val(newTotDays);
+                } else if (document.getElementById("lastHalfDay").checked == false && document.getElementById(
+                    "firstHalfDay").checked == true) {
+                    var newTotDays = 0.5;
+                    $('#totDays').val(newTotDays);
+                } else if (document.getElementById("lastHalfDay").checked == true && document.getElementById(
+                    "firstHalfDay").checked == false) {
+                    var newTotDays = 0.5;
+                    $('#totDays').val(newTotDays);
+                } else if (document.getElementById("lastHalfDay").checked == false && document.getElementById(
+                    "firstHalfDay").checked == false) {
+                    var newTotDays = 1;
+                    $('#totDays').val(newTotDays);
+                }
+            } else {
+                if (document.getElementById("lastHalfDay").checked == true) {
+                    if ($('#totDays').val()) {
+                        var totDays = $('#totDays').val()
+                        var newTotDays = parseFloat(totDays) - parseFloat(0.5)
+                        $('#totDays').val(newTotDays);
+                    }
+                } else {
+                    $('#totDays').val('');
+                    calculateDays("toDate");
+
+                }
+            }
+
+            if ($("#lastHalfDay").prop("checked") == true && !_logValidation($("#totDays").val())) {
+
+                $('#totDays').val(0.5);
+            }
+
+            if ($("#lastHalfDay").prop("checked") == true && !_logValidation($("#toDate").val())) {
+
+                $('#totDays').val('');
+            }
+            // CR 21-02-2025
+            if (!$("#lastHalfDay").prop("checked")) {
+                $("#toDate").val("");
+                $("#totDays").val("");
+                $("#fromampm").val("");
+                $("#toampm").val("");
+            }
+            // CR 21-2-2025
+        }
+
+
+
+    </script>
+    <script type="text/javascript">
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observable();
+            self.menuList = ko.observableArray();
+            self.leaveApplList = ko.observableArray();
+            self.leaveTypeList = ko.observableArray();
+            self.subleaveTypeList = ko.observableArray();
+
+            self.leaveEntitlementList = ko.observableArray();
+            self.holidayList = ko.observableArray();
+            self.employeelist = ko.observableArray();
+            self.userName = ko.observable();
+            self.companyname = ko.observable();
+            self.shiftid = ko.observable();
+            self.Sunday = ko.observable();
+            self.Monday = ko.observable();
+            self.Tuesday = ko.observable();
+            self.Wednesday = ko.observable();
+            self.Thursday = ko.observable();
+            self.Friday = ko.observable();
+            self.Saturday = ko.observable();
+            self.Hlf_Sunday = ko.observable();
+            self.Hlf_Monday = ko.observable();
+            self.Hlf_Tuesday = ko.observable();
+            self.Hlf_Wednesday = ko.observable();
+            self.Hlf_Thursday = ko.observable();
+            self.Hlf_Friday = ko.observable();
+            self.Hlf_Saturday = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.date = ko.observable();
+            self.checkBal = ko.observable();
+            self.imageURL = ko.observable();
+            self.empName = ko.observable();
+            self.JoiningDate = ko.observable();
+            self.employee = ko.observable();
+            self.recordId = ko.observable();
+            self.fromDate = ko.observable();
+            self.fromHalfDate = ko.observable();
+            self.toDate = ko.observable();
+            self.toHalfDate = ko.observable();
+            self.leaveBal = ko.observable();
+            self.intitlementId = ko.observable();
+            self.days = ko.observable();
+            self.reason = ko.observable();
+            self.remark = ko.observable();
+            self.regremark = ko.observable();
+            self.leaveType = ko.observable();
+            self.subleaveType = ko.observable();
+
+            self.status = ko.observable();
+            self.leaveTypeId = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+
+            self.leaveApplicationRecord = ko.observable();
+            self.docRequired = ko.observable();
+            self.fileName = ko.observable();
+            self.fileUrl = ko.observable();
+            self.isHalfDayAppli = ko.observable();
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.ContactDetailsAndAddress = ko.observable();
+            self.ContactDetailsAndAddressUp = ko.observable();
+            self.supervisorid = ko.observable();
+            self.finalapproved = ko.observable();
+            self.rejectedby = ko.observable();
+            self.nextapprover = ko.observable();
+            self.ampmlist = ko.observableArray();
+            self.fromampm = ko.observable();
+            self.toampm = ko.observable();
+            self.fromampmname = ko.observable();
+            self.toampmname = ko.observable();
+            self.finalapproved = ko.observable();
+            self.rejectedby = ko.observable();
+            self.nextapprover = ko.observable();
+            self.flagreadonly = ko.observable();
+            self.isFirstHalfDayAppli = ko.observable();
+            self.isSecondHalfDayAppli = ko.observable();
+            self.empCompOffAplList = ko.observable();//Cr 03-11-2023
+            self.expairedDate = ko.observable();
+            self.empLeaveApplnNo = ko.observable();
+            self.expairedCheckBox = ko.observable();
+            self.creationDate = ko.observable();
+            self.loadLeaveApplList = function () {
+                DisplayLoadingDiv();
+                $("#Formlist").show();
+                $("#SubList").hide();
+                $(".subleavetypediv").hide();
+                $("#subleavetypedata").val('');
+                self.LoadViaAjax({
+                    command: 'LoadLeaveApplList',
+                    record: {}
+                },
+                    function (result) {
+                        self.leaveApplList(result.data.leaveApplList);
+                        self.ampmlist(result.data.ampmlist);
+                        // $('#fromampm').val(2);
+                        // $('#toampm').val(2);
+                        self.leaveEntitlementList(result.data.leaveEntitlementList);
+                        //alert("result.data.leaveEntitlementList"+JSON.stringify(result.data.leaveEntitlementList));
+                        self.shiftid(result.data.shiftid);
+                        self.Sunday(result.data.Sunday);
+                        self.Monday(result.data.Monday);
+                        self.Tuesday(result.data.Tuesday);
+                        self.Wednesday(result.data.Wednesday);
+                        self.Thursday(result.data.Thursday);
+                        self.Friday(result.data.Friday);
+                        self.Saturday(result.data.Saturday);
+                        self.Hlf_Sunday(result.data.Hlf_Sunday);
+                        self.Hlf_Monday(result.data.Hlf_Monday);
+                        self.Hlf_Tuesday(result.data.Hlf_Tuesday);
+                        self.Hlf_Wednesday(result.data.Hlf_Wednesday);
+                        self.Hlf_Thursday(result.data.Hlf_Thursday);
+                        self.Hlf_Friday(result.data.Hlf_Friday);
+                        self.Hlf_Saturday(result.data.Hlf_Saturday);
+                        self.Error(result.data.error);
+                        $("#expurls").val(result.data.expuploadurl);
+                        self.nextapprover(result.data.nextapprover);
+                        self.leaveTypeList(result.data.leaveTypeList);
+                        self.subleaveTypeList(result.data.subleaveTypeList);
+
+                        $('#hdcalendarstartdate').val(result.data.calstartdate);
+                        $('#hdcalendarenddate').val(result.data.calenddate);
+                        self.holidayList(result.data.holidayList);
+
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"sortleaveApplList\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th style=\"text-align:center;\">#</th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Leave&nbsp;Type</th>";
+                        tablecontents += "<th class=\"text-center\">From&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">To&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">Requested&nbsp;Days</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.leaveApplList.length; i++) {
+                            var approvalstatusColor = result.data.leaveApplList[i]["statusID"] == "4" ?
+                                "label label-success" : result.data.leaveApplList[i]["statusID"] == "5" ?
+                                    "label label-danger" : result.data.leaveApplList[i]["statusID"] == "8" ?
+                                        "label label-danger" :
+                                        result.data.leaveApplList[i]["statusID"] == "13" ?
+                                            "label label-info" : "label label-warning";
+
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "cnt"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "docNo"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "applyDate"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "leaveType"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "fromDate"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "toDate"
+                            ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data.leaveApplList[i][
+                                "days"
+                            ] + "</td>";
+                            if (result.data.leaveApplList[i]["checkcanrej"] == "T") {//Cr 06-12-2023
+                                tablecontents += "<td class=\"text-center\"><span class=\"text-center; label label-danger\">" +
+                                    "Cancelled Leave Reajected" + "</span></td>";
+                            } else {
+                                tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                    approvalstatusColor + "\">" + result.data.leaveApplList[i]["status"] +
+                                    "</span></td>";
+                            }
+
+                            // tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                            //     approvalstatusColor + "\">" + result.data.leaveApplList[i]["status"] +
+                            //     "</span></td>";
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .leaveApplList[i]["id"] +
+                                " class=\"btnviewLeaveApplication btn btn-primary  form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button> </li>";
+                            if (result.data.leaveApplList[i]["btnFlag"] != false) {
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.leaveApplList[i]["id"] +
+                                    " class=\"btneditLeaveApplication btn btn-primary  form-control\"><i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"></i> Edit</button> </li>";
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.leaveApplList[i]["id"] +
+                                    " class=\"btndeleteLeaveAppl btn btn-danger form-control\" name=\"itemDel0\"><i class=\"fa fa-trash fa-1x\" aria-hidden=\"true\"></i> Delete</button></li>";
+                            }
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListBind").innerHTML = tablecontents;
+
+
+                        // $('#sortleaveApplList').DataTable({
+                        //     responsive: true,
+                        //     columnDefs: [{
+                        //         orderable: false,
+                        //         targets: -1
+                        //     }]
+                        // });
+                        $('#sortleaveApplList').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for: ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+                        HideLoadingDiv();
+                    });
+            }
+
+
+
+            //self.viewLeaveApplication = function(obj){
+            self.viewLeaveApplication = $(document).on("click", ".btnviewLeaveApplication", function () {
+
+                DisplayLoadingDiv();
+                //   $("#divremark").show();
+                // $("#divregremark").show();
+                $("#Formlist").hide();
+                $("#divchilddoument").hide();
+                $("#divpreview").hide();
+                $(".subleavetypediv").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+                self.LoadViaAjax({
+                    command: 'ViewLeaveApplication',
+                    recordId: vls,
+                    mode: 1,
+                    record: {}
+                }, //obj.id
+                    function (result) {
+                        self.ampmlist(result.data.ampmlist);
+                        self.date(result.data.leaveAppl.date);
+                        self.leaveType(result.data.leaveAppl.leaveType);
+                        self.subleaveType(result.data.leaveAppl.subleaveType);
+                        if (_logValidation(result.data.leaveAppl.subleaveType)) {
+                            $(".subleavetypediv").show();
+                        } else {
+
+                            $(".subleavetypediv").hide();
+
+                        }
+
+                        self.docRequired(result.data.leaveAppl.docRequired);
+                        self.fileName(result.data.leaveAppl.fileName);
+                        self.fileUrl(result.data.leaveAppl.fileUrl);
+                        self.leaveBal(result.data.leaveAppl.leaveBal);
+                        $("#leaveBal").val(result.data.leaveAppl.leaveBal);
+                        // alert("result.data.leaveAppl.leaveBal"+result.data.leaveAppl.leaveBal);
+                        self.reason(result.data.leaveAppl.reason);
+                        self.remark(result.data.leaveAppl.remark);
+                        self.regremark(result.data.leaveAppl.regremark);
+                        self.fromDate(result.data.leaveAppl.fromDate);
+                        self.fromHalfDate(result.data.leaveAppl.fromHalfDate);
+
+                        self.toDate(result.data.leaveAppl.toDate);
+                        self.toHalfDate(result.data.leaveAppl.toHalfDate);
+                        self.days(result.data.leaveAppl.days);
+                        $("#totDays").val(result.data.leaveAppl.days);
+                        // alert("result.data.leaveAppl.days"+result.data.leaveAppl.days);
+                        self.status(result.data.leaveAppl.status);
+                        self.ContactDetailsAndAddress(result.data.leaveAppl.ContactDetailsAndAddress)
+                        self.finalapproved(result.data.leaveAppl.finalapproved);
+                        self.rejectedby(result.data.leaveAppl.rejectedby);
+                        self.nextapprover(result.data.leaveAppl.nextapprover);
+
+                        self.fromampmname(result.data.leaveAppl.fromampmname);
+                        self.toampmname(result.data.leaveAppl.toampmname);
+                        self.holidayList(result.data.holidayList);
+                        self.leaveTypeId(result.data.leaveAppl.leaveTypeId);
+                        self.flagreadonly(result.data.flagreadonly);
+                        $("#hdweeklyoff").val(result.data.leaveAppl.isweeklyoff);
+
+                        self.isFirstHalfDayAppli(result.data.leaveAppl.isFirstHalfDayAppli);
+                        // self.isSecondHalfDayAppli(result.data.leaveAppl.isSecondHalfDayAppli);
+                        $("#lnkprview").text(result.data.leaveAppl.fileName);
+
+                        if (result.data.leaveAppl.docRequired == "T" || result.data.leaveAppl.fileName != "") {
+                            $("#divchilddoument").hide();
+                            $("#divpreview").show();
+                        }
+
+                        $("#idcancelleave").hide();
+                        if (result.data.leaveAppl.statusid == "4") {
+                            $("#idcancelleave").show();
+                        }
+
+                        if (result.data.leaveAppl.statusid == "4") {
+
+                            $("#reason").removeAttr("disabled");
+                        }
+
+                        if (_logValidation(result.data.leaveAppl.regremark)) {
+                            $('#divregremark').show();
+                            $('#divremark').hide();
+                        }
+                        if (_logValidation(result.data.leaveAppl.remark)) {
+                            $('#divregremark').hide();
+                            $('#divremark').show();
+                        }
+
+                        //self.recordId(result.data.id);
+                        $("#hdvalue").val(result.data.leaveAppl.id);
+                        $('#idSave').hide();
+                        self.fromampm(result.data.leaveAppl.fromampm);
+
+                        self.toampm(result.data.leaveAppl.toampm);
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            });
+
+            self.editLeaveApplication = $(document).on("click", ".btneditLeaveApplication", function () {
+
+                DisplayLoadingDiv();
+                $("#divremark").hide();
+                $("#divregremark").hide();
+                $(".subleavetypediv").hide();
+                var vls = $(this).data('btn-id');
+
+                $("#hdvalue").val(vls);
+                $("#Formlist").hide();
+                $("#SubList").show();
+                self.LoadViaAjax({
+                    command: 'ViewLeaveApplication',
+                    recordId: vls,
+                    mode: 2,
+                    record: {}
+                }, //obj.id
+                    function (result) {
+                        self.ampmlist(result.data.ampmlist);
+                        $("#idcancelleave").hide();
+                        $("#hdissubmit").val('1');
+                        self.date(result.data.leaveAppl.date);
+                        self.leaveTypeId(result.data.leaveAppl.leaveTypeId);
+                        self.subleaveType(result.data.leaveAppl.subleaveType);
+                        if (_logValidation(result.data.leaveAppl.subleaveType)) {
+                            $(".subleavetypediv").show();
+                        } else {
+                            $(".subleavetypediv").hide();
+                        }
+                        self.docRequired(result.data.leaveAppl.docRequired);
+                        self.fileName(result.data.leaveAppl.fileName);
+                        self.fileUrl(result.data.leaveAppl.fileUrl);
+                        //self.leaveBal(result.data.leaveAppl.leaveBal);
+                        self.leaveBal(result.data.leaveAppl.leaveBal);
+                        $("#leaveBal").val(result.data.leaveAppl.leaveBal);
+                        // alert("result.data.leaveAppl.leaveBal1"+result.data.leaveAppl.leaveBal);
+                        self.checkBal(result.data.leaveAppl.checkBal);
+                        self.intitlementId(result.data.leaveAppl.intitlementId);
+                        self.reason(result.data.leaveAppl.reason);
+                        self.fromDate(result.data.leaveAppl.fromDate);
+                        self.fromHalfDate(result.data.leaveAppl.fromHalfDate);
+                        // alert("result.data.leaveAppl.fromHalfDate"+result.data.leaveAppl.fromHalfDate);
+                        self.toDate(result.data.leaveAppl.toDate);
+                        self.toHalfDate(result.data.leaveAppl.toHalfDate);
+                        // alert("result.data.leaveAppl.toHalfDate"+result.data.leaveAppl.toHalfDate);
+                        self.days(result.data.leaveAppl.days);
+                        $("#totDays").val(result.data.leaveAppl.days);
+                        //alert("result.data.leaveAppl.days1"+result.data.leaveAppl.days);
+                        self.finalapproved(result.data.leaveAppl.finalapproved);
+                        self.rejectedby(result.data.leaveAppl.rejectedby);
+                        self.nextapprover(result.data.leaveAppl.nextapprover);
+                        self.leaveTypeId(result.data.leaveAppl.leaveTypeId);
+                        $("#hdvalue").val(result.data.leaveAppl.id);
+                        self.fromampm(result.data.leaveAppl.fromampm);
+                        self.toampm(result.data.leaveAppl.toampm);
+                        self.fromampmname(result.data.leaveAppl.fromampmname);
+                        self.toampmname(result.data.leaveAppl.toampmname);
+                        // $('#leaveTypeUp').val(result.data.leaveAppl.leaveTypeId)
+                        self.ContactDetailsAndAddress(result.data.leaveAppl.ContactDetailsAndAddress)
+                        $('#hdcalendarstartdate').val(result.data.calstartdate);
+                        $('#hdcalendarenddate').val(result.data.calenddate);
+                        $("#hdweeklyoff").val(result.data.leaveAppl.isweeklyoff);
+                        $("#hdisdocrequired").val(result.data.leaveAppl.docRequired);
+                        $("#hdisbalnegitve").val(result.data.leaveAppl.isbalancenegative);
+                        $("#lnkprview").text(result.data.leaveAppl.fileName);
+                        self.flagreadonly(result.data.flagreadonly);
+                        $('#idSave').show();
+                        $('#idSave').text('Update');
+                        self.isFirstHalfDayAppli(result.data.leaveAppl.isFirstHalfDayAppli);
+                        //alert("result.data.leaveAppl.isFirstHalfDayAppli"+result.data.leaveAppl.isFirstHalfDayAppli);
+                        // self.isSecondHalfDayAppli(result.data.leaveAppl.isSecondHalfDayAppli);
+                        $("#hdleavecount").val(result.data.leaveAppl.leavecount);
+                        $("#hdactualleavecount").val(result.data.leaveAppl.actualleavecount);
+                        $("#hdentitlefullyear").val(result.data.leaveAppl.entitlefullyear);
+                        //  alert(result.data.leaveAppl.entitlefullyear);   
+                        $("#halfdayleavecount").val(result.data.leaveAppl.halfdayleavecount);
+                        $("#actualhalfdayleavcount").val(result.data.leaveAppl.actualhalfdayleavcount);
+                        self.Error(result.data.error);
+
+                        if (result.data.leaveAppl.docRequired == "T") {
+                            $("#divchilddoument").show();
+                            $("#divpreview").show();
+                        } else {
+                            $("#divchilddoument").hide();
+                            $("#divpreview").hide();
+                        }
+                        HideLoadingDiv();
+                    });
+            });
+
+
+            self.deleteLeaveAppl = $(document).on("click", ".btndeleteLeaveAppl", function () {
+
+                var res = confirm("Are you sure you want to delete this record?");
+                if ((res == true)) {
+                    DisplayLoadingDiv();
+                    var vls = $(this).data('btn-id');
+                    self.LoadViaAjax({
+                        command: 'DeleteLeaveApplication',
+                        recordId: vls,
+                        record: {}
+                    }, //obj.id
+                        function (result) {
+                            self.leaveApplList(result.data.leaveApplList);
+                            for (var i in result.data.data.success) {
+                                self.Message(result.data.data.success[i].message);
+                                self.loadLeaveApplList();
+                            }
+                            for (var i in result.data.data.failed) {
+                                self.Error(result.data.data.failed[i].message);
+                            }
+                            HideLoadingDiv();
+                        });
+                } else {
+                    return false;
+                }
+            });
+            //Cr 01-11-2023 comp off logic here
+            //self.dateChange = function ()
+
+            self.Compoffapplicationlist = $('#fromDate').on('change', function () {//leaveType
+                var fromdateValue = $(this).val();
+                var leaveId = $("#leaveType").val();
+                // New Logic here Cr 03-11-2023
+                if (leaveId == 145) {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Compoffapplicationlist',
+                        record: {}
+                    },
+                        function (result) {
+
+                            for (var i in result.data.empCompOffAplList) {
+                                self.empCompOffAplList(result.data.empCompOffAplList[i]);
+                                var expaireDate = result.data.empCompOffAplList[i].expairedDate;//self.expairedDate(result.data.empCompOffAplList[i].expairedDate);
+                                var empLeaveApplnNo = result.data.empCompOffAplList[i].empLeaveApplnNo;
+                                //alert('empLeaveApplnNo' + result.data.empCompOffAplList[i].empLeaveApplnNo);
+                                var expairedCheckBox = result.data.empCompOffAplList[i].expairedCheckBox;
+                                // alert('expairedCheckBox' + expairedCheckBox);
+                                var creationDate = self.creationDate(result.data.empCompOffAplList[i].creationDate);
+                                var expdate = expaireDate.split("/");
+                                // alert('expdate' + expdate);
+                                var fromdateValue1 = $('#fromDate').val();
+                                var fromdateValue = $('#fromDate').val();//24,11,2023
+                                var createdFromDateParts = fromdateValue.split('/');
+                                // var ExpairedDate =  $('#ExpairedDate').val(expaireDate);                             
+                                var fromdateValue = new Date(createdFromDateParts[2], createdFromDateParts[1] - 1, createdFromDateParts[0]);
+                                // alert('fromdateValue' + fromdateValue);
+                                var expaireDate = new Date(expdate[2], expdate[1] - 1, expdate[0]);
+                                // alert('expaireDate1' + expaireDate);
+                                if (empLeaveApplnNo) {
+                                    alert('already you applied this comp off Leave:' + empLeaveApplnNo);
+                                    return false;
+                                }
+                                if (expairedCheckBox == 'T') {
+                                    alert('Comp Off Leave Date is Expaird:' + expaireDate);
+                                    return false;
+                                }
+                                if ((fromdateValue <= expaireDate) && (!empLeaveApplnNo) && (expairedCheckBox == 'F')) {// && (!empLeaveApplnNo || empLeaveApplnNo === '' || empLeaveApplnNo === undefined || empLeaveApplnNo === null) && expairedCheckBox == 'F'
+                                    $('#toDate').val(fromdateValue1).prop('disabled', true);
+
+                                } else {
+                                    $('#toDate').val('').prop('disabled', false);
+                                }
+                            }
+
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+                    $('#toDate').val('').prop('disabled', false);
+                }
+
+                // if (leaveId == 145) {
+                //    // alert('ravi' + compOffId);
+                //     $('#toDate').val(compOffId).prop('disabled', true);
+                // } else {
+                //     $('#toDate').val('').prop('disabled', false);
+                // }
+
+            });
+            //cr 01-11-2023 comp off logic end
+            self.populateLeaveBal = function (obj) {
+                DisplayLoadingDiv();
+                $("#subleavetypedata").val('');
+                var leaveId = $("#leaveType").val();
+                var fromdate11 = $('#fromDate').val('');
+                // alert('fromdate11' + JSON.stringify(fromdate11));
+                var todate11 = $('#toDate').val('');
+                $('#totDays').val('');//Cr 21-02-2025
+                $("#fromampm").val("").trigger("change");//Cr 21-02-2025
+                $("#toampm").val("").trigger("change"); //Cr 21-02-2025
+                $(".subleavetypediv").hide();
+                if (leaveId) {
+                    self.LoadViaAjax({
+                        command: 'PopulateLeaveBal',
+                        leaveId: leaveId,
+                        record: {}
+                    },
+                        function (result) {
+                            $("#leaveBal").val(result.data.leaveBalance);
+                            //   alert(result.data.leaveBalance)
+                            $("#intitlementId").val(result.data.intitlementId);
+                            $("#checkBal").val(result.data.checkBal);
+
+                            $("#hdweeklyoff").val(result.data.isweeklyoffcheck);
+                            $("#hdisdocrequired").val(result.data.docRequired);
+                            $("#hdisbalnegitve").val(result.data.isbalancenegative);
+                            $("#hdentitlefullyear").val(result.data.entitlefullyear);
+                            $("#hdtotalrequeteddays").val(result.data.totalrequeteddays);
+                            $("#subleavetypedata").val(result.data.subleaveTypeList.length);
+                            self.docRequired(result.data.docRequired);
+                            self.subleaveTypeList(result.data.subleaveTypeList);
+
+                            self.isFirstHalfDayAppli(result.data.isFirstHalfDayAppli);
+                            //   self.isSecondHalfDayAppli(result.data.isSecondHalfDayAppli);
+                            $("#hdleavecount").val(result.data.leavecount);
+                            $("#hdactualleavecount").val(result.data.actualleavecount);
+
+                            $("#halfdayleavecount").val(result.data.halfdayleavecount);
+                            $("#actualhalfdayleavcount").val(result.data.actualhalfdayleavcount);
+                            $("#hdissubmit").val('0');
+                            self.Error(result.data.error);
+                            // alert(JSON.stringify(result.data.subleaveTypeList))
+                            if (_logValidation(result.data.subleaveTypeList.length)) {
+                                $(".subleavetypediv").show();
+                                $(".subleavetypediv").val('');
+                            } else {
+                                $(".subleavetypediv").hide();
+                                $(".subleavetypediv").val('');
+                            }
+                            if (result.data.docRequired == "T") {
+
+                                $("#divchilddoument").show();
+                                $("#divpreview").hide();
+                            } else {
+                                $("#divchilddoument").hide();
+                                $("#divpreview").hide();
+                            }
+                            $("#leaveType").removeAttr("disabled");
+                            HideLoadingDiv();
+                        });
+                } else {
+                    //$("#leaveBal").val("");
+                    $("#intitlementId").val("");
+                    $("#checkBal").val("");
+                    //$("#totDays").val("");//Cr 21-02-2025
+
+                    HideLoadingDiv();
+                }
+
+            }
+
+            // subleave list check list
+
+            self.subleavechecklist = function (obj) {
+                DisplayLoadingDiv();
+                $("#divchilddoument").hide();
+                $("#divpreview").hide();
+                var leaveId = $("#leaveType").val();
+                var subleavetype = $("#subleaveType").val();
+
+                if (leaveId) {
+                    self.LoadViaAjax({
+                        command: 'subleavetyperecschecklist',
+                        leaveId: leaveId,
+                        subleavetype: subleavetype,
+                        record: {}
+                    },
+                        function (result) {
+                            $("#sublevattmand").val(result.data.attachmandch);
+
+                            self.docRequired(result.data.attachreqch);
+
+                            self.isFirstHalfDayAppli(result.data.applyhalfdaych);
+
+                            self.Error(result.data.error);
+                            if (result.data.attachreqch === true) {
+
+                                $("#divchilddoument").show();
+                                $("#divpreview").hide();
+                            } else {
+                                $("#divchilddoument").hide();
+                                $("#divpreview").hide();
+                            }
+                            $("#sublevattmand").removeAttr("disabled");
+                            HideLoadingDiv();
+                        });
+                } else {
+                    $("#sublevattmand").val("");
+                    $("#intitlementId").val("");
+                    $("#checkBal").val("");
+
+                    HideLoadingDiv();
+                }
+
+            }
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        //self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageURL(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.JoiningDate(result.data.joiningDate);
+                        $("#hdjoindate").val(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        //  parseMenu(result.data.menuList);
+                        var root = createTreeView(result.data.menuList);
+                        CreateUlTreeView(root.sort(function (a, b) {
+                            return a.sequense - b.sequense
+                        }), document.getElementById("sidebarmenu"));
+
+                        var url = window.location;
+                        $('ul.sidebar-menu a').filter(function () {
+                            return this.href != url;
+                        }).parent().removeClass('active');
+
+                        $('ul.sidebar-menu a').filter(function () {
+                            return this.href == url;
+                        }).parent().addClass('active');
+
+                        $('ul.treeview-menu a').filter(function () {
+                            return this.href == url;
+                        }).parentsUntil(".sidebar-menu > .treeview-menu").addClass('active menu-open');
+                        $(document).trigger("resize");
+
+                        var jDate = result.data.joiningDate;
+                        var from = jDate.split("/");
+                        var f = new Date(from[2], from[1] - 1, from[0]);
+                        var dt = f.getDate() + "/" + (f.getMonth() + 1) + "/" + f.getFullYear();
+
+                        if (dt) {
+                            assignjoindate(dt);
+                        }
+                        $('#applyDate').datepicker({
+                            startDate: dt,
+                            format: "dd/mm/yyyy",
+                            autoclose: true,
+                            todayHighlight: true,
+                            orientation: "bottom auto"
+                        }).datepicker("setDate", new Date());
+
+
+
+                        self.Error(result.data.error);
+                    });
+            }
+
+            function createTreeView(location) {
+                var tree = [],
+                    object = {},
+                    parent,
+                    child;
+
+                for (var i = 0; i < location.length; i++) {
+                    parent = location[i];
+
+                    object[parent.id] = parent;
+                    object[parent.id]["children"] = [];
+                }
+
+                for (var id in object) {
+                    if (object.hasOwnProperty(id)) {
+                        child = object[id];
+                        // i made some changes here incase some element is missing so you dont get error and just append th tree insetad 
+                        if (child.HeaderId && object[child["HeaderId"]]) {
+                            object[child["HeaderId"]]["children"].push(child);
+                        } else {
+                            tree.push(child);
+                        }
+                    }
+                }
+                return tree;
+            }
+
+            function CreateUlTreeView(items, parent) {
+                //debugger;
+                var ul = document.createElement("ul");
+                ul.setAttribute("class", "treeview-menu");
+                if (parent)
+
+
+                    items.forEach(function (x) {
+                        if (x.ChkHeader === true) {
+                            if (x.children.length != 0) {
+                                var li = document.createElement("li");
+                                li.setAttribute("class", "treeview")
+                                li.setAttribute("id", x.id)
+                                li.innerHTML = '<a href="#" ><i class="fa fa-list-ul"></i><span> ' + x.title +
+                                    '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>'
+                            } else {
+                                var li = document.createElement("li");
+                                li.setAttribute("id", x.id)
+                                li.innerHTML = '<a href="' + x.viewUrl +
+                                    '" ><i class="fa fa-dashboard"></i><span> ' + x
+                                        .title +
+                                    '</span></a>';
+                            }
+                        } else {
+                            var li = document.createElement("li");
+                            li.setAttribute("id", x.id)
+
+                            if (!_logValidation(x.fileId)) {
+                                li.setAttribute("class", "treeview");
+                                li.innerHTML = '<a href="#" ><i class="fa fa-circle-o"></i> ' + x.title +
+                                    '  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span></a>';
+                            } else {
+                                li.innerHTML = '<a href="' + x.viewUrl + '" ><i class="fa fa-edit"></i> ' + x
+                                    .title +
+                                    '</a>';
+                            }
+                        }
+
+                        if (x.children && x.children.length > 0) {
+                            CreateUlTreeView(x.children, li);
+                        }
+
+                        if (x.ChkHeader === true) {
+                            parent.append(li);
+                        } else {
+                            parent.appendChild(ul);
+                            ul.append(li);
+                        }
+
+                    });
+
+                return ul;
+            }
+
+
+            self.validationNew = function (str) {
+
+                $("#Formlist").hide();
+                $("#divremark").hide();
+                $("#divregremark").hide();
+                // $("#fromampm").val(2);
+                //$("#toampm").val(2);
+                $("#sublevattmand").val('');
+                $("#SubList").show();
+                //  $("#isresigndate").datepicker("setDate", new Date());
+                $("#hdvalue").val('');
+                $("#hdweeklyoff").val('');
+                $('#toDate').val('');
+                $('#fromDate').val('');
+                $("#toDate").removeAttr("disabled");
+                $("#leaveType").removeAttr("disabled");
+                $("#reason").removeAttr("disabled");
+                $("#ContactDetailsAndAddress").removeAttr("disabled");
+                $("#fromDate").removeAttr("disabled");
+                $("#firstHalfDay").prop("checked", false);
+                $("#lastHalfDay").prop("checked", false);
+                $("#firstHalfDay").removeAttr("disabled");
+                $("#lastHalfDay").removeAttr("disabled");
+                $("#idcancelleave").hide();
+                $("#leaveType").val("");
+                //alert('leavetype1:'+$("#leaveType").val(""))
+                $("#leaveBal").val("");
+                $("#totDays").val("");
+                $("#checkBal").val("");
+                $("#reason").val("");
+                $("#ContactDetailsAndAddress").val("");
+                $("#idSave").text('Save');
+                $("#idSave").show();
+                $("#divchilddoument").hide();
+                $("#divpreview").hide();
+                $("#fromampm").removeAttr("disabled");
+                $("#toampm").removeAttr("disabled");
+                $("#hdisdocrequired").val('F');
+            }
+
+            self.validationCancel = function (str) {
+                $("#Formlist").show();
+                $("#SubList").hide();
+                $("#hdweeklyoff").val('');
+                $("#hdvalue").val('');
+                $("#leaveType").val("").trigger("change");
+                $("#fromampm").val("").trigger("change");
+                $("#toampm").val("").trigger("change");
+                viewModel.loadLeaveApplList();
+                window.location = "https://tstdrv2599026.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=645&deploy=1&compid=TSTDRV2599026&ns-at=AAEJ7tMQBt3GK2AyhG-yqwYO7hWzk6FH7ngporKknM3XFD9fUs0&file=9436";
+                // setTimeout(function () {
+                //     viewModel.loadLeaveApplList();
+                // }, 100);
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+
+                var isvalid = true;
+                var leavecount = $("#hdleavecount").val();
+                var userfilename = $('#hduserfile').val();
+
+
+                var actualleavecount = $("#hdactualleavecount").val();
+                var halfdayleavecount = $("#halfdayleavecount").val();
+                var actualhalfdayleavcount = $("#actualhalfdayleavcount").val();
+                var issaveupdate = $("#hdissubmit").val();
+                var ischecknegative = $("#hdisbalnegitve").val();
+                var entitlefullyear = $("#hdentitlefullyear").val();
+                var totalrequesteddays = $("#hdtotalrequeteddays").val();
+                var id = $("#hdvalue").val();
+
+                var isvalid = true;
+                var appliedDate = $("#applyDate").val();
+                var fromDate = $("#fromDate").val();
+                var toDate = $("#toDate").val();
+                var leaveType = $("#leaveType").val();
+                var SubleaveType = $("#subleaveType").val();
+                var leaveBal = $("#leaveBal").val();
+                leaveBal = parseFloat(leaveBal);
+                var totDays = $("#totDays").val();
+                totDays = parseFloat(totDays);
+                var checkBal = $("#checkBal").val();
+                var attachedVal = $("#uploadDoc").val();
+                var ContactDetailsAndAddress = $("#ContactDetailsAndAddress").val();
+                var reason = $("#reason").val();
+                var filedata = $("#fileData").val();
+                var isdocreq = $("#hdisdocrequired").val();
+                // var nextaprover = $("#employeelist").val();
+                var fromampm = $("#fromampm").val();// Cr 21-02-2025
+                var toampm = $("#toampm").val();// Cr 21-02-2025
+                var halfdaymrng = $("#firstHalfDay").prop("checked");// Cr 21-02-2025
+                // alert("halfdaymrng"+halfdaymrng);
+                var halfdayafterNoon = $("#lastHalfDay").prop("checked");// Cr 21-02-2025
+                // alert("halfdayafterNoon"+halfdayafterNoon);
+                var attachmandatory = $("#sublevattmand").val();
+                var subleavecount = $("#subleavetypedata").val();
+                // alert("subleavecount"+subleavecount)fromampm
+                if (leaveType === '') {
+                    $("#leaveType").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#leaveType").removeClass("has-error");
+                }
+                if (fromampm === '') {
+                    $("#fromampm").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#fromampm").removeClass("has-error");
+                }
+                // Cr 21-02-2025 start
+                if (fromampm == "1" && !halfdaymrng) {
+                    alert("For AM selection, you must select the Morning Half Day.");
+                    isvalid = false;
+                    return false;
+                } else {
+
+                    $("#firstHalfDay").css("outline", "none");
+                }
+                if (fromampm == "3" && !halfdayafterNoon) {
+                    alert("For PM selection, you must select the Afternoon Half Day.");
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#lastHalfDay").removeClass("has-error");
+                }
+                if (halfdaymrng == "true" && firstHalfDay != "1") {
+                    alert("please select AM value in AM/PM field");
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#lastHalfDay").removeClass("has-error");
+                }
+                if (halfdayafterNoon == "true" && firstHalfDay != "3") {
+                    alert("please select PM value in AM/PM field");
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#lastHalfDay").removeClass("has-error");
+                }
+
+                // Cr 21-02-2025 end
+                if (appliedDate === '') {
+                    $("#applyDate").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#applyDate").removeClass("has-error");
+                }
+                if (fromDate === '') {
+                    $("#fromDate").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#fromDate").removeClass("has-error");
+                }
+                if (toDate === '') {
+                    $("#toDate").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#toDate").removeClass("has-error");
+                }
+                if (checkBal == "T" && totDays > leaveBal) {
+                    alert("You Don't Have Enough Leave Balance.");
+                    isvalid = false;
+                    return false;
+                } else {
+                    //$("#toDate").removeClass("has-error");
+                }
+                if (reason === '') {
+                    $("#reason").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#reason").removeClass("has-error");
+                }
+                if ((userfilename === '' && attachmandatory == "T") || (userfilename == "" && leaveType == 130 && totDays >= 3)) {
+                    $("#hduserfile").addClass("has-error");
+                    $(".display_error").show();
+                    $("#hduserfile").focus();
+                    alert("Attachment is mandatory")
+
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#hduserfile").removeClass("has-error");
+                }
+
+                if (subleavecount > 0 && !_logValidation(SubleaveType) && _logValidation(leaveType)) {
+                    $("#subleaveType").addClass("has-error");
+                    $(".display_error").show();
+                    $("#subleaveType").focus();
+                    alert("Please Select Sub-Leave Type")
+
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#hduserfile").removeClass("has-error");
+                }
+
+
+                var newtotalreqdays = parseFloat(totDays) + parseFloat(totalrequesteddays);
+                //   alert('newtotalreqdays---->'+ newtotalreqdays); //20
+                //   alert('totalrequesteddays---->'+ totalrequesteddays);//5
+                //   alert('entitlefullyear---->'+ entitlefullyear);//5
+                if (ischecknegative == 'T' && entitlefullyear != '' && entitlefullyear > 0 && totalrequesteddays !=
+                    '' && totalrequesteddays > 0) {
+
+                    // if (_logValidation(totalrequesteddays) && totalrequesteddays > 0) {
+                    //     if (totalrequesteddays > entitlefullyear) {
+                    //         alert("--You can not apply leave more than full year entitlement for the year--.");
+                    //         isvalid = false;
+                    //         return false;
+                    //     }
+                    // }
+                    if (newtotalreqdays > entitlefullyear) {
+                        alert("You can not apply leave more than full year entitlement for the year.");
+                        isvalid = false;
+                        return false;
+                    }
+                }
+
+                if (issaveupdate == '0') {
+                    //alert(actualleavecount);
+                    if (leavecount >= actualleavecount && actualleavecount > 0) {
+
+                        alert("You are not allowed to take this leave due to maximum limit exceed for the year");
+                        isvalid = false;
+                        return false;
+                    }
+                    //  alert(actualhalfdayleavcount);
+                    // alert($("#firstHalfDay").prop('checked'));
+                    if ($("#firstHalfDay").prop('checked') == true || $("#lastHalfDay").prop('checked') ==
+                        true) {
+                        if (halfdayleavecount >= actualhalfdayleavcount && actualhalfdayleavcount > 0) {
+                            alert(
+                                "You are not allowed to take half day leave due to maximum limit exceed for the year"
+                            );
+                            isvalid = false;
+                            return false;
+                        }
+                    }
+                }
+                if (isvalid === true) {
+                    DisplayLoadingDiv();
+                    var records = [];
+                    var data = {};
+                    self.LoadViaAjax({
+                        command: 'getothercombineleavetypeid',
+                        leaveId: leaveType,
+                        fromDate: fromDate,
+                        todate: toDate,
+                        record: {}
+                    },
+                        function (result) {
+                            if (result.data.count == 0 || result.data.count == '') {
+                                var recordData = {
+                                    id: id,
+                                    applyDate: appliedDate,
+                                    userfilename: userfilename,
+                                    leaveType: leaveType,
+                                    SubleaveType: SubleaveType,
+                                    leaveBal: leaveBal,
+                                    intitlementId: $("#intitlementId").val(),
+                                    reason: $("#reason").val(),
+                                    fromDate: fromDate,
+                                    firstHalfDay: $("#firstHalfDay").prop('checked') == true ? "T" : "F",
+                                    toDate: toDate,
+                                    lastHalfDay: $("#lastHalfDay").prop('checked') == true ? "T" : "F",
+                                    totDays: totDays,
+                                    fileData: $("#fileData").val(),
+                                    ContactDetailsAndAddress: ContactDetailsAndAddress,
+                                    // nextaprover: nextaprover,
+                                    fromampm: fromampm,
+                                    toampm: toampm
+                                };
+                                var data = {
+                                    command: "SaveLeaveApplication",
+                                    records: recordData,
+                                    id: id,
+                                    cmdname: cmdName
+                                };
+
+                                self.LoadViaAjax(data, function (result) {
+                                    for (var i in result.data.data.success) {
+                                        self.Message(result.data.data.success[i].message);
+                                        viewModel.loadLeaveApplList();
+                                    }
+                                    for (var i in result.data.data.failed) {
+                                        self.Error(result.data.data.failed[i].message);
+                                    }
+
+
+                                    HideLoadingDiv();
+                                });
+                            } else {
+
+                                alert('This leave cannot combine with other leave');
+
+                                HideLoadingDiv();
+                                isvalid = false;
+                            }
+                        });
+
+                }
+                return isvalid;
+            }
+
+
+        };
+    </script>
+
+    <!-- </script> -->
+    <script type="text/javascript">
+        function deleteLeaveAppli(obj) {
+            if ((confirmDelete() == true)) {
+                viewModel = new ViewModel();
+                viewModel.deleteLeaveAppl(obj.id);
+            } else {
+                return false;
+            }
+        }
+
+        function confirmDelete() {
+            var res = confirm("Are You Sure To Delete Record");
+            if (res == true) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+        function handleFiles(f) {
+            //alert("onchange");
+            var expurlsuite = $("#expurls").val();
+            var o = [];
+            var f1 = [];
+            var today = new Date();
+            //var date = today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+            var date = today.getDate() + '-' + (today.getMonth() + 1) + '-' + today.getFullYear();
+            var time = today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+            var dateTime = date + time;
+
+            var image = document.getElementById('uploadDoc').files[0].type;
+            var fileName = document.getElementById('uploadDoc').value.toLowerCase();
+            //alert('FileName1' + "  " + fileName);
+            f1 = fileName.split('.');
+            var f11 = f1[0];
+            var ext = (fileName.substring(fileName.indexOf(".") + 0));
+            //alert('f1'+f1);
+            // alert('f11' + f11);
+            // alert('ext' + ext);
+
+            fileName = (f11 + dateTime + ext);
+
+            // alert('fileNamemodified' + "  " + fileName);
+
+            var userfilename = fileName.replace(/^.*[\\\/]/, '');
+            //   alert('userfname' + "  " + userfilename); // blank.pdf
+
+            $('#hduserfile').val(userfilename);
+
+
+
+
+
+
+            var checkimg = image.toLowerCase();
+            var filetype = checkimg.split('/')[1];
+            var FileSize = document.getElementById('uploadDoc').files[0].size;
+            if (_logValidation(FileSize)) {
+                FileSize = FileSize / 1024;
+            }
+            var maxSize = "10000";
+
+            // alert(fileName.endsWith('.xlsx'));
+            // if (checkimg.match(/(\.zip|\.ZIP|\.jpg|\.JPG|\.jpeg|\.JPEG|\.pdf|\.PDF|\.docx|\.DOCX)$/)) {
+            if (!fileName.endsWith('.xlsx') && !fileName.endsWith('.xls') && !fileName.endsWith('.ZIP') && !fileName.endsWith('.zip') && !fileName.endsWith('.PNG') && !fileName.endsWith('.png')) {
+
+                if (FileSize < maxSize) {
+                    for (var i = 0; i < f.length; i++) {
+                        var fd = new FormData();
+
+                        fd.append('uploadFile', f[0]);
+                        $.ajax({
+                            url: expurlsuite + "&flag=" + "leave",
+                            //  url:"https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=customscript_file_upload_ess_suitelet&deploy=customdeploy_file_upload_ess_suitelet&compid=TSTDRV2067005&h=3a56ec73781f67be7697&flag=leave",
+                            method: 'POST',
+                            data: fd,
+                            contentType: false,
+                            processData: false,
+                            beforeSend: function () {
+                                DisplayLoadingDiv();
+                            },
+                            success: function (data) {
+                                console.log(data);
+                                var jsonR = JSON.parse(data);
+                                console.log(jsonR.fileId);
+                                $("#fileData").val(jsonR.fileId);
+
+                                HideLoadingDiv();
+                            }
+                        });
+
+
+
+                        // var reader = new FileReader();
+                        // reader.onload = (function (theFile) {
+                        //     return function (e) {
+                        //         $("#fileData").val(e.target.result + "," + userfilename);
+
+                        //     };
+                        // })(f[i]);
+                        // var j = reader.readAsDataURL(f[i]);
+                        // // alert(j);
+                    }
+                } else {
+                    alert('Warning!\n File should be lees than 10 MB');
+                    $('#uploadDoc').val('');
+                }
+            } else {
+                alert("Please Select Valid Format");
+
+            }
+        }
+
+        // function handleFiles(f) {
+        //     var o = [];
+        //     for (var i = 0; i < f.length; i++) {
+        //         var reader = new FileReader();
+        //         reader.onload = (function (theFile) {
+        //             return function (e) {
+        //                 $("#fileData").val(e.target.result + "," + theFile.name);
+        //                 $("#hdfileidpresent").val('T');
+        //             };
+        //         })(f[i]);
+        //         var j = reader.readAsDataURL(f[i]);
+        //         // alert(j);
+        //     }
+        // }
+    </script>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <!-- translater start -->
+                <!-- <div class="col-md-4 form-group">
+                    <div id="google_translate_element"></div>
+
+                    <script type="text/javascript">
+                        function googleTranslateElementInit() {
+                            new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+                        }
+                    </script>
+
+                    <script type="text/javascript"
+                        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+                </div> -->
+                <!-- translater End -->
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : JoiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"
+                                            style="background-color: #f32809;border-color: #f32809;color: #fff;"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+
+                    <input type="hidden" id="hdvalue" name="hdvalue"><input type="hidden" id="hdTF" />
+                    <input type="hidden" id="hdweeklyoff" name="hdweeklyoff">
+                    <input type="hidden" id="hdisbalnegitve" name="hdisbalnegitve">
+                    <input type="hidden" id="hdentitlefullyear" name="hdentitlefullyear">
+                    <input type="hidden" id="hdjoindate" name="hdjoindate">
+                    <input type="hidden" id="hdissubmit" name="hdissubmit">
+                    <input type="hidden" id="hdisdocrequired" name="hdisdocrequired">
+                    <input type="hidden" id="hdisdocrequiredVal" name="hdisdocrequiredVal">
+                    <input type="hidden" id="hdfileidpresent" name="hdfileidpresent">
+                    <input type="hidden" id="hdcalendarstartdate" name="hdcalendarstartdate">
+                    <input type="hidden" id="hdcalendarenddate" name="hdcalendarenddate">
+                    <input type="hidden" id="hdleavecount" name="hdleavecount">
+                    <input type="hidden" id="hduserfile" name="hduserfile">
+                    <input type="hidden" id="hdactualleavecount" name="hdactualleavecount">
+                    <input type="hidden" id="halfdayleavecount" name="halfdayleavecount">
+                    <input type="hidden" id="actualhalfdayleavcount" name="actualhalfdayleavcount">
+                    <input type="hidden" id="hdtotalrequeteddays" name="hdtotalrequeteddays">
+                    <input type="hidden" id="expurls" name="expurls">
+
+
+                    <input type="hidden" id="sublevattmand" name="sublevattmand">
+                    <input type="hidden" id="subleavetypedata" name="subleavetypedata">
+
+
+
+
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Apply Leave</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /> <input type="hidden" id="hdRequisitionid" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" id="Formlist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Leave Application List</h3>
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-success" id="idNew"
+                                        data-bind="click: validationNew.bind(this, 'New')"><i class="fa fa-plus"></i>
+                                        Add New</button>
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div id="ListBind" class="table-responsive">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="box box-primary" id="SubList" style="display:none;">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Leave Application Form</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <div class="col-md-12">
+
+                                    <div class="row">
+
+                                        <div class="col-md-2 form-group">
+                                            <label>Employee:-</label>
+                                            <input type="text" disabled class="form-control" id="idempname"
+                                                data-bind="value: userName" />
+                                        </div>
+
+                                        <div class="col-md-2 form-group">
+                                            <label>Date:-</label>
+                                            <font color="red">*</font>
+                                            <input type="text" class="form-control" disabled="disabled"
+                                                placeholder="DD/MM/YYYY" id="applyDate" name="applyDate"
+                                                data-bind="value : date" />
+                                        </div>
+
+                                        <div class="col-md-2 form-group">
+                                            <label>Leave&nbsp;Type:-</label>
+                                            <font color="red">*</font>
+                                            <select id="leaveType" name="leaveType"
+                                                data-bind="options : leaveTypeList, optionsText : 'leaveType', optionsValue : 'id', optionsCaption: '---Select---',value:leaveTypeId, event : { change : populateLeaveBal},attr:{disabled:flagreadonly}"
+                                                class="form-control select2" style="width: 100%;"></select>
+                                            <select id="holidayList" name="holidayList" style="display: none;"
+                                                data-bind="options : holidayList, optionsText : 'holidayDate', optionsValue : 'id', optionsCaption: '---Select---'"
+                                                class="form-control"></select>
+
+                                        </div>
+                                        <div class="col-md-2 form-group subleavetypediv">
+                                            <label>Sub&nbsp;Leave&nbsp;Type:-</label>
+                                            <font color="red">*</font>
+                                            <select id="subleaveType" name="subleaveType"
+                                                data-bind="options : subleaveTypeList, optionsText : 'subleaveType', optionsValue : 'id', optionsCaption: '---Select---',value:subleaveType,event : { change : subleavechecklist},attr:{disabled:flagreadonly}"
+                                                class="form-control select2 subleavetypediv"
+                                                style="width: 100%;"></select>
+
+                                        </div>
+
+                                        <div class="col-md-2 form-group">
+                                            <label>Leave&nbsp;Balance&nbsp;:</label>
+                                            <font color="red">*</font>
+                                            <input type="text" id="leaveBal" name="leaveBal" class="form-control"
+                                                readonly="readonly" data-bind="value : leaveBal" />
+                                            <input type="text" style="display: none;" id="intitlementId"
+                                                name="intitlementId" class="form-control" readonly="readonly"
+                                                data-bind="value : intitlementId" />
+                                            <input type="text" style="display: none;" id="checkBal" name="checkBal"
+                                                class="form-control" readonly="readonly" data-bind="value : checkBal" />
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>From&nbsp;Date&nbsp;:</label>
+                                            <font color="red">*</font>
+                                            <div class="input-group">
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                                <input type="text" class="form-control" placeholder="DD/MM/YYYY"
+                                                    id="fromDate" name="fromDate"
+                                                    onchange="validateDate(this.id),calculateDays(this.id);"
+                                                    data-bind="value : fromDate,attr:{disabled:flagreadonly}" />
+                                            </div>
+                                        </div>
+
+                                        <!-- <div class="col-md-3 form-group" data-bind="visible: isFirstHalfDayAppli"
+                                            style="padding-top: 25px;">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="firstHalfDay"
+                                                name="firstHalfDay" onchange="Firsthalfdaycalculation()"
+                                                data-bind="checked: fromHalfDate,attr:{disabled:flagreadonly}" />
+
+
+                                        </div> -->
+
+                                        <div class="col-md-3 form-group">
+                                            <label>AM/PM</label>
+                                            <select id="fromampm" name="fromampm"
+                                                data-bind="options : ampmlist, optionsText : 'name', optionsValue : 'id',optionsCaption: '---Select---',value:fromampm,attr:{disabled:flagreadonly}"
+                                                class="form-control"></select>
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>To&nbsp;Date:-</label>
+                                            <font color="red">*</font>
+                                            <div class="input-group">
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                                <input type="text" class="form-control" placeholder="DD/MM/YYYY"
+                                                    id="toDate" name="toDate"
+                                                    onchange="validateDate(this.id),calculateDays(this.id);"
+                                                    data-bind="value : toDate,attr:{disabled:flagreadonly}" />
+                                            </div>
+                                        </div>
+
+
+
+                                        <!-- <div class="col-md-3 form-group" data-bind="visible: isFirstHalfDayAppli"
+                                            style="padding-top: 25px;">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="lastHalfDay" id="lastHalfDay"
+                                                onchange="Secondalfdaycalculation()"
+                                                data-bind="checked: toHalfDate,attr:{disabled:flagreadonly}" />
+
+                                        </div> -->
+                                        <div class="col-md-3 form-group">
+                                            <label>AM/PM:-</label>
+                                            <select id="toampm" name="toampm"
+                                                data-bind="options : ampmlist, optionsText : 'name', optionsValue : 'id',optionsCaption: '---Select---',value:toampm,attr:{disabled:flagreadonly}"
+                                                class="form-control"></select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row" id="divhalfday" data-bind="visible: isFirstHalfDayAppli">
+                                        <div class="col-md-3">
+                                            <label>From:-</label>
+                                        </div>
+                                        <div class="col-md-3 form-group">
+
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="firstHalfDay"
+                                                name="firstHalfDay" onchange="Firsthalfdaycalculation()"
+                                                data-bind="checked: fromHalfDate,attr:{disabled:flagreadonly}" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>To:-</label>
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="lastHalfDay" id="lastHalfDay"
+                                                onchange="Secondalfdaycalculation()"
+                                                data-bind="checked: toHalfDate,attr:{disabled:flagreadonly}" />
+
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>Days</label>
+                                            <input type="text" class="form-control" placeholder="Total Days"
+                                                id="totDays" name="totDays" readonly="readonly"
+                                                data-bind="value : days" />
+
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Leave Apply&nbsp;Reason&nbsp;/&nbsp;Leave Cancel&nbsp;Reason</label>
+                                            <font color="red">*</font>:
+                                            <textarea id="reason" name="reason" rows="4" cols="10" class="form-control"
+                                                placeholder="Reason" maxlength="300"
+                                                data-bind="value : reason,attr:{disabled:flagreadonly}"></textarea>
+
+                                        </div>
+
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Contact&nbsp;Details&nbsp;&nbsp;Address</label>
+                                            <textarea id="ContactDetailsAndAddress" name="ContactDetailsAndAddress"
+                                                rows="4" cols="10" class="form-control"
+                                                placeholder="Contact Details and Address"
+                                                data-bind="value : ContactDetailsAndAddress,attr:{disabled:flagreadonly}"
+                                                maxlength="300"></textarea>
+                                        </div>
+                                        <!-- Cr 03-11-2023 start -->
+                                        <div class="col-md-4 form-group">
+
+                                            <input type="hidden" id="ExpairedDate" name="ExpairedDate" />
+                                        </div>
+
+
+
+
+                                        <div id="divremark" class="col-md-4 form-group">
+                                            <label>Approver&nbsp;Remark&nbsp;</label>
+                                            <textarea id="remark" name="remark" rows="2" cols="5" class="form-control"
+                                                placeholder="Leave Remark" maxlength="50"
+                                                data-bind="value : remark,attr:{disabled:flagreadonly}"></textarea>
+
+                                        </div>
+                                        <div id="divregremark" class="col-md-4 form-group">
+                                            <label>Rejected&nbsp;Remark&nbsp;</label>
+                                            <textarea id="regremark" name="regremark" rows="2" cols="5"
+                                                class="form-control" placeholder="Leave Rejected Remark" maxlength="50"
+                                                data-bind="value : regremark,attr:{disabled:flagreadonly}"></textarea>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <br>
+                                    <div class="row">
+                                        <!-- style="display: none;" -->
+                                        <div class="col-md-3" id="divchilddoument" style="display: none">
+                                            <label>Document&nbsp;:</label>
+                                            <input type="file" class="form-control btn btn-success" id="uploadDoc"
+                                                onchange="handleFiles(this.files)" name="uploadDoc" />
+                                            <span>
+                                                <font color="red">
+                                                    Supported&nbsp;Files:-&nbsp;pdf,doc,jpeg&nbsp;
+                                                    File size&nbsp;should be&nbsp;lessthan&nbsp;10&nbsp;MB
+                                                </font>
+                                            </span>
+                                        </div>
+                                        <!-- <div class="col-md-3" id='divpreview'>
+                                            <label>Prev. Document&nbsp;:</label>
+                                            <span data-bind="text : fileName"></span>
+                                            <a data-bind="attr : {href : fileUrl}" target="_blank">Preview</a>
+                                        </div> -->
+
+
+                                        <div class="col-md-6 form-group" id='divpreview'>
+                                            <label>Preview Document&nbsp;:</label>
+                                            <!-- <span data-bind="text : fileName"></span> -->
+                                            <a data-bind="attr: { href : fileUrl}" id="lnkprview" target="_blank"></a>
+
+                                        </div>
+
+                                    </div>
+
+
+
+
+
+                                    <div class="row" style="display: none;">
+                                        <!--  style="display: none;" -->
+                                        <div class="col-md-5">
+                                            <textarea rows="5" cols="40" id="fileData" name="fileData"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="box-footer">
+                                <button type="button" class="btn btn-primary  btn-flat margin" id="idSave"
+                                    data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+                                        aria-hidden="true"></i>
+                                    Save</button>
+
+                                <button class="btn bg-primary  btn-flat margin" id="idcancelleave"
+                                    data-bind="click: validationSave.bind(this, 'CancelLeave')"><i class="fa fa-ban"
+                                        aria-hidden="true"></i>
+                                    Cancel Leave</button>
+
+                                <button class="btn bg-orange  btn-flat margin"
+                                    data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                        aria-hidden="true"></i>
+                                    Exit</button> <!-- Cancel //Cr06-12-2023 -->
+                            </div>
+                            <!-- entitlemt table  -->
+
+                            <div style="display:none">
+                                <!-- style="display:none" -->
+                                <div class="">
+                                    <label>0 :</label>
+                                    <span data-bind="text : Sunday" id="sunday"></span>
+                                </div>
+                                <div class="">
+                                    <label>1 :</label>
+                                    <span data-bind="text : Monday" id="monday"></span>
+                                </div>
+                                <div class="">
+                                    <label>2 :</label>
+                                    <span data-bind="text : Tuesday" id="tuesday"></span>
+                                </div>
+                                <div class="">
+                                    <label>3 :</label>
+                                    <span data-bind="text : Wednesday" id="wednesday"></span>
+                                </div>
+                                <div class="">
+                                    <label>4 :</label>
+                                    <span data-bind="text : Thursday" id="thursday"></span>
+                                </div>
+                                <div class="">
+                                    <label>5 :</label>
+                                    <span data-bind="text : Friday" id="friday"></span>
+                                </div>
+                                <div class="">
+                                    <label>6 :</label>
+                                    <span data-bind="text : Saturday" id="saturday"></span>
+                                </div>
+                                <div class="">
+                                    <label>0 :</label>
+                                    <span data-bind="text : Hlf_Sunday" id="Hlf_Sunday"></span>
+                                </div>
+                                <div class="">
+                                    <label>1 :</label>
+                                    <span data-bind="text : Hlf_Monday" id="Hlf_Monday"></span>
+                                </div>
+                                <div class="">
+                                    <label>2 :</label>
+                                    <span data-bind="text : Hlf_Tuesday" id="Hlf_Tuesday"></span>
+                                </div>
+                                <div class="">
+                                    <label>3 :</label>
+                                    <span data-bind="text : Hlf_Wednesday" id="Hlf_Wednesday"></span>
+                                </div>
+                                <div class="">
+                                    <label>4 :</label>
+                                    <span data-bind="text : Hlf_Thursday" id="Hlf_Thursday"></span>
+                                </div>
+                                <div class="">
+                                    <label>5 :</label>
+                                    <span data-bind="text : Hlf_Friday" id="Hlf_Friday"></span>
+                                </div>
+                                <div class="">
+                                    <label>6 :</label>
+                                    <span data-bind="text : Hlf_Saturday" id="Hlf_Saturday"></span>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-12 table-responsive" style="padding-left: 0px;">
+                                <table
+                                    class=" leave_entitlement_view table table-bordered table-striped dataTable table-condensed">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" s>Leave&nbsp;Type</th>
+                                            <th class="text-center">Full&nbsp;year&nbsp;Entitlement</th>
+                                            <th class="text-center">Year&nbsp;To&nbsp;Date</th>
+                                            <th class="text-center">Brought&nbsp;Forward</th>
+                                            <th class="text-center">Adjustment</th>
+                                            <th class="text-center">B/F&nbsp;Forfeited</th>
+                                            <th class="text-center">Total&nbsp;Leave</th>
+                                            <th class="text-center">YTD&nbsp;Taken</th>
+                                            <th class="text-center">Balance&nbsp;Leave</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach : leaveEntitlementList">
+                                        <tr>
+                                            <td data-bind="text : leaveType"></td>
+                                            <td class="text-center" data-bind="text : fullYearEntitlement"></td>
+                                            <td class="text-center" data-bind="text : entitleToDate"></td>
+                                            <td class="text-center" data-bind="text : unutiLeave"></td>
+                                            <td class="text-center" data-bind="text : reinstmt"></td>
+                                            <td class="text-center" data-bind="text : unutiLeaveExp"></td>
+                                            <td class="text-center" data-bind="text : totLeave"></td>
+                                            <td class="text-center" data-bind="text : leaveTaken"></td>
+                                            <td class="text-center"><b><span data-bind="text : leaveBal"></span></b>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+        </script>
+
+
+    <script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+
+    <script>
+        $(function () {
+            $('.select2').select2()
+        })
+    </script>
+    <script type="text/javascript">
+
+        // document.onkeydown = function (e) {
+
+        //     if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+        //           return false;
+        //       }
+        //   }
+
+
+        //   document.addEventListener('contextmenu', function (e) {
+        //       e.preventDefault();
+        //    });
+
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    //menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "none";
+                    if (menu[j].title == "Employee Transfer Entries") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild == "T" && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader == "T") {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "none";
+                        if (menu[i].title == "Employee Transfer Entries") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '" style="height: auto;"><a href="' + menu[i].viewUrl +
+                                '" ><i class="fa fa-list-ul"></i><span> ' + menu[
+                                    i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="' + menu[i].viewUrl +
+                                '" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+
+        function assignjoindate(dt) {
+            $('#fromDate').datepicker({
+                startDate: dt,
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                orientation: "bottom auto"
+            });
+
+            $('#toDate').datepicker({
+                startDate: dt,
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                orientation: "bottom auto"
+            });
+
+        }
+
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadLeaveApplList();
+
+
+        });
+
+
+        $(document).ready(function () {
+            var menu = $('#menu');
+            parseMenu(menu, JSON.menu);
+
+            $(function () {
+                $('#datetimepicker3').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker4').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(document).on("click", "li > treeview", function () {
+                alert('click in treeview');
+            });
+
+
+            $('[rel="tooltip"]').tooltip();
+        });
+
+        $(document).ready(function () {
+            $("#fromampm, #toampm").change(function () {
+                var fromValue = $("#fromampm").val();
+                var toValue = $("#toampm").val();
+
+                if (fromValue === "1") {
+                    $("#firstHalfDay").prop("disabled", false);
+                    $("#lastHalfDay").prop("disabled", true).prop("checked", false);
+                    $("#toampm").val("1");
+                    $("#toDate").val("");
+                    $("#totDays").val("");
+                } else if (fromValue === "3") {
+                    $("#firstHalfDay").prop("disabled", true).prop("checked", false);
+                    $("#lastHalfDay").prop("disabled", false);
+                    $("#toampm").val("3");
+                    $("#toDate").val("");
+                    $("#totDays").val("");
+                } else if (fromValue === "2" || toValue === "2") {  // Full day case
+                    $("#firstHalfDay, #lastHalfDay").prop("disabled", true).prop("checked", false);
+                    $("#toampm").val("2");
+                    $("#toDate").val("");
+                    $("#totDays").val("");
+                } else {
+                    $("#firstHalfDay, #lastHalfDay").prop("disabled", true).prop("checked", false);
+                }
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnviewLeaveApplication", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btneditLeaveApplication", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btndeleteLeaveAppl", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+
+    </script>
+
+
+
+</body>
+
+</html>

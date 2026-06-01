@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NuSmart Employee Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'sm': '576px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1440px',
+                    '2xl': '1536px'
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <link
+        href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+        rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+        }
+
+        .neumorphism-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 6px 6px 12px #e0e0e0, -6px -6px 12px #ffffff;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #3c8dbc;
+        }
+
+        /*   border: 1px solid #3c8dbc; border color added and remove defult is border: 1px solid #e5e7eb; CR 20-11-2025 */
+
+        .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Removed @apply directives and replaced with equivalent styles */
+        .calendar-day {
+            width: 2.5rem;
+            /* w-10 */
+            height: 2.5rem;
+            /* h-10 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            /* rounded-full */
+            font-size: 0.875rem;
+            /* text-sm */
+            position: relative;
+        }
+
+        .calendar-day .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            width: 8rem;
+            /* w-32 */
+            padding: 0.5rem;
+            /* p-2 */
+            margin-top: -4rem;
+            /* -mt-16 */
+            font-size: 0.75rem;
+            /* text-xs */
+            color: #fff;
+            background-color: #2d3748;
+            /* bg-gray-800 */
+            border-radius: 0.375rem;
+            /* rounded-md */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .calendar-day:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .public-holiday {
+            position: relative;
+        }
+
+        .public-holiday::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            /* bottom-1 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            /* w-1.5 */
+            height: 0.375rem;
+            /* h-1.5 */
+            background-color: #ef4444;
+            /* bg-red-500 */
+            border-radius: 9999px;
+            /* rounded-full */
+        }
+
+        .approved-leave {
+            position: relative;
+        }
+
+        .approved-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #22c55e;
+            /* bg-green-500 */
+            border-radius: 9999px;
+        }
+
+        .pending-leave {
+            position: relative;
+        }
+
+        .pending-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #fbbf24;
+            /* bg-yellow-400 */
+            border-radius: 9999px;
+        }
+
+        .today {
+            background-color: #3b82f6;
+            /* bg-blue-500 */
+            color: white;
+            font-size: 0.75rem;
+            /* text-xs */
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+        .sidebar-menu .treeview-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Remove default dropdown indicator styles */
+        .sidebar-menu .toggle-child-menu {
+            cursor: default;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .sidebar-menu .treeview:hover .treeview-menu {
+                display: block !important;
+            }
+
+            .sidebar-menu .treeview.active .treeview-menu {
+                display: block !important;
+            }
+        }
+
+        .previewblank {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .previewblank:hover {
+            color: #1d4ed8;
+        }
+
+        .section-container {
+            /* border: 1px solid #e5e7eb; */
+            border: 1px solid #3c8dbc;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        .punch-in {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .punch-in:hover {
+            background-color: #059669;
+        }
+
+        .punch-out {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .punch-out:hover {
+            background-color: #dc2626;
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        .announcement-wrapper,
+        .letters-wrapper-info,
+        .leaves-wrapper {
+            max-height: 262px;
+            overflow-y: auto;
+        }
+
+        .celeb-wrapper {
+            max-height: 228px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Expanded version */
+        .celeb-wrapper.celeb-wrapper-overflow {
+            max-height: 262px;
+            overflow-y: auto;
+        }
+
+        .announcement-wrapper>.announcement-wrapper-inner:nth-child(even) {
+            background-color: #f0fdf4;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+
+    <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+        <script>
+            function parseMenu(menu) {
+                // console.log("parseMenu called with menu:", menu);
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    // if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                    if (menu[i].ChkHeader === true && !["My Space", "Organizational Chart", "Emp Changes Request Form V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Dashboard") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                // Mobile menu toggle
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <main>
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Overview</h1>
+                    <p class="text-gray-500 mb-hidden">Ready for today? Here’s what you need to know!</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative w-96 mb-w-auto">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <span
+                            class="material-icons-outlined text-gray-600 cursor-pointer text-3xl">notifications_none</span>
+                        <span
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-gray-50"
+                            data-bind="text:totalPending"></span>
+                    </div>
+                    <div class="relative">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:empprofilecheck}">
+                                <span class="material-icons-outlined mr-3">
+                                    person_outline
+                                </span>
+                                <span data-bind="text: profilesetting"></span>
+
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                style="display: none;" data-bind="attr: { href:menulistchangereq}">
+                                <span class="material-icons-outlined mr-3"><img
+                                        src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex"
+                                        width="26" height="26" alt="changereq" /></span>Change Request Form
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                style="display: none;" data-bind="attr: { href:menulistorgchart}">
+                                <span class="material-icons-outlined mr-3"><img
+                                        src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR"
+                                        width="26" height="26" alt="orgchart" /></span>Organizational Chart
+                            </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="neumorphism-card p-5 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-500">Employee Name</p>
+                        <p class="font-semibold text-gray-800" data-bind="text: userName"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Supervisor</p>
+                        <p class="font-semibold text-blue-800" data-bind="text: usersupervisor"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Department</p>
+                        <p class="font-semibold text-pink-800" data-bind="text: userdepartment"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-500">Job Title</p>
+                     <p class="font-semibold text-pink-800" data-bind="text: userExpenseor"></p>
+                        <!-- <p class="text-sm text-gray-500">Current Location</p>
+                        <p class="font-semibold text-pink-800" id="current-location"></p>
+                        <input type="hidden" id="clockinentry" name="clockinentry"> -->
+
+                    </div>
+                </div>
+            </div>
+            <!-- space-y-8 -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <!--CR 28-11-2025-->
+                    <section class="section-container" data-bind="visible:false">
+                        <div
+                            class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 class="text-lg font-semibold">Announcements</h2>
+                                <a class="text-sm font-medium text-primary hover:underline" href="#"
+                                    data-bind="click: LoadAllAnnouncements">View all</a>
+                            </div>
+                            <div class="space-y-4  announcement-wrapper" data-bind="foreach: AnnouncementList">
+                                <div class="p-4 bg-blue-50  rounded-lg bg-[#f0fdf4] announcement-wrapper-inner">
+                                    <h3 class="font-semibold text-blue-800 " data-bind="text: title">
+                                    </h3>
+                                    <p class="text-sm text-black-600  mt-1" data-bind="text: message">
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- No Records -->
+                            <div class="text-center text-gray-500" data-bind="visible: AnnouncementList().length === 0">
+                                No active announcements
+                            </div>
+                        </div>
+                    </section>
+                    <!--END     -->
+
+                    <section class="section-container" data-bind="visible:false">
+
+
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                            <div class="flex items-center mb-4 sm:mb-0">
+                                <div class="icon-bg mr-4">
+                                    <span class="material-icons text-blue-500 text-2xl">timelapse</span>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-lg text-gray-800">Time Logging</p>
+                                    <p class="text-gray-500 text-sm" id="timer-status">Your daily time log</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4" id="time-tracker-controls">
+                                <button
+                                    class="punch-in font-semibold py-2 px-6 rounded-lg flex items-center transition-colors"
+                                    id="clockInBtn">
+                                    <span class="material-icons mr-2">login</span>
+                                    <span>Clock In</span>
+                                </button>
+                                <button
+                                    class="punch-out font-semibold py-2 px-6 rounded-lg flex items-center transition-colors hidden"
+                                    id="punchOutBtn" onclick="viewModel.UserPunchout()">
+                                    <span class="material-icons mr-2">logout</span>
+                                    <span>Punch Out</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-6 hidden" id="log-container">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center bg-gray-50 p-4 rounded-lg">
+                                <div>
+                                    <p class="text-sm text-gray-500">Clock In</p>
+                                    <p class="font-semibold text-lg text-gray-800" id="clock-in-time">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Clock Out</p>
+                                    <p class="font-semibold text-lg text-gray-800" id="clock-out-time">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Date</p>
+                                    <p class="font-semibold text-lg text-gray-800" id="work-date">DD/MM/YYYY</p>
+                                </div>
+                            </div>
+                            <div class="text-sm text-gray-500 text-center mt-2" id="shift-details">
+
+                            </div>
+                        </div>
+                    </section>
+                    <section class="section-container" id="dashboardcalendar"
+                        data-bind="visible: checkleavemanagement() === true">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <span class="material-icons-outlined mr-2 text-blue-500">calendar_today</span>My Leave
+                            Calendar
+                        </h2>
+                        <div class="neumorphism-card p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 id="monthYear" class="font-semibold text-sm text-gray-800"></h4>
+                                <div class="flex items-center gap-1">
+                                    <button id="prevMonthBtn"
+                                        class="p-1 rounded-full hover:bg-gray-100 text-gray-500"><span
+                                            class="material-icons-outlined text-base">chevron_left</span></button>
+                                    <button id="nextMonthBtn"
+                                        class="p-1 rounded-full hover:bg-gray-100 text-gray-500"><span
+                                            class="material-icons-outlined text-base">chevron_right</span></button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center text-xs text-gray-500 mb-2">
+                                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                            </div>
+                            <div id="calendarDays" class="grid grid-cols-7 gap-y-2">
+                            </div>
+                            <div class="flex justify-start mt-4 text-xs space-x-3">
+                                <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full"
+                                        style="background-color:#2196F3;"></span>Holiday</div>
+                                <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full"
+                                        style="background-color:#4CAF50;"></span>Approved</div>
+                                <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full"
+                                        style="background-color:#FFC107;"></span>Pending</div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="section-container" data-bind="visible: checkleavemanagement() === true">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <span class="material-icons-outlined mr-2 text-green-500">track_changes</span> My Leave
+                            Summary
+                        </h2>
+                        <div class="neumorphism-card p-6 space-y-6">
+                            <div data-bind="foreach: UserleaveTypeList">
+                                <div>
+                                    <div class="flex justify-between items-center mb-1">
+                                        <p class="text-gray-600" data-bind="text: leaveType"></p>
+                                        <span class="font-semibold text-gray-800"
+                                            data-bind="text: tltakenleaves + ' / ' + ttlleaves"></span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress" data-bind="style: { 
+        width: (tltakenleaves / ttlleaves * 100) + '%', 
+        backgroundColor: (tltakenleaves / ttlleaves * 100) >= 75 ? '#22c55e' : 
+                         (tltakenleaves / ttlleaves * 100) >= 50 ? '#fbbf24' : 
+                         (tltakenleaves / ttlleaves * 100) >= 25 ? '#f97316' : '#ef4444' 
+    }"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div>
+                <div class="space-y-8">
+                    <section class="section-container" data-bind="visible: checkleavemanagement()===true">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+                            <span class="material-icons-outlined mr-2 text-purple-500">checklist</span>Review & Approval
+                            Tasks
+                        </h2>
+                        <div class="neumorphism-card p-6 space-y-4">
+                            <article class="leaves-wrapper"> 
+                                <a class="flex justify-between items-center mb-2 p-3 bg-red-50 rounded-lg hover:bg-red-100"
+                                
+                                    data-bind="attr: { href: linktoapproveexpenses()||'#' },visible: userTOApproveexpcount() && userTOApproveexpcount() != '0'">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-red-500">pending_actions</span>
+                                        <p class="font-medium text-red-800">Expenses to Approve</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-red-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:userTOApproveexpcount"></span>
+                                </a>
+
+                                  <a class="flex justify-between items-center mb-2 p-3 bg-yellow-50 rounded-lg hover:bg-yellow-100"
+                                    data-bind="attr: { href: linktoapprovecreditcardexpenses()||'#' }, visible: userTOApproveexpcreditcardcount() && userTOApproveexpcreditcardcount() != '0'">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-yellow-500">task_alt</span>
+                                        <p class="font-medium text-yellow-800">Credit Card Expenses to Approve</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-yellow-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:userTOApproveexpcreditcardcount">0</span>
+                                </a>
+                              
+
+                                <a class="flex justify-between items-center mb-2 p-3 bg-yellow-50 rounded-lg hover:bg-yellow-100"
+                                    href="#" data-bind="visible: userotreqcnt() && userotreqcnt() != '0'">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-yellow-600">push_pin</span>
+                                        <p class="font-medium text-yellow-800">OT Requests to Approve</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-yellow-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:userotreqcnt">0</span>
+                                </a>
+                                <a class="flex justify-between items-center mb-2 p-3 bg-blue-50 rounded-lg hover:bg-blue-100"
+                                    data-bind="attr: { href: LinkYourMisspunchEntryUrl()||'#' }, visible: usermispunchcnt() && usermispunchcnt() != '0'">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-blue-500">task_alt</span>
+                                        <p class="font-medium text-blue-800">Missed Punch to Approve</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-blue-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:usermispunchcnt">0</span>
+                                </a>
+                                <a class="flex justify-between items-center mb-2 p-3 bg-blue-50 rounded-lg hover:bg-blue-100"
+                                    data-bind="attr: { href: LinkYourAcksubmit() || '#' }, visible: ackcountpending() && parseInt(ackcountpending()) > 0">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-blue-500">task_alt</span>
+                                        <p class="font-medium text-blue-800">Acknowledgment Pending</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-blue-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:ackcountpending"></span>
+                                </a>
+
+                                <a class="flex justify-between items-center mb-2 p-3 bg-blue-50 rounded-lg hover:bg-blue-100"
+                                    data-bind="attr: { href: LinkYourselfratesubmit() || '#' }, visible: selfcountpending() && parseInt(selfcountpending()) > 0">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-blue-500">task_alt</span>
+                                        <p class="font-medium text-blue-800">Self Rating Pending</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-blue-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:selfcountpending"></span>
+                                </a>
+
+                                <a class="flex justify-between items-center mb-2 p-3 bg-blue-50 rounded-lg hover:bg-blue-100"
+                                    data-bind="attr: { href: LinkYourfstsubmit() || '#' }, visible: fstcntpmspending() && parseInt(fstcntpmspending()) > 0">
+
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-blue-500">task_alt</span>
+                                        <p class="font-medium text-blue-800">1st Reviewer Rating Pending</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-blue-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:fstcntpmspending"></span>
+                                </a>
+                                <!-- CR 20-11-2025 start-->
+                                <a class="flex justify-between items-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100"
+                                    data-bind="attr: { href: LinkYourpendingLeaveSubmit()||'#' }, visible: userTOApproveLeavesCount() && parseInt(userTOApproveLeavesCount()) > 0">
+                                    <div class="flex items-center">
+                                        <span class="material-icons-outlined mr-3 text-blue-500">task_alt</span>
+                                        <p class="font-medium text-blue-800">Leaves to Approve</p>
+                                    </div>
+                                    <span
+                                        class="font-bold bg-blue-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                        data-bind="text:userTOApproveLeavesCount"></span>
+                                </a>
+                            </article>
+
+                            <!-- CR 20-11-2025 end -->
+
+                            <div class="text-center text-gray-500"
+                                data-bind="visible: (!userTOApproveexpcount() || userTOApproveexpcount() == '0') && (!userotreqcnt() || userotreqcnt() == '0') && (!usermispunchcnt() || usermispunchcnt() == '0') && (!ackcountpending() || ackcountpending() == '0') && (!fstcntpmspending() || fstcntpmspending() == '0') && (!selfcountpending() || selfcountpending() == '0') && (!userTOApproveLeavesCount() || userTOApproveLeavesCount() == '0')">
+                                No requests awaiting review
+                            </div>
+                        </div>
+                    </section>
+                    <!-- new rk start -->
+                    <section class="section-container">
+                        <h2 class="text-xl font-semibold flex items-center text-gray-800 mb-4">
+                            <span class="material-icons mr-2">person_off</span> Today's Leaves
+                        </h2>
+                        <div class="neumorphism-card p-6 space-y-4">
+                            <div class="p-3 bg-gray-50 rounded-lg" data-bind="visible: LeavesontodayList().length > 0">
+                                <div data-bind="foreach: LeavesontodayList">
+                                    <div class="flex items-center justify-between w-full mb-2">
+                                        <p class="font-medium text-gray-800" data-bind="text: employeename"></p>
+                                        <p class="text-sm font-medium text-gray-600 ml-auto"
+                                            data-bind="text: FullRHalfDay"></p>
+                                    </div>
+                                    <p class="text-sm text-gray-500" data-bind="text: leavetype"></p>
+                                </div>
+                            </div>
+                            <div class="text-center text-gray-500" data-bind="visible: LeavesontodayList().length == 0">
+                                No employees on leave today
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!--new ss 03-12-2025-->
+                    <!-- Alternative: Simple list like "My Leave Summary" -->
+                    <section class="section-container" data-bind="visible:false">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-semibold flex items-center text-gray-800">
+                                <span class="material-icons-outlined mr-2 text-blue-600">mail</span>
+                                My Letters
+                            </h2>
+
+                            <!-- ✅ Count badge -->
+                            <span
+                                class="font-bold bg-yellow-500 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs"
+                                data-bind="text: employeeLetters().length, visible: employeeLetters().length > 0"></span>
+                        </div>
+
+                        <div class="neumorphism-card p-6 space-y-4">
+                            <!-- ✅ Loop through letters -->
+                            <article class="letters-wrapper-info">
+                                <div data-bind="foreach: employeeLetters">
+                                    <div class="border rounded-lg flex flex-col gap-1 bg-gray-50 mb-5">
+                                        <div
+                                            class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg hover:bg-yellow-100">
+                                            <div class="flex items-center">
+                                                <a href="https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=2178&deploy=1&compid=TSTDRV2067005&ns-at=AAEJ7tMQcoltFUa7dL7eZq4cyrb1xPl0DX8rkGjI84w0amfx97M&file=171496"
+                                                    target="_self">
+                                                    <span
+                                                        class="material-icons-outlined mr-3 text-yellow-600">push_pin</span>
+                                                    <p class="font-semibold text-gray-800" data-bind="text: type"></p>
+                                                    <p class="text-sm text-gray-500 ml-2" data-bind="text: date"></p>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- ✅ Show only when list is empty -->
+                            <div class="text-center text-gray-500" data-bind="if: employeeLetters().length === 0">
+                                No letters found
+                            </div>
+                        </div>
+                    </section>
+
+
+
+                    <!---->
+                    <section class="section-container" data-bind="visible: checkteambirth()===true">
+
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-semibold flex items-center text-gray-800 mb-4">
+                                <span class="material-icons mr-2 text-pink-500">cake</span> Celebrations
+                            </h2>
+                            <a class="text-sm font-medium text-primary hover:underline" href="#"
+                                id="viewall_celeberations">View all</a>
+                        </div>
+
+                        <div class="neumorphism-card p-6 space-y-4">
+                            <article class="celeb-wrapper">
+                                <!-- Loop through each employee -->
+                                <div data-bind="foreach: LoadbdaysontodayList">
+                                    <div
+                                        class="flex items-center justify-between p-3 bg-pink-50 rounded-lg mb-2 hover:bg-pink-100 transition">
+                                        <div>
+                                            <p class="font-medium text-gray-800" data-bind="text: employeename"></p>
+                                            <p class="text-sm text-gray-500" data-bind="text: Bdaydate"></p>
+                                        </div>
+
+                                        <button
+                                            class="flex items-center text-sm font-medium text-pink-600 hover:text-pink-800 bg-white border border-pink-200 px-3 py-1.5 rounded-lg shadow-sm hover:bg-pink-100 transition">
+                                            <span class="material-icons mr-1 text-pink-500">email</span>
+                                            Send Wishes
+                                        </button>
+                                    </div>
+                                </div>
+                        </div>
+                        </article>
+
+                        <!-- Message when no birthdays -->
+                        <div class="text-center text-gray-500" data-bind="visible: LoadbdaysontodayList().length == 0">
+                            No upcoming birthdays
+                        </div>
+                </div>
+            </section>
+
+            </div>
+            </section>
+            <!-- new rk end -->
+            </div>
+            </section>
+        </main>
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+        
+        </script>
+        <script type="text/javascript">
+            var viewModel;
+            function ViewModel() {
+
+                var self = this;
+                self.userName = ko.observable('');
+                self.userimageUrl = ko.observable('');
+
+                self.usersupervisor = ko.observable('');
+                self.userdepartment = ko.observable('');
+                self.userjoiningDate = ko.observable('');
+                self.empprofilecheck = ko.observable('');
+                self.profilesetting = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+                self.menulistforsearch = ko.observableArray();
+                self.userExpenseor = ko.observable('');
+                self.userTOApproveexpcount = ko.observable('');
+                self.userTOApproveexpcreditcardcount = ko.observable('');
+                self.UserleaveTypeList = ko.observableArray();
+                self.employeeLetters = ko.observableArray();
+                self.LeavesontodayList = ko.observableArray();
+                self.LoadbdaysontodayList = ko.observableArray();
+                self.letterCount = ko.observable('');
+
+                self.AnnouncementList = ko.observableArray();
+                self.userinternalId = ko.observable('');
+                self.usercompanyname = ko.observable('');
+                // Computed observable to display "JCV & Associates" without ellipsis
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('JCV')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('JCV & Associate') === 0) {
+                            return 'JCV & Associates';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+                self.Error = ko.observable('');
+                self.userTOApproveLeavesCount = ko.observable('');
+                self.userotreqcnt = ko.observable('');
+                self.checkleavemanagement = ko.observable('');
+                self.checkteambirth = ko.observable('');
+
+
+
+                self.usermispunchcnt = ko.observable('');
+                self.ackcountpending = ko.observable('');
+                self.LinkYourAcksubmit = ko.observable();
+                self.selfcountpending = ko.observable('');
+                self.LinkYourselfratesubmit = ko.observable();
+                self.linktoapproveexpenses = ko.observable();
+                self.linktoapprovecreditcardexpenses = ko.observable();
+                
+                self.LinkYourpendingLeaveSubmit = ko.observable();//CR 20-11-2025 
+                self.LinkYourMisspunchEntryUrl = ko.observable();//CR 26-11-2025 
+                self.totalPending = ko.computed(function () {
+                    return (parseInt(self.selfcountpending()) || 0) + (parseInt(self.ackcountpending()) || 0);
+                });
+
+
+
+                self.fstcntpmspending = ko.observable('');
+                self.LinkYourfstsubmit = ko.observable();
+                // Temporary test value for visibility
+                self.fstcntpmspending('1');
+
+                self.UsershiftList = ko.observableArray();
+
+
+                self.AjaxLoading = ko.observable(false);
+
+                self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            // Populate searchOptions dynamically from menu data
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                                if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                    self.profilesetting(result.data.menuList[j].title);
+                                } else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }
+                                else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Confirmation") {
+                                    self.LinkYourAcksubmit(result.data.menuList[j].viewUrl)
+                                } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Reviewer Evaluation") {
+                                    self.LinkYourfstsubmit(result.data.menuList[j].viewUrl)
+                                } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Self Review") {
+                                    self.LinkYourselfratesubmit(result.data.menuList[j].viewUrl)
+                                } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Leave Clearance") {
+                                    self.LinkYourpendingLeaveSubmit(result.data.menuList[j].viewUrl)
+
+
+                                } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Subordinates Attendances") {
+                                    self.LinkYourMisspunchEntryUrl(result.data.menuList[j].viewUrl)
+
+
+                                } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Approve Claims") {
+                                    self.linktoapproveexpenses(result.data.menuList[j].viewUrl)
+                                    }
+                                else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                    .title == "Credit Card Expense Approve Claims") {
+                                    self.linktoapprovecreditcardexpenses(result.data.menuList[j].viewUrl)
+                                }
+                            }
+
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+                            self.usercompanyname(result.data.companyname);
+                            self.usercompanyname(result.data.companyname);
+                            // Update title attribute directly after setting company name
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                };
+
+
+                self.LoadDashboardHomeList = function () {
+                    self.AjaxLoading(true);
+                    var InDate = getCurrentDate();
+                    var InTime = getCurrentTime();
+                    self.LoadViaAjax({
+                        command: 'LoadDashboardHomeList_v2',
+                        InDate: InDate,
+                        InTime: InTime,
+                        record: {}
+                    },
+                        function (result) {
+
+                            self.checkleavemanagement(result.data.checkleavemanagement)
+                            self.checkteambirth(result.data.checkteambirth)
+
+                            self.userTOApproveLeavesCount(result.data.ApproveLeavesCount)
+                            self.userotreqcnt(result.data.otreqcnt)
+                            self.usermispunchcnt(result.data.mispunchcnt)
+                            self.ackcountpending(result.data.ackcountpending)
+                            self.fstcntpmspending(result.data.fstcntpmspending)
+                            self.selfcountpending(result.data.selfcountpending)
+                            self.userTOApproveexpcount(result.data.Approveexpcount);
+                            self.userTOApproveexpcreditcardcount(result.data.ApproveCreditCardexpcount);
+                            self.UsershiftList(result.data.usershiftList);
+
+                            self.AjaxLoading(false);
+                        });
+                }
+
+                self.loadLeaveBalances = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'loadLeaveBalances_v2',
+                        record: {}
+                    },
+                        function (result) {
+                            self.UserleaveTypeList(result.data.leaveTypeList);
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                }
+
+                //CR 03-12-2025
+                self.loadEmployeeLetters = function () {
+                    self.LoadViaAjax({
+                        command: 'loadEmployeeLetters',
+                        record: {
+                            userId: self.userinternalId()
+                        }
+                    },
+                        function (result) {
+                            console.log("Letter Result:", result);
+
+                            // ✅ Fix: Access nested result.data.data
+                            const letterData = result?.data?.data || [];
+                            const letterCount = result?.data?.count || 0;
+
+                            if (Array.isArray(letterData) && letterData.length > 0) {
+                                self.employeeLetters(letterData);
+                                self.letterCount(letterCount);
+                            } else {
+                                console.warn("No letter data found in result:", result);
+                                self.employeeLetters([]);
+                                self.letterCount(0);
+                            }
+                        });
+                };
+
+                //
+
+                self.LoadLeavesontoday = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadLeavesontoday',
+                        record: {}
+                    },
+                        function (result) {
+                            self.LeavesontodayList(result.data.LeaverecordsList);
+                            //console.log("listleaves", result.data.LeaverecordsList)
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                }
+
+                self.Loadbdaysontoday = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'Loadbdaysontoday',
+                        record: {}
+                    },
+                        function (result) {
+                            self.LoadbdaysontodayList(result.data.BdaysrecordsList || '');
+                            console.log("bdaylist", result.data.BdaysrecordsList || '')
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                }
+                self.LoadAnnouncements = function () {
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadAnnouncements',
+                        record: {}
+                    }, function (result) {
+                        // alert("result: " + JSON.stringify(result));
+
+                        if (result && result.data) {
+                            //alert("AnnouncementList_1: " + JSON.stringify(result.data.data.AnnouncementList));
+                            //alert("AnnouncementList: " + JSON.stringify(result.data.data.AnnouncementList[0].message));
+                            self.AnnouncementList(result.data.data.AnnouncementList);
+                            //  console.log("Announcements", result.data.data.AnnouncementList);
+                        } else {
+                            self.AnnouncementList([]);
+                        }
+
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                self.LoadAllAnnouncements = function () {
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadAllAnnouncements', // 👈 new command for backend
+                        record: {}
+                    }, function (result) {
+                        if (result && result.data) {
+                            self.AnnouncementList(result.data.data.AnnouncementList);
+                        } else {
+                            self.AnnouncementList([]);
+                        }
+
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+                };
+
+
+
+
+                self.loadcalendar_dash_UI = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'loadcalendar_dash_UI',
+                        record: {}
+                    },
+                        function (result) {
+
+                            window.loadCalenderList_db_ui = result.data.loadCalenderList_db_ui || [];
+                            window.renderCalendar(window.currentDate);
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                }
+
+                self.UserPunchout = function () {
+                    var clockinrecid = $("#clockinentry").val();
+                    var outTime = getCurrentTime();
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'UserPunchout',
+                        recid: clockinrecid,
+                        clockouttime: outTime,
+                        record: {}
+                    },
+                        function (result) {
+                            for (var i in result.data.success) {
+                                viewModel.Message(result.data.success[i].message);
+                            }
+                            for (var i in result.data.failed) {
+                                viewModel.Error(result.data.failed[i].message);
+                            }
+
+                            $("#clockInBtn").show();
+                            $("#punchOutBtn").hide();
+                            $("#log-container").hide();
+                            $("#shiftModal").hide();
+
+                            // Reload the page to reflect updated data
+                            viewModel.LoadDashboardHomeList();//CRc 20-11-2025
+                            self.AjaxLoading(false);
+                            // setTimeout(function () {
+                            //     window.location.reload();
+                            // }, 1000);
+
+                        });
+                }
+
+
+            }
+
+
+        </script>
+        <script>
+            $(window).on("load", function () {
+                if (sessionStorage.getItem('key') == null) {
+                    $('#customModal').show();
+                    $('#modalOkButton').on('click', function () {
+                        $('#customModal').hide();
+                        window.location.href = sessionStorage.getItem('LoginUrl') || 'https://3579395-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1782&deploy=1&compid=3579395_SB1&ns-at=AAEJ7tMQX58d6TWpO_wCrSLz5YPzHTkjdZBd8VMW5G309PrOARo';
+                    });
+                }
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                // Set initial title attribute after binding
+                setTimeout(function () {
+                    if (viewModel.usercompanyname()) {
+                        viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                    }
+                }, 300);
+                viewModel.AjaxLoading(false);
+                viewModel.LoadAnnouncements();
+                viewModel.loadMenues();
+                viewModel.LoadDashboardHomeList();
+                viewModel.loadLeaveBalances();
+                viewModel.loadEmployeeLetters();
+                viewModel.LoadLeavesontoday();
+                viewModel.Loadbdaysontoday();
+
+
+                viewModel.loadcalendar_dash_UI();
+
+            });
+        </script>
+        <script>
+            // Get user's current location and display city, country
+            function _logValidation(value) {
+                return value != null && value !== '' && value !== undefined && value !== 'NaN';
+            }
+            function setCurrentLocation() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        var lat = position.coords.latitude;
+                        var lon = position.coords.longitude;
+                        // Use a free reverse geocoding API to get city and country
+                        var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lon;
+                        $.getJSON(url, function (data) {
+                            var city = data.address.city || data.address.town || data.address.village || '';
+                            var country = data.address.country || '';
+                            var locationText = city;
+                            if (city && country) {
+                                locationText += ', ' + country;
+                            } else if (!city && country) {
+                                locationText = country;
+                            }
+                            $('#current-location').text(locationText);
+                        }).fail(function () {
+                            $('#current-location').text('Location unavailable');
+                        });
+                    }, function (error) {
+                        $('#current-location').text('Permission denied or unavailable');
+                    });
+                } else {
+                    $('#current-location').text('Geolocation not supported');
+                }
+            }
+            $(document).ready(function () {
+                setCurrentLocation();
+            });
+        </script>
+        <script>
+            (function () {
+                const monthYearElem = document.getElementById('monthYear');
+                const calendarDaysElem = document.getElementById('calendarDays');
+                const prevMonthBtn = document.getElementById('prevMonthBtn');
+                const nextMonthBtn = document.getElementById('nextMonthBtn');
+
+                let currentDate = new Date();
+
+                function renderCalendar(date) {
+                    const year = date.getFullYear();
+                    const month = date.getMonth();
+
+                    // Set month and year header
+                    const monthNames = [
+                        "January", "February", "March", "April", "May", "June",
+                        "July", "August", "September", "October", "November", "December"
+                    ];
+                    monthYearElem.textContent = monthNames[month] + ' ' + year;
+
+                    // Clear previous days
+                    calendarDaysElem.innerHTML = '';
+
+                    // Get first day of the month
+                    const firstDay = new Date(year, month, 1);
+                    const startingDay = firstDay.getDay();
+
+                    // Get number of days in the month
+                    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                    // Fill in blank days before first day
+                    for (let i = 0; i < startingDay; i++) {
+                        const emptyCell = document.createElement('div');
+                        emptyCell.className = 'calendar-day text-gray-400';
+                        calendarDaysElem.appendChild(emptyCell);
+                    }
+
+                    // Fetch dynamic calendar data for the current month and year
+                    const dynamicCalendarData = window.loadCalenderList_db_ui || [];
+
+                    // Helper function to find event for a given day (supports multi-day events)
+                    function findEventForDay(day) {
+                        for (const event of dynamicCalendarData) {
+                            const eventStart = new Date(event.start);
+                            const eventEnd = event.end ? new Date(event.end) : eventStart;
+                            const currentDay = new Date(year, month, day);
+
+                            if (
+                                currentDay >= eventStart &&
+                                currentDay <= eventEnd
+                            ) {
+                                return event;
+                            }
+                        }
+                        return null;
+                    }
+
+                    // Generate days
+                    for (let day = 1; day <= daysInMonth; day++) {
+                        const dayElem = document.createElement('div');
+                        dayElem.className = 'calendar-day';
+
+                        // Highlight today
+                        const today = new Date();
+                        if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                            dayElem.classList.add('today', 'bg-blue-500', 'text-white', 'text-xs');
+                        }
+
+                        // Check if there is an event for this day
+                        const event = findEventForDay(day);
+                        if (event) {
+                            // Add class based on event type or backgroundColor
+                            if (event.className) {
+                                dayElem.classList.add(event.className);
+                            } else if (event.backgroundColor) {
+                                dayElem.style.backgroundColor = event.backgroundColor;
+                            }
+
+                            // Create tooltip span
+                            const tooltipSpan = document.createElement('span');
+                            tooltipSpan.className = 'tooltip';
+                            tooltipSpan.textContent = event.title || 'Event';
+                            dayElem.appendChild(tooltipSpan);
+
+                            // Set innerHTML to include day number and tooltip span
+                            dayElem.innerHTML = day + dayElem.innerHTML;
+                        } else {
+                            dayElem.textContent = day;
+                        }
+
+                        calendarDaysElem.appendChild(dayElem);
+                    }
+                }
+
+                prevMonthBtn.addEventListener('click', () => {
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                    renderCalendar(currentDate);
+                });
+
+                nextMonthBtn.addEventListener('click', () => {
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                    renderCalendar(currentDate);
+                });
+
+                // Expose renderCalendar and currentDate globally for external calls
+                window.renderCalendar = renderCalendar;
+                window.currentDate = currentDate;
+
+                // Initial render
+                renderCalendar(currentDate);
+            })();
+        </script>
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+        <!-- Login Modal -->
+        <div id="loginModal"
+            class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        </div>
+        <!-- Shift Selection Modal -->
+        <div class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+            id="shiftModal">
+            <div class="modal-content bg-white rounded-lg p-6 w-96 shadow-xl max-w-md mx-4">
+                <h2 class="text-xl font-semibold text-gray-800 mb-3">Select Shift</h2>
+                <p class="text-gray-500 mb-6 text-sm">Please select your shift to continue.</p>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2" for="shift-select">Shift</label>
+                    <select
+                        class="w-full px-3 py-2.5 border border-gray-300 rounded-md text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none cursor-pointer"
+                        id="shift-select"
+                        data-bind="options: UsershiftList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---select---'"
+                        style="background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1em 1em; padding-right: 2.5rem;">
+                    </select>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
+                    <button
+                        class="py-2 px-5 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+                        id="cancelShiftBtn">Cancel</button>
+                    <button
+                        class="py-2 px-5 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+                        id="proceedBtn">Proceed</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Toggle profile dropdown
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            // Show modal on Clock In button click
+            document.getElementById('clockInBtn').addEventListener('click', function () {
+                document.getElementById('shiftModal').classList.remove('hidden');
+            });
+
+            // Hide modal on Cancel button click
+            document.getElementById('cancelShiftBtn').addEventListener('click', function () {
+                document.getElementById('shiftModal').classList.add('hidden');
+            });
+
+            // Function to get current date in DD/MM/YYYY format
+            function getCurrentDate() {
+                const now = new Date();
+                const day = String(now.getDate()).padStart(2, '0');
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const year = now.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            // Function to get current time in 00:00 AM format
+            function getCurrentTime() {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // the hour '0' should be '12'
+                hours = String(hours).padStart(2, '0');
+                return `${hours}:${minutes} ${ampm}`;
+            }
+
+            // Handle shift selection change
+            $('#shift-select').on('change', function () {
+                var shiftids = $(this).val();
+
+                var InDate = getCurrentDate();
+                var InTime = getCurrentTime();
+
+                if (shiftids != '' && shiftids != null) {
+                    viewModel.AjaxLoading(true)
+                    viewModel.LoadViaAjax({
+                        command: 'Checkclockinentry_v2',
+                        shiftids: shiftids,
+                        InDate: InDate,
+                        InTime: InTime,
+                        record: {}
+                    },
+                        function (result) {
+                            $("#clockinentry").val(result.data.clockinrecid);
+                            var intimess = result.data.clockintime;
+                            var indatess = result.data.clockIndate;
+                            var currshiftname = result.data.currentshiftname;
+                            if (_logValidation(intimess) && _logValidation(indatess)) {
+                                $("#clockInBtn").hide();
+                                $("#punchOutBtn").show();
+                                $("#log-container").show();
+                                $("#shiftModal").hide();
+                                $("#work-date").text(indatess);
+                                $("#clock-in-time").text(intimess);
+                                $("#shift-details").text(currshiftname);
+                            } else {
+                                $("#clockInBtn").show();
+                                $("#punchOutBtn").hide();
+                                $("#work-date").text(InDate);
+                                $("#clock-in-time").text(InTime);
+
+                            }
+                            viewModel.Error(result.data.error);
+                            viewModel.AjaxLoading(false)
+                        });
+                }
+            });
+
+            // Handle Proceed button click
+            $('#proceedBtn').on('click', function () {
+                var clockinshiftid = $('#shift-select').val();
+                var checkinentry = $("#clockinentry").val();
+                var clockInDate = getCurrentDate();
+                var clockInTime = getCurrentTime();
+
+                if (clockinshiftid != '' && clockinshiftid != null) {
+                    viewModel.AjaxLoading(true)
+                    viewModel.LoadViaAjax({
+                        command: 'Saveattendaceentry_v2',
+                        cmdName: "In",
+                        internalid: checkinentry || 0,
+                        shiftid: clockinshiftid,
+                        InDate: clockInDate,
+                        InTime: clockInTime,
+                        record: {}
+                    },
+                        function (result) {
+                            for (var i in result.data.success) {
+                                viewModel.Message(result.data.success[i].message);
+                            }
+                            for (var i in result.data.failed) {
+                                viewModel.Error(result.data.failed[i].message);
+                            }
+                            viewModel.LoadDashboardHomeList();//CRc 20-11-2025
+                            viewModel.AjaxLoading(false)
+                            // setTimeout(function () {
+                            //     window.location.reload();
+                            // }, 1000);
+                        });
+                }
+
+                // Hide the modal after proceeding
+                document.getElementById('shiftModal').classList.add('hidden');
+
+                // Show the log-container
+                document.getElementById('log-container').classList.remove('hidden');
+            });
+
+            // Helper functions for loading and hiding spinner
+            // function DisplayLoadingDiv() {
+            //     viewModel.AjaxLoading(true);
+            // }
+
+            // function HideLoadingDiv() {
+            //     viewModel.AjaxLoading(false);
+            // }
+            jQuery("#viewall_celeberations").click(function (e) {
+                e.preventDefault();
+                const wrapper = jQuery(".celeb-wrapper");
+
+                wrapper.toggleClass("celeb-wrapper-overflow");
+
+                // 🔹 Change button text dynamically
+                if (wrapper.hasClass("celeb-wrapper-overflow")) {
+                    jQuery(this).text("View Less");
+                } else {
+                    jQuery(this).text("View All");
+
+                    // ✅ Reset scroll to top smoothly
+                    wrapper.animate({ scrollTop: 0 }, 200);
+                }
+            });
+
+
+        </script>
+</body>
+
+</html>

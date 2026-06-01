@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Comp-off Request</title>
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <link
+        href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+        rel="stylesheet" />
+    <style>
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        /* ── Responsive Table Styles ── */
+        @media (max-width: 576px) {
+            .hide-mobile { display: none !important; }
+        }
+        @media (max-width: 768px) {
+            .hide-tablet { display: none !important; }
+        }
+        @media (max-width: 1024px) {
+            .hide-small-laptop { display: none !important; }
+        }
+        @media (max-width: 1440px) {
+            .hide-laptop { display: none !important; }
+        }
+
+        .show-laptop { display: none; }
+        @media (max-width: 1440px) { .show-laptop { display: flex; } }
+
+        .show-small-laptop { display: none; }
+        @media (max-width: 1024px) { .show-small-laptop { display: flex; } }
+
+        .show-tablet { display: none; }
+        @media (max-width: 768px) { .show-tablet { display: flex; } }
+
+        .show-mobile { display: none; }
+        @media (max-width: 576px) { .show-mobile { display: flex; } }
+
+        .expand-row-btn {
+            display: none;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: #f3f4f6;
+            transition: all 0.2s;
+        }
+
+        .expand-row-btn:hover { background: #e5e7eb; }
+        .expand-row-btn.visible { display: inline-flex; }
+
+        .expanded-content-row { background-color: #f9fbfc; }
+        .expanded-content-container {
+            padding: 1rem 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        @media (max-width: 640px) {
+            .expanded-content-container {
+                padding: 0.75rem 1rem;
+                gap: 0.75rem;
+            }
+        }
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .expanded-item { display: flex; flex-direction: column; }
+        .expanded-item-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+        .expanded-item-value { font-size: 0.875rem; color: #374151; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+
+        .nav-item:hover .material-symbols-outlined,
+        .nav-item:hover span,
+        .nav-item.active .material-symbols-outlined,
+        .nav-item.active span {
+            color: var(--primary-color);
+        }
+
+        :root {
+            --primary-color: #3B82F6;
+        }
+
+        #bulk-actions {
+            display: none;
+        }
+
+        #bulk-actions.active {
+            display: flex;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Fixed table headers */
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .table-container table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .dark .table-container thead {
+            background-color: #1E1E1E;
+        }
+
+        .dark .table-container thead th {
+            background-color: #1E1E1E;
+            border-bottom-color: #374151;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            color: #374151;
+            transition: all 200ms;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .sidebar-item.active {
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .sidebar-item .material-icons {
+            margin-right: 0.75rem;
+            color: #6b7280;
+        }
+
+        .sidebar-item.active .material-icons {
+            color: #2563eb;
+        }
+
+        .form-input {
+            width: 100%;
+            padding-left: 0.75rem;
+            padding-right: 2.5rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #c7d2fe;
+        }
+
+        .table-header {
+            padding: 0.75rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table-cell {
+            padding: 1rem 1.5rem;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+        }
+
+        .status-approved {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-cancelled {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+
+
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        .modal,
+        .confirm-modal {
+            transition: opacity 0.25s ease;
+        }
+
+        body.modal-active,
+        body.confirm-modal-active {
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        #success-message {
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            background: transparent;
+            bottom: 0;
+            color: transparent;
+            cursor: pointer;
+            height: auto;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: auto;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            color: #374151;
+            transition: all 0.2s;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .sidebar-item.active {
+            background-color: #e0e7ff;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .sidebar-item .material-icons {
+            margin-right: 0.75rem;
+            color: #6b7280;
+        }
+
+        .sidebar-item.active .material-icons {
+            color: #4f46e5;
+        }
+
+        .form-input {
+            width: 100%;
+            padding-left: 0.75rem;
+            padding-right: 2.5rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            border-width: 1px;
+            border-color: #d1d5db;
+            border-radius: 0.375rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            border-color: #6366f1;
+        }
+
+        .table-header {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            text-align: left;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table-cell {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+        }
+
+        .status-approved {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-cancelled {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        div#leavelistpage {
+            border: 1px solid #3c8dbc;
+        }
+
+        div#profile-dropdown {
+            border: 1px solid #3c8dbc;
+        }
+
+        @media (max-width: 640px) {
+            .modal-box {
+                margin: 2rem 1rem !important;
+                width: calc(100% - 2rem) !important;
+                padding: 1rem !important;
+            }
+        }
+        
+        .darkMode_gloabally_redColor { color: #ef4444; }
+        .dark-mode .darkMode_gloabally_redColor { color: #f87171; }
+    </style>
+
+    <script type="text/javascript">
+        document.onkeydown = function (e) {
+
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+                return false;
+            }
+        }
+
+
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        $(window).load(function () {
+
+
+            if (sessionStorage.getItem('key') == null) {
+                $('#customModal').show();
+                $('#modalOkButton').on('click', function () {
+                    $('#customModal').hide();
+                    window.location.href = sessionStorage.getItem('LoginUrl') || 'https://3579395-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1782&deploy=1&compid=3579395_SB1&ns-at=AAEJ7tMQX58d6TWpO_wCrSLz5YPzHTkjdZBd8VMW5G309PrOARo';
+                });
+            }
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+
+            viewModel.loadPendingCompOffApplList();
+            viewModel.loadApprovedCompOffList();
+            viewModel.loadRejectedCompOffList();
+            $('[rel="tooltip"]').tooltip();
+
+        });	  
+    </script>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+
+        var viewModel;
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observableArray();
+            self.menulistforsearch = ko.observableArray();
+            self.userName = ko.observable('');
+            self.userjoiningDate = ko.observable('');
+            self.empprofilecheck = ko.observable('');
+            self.profilesetting = ko.observable('');
+            self.menulistorgchart = ko.observable('');
+            self.menulistchangereq = ko.observable('');
+            self.internalId = ko.observable();
+            self.joiningDate = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.userimageUrl = ko.observable('');
+            self.usersupervisor = ko.observable('');
+            self.userdepartment = ko.observable('');
+            self.userExpenseor = ko.observable('');
+            self.userinternalId = ko.observable('');
+            self.usercompanyname = ko.observable('');
+            self.displayCompanyName = ko.computed(function () {
+                var fullName = self.usercompanyname() || '';
+                if (fullName && fullName.includes('JCV')) {
+                    // Extract "JCV & Associates" from the full name
+                    var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                    if (match) {
+                        return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                    }
+                    // Fallback: if it starts with "JCV & Associate", return that part
+                    if (fullName.indexOf('JCV & Associate') === 0) {
+                        return 'JCV & Associates';
+                    }
+                }
+                return fullName; // Return full name if pattern doesn't match
+            });
+            self.companyNameTitle = ko.computed(function () {
+                return self.usercompanyname() || '';
+            });
+            // Helper function to update company name title tooltip
+            self.updateCompanyNameTitle = function (companyName) {
+                if (!companyName) return;
+                var attempts = 0;
+                var maxAttempts = 5;
+                var updateTitle = function () {
+                    attempts++;
+                    var companyNameElement = document.getElementById('companyNameDiv');
+                    if (companyNameElement) {
+                        // Use data-tooltip instead of title to prevent native browser tooltip
+                        companyNameElement.setAttribute('data-tooltip', companyName);
+                        // Remove title attribute to prevent native tooltip
+                        companyNameElement.removeAttribute('title');
+                        // Verify it was set
+                        if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    } else if (attempts < maxAttempts) {
+                        setTimeout(updateTitle, 100);
+                    }
+                };
+                setTimeout(updateTitle, 50);
+            };
+            // Subscription to update title attribute directly
+            self.usercompanyname.subscribe(function (newValue) {
+                if (newValue) {
+                    self.updateCompanyNameTitle(newValue);
+                }
+            });
+            self.Error = ko.observable();
+            self.AjaxLoading = ko.observable(false);
+            self.totalApplied = ko.observable(0);
+            self.totalApproved = ko.observable(0);
+            self.totalPending = ko.observable(0);
+            self.totalRejected = ko.observable(0);
+            // Helper function to get status color styles based on status value
+            self.getStatusColorStyles = function (status) {
+                var statusStr = String(status).toLowerCase().trim();
+                var baseClasses = "label text-xs font-semibold mr-2 px-2 py-2 rounded-full";
+                var styleAttr = "";
+                if (statusStr === "approval pending from supervisor / 1" || statusStr === "1") {
+                    // Amber/Yellow #FFCA28 for Waiting for manager
+                    styleAttr = "background-color: #FFCA28; color: #000000;";
+                } else if (statusStr === "rejected") {
+                    // Red #EF5350 for Error/Rejected
+                    styleAttr = "background-color: #EF5350; color: #FFFFFF;";
+                } else if (statusStr === "cancelled") {
+                    // Grey #9E9E9E for Neutral, no action yet
+                    styleAttr = "background-color: #9E9E9E; color: #FFFFFF;";
+                } else if (statusStr === "approved") {
+                    // Green #66BB6A for Positive/Completed
+                    styleAttr = "background-color: #66BB6A; color: #FFFFFF;";
+                } else {
+                    // Default to green if status doesn't match
+                    styleAttr = "background-color: #66BB6A; color: #FFFFFF;";
+                }
+                return "class=\"" + baseClasses + "\" style=\"" + styleAttr + "\"";
+            };
+            self.loadPendingCompOffApplList = function () {
+                DisplayLoadingDiv();
+                self.LoadViaAjax({ command: 'LoadPendingCompOffApplList', record: {} },
+                    function (result) {
+                        self.totalPending(result.data.pendingLeaveApplList.length);
+                        self.totalApplied(self.totalPending() + self.totalApproved() + self.totalRejected());
+
+                        var width = window.innerWidth;
+                        var isResponsive = width <= 1440;
+                        
+                        var tablecontents = "";
+                        tablecontents += "<table id=\"PendingCompOff\" class=\"w-full text-left border-collapse\">";
+                        tablecontents += "<thead class=\"bg-gray-50\">";
+                        tablecontents += "<tr class=\"text-gray-500 uppercase text-xs font-semibold tracking-wider\">";
+                        tablecontents += "<th class=\"text-center py-3 px-4 w-12\"><input class=\"form-checkbox h-4 w-4 text-blue-600 rounded\" id=\"select-all-checkbox\" type=\"checkbox\"></th>";
+                        if (isResponsive) tablecontents += "<th class=\"py-3 px-4 w-12\">View</th>";
+                        tablecontents += "<th class=\"py-3 px-4\">Employee</th>";
+                        tablecontents += "<th class=\"py-3 px-4 hide-tablet\">Leave Type</th>";
+                        tablecontents += "<th class=\"text-center py-3 px-4 hide-mobile\">Date</th>";
+                        tablecontents += "<th class=\"text-center py-3 px-4 hide-small-laptop\">Expiry Date</th>";
+                        tablecontents += "<th class=\"text-center py-3 px-4 hide-mobile\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort py-3 px-4\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody class=\"bg-white divide-y divide-gray-200\">";
+                        tablecontents += "<tbody class=\"text-gray-700\">";
+                        for (var i = 0; i < result.data.pendingLeaveApplList.length; i++) {
+                            var r = result.data.pendingLeaveApplList[i];
+                            var empImageUrl = r.imgurllist || r.imageUrl || self.imageUrl() || 'https://11644962.app.netsuite.com/core/media/media.nl?id=30817&c=11644962&h=0O7DzmL9D-ZVUD1bpuqLca-Dr4oqO2XHZxpbv51tmp2cMwDG';
+                            
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center py-3 px-4\"><input class=\"form-checkbox h-4 w-4 text-blue-600 rounded request-checkbox\" type=\"checkbox\" data-btn-id=" + r.id + " data-expirydate='" + (r.expiryDate || "") + "'></td>";
+                            if (isResponsive) {
+                                tablecontents += "<td class=\"py-3 px-4\"><button class=\"expand-row-btn visible\" onclick=\"toggleRowExpansion(this, 'p" + i + "')\"><span class=\"material-icons text-sm\">add</span></button></td>";
+                            }
+                            tablecontents += "<td class=\"py-3 px-4\"><div class=\"flex items-center\"><img class=\"w-8 h-8 rounded-full mr-2\" src=\"" + empImageUrl + "\"/><div class=\"text-sm font-medium text-gray-900\">" + r.EmpName + "</div></div></td>";
+                            tablecontents += "<td class='py-3 px-4 text-sm hide-tablet'>" +
+                                "<span class='font-semibold text-blue-600 cursor-pointer modal-open' " +
+                                "data-empname='" + r.EmpName + "' " +
+                                "data-reason='" + r.Note + "' " +
+                                "data-date='" + r.Compoffdate + "' " +
+                                "data-expirydate='" + (r.expiryDate || "") + "' " +
+                                "data-starttime='" + (r.starttime || "") + "' " +
+                                "data-endtime='" + (r.endtime || "") + "' " +
+                                "data-workhours='" + (r.workhours || "") + "' " +
+                                "data-status='pending' " +
+                                "data-btn-id='" + r.id + "'>" +
+                                "COMP Off</span><br/><span class='text-xs text-gray-500'>Doc:" + r.docNo + "</span>" +
+                                "</td>";
+                            tablecontents += "<td class=\"text-center py-3 px-4 text-sm hide-mobile\">" + r.Compoffdate + "</td>";
+                            tablecontents += "<td class=\"text-center py-3 px-4 text-sm hide-small-laptop\">" + (r.expiryDate || 'N/A') + "</td>";
+                             tablecontents += "<td class=\"text-center py-3 px-4 hide-mobile\"><span " + self.getStatusColorStyles(r.status) + ">" + r.status + "</span></td>";
+                            tablecontents += "<td class=\"text-center py-3 px-4\"><div class=\"flex items-center justify-center gap-2\">";
+                            tablecontents += "<button class=\"btnapproveCompOff bg-green-500 text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-green-600 shadow-sm\" data-btn-id=" + r.id + " title=\"Approve\"><span class=\"material-icons text-sm\">check</span></button>";
+                            tablecontents += "<button class=\"btnrejectCompOff bg-red-500 text-white w-7 h-7 rounded-full flex items-center justify-center hover:bg-red-600 shadow-sm\" data-btn-id=" + r.id + " title=\"Reject\"><span class=\"material-icons text-sm\">close</span></button>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+
+                            if (isResponsive) {
+                                tablecontents += "<tr id=\"expanded-row-p" + i + "\" class=\"expanded-content-row hidden\"><td colspan=\"10\"><div class=\"expanded-content-container\">";
+                                tablecontents += "<div class=\"expanded-item show-mobile\"><span class=\"expanded-item-label\">Date</span><span class=\"expanded-item-value\">" + r.Compoffdate + "</span></div>";
+                                tablecontents += "<div class=\"expanded-item show-mobile\"><span class=\"expanded-item-label\">Status</span><span class=\"expanded-item-value\">" + r.status + "</span></div>";
+                                tablecontents += "<div class=\"expanded-item show-tablet\"><span class=\"expanded-item-label\">Type & Doc</span><span class=\"expanded-item-value\">COMP Off (" + r.docNo + ")</span></div>";
+                                tablecontents += "<div class=\"expanded-item show-small-laptop\"><span class=\"expanded-item-label\">Expiry</span><span class=\"expanded-item-value\">" + (r.expiryDate || 'N/A') + "</span></div>";
+                                tablecontents += "</div></td></tr>";
+                            }
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "</table>";
+                        document.getElementById("pending-content_inner").innerHTML = tablecontents;
+
+                        var inputHtml = "<input type='text' class='pl-10 pr-4 py-2 border rounded-md w-72 focus:outline-none focus:ring-2 focus:ring-blue-500' id='employeeFilter' placeholder='Search Employee...' />";
+                        document.getElementById("employee-dropdown").innerHTML = inputHtml;
+
+                        var dateHtml = "<input id='dateFilter' class='pl-10 pr-4 py-2 border rounded-md w-48 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-500' type='date' />";
+                        document.getElementById("date-filter").innerHTML = dateHtml;
+
+                        $("#employeeFilter").on("input", function () {
+                            var searchText = $(this).val().toLowerCase().trim();
+                            if (searchText === "") {
+                                $("#PendingCompOff tbody tr").show();
+                                $("#dateFilter").prop("disabled", false);
+                            } else {
+                                $("#PendingCompOff tbody tr").hide();
+                                $("#PendingCompOff tbody tr").filter(function () {
+                                    var offset = $(this).find('.expand-row-btn').length > 0 ? 1 : 0;
+                                    var empName = $(this).find("td:eq(" + (1 + offset) + ")").text().toLowerCase().trim();
+                                    return empName.includes(searchText);
+                                }).show();
+                                $("#dateFilter").prop("disabled", true);
+                            }
+                        });
+                        $("#dateFilter").on("change", function () {
+                            var selectedDate = $(this).val(); // yyyy-mm-dd from input
+                            if (selectedDate === "") {
+                                $("#PendingCompOff tbody tr").show();
+                                $("#employeeFilter").prop("disabled", false);
+                            } else {
+                                // Convert to d/m/yyyy (no leading zeroes)
+                                var parts = selectedDate.split("-"); // [yyyy, mm, dd]
+                                var year = parts[0];
+                                var month = parseInt(parts[1], 10); // remove leading 0
+                                var day = parseInt(parts[2], 10);
+                                var formattedDate = day + "/" + month + "/" + year;
+
+                                // Filter only normal rows (not expanded rows)
+                                $("#PendingCompOff tbody tr:not(.expanded-content-row)").hide();
+                                $("#PendingCompOff tbody tr:not(.expanded-content-row)").filter(function () {
+                                    var offset = $(this).find('.expand-row-btn').length > 0 ? 1 : 0;
+                                    var rowDate = $(this).find("td:eq(" + (3 + offset) + ")").text().trim(); // d/m/yyyy in table
+                                    return rowDate === formattedDate;
+                                }).show();
+                                $("#employeeFilter").prop("disabled", true);
+                            }
+                        });
+
+
+
+
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+
+                    });
+            }
+
+            self.loadApprovedCompOffList = function () {
+                DisplayLoadingDiv();
+                self.LoadViaAjax({ command: 'LoadApprovedCompOffList', record: {} }, function (result) {
+                    self.totalApproved(result.data.approvedLeaveApplList.length);
+                    self.totalApplied(self.totalPending() + self.totalApproved() + self.totalRejected());
+
+                    var width = window.innerWidth;
+                    var isResponsive = width <= 1440;
+                    
+                    var tablecontents = "";
+                    tablecontents += "<table id=\"LoadApprovedCompOffList\" class=\"w-full text-left border-collapse\">";
+                    tablecontents += "<thead class=\"bg-gray-50\">";
+                    tablecontents += "<tr class=\"text-gray-500 uppercase text-xs font-semibold tracking-wider\">";
+                    if (isResponsive) tablecontents += "<th class=\"py-3 px-4 w-12\">View</th>";
+                    tablecontents += "<th class=\"text-center py-3 px-4 w-12 hide-small-laptop\">Work Hours</th>";
+                    tablecontents += "<th class=\"text-center py-3 px-4 hide-mobile\">Date</th>";
+                    tablecontents += "<th class=\"py-3 px-4\">Employee</th>";
+                    tablecontents += "<th class=\"py-3 px-4 hide-tablet\">Leave type</th>";
+                    tablecontents += "<th class=\"text-center py-3 px-4 hide-mobile\">Status</th>";
+                    tablecontents += "</tr>";
+                    tablecontents += "</thead>";
+                    tablecontents += "<tbody class=\"bg-white divide-y divide-gray-200\">";
+
+                    for (var i = 0; i < result.data.approvedLeaveApplList.length; i++) {
+                        var r = result.data.approvedLeaveApplList[i];
+                        var empImageUrl = r.imgurllist || r.imageUrl || self.imageUrl() || 'https://11644962.app.netsuite.com/core/media/media.nl?id=30817&c=11644962&h=0O7DzmL9D-ZVUD1bpuqLca-Dr4oqO2XHZxpbv51tmp2cMwDG';
+                        
+                        tablecontents += "<tr>";
+                        if (isResponsive) {
+                            tablecontents += "<td class=\"py-3 px-4\"><button class=\"expand-row-btn visible\" onclick=\"toggleRowExpansion(this, 'a" + i + "')\"><span class=\"material-icons text-sm\">add</span></button></td>";
+                        }
+                        tablecontents += "<td class=\"text-center py-3 px-4 text-sm hide-small-laptop\">" + (r.workhours || "N/A") + "</td>";
+                        tablecontents += "<td class=\"text-center py-3 px-4 text-sm hide-mobile\">" + r.Compoffdate + "</td>";
+                        tablecontents += "<td class=\"py-3 px-4\"><div class=\"flex items-center\"><img class=\"w-8 h-8 rounded-full mr-2\" src=\"" + empImageUrl + "\"/><div class=\"text-sm font-medium text-gray-900\">" + r.EmpName + "</div></div></td>";
+                        tablecontents += "<td class='py-3 px-4 text-sm hide-tablet'>" +
+                            "<span class='font-semibold text-blue-600 cursor-pointer modal-open' " +
+                            "data-empname='" + r.EmpName + "' " +
+                            "data-reason='" + r.Note + "' " +
+                            "data-date='" + r.Compoffdate + "' " +
+                            "data-expirydate='" + (r.expiryDate || "") + "' " +
+                            "data-starttime='" + (r.starttime || "") + "' " +
+                            "data-endtime='" + (r.endtime || "") + "' " +
+                            "data-workhours='" + (r.workhours || "") + "' " +
+                            "data-status='approved' " +
+                            "data-btn-id='" + r.id + "'>" +
+                            "COMP Off</span><br/><span class='text-xs text-gray-500'>Doc: " + r.docNo + "</span></td>";
+                        tablecontents += "<td class=\"text-center hide-mobile\"><span " + self.getStatusColorStyles(r.status) + ">" + r.status + "</span></td>";
+                        tablecontents += "</tr>";
+
+                        if (isResponsive) {
+                            tablecontents += "<tr id=\"expanded-row-a" + i + "\" class=\"expanded-content-row hidden\"><td colspan=\"10\"><div class=\"expanded-content-container\">";
+                            tablecontents += "<div class=\"expanded-item show-mobile\"><span class=\"expanded-item-label\">Date</span><span class=\"expanded-item-value\">" + r.Compoffdate + "</span></div>";
+                            tablecontents += "<div class=\"expanded-item show-mobile\"><span class=\"expanded-item-label\">Status</span><span class=\"expanded-item-value\">" + r.status + "</span></div>";
+                            tablecontents += "<div class=\"expanded-item show-tablet\"><span class=\"expanded-item-label\">Type & Doc</span><span class=\"expanded-item-value\">COMP Off (" + r.docNo + ")</span></div>";
+                            tablecontents += "<div class=\"expanded-item show-small-laptop\"><span class=\"expanded-item-label\">Work Hours</span><span class=\"expanded-item-value\">" + (r.workhours || 'N/A') + "</span></div>";
+                            tablecontents += "</div></td></tr>";
+                        }
+                    }
+                    tablecontents += "</tbody>";
+                    tablecontents += "</table>";
+                    document.getElementById("approved-content").innerHTML = tablecontents;
+
+
+
+                    HideLoadingDiv();
+                    self.Error(result.data.error);
+                });
+            };
+
+            self.loadRejectedCompOffList = function () {
+                DisplayLoadingDiv();
+                self.LoadViaAjax({ command: "LoadRejectedCompOffList", record: {} }, function (result) {
+                    self.totalRejected(result.data.rejectedLeaveApplList.length);
+                    self.totalApplied(self.totalPending() + self.totalApproved() + self.totalRejected());
+
+                    var width = window.innerWidth;
+                    var isResponsive = width <= 1440;
+                    
+                    var tablecontents = "";
+                    tablecontents += "<table id=\"LoadRejectedCompOffList\" class=\"w-full text-left border-collapse\">";
+                    tablecontents += "<thead class=\"bg-gray-50\">";
+                    tablecontents += "<tr class=\"text-gray-500 uppercase text-xs font-semibold tracking-wider py-3 px-4\">";
+                    if (isResponsive) tablecontents += "<th class=\"py-3 px-4 w-12\">View</th>";
+                    tablecontents += "<th class=\"text-center py-3 px-4 w-12 hide-small-laptop\">Work Hours</th>";
+                    tablecontents += "<th class=\"text-center py-3 px-4 hide-mobile\">Date</th>";
+                    tablecontents += "<th class=\"py-3 px-4\">Employee</th>";
+                    tablecontents += "<th class=\"py-3 px-4 hide-tablet\">Leave Type</th>";
+                    tablecontents += "<th class=\"text-center py-3 px-4 hide-mobile\">Status</th>";
+                    tablecontents += "</tr>";
+                    tablecontents += "</thead>";
+                    tablecontents += "<tbody class=\"bg-white divide-y divide-gray-200\">";
+
+                    for (var i = 0; i < result.data.rejectedLeaveApplList.length; i++) {
+                        var r = result.data.rejectedLeaveApplList[i];
+                        var empImageUrl = r.imgurllist || r.imageUrl || self.imageUrl() || 'https://11644962.app.netsuite.com/core/media/media.nl?id=30817&c=11644962&h=0O7DzmL9D-ZVUD1bpuqLca-Dr4oqO2XHZxpbv51tmp2cMwDG';
+                        
+                        tablecontents += "<tr>";
+                        if (isResponsive) {
+                            tablecontents += "<td class=\"py-3 px-4\"><button class=\"expand-row-btn visible\" onclick=\"toggleRowExpansion(this, 'r" + i + "')\"><span class=\"material-icons text-sm\">add</span></button></td>";
+                        }
+                        tablecontents += "<td class=\"text-center py-3 px-4 text-sm hide-small-laptop\">" + (r.workhours || "N/A") + "</td>";
+                        tablecontents += "<td class=\"text-center py-3 px-4 text-sm hide-mobile\">" + r.Compoffdate + "</td>";
+                        tablecontents += "<td class=\"py-3 px-4\"><div class=\"flex items-center\"><img class=\"w-8 h-8 rounded-full mr-2\" src=\"" + empImageUrl + "\"/><div class=\"text-sm font-medium text-gray-900\">" + r.EmpName + "</div></div></td>";
+                        tablecontents += "<td class='py-3 px-4 text-sm hide-tablet'>" +
+                            "<span class='font-semibold text-blue-600 cursor-pointer modal-open' " +
+                            "data-empname='" + r.EmpName + "' " +
+                            "data-reason='" + r.Note + "' " +
+                            "data-date='" + r.Compoffdate + "' " +
+                            "data-expirydate='" + (r.expiryDate || "") + "' " +
+                            "data-starttime='" + (r.starttime || "") + "' " +
+                            "data-endtime='" + (r.endtime || "") + "' " +
+                            "data-workhours='" + (r.workhours || "") + "' " +
+                            "data-status='rejected' " +
+                            "data-btn-id='" + r.id + "'>" +
+                            "COMP Off</span><br/><span class='text-xs text-gray-500'>Doc: " + r.docNo + "</span></td>";
+                        tablecontents += "<td class=\"text-center hide-mobile\"><span " + self.getStatusColorStyles(r.status) + ">" + r.status + "</span></td>";
+                        tablecontents += "</tr>";
+
+                        if (isResponsive) {
+                            tablecontents += "<tr id=\"expanded-row-r" + i + "\" class=\"expanded-content-row hidden\"><td colspan=\"10\"><div class=\"expanded-content-container\">";
+                            tablecontents += "<div class=\"expanded-item show-mobile\"><span class=\"expanded-item-label\">Date</span><span class=\"expanded-item-value\">" + r.Compoffdate + "</span></div>";
+                            tablecontents += "<div class=\"expanded-item show-mobile\"><span class=\"expanded-item-label\">Status</span><span class=\"expanded-item-value\">" + r.status + "</span></div>";
+                            tablecontents += "<div class=\"expanded-item show-tablet\"><span class=\"expanded-item-label\">Type & Doc</span><span class=\"expanded-item-value\">COMP Off (" + r.docNo + ")</span></div>";
+                            tablecontents += "<div class=\"expanded-item show-small-laptop\"><span class=\"expanded-item-label\">Work Hours</span><span class=\"expanded-item-value\">" + (r.workhours || 'N/A') + "</span></div>";
+                            tablecontents += "</div></td></tr>";
+                        }
+                    }
+
+                    tablecontents += "</tbody>";
+                    tablecontents += "</table>";
+                    document.getElementById("rejected-content").innerHTML = tablecontents;
+
+                    HideLoadingDiv();
+                    self.Error(result.data.error);
+                });
+            }
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({ command: 'LoadMenues', record: {} },
+                    function (result) {
+                        self.menulistforsearch(result.data.menuList);
+                        searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                        for (var j = 0; j < result.data.menuList.length; j++) {
+                            if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                self.profilesetting(result.data.menuList[j].title);
+                            } else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                .title == "Organizational Chart") {
+                                self.menulistorgchart(result.data.menuList[j].viewUrl)
+                            }
+                            else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                .title == "Emp Changes Request Form V2") {
+                                self.menulistchangereq(result.data.menuList[j].viewUrl)
+                            }
+                        }
+                        self.userName(result.data.username);
+                        self.userjoiningDate(result.data.joiningDate);
+                        self.internalId(result.data.internalid);
+                        self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.userimageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.usercompanyname(result.data.companyname);
+                        if (result.data.companyname) {
+                            self.updateCompanyNameTitle(result.data.companyname);
+                        }
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.approveCompOff = $(document).on("click", ".btnapproveCompOff", function () {
+                var expiryDateText = $("#modalExpiryDate").text().trim();  // Example: 27/02/2026
+
+                // Fallback: if modalExpiryDate is empty or "N/A", get from the table row's checkbox data-expirydate
+                if (!expiryDateText || expiryDateText === "N/A") {
+                    var $row = $(this).closest("tr");
+                    if ($row.length) {
+                        expiryDateText = String($row.find(".request-checkbox").data("expirydate") || "").trim();
+                    }
+                }
+
+                if (!expiryDateText) {
+                    toastr.error("Expiry date not found.");
+                    return;
+                }
+
+                // Convert dd/mm/yyyy to Date object
+                var parts = expiryDateText.split("/");
+                var expiryDate = new Date(parts[2], parts[1] - 1, parts[0]);
+
+                var today = new Date();
+                today.setHours(0, 0, 0, 0); // Remove time part
+
+
+                if (expiryDate < today) {
+                    toastr.error("❌ You are unable to approve. Comp Off has expired.");
+                    return;
+                }
+                viewModel.AjaxLoading(true);
+                var recordId = $(this).data('btn-id'); //obj.id;
+                self.LoadViaAjax({ command: 'ApproveCompOff', recordId: recordId, record: {} },
+                    function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        viewModel.AjaxLoading(false);
+                        viewModel.loadPendingCompOffApplList();
+                        viewModel.loadApprovedCompOffList();
+                        viewModel.loadRejectedCompOffList();
+                    });
+            });
+
+            self.rejectCompOff = $(document).on("click", ".btnrejectCompOff", function () {
+                viewModel.AjaxLoading(true);
+                var recordId = $(this).data('btn-id'); //obj.id;
+                self.LoadViaAjax({ command: 'RejectCompOff', recordId: recordId, record: {} },
+                    function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        viewModel.AjaxLoading(false);
+                        viewModel.loadPendingCompOffApplList();
+                        viewModel.loadApprovedCompOffList();
+                        viewModel.loadRejectedCompOffList();
+                    });
+            });
+
+            self.bulkRejectCompOff = function () {
+                var selectedIds = [];
+
+                // collect all selected checkboxes
+                $('.request-checkbox:checked').each(function () {
+                    var recordId = $(this).data('btn-id');
+                    if (recordId) {
+                        selectedIds.push(recordId);
+                    }
+                });
+
+                if (selectedIds.length === 0) {
+                    self.Error('Please select at least one request to reject.');
+                    return;
+                }
+
+                var confirmMsg = "Confirm Bulk Reject\n\n" +
+                    "Are you sure you want to reject " + selectedIds.length +
+                    " selected request(s)?";
+
+                if (!confirm(confirmMsg)) {
+                    return;
+                }
+
+                // ✅ show loader
+                viewModel.AjaxLoading(true);
+
+                self.LoadViaAjax({
+                    command: 'BulkRejectCompoff',
+                    recordIds: selectedIds,
+                    record: {}
+                }, function (result) {
+                    try {
+                        var successList = result.data.success || [];
+                        var failedList = result.data.failed || [];
+
+                        successList.forEach(function (s) {
+                            self.Message(s.message);
+                        });
+
+                        failedList.forEach(function (f) {
+                            self.Error(f.message);
+                        });
+
+                        viewModel.loadPendingCompOffApplList();
+                        viewModel.loadApprovedCompOffList();
+                        viewModel.loadRejectedCompOffList();
+
+                        $('.request-checkbox').prop('checked', false);
+                        $('#select-all-checkbox').prop('checked', false);
+                        $("#bulk-action-buttons").hide();
+
+                    } catch (ex) {
+                        self.Error("Unexpected error while processing bulk reject.");
+                    } finally {
+                        viewModel.AjaxLoading(false);
+                    }
+                }, function (xhr, status, error) {
+                    self.Error("Failed to communicate with server.");
+                    viewModel.AjaxLoading(false);
+                });
+            };
+
+            self.bulkApproveCompOff = function () {
+                var selectedIds = [];
+                var expiredIds = [];
+                var today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                // collect all selected checkboxes and validate expiry
+                $('.request-checkbox:checked').each(function () {
+                    var recordId = $(this).data('btn-id');
+                    var expiryDateText = $(this).data('expirydate') ? String($(this).data('expirydate')).trim() : '';
+
+                    if (recordId) {
+                        if (expiryDateText) {
+                            var parts = expiryDateText.split("/");
+                            var expiryDate = new Date(parts[2], parts[1] - 1, parts[0]);
+                            if (expiryDate < today) {
+                                // expired — uncheck and track
+                                expiredIds.push(recordId);
+                                $(this).prop('checked', false);
+                                return; // skip this record
+                            }
+                        }
+                        selectedIds.push(recordId);
+                    }
+                });
+
+                // show error for expired records
+                if (expiredIds.length > 0) {
+                    toastr.error("❌ " + expiredIds.length + " record(s) skipped. Comp Off has expired and cannot be approved.");
+                }
+
+                if (selectedIds.length === 0) {
+                    self.Error('Please select at least one request to approve.');
+                    // uncheck select-all and hide bulk buttons
+                    $('#select-all-checkbox').prop('checked', false);
+                    $("#bulk-action-buttons").hide();
+                    return;
+                }
+
+                var confirmMsg = "Confirm Bulk Approve\n\n" +
+                    "Are you sure you want to approve " + selectedIds.length +
+                    " selected request(s)?";
+
+                if (!confirm(confirmMsg)) {
+                    return; // ❌ don't show loader
+                }
+
+                // ✅ show loader
+                viewModel.AjaxLoading(true);
+
+                self.LoadViaAjax({
+                    command: 'BulkApproveCompoff',
+                    recordIds: selectedIds,
+                    record: {}
+                }, function (result) {
+                    try {
+                        var successList = result.data.success || [];
+                        var failedList = result.data.failed || [];
+
+                        successList.forEach(function (s) {
+                            self.Message(s.message);
+                        });
+
+                        failedList.forEach(function (f) {
+                            self.Error(f.message);
+                        });
+
+                        viewModel.loadPendingCompOffApplList();
+                        viewModel.loadApprovedCompOffList();
+                        viewModel.loadRejectedCompOffList();
+
+                        $('.request-checkbox').prop('checked', false);
+                        $('#select-all-checkbox').prop('checked', false);
+                        $("#bulk-action-buttons").hide();
+
+                    } catch (ex) {
+                        self.Error("Unexpected error while processing bulk approve.");
+                    } finally {
+                        viewModel.AjaxLoading(false);
+                    }
+                }, function (xhr, status, error) {
+                    self.Error("Failed to communicate with server.");
+                    viewModel.AjaxLoading(false);
+                });
+            };
+
+
+
+
+
+            //
+
+            self.ExitUrl = ko.computed(function () {
+                return $('#Loginurl').val();
+            });
+        };
+
+    </script>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    
+    <script>
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profile-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        window.toggleRowExpansion = function (btn, index) {
+            const row = document.getElementById('expanded-row-' + index);
+            const icon = btn.querySelector('.material-icons');
+            if (row.classList.contains('hidden')) {
+                row.classList.remove('hidden');
+                icon.textContent = 'remove';
+            } else {
+                row.classList.add('hidden');
+                icon.textContent = 'add';
+            }
+        };
+
+        // Responsive table update on resize
+        let resizeTimer;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+                if (typeof viewModel !== 'undefined') {
+                    if (typeof viewModel.loadPendingCompOffApplList === 'function') viewModel.loadPendingCompOffApplList();
+                    // Also trigger for other tabs if they are active
+                }
+            }, 250);
+        });
+    </script>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+    <main class="flex-1 p-3 sm:p-6 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    if (menu[i].ChkHeader === true && !["My Space", "Organizational Chart", "Emp Changes Request Form V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Apply OT Request V2") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <main>
+            <header id="attendance-header" class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold darkMode_gloabally_redColor">Comp Off Request Approval</h1>
+                    <p class="text-gray-500 text-sm sm:text-base">Review and manage employee comp-off requests.</p>
+                </div>
+                <div class="flex flex-row items-center gap-3 w-full lg:w-auto search-globalinput">
+                    <div class="relative flex-grow sm:flex-initial sm:w-80 lg:w-96 search-input-container">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card darkMode_gloabally_lightdarkColor search-bar"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-50 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+                    <div class="relative flex-shrink-0 flex items-center">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-50 hidden neumorphism-card p-4 top-full"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr: { src: userimageUrl }" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-xs text-gray-500">Member since</p>
+                                    <p class="text-xs font-medium text-gray-600" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href: empprofilecheck }">
+                                <span class="material-icons-outlined mr-3">person_outline</span>My Space
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href: menulistchangereq }">
+                                <span class="material-icons-outlined mr-3">description</span>Change Request Form
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href: menulistorgchart }">
+                                <span class="material-icons-outlined mr-3">account_tree</span>Organizational Chart
+                            </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <section class="grid grid-cols-1 gap-8">
+                <!-- ravikumar -->
+                <div class="flex-1 p-0 sm:p-2">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mb-8 mt-2">
+                        <!-- Applied -->
+                        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3 sm:gap-4 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+                                <span class="material-icons-outlined">assignment</span>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-gray-500 font-medium">Total Applied</p>
+                                <p class="text-xl sm:text-2xl font-bold text-gray-900" data-bind="text: totalApplied"></p>
+                            </div>
+                        </div>
+                        <!-- Pending -->
+                        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3 sm:gap-4 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600">
+                                <span class="material-icons-outlined">pending_actions</span>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-gray-500 font-medium">Pending</p>
+                                <p class="text-xl sm:text-2xl font-bold text-gray-900" data-bind="text: totalPending"></p>
+                            </div>
+                        </div>
+                        <!-- Approved -->
+                        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3 sm:gap-4 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600">
+                                <span class="material-icons-outlined">check_circle</span>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-gray-500 font-medium">Approved</p>
+                                <p class="text-xl sm:text-2xl font-bold text-gray-900" data-bind="text: totalApproved"></p>
+                            </div>
+                        </div>
+                        <!-- Rejected -->
+                        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3 sm:gap-4 hover:shadow-md transition-shadow">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600">
+                                <span class="material-icons-outlined">cancel</span>
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm text-gray-500 font-medium">Rejected</p>
+                                <p class="text-xl sm:text-2xl font-bold text-gray-900" data-bind="text: totalRejected"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 sm:p-6 rounded-lg shadow-sm" id="leavelistpage">
+                        <div class="overflow-x-auto">
+                            <div class="box-body">
+                                <section class="content">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+
+                                            <div class="box box-primary">
+                                                <div class="box-header with-border">
+                                                    <h3 class="box-title">Comp Off Applications</h3>
+                                                    <div class="box-tools pull-right">
+                                                    </div>
+                                                </div>
+                                                <div class="box-body" id="SubList">
+
+
+                                                    <div class="flex border-b mb-6 gap-2 md:gap-6 overflow-x-auto pb-2 scrollbar-none whitespace-nowrap">
+                                                        <button
+                                                            class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-yellow-300 hover:bg-yellow-200 active:bg-yellow-300 active:text-yellow-900 bg-yellow-300 text-yellow-900 font-semibold flex items-center tab-btn active"
+                                                            id="pending-tab">
+                                                            Pending
+                                                            <span
+                                                                class="ml-2 bg-gray-200 text-gray-700 text-xs font-bold px-2 py-1 rounded-full hidden">2</span>
+                                                        </button>
+                                                        <button
+                                                            class="px-4 py-2 bg-green-100 text-green-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-green-300 hover:bg-green-200 active:bg-green-300 active:text-green-900 flex items-center tab-btn"
+                                                            id="approved-tab">
+                                                            Approved
+                                                            <span
+                                                                class="ml-2 bg-gray-200 text-gray-700 text-xs font-bold px-2 py-1 rounded-full hidden">1</span>
+                                                        </button>
+                                                        <button
+                                                            class="px-4 py-2 bg-red-100 text-red-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-red-300 hover:bg-red-200 active:bg-red-300 active:text-red-900 flex items-center tab-btn"
+                                                            id="rejected-tab">
+                                                            Rejected
+                                                            <span
+                                                                class="ml-2 bg-gray-200 text-gray-700 text-xs font-bold px-2 py-1 rounded-full hidden">1</span>
+                                                        </button>
+                                                    </div>
+
+
+
+
+                                                    <div class="tab-content active" id="pending-content">
+                                                        <div class="flex items-center justify-between mb-3 mb-flex">
+                                                            <div class="flex items-center space-x-4 mb-flex-inner">
+                                                                <div class="relative">
+
+                                                                    <div id="employee-dropdown"></div>
+                                                                </div>
+
+                                                                <div class="relative">
+
+                                                                    <div id="date-filter"></div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex items-center gap-2"
+                                                                id="bulk-action-buttons" style="display: none;">
+                                                                <button onclick="viewModel.bulkApproveCompOff()"
+                                                                    class="bulk-approve bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600 flex items-center"
+                                                                    id="bulk-approve-btn">
+                                                                    <span class="material-icons mr-2">check_box</span>
+                                                                    Bulk Approve
+                                                                </button>
+                                                                <button onclick="viewModel.bulkRejectCompOff()"
+                                                                    class="bulk-reject bg-red-500 text-white px-4 py-2 rounded-md hover:bg-reg-600 flex items-center"
+                                                                    id="bulk-reject-btn">
+                                                                    <span class="material-icons mr-2">check_box</span>
+                                                                    Bulk Reject
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-content_pending" id="pending-content_inner">
+                                                        </div>
+
+
+
+                                                    </div>
+                                                    <div class="tab-content" id="approved-content"></div>
+                                                    <div class="tab-content" id="rejected-content"></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+        </main>
+
+
+        </div>
+        <!-- Preview Modal -->
+        <div class="modal fixed inset-0 bg-black bg-opacity-80 items-center justify-center z-50 hidden"
+            id="previewModal">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden mx-4">
+                <div
+                    class="flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                    <h3 class="text-2xl font-bold">File Preview</h3>
+                    <button
+                        class="text-white hover:text-blue-200 transition-colors duration-200 p-1 rounded-full hover:bg-blue-800"
+                        onclick="closePreviewModal()">
+                        <span class="material-icons text-2xl">close</span>
+                    </button>
+                </div>
+                <div class="p-6 bg-gray-50" id="previewContent">
+                    <!-- Preview content will be inserted here -->
+                </div>
+                <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3">
+                    <button
+                        class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors duration-200 font-medium"
+                        onclick="closePreviewModal()">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden" id="compOffModal">
+            <div class="relative top-20 mx-auto p-5 border w-full max-w-lg shadow-lg rounded-md bg-white">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <h3 class="text-lg font-bold text-gray-900" id="modal-title">Comp-off Request Details</h3>
+                    <button
+                        class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center"
+                        id="close-modal">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                <div class="mt-4 space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2">
+                            <p><strong class="text-gray-900">Employee:</strong> <span id="modalEmpName"
+                                    class="text-gray-700 ml-1"></span></p>
+                        </div>
+                        <div>
+                            <p><strong class="text-gray-900">Date of extra work:</strong> <span id="modalDate"
+                                    class="text-gray-700 ml-1"></span></p>
+                        </div>
+                        <div>
+                            <p><strong class="text-gray-900">Expiry CompOff:</strong> <span id="modalExpiryDate"
+                                    class="text-gray-700 ml-1"></span></p>
+                        </div>
+                        <div>
+                            <p><strong class="text-gray-900">Start Time:</strong> <span id="modalStartTime"
+                                    class="text-gray-700 ml-1"></span></p>
+                        </div>
+                        <div>
+                            <p><strong class="text-gray-900">End Time:</strong> <span id="modalEndTime"
+                                    class="text-gray-700 ml-1"></span></p>
+                        </div>
+                        <div>
+                            <p><strong class="text-gray-900">Hours worked:</strong> <span id="modalHoursWorked"
+                                    class="text-gray-700 ml-1"></span></p>
+                        </div>
+                        <div class="col-span-2">
+                            <p><strong class="text-gray-900">Reason for comp off:</strong></p>
+                            <textarea id="modalReason" disabled
+                                class="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-700 cursor-not-allowed"
+                                rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex items-center justify-end space-x-3" id="modal-actions">
+                    <button id="modalApprove"
+                        class="btnapproveCompOff px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Approve</button>
+                    <button id="modalReject"
+                        class="btnrejectCompOff px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">Reject</button>
+
+                    <button class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+                        id="modal-cancel-btn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+
+
+            $(document).ready(function () {
+                function toggleBulkButtons() {
+                    var checkedCount = $(".request-checkbox:checked").length;
+                    if (checkedCount > 0) {
+                        $("#bulk-action-buttons").show();
+                    } else {
+                        $("#bulk-action-buttons").hide();
+                    }
+                }
+
+                $(document).on("change", "#select-all-checkbox", function () {
+                    $(".request-checkbox").prop("checked", $(this).prop("checked"));
+                    toggleBulkButtons();
+                });
+
+                $(document).on("change", ".request-checkbox", function () {
+                    if (!$(this).prop("checked")) {
+                        $("#select-all-checkbox").prop("checked", false);
+                    } else {
+                        if ($(".request-checkbox:checked").length === $(".request-checkbox").length) {
+                            $("#select-all-checkbox").prop("checked", true);
+                        }
+                    }
+                    toggleBulkButtons();
+                });
+
+                $(document).on("click", ".modal-open", function () {
+                    var empName = $(this).data("empname");
+                    var reason = $(this).data("reason");
+                    var date = $(this).data("date");
+                    var expiryDate = $(this).data("expirydate");
+                    var startTime = $(this).data("starttime");
+                    var endTime = $(this).data("endtime");
+                    var workhours = $(this).data("workhours");
+                    var status = $(this).data("status");
+                    var recordId = $(this).data("btn-id");
+
+                    $("#modalEmpName").text(empName);
+                    $("#modalReason").val(reason);
+                    $("#modalDate").text(date);
+                    $("#modalExpiryDate").text(expiryDate || "N/A");
+                    $("#modalStartTime").text(startTime || "N/A");
+                    $("#modalEndTime").text(endTime || "N/A");
+                    $("#modalHoursWorked").text(workhours || "N/A");
+
+                    $("#modalApprove").attr("data-btn-id", recordId);
+                    $("#modalReject").attr("data-btn-id", recordId);
+
+                    if (status === 'pending') {
+                        $("#modalApprove").show();
+                        $("#modalReject").show();
+                    } else {
+                        $("#modalApprove").hide();
+                        $("#modalReject").hide();
+                    }
+
+                    $("#compOffModal").show();
+                });
+
+                $(document).on("click", "#modal-cancel-btn", function () {
+                    $("#compOffModal").hide();
+                });
+
+                $(document).on("click", "#close-modal", function () {
+                    $("#compOffModal").hide();
+                });
+
+                $(document).on("click", "#modalApprove", function () {
+                    var id = $(this).data("btn-id");
+                    $("#compOffModal").hide();
+                });
+
+                $(document).on("click", "#modalReject", function () {
+                    var id = $(this).data("btn-id");
+                    $("#compOffModal").hide();
+                });
+
+            });
+
+        </script>
+        <script>
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const tabs = document.querySelectorAll('.tab-btn');
+                const contents = document.querySelectorAll('.tab-content');
+
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const activeTabId = document.querySelector('.tab-btn.active').id;
+                        tabs.forEach(t => {
+                            t.classList.remove('text-blue-600', 'border-blue-600', 'font-semibold');
+                            t.classList.add('text-gray-500', 'hover:text-gray-700');
+                        });
+                        tab.classList.add('text-blue-600', 'border-blue-600', 'font-semibold');
+                        tab.classList.remove('text-gray-500', 'hover:text-gray-700');
+                        contents.forEach(content => content.classList.remove('active'));
+                        const targetContentId = tab.id.replace('-tab', '-content');
+                        const targetContent = document.getElementById(targetContentId);
+                        if (targetContent) {
+                            targetContent.classList.add('active');
+                        }
+                    });
+                });
+
+                var openmodal = document.querySelectorAll('.modal-open');
+                for (var i = 0; i < openmodal.length; i++) {
+                    openmodal[i].addEventListener('click', function (event) {
+                        event.preventDefault();
+                        toggleModal();
+                    });
+                }
+                var closemodal = document.querySelectorAll('.modal-close');
+                for (var i = 0; i < closemodal.length; i++) {
+                    closemodal[i].addEventListener('click', toggleModal);
+                }
+                document.onkeydown = function (evt) {
+                    evt = evt || window.event;
+                    var isEscape = false;
+                    if ("key" in evt) {
+                        isEscape = (evt.key === "Escape" || evt.key === "Esc");
+                    } else {
+                        isEscape = (evt.keyCode === 27);
+                    }
+                    if (isEscape && document.body.classList.contains('modal-active')) {
+                        toggleModal();
+                    }
+                    if (isEscape && document.body.classList.contains('confirm-modal-active')) {
+                        toggleConfirmModal();
+                    }
+                };
+                function toggleModal() {
+                    const body = document.querySelector('body');
+                    const modal = document.querySelector('.modal');
+                    modal.classList.toggle('opacity-0');
+                    modal.classList.toggle('pointer-events-none');
+                    body.classList.toggle('modal-active');
+                }
+                var openConfirmModal = document.querySelectorAll('.confirm-open');
+                const confirmModal = document.querySelector('.confirm-modal');
+                const confirmTitle = document.getElementById('confirm-title');
+                const confirmMessage = document.getElementById('confirm-message');
+                const confirmActionBtn = document.getElementById('confirm-action-btn');
+                const cancelConfirmBtns = document.querySelectorAll('.confirm-cancel');
+                let currentAction = '';
+                function toggleConfirmModal() {
+                    const body = document.querySelector('body');
+                    confirmModal.classList.toggle('opacity-0');
+                    confirmModal.classList.toggle('pointer-events-none');
+                    body.classList.toggle('confirm-modal-active');
+                }
+                openConfirmModal.forEach(button => {
+                    button.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        currentAction = this.dataset.action;
+                        const actionText = currentAction.charAt(0).toUpperCase() + currentAction.slice(1);
+                        confirmTitle.textContent = `Confirm ${actionText}`;
+                        confirmMessage.textContent = `Are you sure you want to ${currentAction.toLowerCase()} this request?`;
+                        confirmActionBtn.className = 'text-white px-4 py-2 rounded-md';
+                        if (currentAction.toLowerCase() === 'approve') {
+                            confirmActionBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+                        } else {
+                            confirmActionBtn.classList.add('bg-red-500', 'hover:bg-red-600');
+                        }
+                        confirmActionBtn.textContent = 'Confirm ' + actionText;
+                        toggleConfirmModal();
+                    });
+                });
+                cancelConfirmBtns.forEach(btn => {
+                    btn.addEventListener('click', toggleConfirmModal);
+                });
+                function showSuccessMessage(message) {
+                    const successMessageDiv = document.getElementById('success-message');
+                    const successTextSpan = document.getElementById('success-text');
+                    successTextSpan.textContent = message;
+                    successMessageDiv.classList.remove('opacity-0');
+                    successMessageDiv.classList.remove('pointer-events-none');
+                    setTimeout(() => {
+                        successMessageDiv.classList.add('opacity-0');
+                        successMessageDiv.classList.add('pointer-events-none');
+                    }, 3000);
+                }
+            });
+        </script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                flatpickr("#CompOffapplyDate", {
+                    dateFormat: "d/m/Y",
+                });
+            });
+        </script>
+
+        <script>
+
+
+
+            function previewAttachment(url, filename) {
+                const previewContent = document.getElementById('previewContent');
+                const previewModal = document.getElementById('previewModal');
+
+                if (filename.toLowerCase().endsWith('.pdf')) {
+                    previewContent.innerHTML = `<iframe src="${url}" width="100%" height="600px" class="border-0"></iframe>`;
+                } else if (filename.toLowerCase().match(/\.(jpg|jpeg|png|gif)$/i)) {
+                    previewContent.innerHTML = `<img src="${url}" alt="Attachment Preview" class="max-w-full max-h-full object-contain">`;
+                } else {
+                    previewContent.innerHTML = `<div class="text-center"><p class="text-gray-600 mb-4">Preview not available for this file type.</p><a href="${url}" download="${filename}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Download File</a></div>`;
+                }
+
+                previewModal.classList.add('active');
+            }
+
+            function closePreviewModal() {
+                const previewModal = document.getElementById('previewModal');
+                previewModal.classList.remove('active');
+                document.getElementById('previewContent').innerHTML = '';
+            }
+
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closePreviewModal();
+                }
+            });
+            document.getElementById('previewModal').addEventListener('click', (event) => {
+                if (event.target === document.getElementById('previewModal')) {
+                    closePreviewModal();
+                }
+            });
+        </script>
+        <script>
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            const searchInputNew = document.getElementById('search-input-new');
+            const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            searchInputNew.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestionsNew.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestionsNew.appendChild(suggestionItem);
+                        });
+                        searchSuggestionsNew.classList.remove('hidden');
+                    } else {
+                        searchSuggestionsNew.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestionsNew.classList.remove('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('blur', function () {
+                setTimeout(() => {
+                    searchSuggestionsNew.classList.add('hidden');
+                }, 150);
+            });
+        </script>
+        </section>
+        <div class="p-8">
+        </div>
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+        </script>
+
+        <script>
+
+
+            $(document).ready(function () {
+                $('[rel="tooltip"]').tooltip();
+            });
+
+        </script>
+
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $(document).on("click", ".btnview", function () {
+                    $(".dtr-modal").remove();
+                });
+            });
+            $(document).ready(function () {
+                $(document).on("click", ".btnedit", function () {
+                    $(".dtr-modal").remove();
+                });
+            });
+            $(document).ready(function () {
+                $(document).on("click", ".btndelete", function () {
+                    $(".dtr-modal").remove();
+                });
+            });
+
+
+
+        </script>
+
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+
+
+
+        <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden" id="view-modal">
+            <div class="relative top-20 mx-auto p-5 border w-full max-w-lg shadow-lg rounded-md bg-white">
+                <div class="flex justify-between items-center pb-3 border-b">
+                    <h3 class="text-lg font-bold text-gray-900" id="modal-title">Comp-off Request Details</h3>
+                    <button
+                        class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center"
+                        id="close-modal">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                <div class="mt-4 space-y-4" id="modal-content">
+                </div>
+                <div class="mt-6 flex items-center justify-end space-x-3" id="modal-actions">
+                    <button class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+                        id="modal-cancel-btn">Close</button>
+                    <button class="hidden px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+                        id="modal-submit-btn">Submit</button>
+                </div>
+            </div>
+        </div>
+
+
+</body>
+
+
+</html>

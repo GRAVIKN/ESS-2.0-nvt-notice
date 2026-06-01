@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Comp-off Request List</title>
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" defer></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js' defer></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.css" rel="stylesheet" />
+
+    <style>
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #90a4ae #1f2937;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        :root {
+            --primary-color: #3B82F6;
+        }
+
+        #bulk-actions {
+            display: none;
+        }
+
+        #bulk-actions.active {
+            display: flex;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .table-container table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            color: #374151;
+            transition: all 200ms;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .sidebar-item.active {
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .sidebar-item .material-icons {
+            margin-right: 0.75rem;
+            color: #6b7280;
+        }
+
+        .sidebar-item.active .material-icons {
+            color: #2563eb;
+        }
+
+        .form-input {
+            width: 100%;
+            padding-left: 0.75rem;
+            padding-right: 2.5rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #c7d2fe;
+        }
+
+        .table-header {
+            padding: 0.75rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table-cell {
+            padding: 1rem 1.5rem;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+        }
+
+        .status-approved {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-cancelled {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .bg-white.p-6.rounded-lg.shadow-sm.mb-6 {
+            border: 1px solid #3c8dbc;
+        }
+
+        div#leavelistpage {
+            border: 1px solid #3c8dbc;
+        }
+
+        div#profile-dropdown {
+            border: 1px solid #3c8dbc;
+        }
+
+        /* ── Edit Modal Overlay ── */
+        #SubList {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(75, 85, 99, 0.6);
+            z-index: 9999;
+            overflow-y: auto;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        #SubList.show {
+            display: flex !important;
+        }
+
+        #SubList .modal-box {
+            position: relative;
+            margin: 5rem auto;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            background: #fff;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            animation: slideIn 0.25s ease;
+        }
+
+        /* View Modal */
+        #view-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(75, 85, 99, 0.6);
+            z-index: 9999;
+            overflow-y: auto;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        #view-modal.show {
+            display: flex !important;
+        }
+
+        #view-modal .modal-box {
+            position: relative;
+            margin: 5rem auto;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            background: #fff;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            animation: slideIn 0.25s ease;
+        }
+
+        @media (max-width: 640px) {
+
+            #view-modal .modal-box,
+            #SubList .modal-box {
+                margin: 2rem 1rem;
+                width: calc(100% - 2rem);
+                padding: 1rem;
+            }
+        }
+
+        /* Edit form field styles */
+        .edit-field-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .edit-field-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.35rem;
+        }
+
+        .edit-field-group input,
+        .edit-field-group textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.9rem;
+            color: #1f2937;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .edit-field-group input:focus,
+        .edit-field-group textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .edit-field-group input.field-error,
+        .edit-field-group textarea.field-error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+        }
+
+        .edit-field-group input[disabled],
+        .edit-field-group input[readonly] {
+            background-color: #f3f4f6;
+            cursor: not-allowed;
+            color: #6b7280;
+        }
+
+        .field-error-msg {
+            display: none;
+            font-size: 0.75rem;
+            color: #ef4444;
+            margin-top: 0.25rem;
+        }
+
+        .field-error-msg.visible {
+            display: block;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .sidebar-menu .treeview-menu {
+            display: none;
+            padding-left: 1rem;
+            transition: all 0.3s ease-in-out;
+            background-color: transparent;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* ── Responsive Table Styles ── */
+        @media (max-width: 576px) {
+            .hide-mobile {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hide-tablet {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hide-small-laptop {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 1440px) {
+            .hide-laptop {
+                display: none !important;
+            }
+        }
+
+        .show-laptop {
+            display: none;
+        }
+
+        @media (max-width: 1440px) {
+            .show-laptop {
+                display: flex;
+            }
+        }
+
+        .show-small-laptop {
+            display: none;
+        }
+
+        @media (max-width: 1024px) {
+            .show-small-laptop {
+                display: flex;
+            }
+        }
+
+        .show-tablet {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .show-tablet {
+                display: flex;
+            }
+        }
+
+        .show-mobile {
+            display: none;
+        }
+
+        @media (max-width: 576px) {
+            .show-mobile {
+                display: flex;
+            }
+        }
+
+        .expand-row-btn {
+            display: none;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            background: #f3f4f6;
+            transition: all 0.2s;
+        }
+
+        .expand-row-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .expand-row-btn.visible {
+            display: inline-flex;
+        }
+
+        .expanded-content-row {
+            background-color: #f9fbfc;
+        }
+
+        .expanded-content-container {
+            padding: 1rem 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .expanded-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .expanded-item-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .expanded-item-value {
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        /* Pagination Icons */
+        .pagination-icon {
+            font-family: 'Material Icons';
+            font-size: 1.25rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5" data-bind="text: displayCompanyName"
+            style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu"></ul>
+        </section>
+    </aside>
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+                for (var i = 0; i < menu.length; i++) {
+                    if (!_logValidation(menu[i].fileId)) menu[i].viewUrl = "";
+                    var Subli = "";
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200">' + menu[j].title + '</a></li>';
+                        }
+                    }
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:pointer-events-auto group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-800/80 backdrop-blur-xl border border-gray-700 rounded-lg shadow-2xl p-2"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div>';
+                    if (menu[i].ChkHeader === true && !["My Space", "Organizational Chart", "Emp Changes Request Form V2"].includes(menu[i].title)) {
+                        if (!Subli) {
+                            var li = document.createElement('li');
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+                        } else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant++;
+                }
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = '<a><button class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full" id="dark-mode-toggle"><span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode</button></a>';
+                ul.appendChild(darkModeItem);
+            }
+        </script>
+
+        <main>
+            <header id="attendance-header"
+                class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-bold darkMode_gloabally_redColor">My Comp-off Request</h1>
+                    <!-- <p class="text-gray-500 text-sm sm:text-base">Track and manage your attendance and requests.</p> -->
+                </div>
+                <div class="flex flex-row items-center gap-3 w-full lg:w-auto search-globalinput">
+                    <div class="relative flex-grow sm:flex-initial sm:w-80 lg:w-96 search-input-container">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card darkMode_gloabally_lightdarkColor search-globalinput search-globalsuggestions search-bar"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-50 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+                    <div class="relative flex-shrink-0 flex items-center">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-50 hidden neumorphism-card p-4 top-full"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:empprofilecheck}">
+                                <span class="material-icons-outlined mr-3">person_outline</span>My Space
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:menulistchangereq}">
+                                <span class="material-icons-outlined mr-3">description</span>Change Request Form
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:menulistorgchart}">
+                                <span class="material-icons-outlined mr-3">account_tree</span>Organizational Chart
+                            </a>
+
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- Hidden fields -->
+            <div hidden>
+                <input type="text" id="hdvalue" name="hdvalue">
+                <input type="text" id="hhdjobtype" name="hhdjobtype">
+                <input type="text" id="empcodes" name="empcodes" data-bind="value: EmpID" />
+                <input type="text" id="expurls" name="expurls">
+                <input type="checkbox" id="checkhalfday" data-bind="checked: checkhalfday" />
+                <input type="checkbox" id="checkattachment" data-bind="checked: checkattachment" />
+                <input type="checkbox" id="checkattachmentmandat" data-bind="checked: checkattachmentmandat" />
+                <input type="text" id="shiftidval" name="shiftidval" data-bind="value: shiftid" />
+                <textarea id="holidayList" name="holidayList" data-bind="value: holidayList" class="form-control">
+</textarea>
+            </div>
+
+
+            <!-- Apply Comp-off Form -->
+            <section class="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 hidden" id="compoff-request-form">
+                <div class="flex-1">
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadow-sm" id="leavelistpage">
+                        <div class="bg-white p-4 sm:p-6 rounded-lg shadow-sm mb-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <p class="text-sm text-gray-500">Employee Name</p>
+                                    <p class="font-medium text-gray-800" data-bind="text: userName"></p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Supervisor</p>
+                                    <p class="font-medium text-gray-800" data-bind="text: usersupervisor"></p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Department</p>
+                                    <p class="font-medium text-gray-800" data-bind="text: userdepartment"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Date of extra work <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="text" class="form-control form-input pr-10" placeholder="DD/MM/YYYY"
+                                        id="CompOffapplyDate" name="CompOffapplyDate" data-bind="value: date" />
+                                    <span
+                                        class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">calendar_today</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Expiry CompOff</label>
+                                <div class="relative">
+                                    <input type="text" class="form-control form-input bg-gray-100 cursor-not-allowed"
+                                        placeholder="DD/MM/YYYY" disabled id="ExpiryCompOffDate"
+                                        data-bind="value: expiryDate" />
+                                    <span
+                                        class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">event_busy</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Start Time <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="text" class="form-control form-input pr-10 time-picker"
+                                        placeholder="HH:MM AM/PM" id="startTime" data-bind="value: startTime" />
+                                    <span
+                                        class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">schedule</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">End Time <span
+                                        class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <input type="text" class="form-control form-input pr-10 time-picker"
+                                        placeholder="HH:MM AM/PM" id="endTime" data-bind="value: endTime" />
+                                    <span
+                                        class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">schedule</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Hours worked <span
+                                        class="text-red-500">*</span></label>
+                                <input class="form-input bg-gray-100 cursor-not-allowed" id="hours-worked"
+                                    placeholder="e.g., 4" type="number" disabled readonly
+                                    data-bind="value: workhours" />
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Reason for comp off <span
+                                    class="text-red-500">*</span></label>
+                            <textarea
+                                class="w-full p-2 border border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                                id="CompOffreason" placeholder="Please provide a reason..." rows="4"
+                                data-bind="value: reason"></textarea>
+                        </div>
+                        <div class="mt-6 flex justify-end space-x-3">
+                            <button id="idSave" data-bind="click: validationSave.bind(this, 'Save')"
+                                class="px-6 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                type="submit">Save</button>
+                            <button id="cancel_request" data-bind="click: validationCancel.bind(this, 'Cancel')"
+                                class="px-6 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+                                type="button">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- List Section -->
+            <section class="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8" id="compoff-request-section">
+                <div class="flex-1">
+                    <div class="flex justify-end items-center mb-4"
+                        data-bind="visible: usercompanyname() === 'Goltens India Pvt. Ltd.'">
+                        <a id="apply-compoff-btn"
+                            class="px-5 py-2.5 rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700"
+                            href="#" target="_self">Apply for Comp-off</a>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">Summary</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-white rounded-lg p-3 sm:p-4 flex items-center space-x-3 sm:space-x-4 hover:shadow-md"
+                                style="border:1px solid #3c8dbc;">
+                                <div class="bg-blue-100 p-2 sm:p-3 rounded-lg"><span
+                                        class="material-icons text-blue-600 text-2xl sm:text-3xl">event_available</span>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Total</p>
+                                    <p class="text-2xl font-bold text-gray-800" data-bind="text: totalCount">0</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 sm:p-4 flex items-center space-x-3 sm:space-x-4 hover:shadow-md"
+                                style="border:1px solid #3c8dbc;">
+                                <div class="bg-orange-100 p-2 sm:p-3 rounded-lg"><span
+                                        class="material-icons text-orange-600 text-2xl sm:text-3xl">schedule</span>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Pending</p>
+                                    <p class="text-2xl font-bold text-gray-800" data-bind="text: pendingCount">0</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 sm:p-4 flex items-center space-x-3 sm:space-x-4 hover:shadow-md"
+                                style="border:1px solid #3c8dbc;">
+                                <div class="bg-green-100 p-2 sm:p-3 rounded-lg"><span
+                                        class="material-icons text-green-600 text-2xl sm:text-3xl">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Approved</p>
+                                    <p class="text-2xl font-bold text-gray-800" data-bind="text: approvedCount">0</p>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 sm:p-4 flex items-center space-x-3 sm:space-x-4 hover:shadow-md"
+                                style="border:1px solid #3c8dbc;">
+                                <div class="bg-red-100 p-2 sm:p-3 rounded-lg"><span
+                                        class="material-icons text-red-600 text-2xl sm:text-3xl">cancel</span></div>
+                                <div>
+                                    <p class="text-gray-500 text-sm font-medium">Rejected</p>
+                                    <p class="text-2xl font-bold text-gray-800" data-bind="text: rejectedCount">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadow-sm" id="leavelistpage">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                                <select id="status"
+                                    class="form-input w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    data-bind="options: LoadApplicationStatusList, optionsText: 'name', optionsValue: 'name', optionsCaption: 'All Status', value: selectedStatus">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto mt-5">
+                            <div id="ListBind" class="table-responsive"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6" id="Leavepagenum">
+                            <span class="text-sm text-gray-600"
+                                data-bind="text: 'Showing ' + (Math.min((currentPage() - 1) * itemsPerPage + 1, filteredCompOffApplList().length)) + ' to ' + Math.min(currentPage() * itemsPerPage, filteredCompOffApplList().length) + ' of ' + filteredCompOffApplList().length + ' results'"></span>
+                            <div class="flex items-center">
+                                <button
+                                    class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+                                    data-bind="click: function() { if (currentPage() > 1) { currentPage(currentPage() - 1); updateTable(); } }, enable: currentPage() > 1">
+                                    <span class="material-icons text-sm">arrow_back</span>
+                                </button>
+                                <!-- ko foreach: Array(Math.ceil(filteredCompOffApplList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                <button class="px-3 py-1 mx-1 rounded-md transition-colors"
+                                    data-bind="text: $data, css: { 'bg-blue-600 text-white': $root.currentPage() === $data, 'bg-gray-200 text-gray-700 hover:bg-gray-300': $root.currentPage() !== $data }, click: function() { $root.currentPage($data); $root.updateTable(); }"></button>
+                                <!-- /ko -->
+                                <button
+                                    class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300 disabled:opacity-50"
+                                    data-bind="click: function() { if (currentPage() < Math.ceil(filteredCompOffApplList().length / itemsPerPage)) { currentPage(currentPage() + 1); updateTable(); } }, enable: currentPage() < Math.ceil(filteredCompOffApplList().length / itemsPerPage)">
+                                    <span class="material-icons text-sm">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </main>
+
+    <!-- ════════════════════════════════════════════
+         VIEW MODAL  (read-only, status ≠ 7)
+    ════════════════════════════════════════════ -->
+    <div id="view-modal">
+        <div class="modal-box">
+            <div class="flex justify-between items-center pb-3 border-b mb-4">
+                <h3 class="text-lg font-bold text-gray-900">Comp-off Request Details</h3>
+                <button id="close-modal" class="text-gray-400 hover:bg-gray-200 hover:text-gray-900 rounded-lg p-1.5">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div id="modal-content" class="space-y-3"></div>
+            <div class="mt-6 flex justify-end">
+                <button id="modal-cancel-btn"
+                    class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         EDIT MODAL  (status = 7)  — fully rebuilt
+    ════════════════════════════════════════════ -->
+    <div id="SubList">
+        <div class="modal-box">
+            <!-- Header -->
+            <div class="flex justify-between items-center pb-3 border-b mb-5">
+                <h3 class="text-lg font-bold text-gray-900">Edit Comp-off Request</h3>
+                <button id="sublist-close-btn"
+                    class="text-gray-400 hover:bg-gray-200 hover:text-gray-900 rounded-lg p-1.5">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="edit-field-group">
+                    <label for="CompOffapplyDateupdate">
+                        Comp-off Date <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="CompOffapplyDateupdate" placeholder="DD/MM/YYYY"
+                            data-bind="value: date, enable: !$root.isReadOnly()" autocomplete="off" />
+                        <span
+                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                            style="font-size:18px;">calendar_today</span>
+                    </div>
+                    <div id="err-date" class="field-error-msg">Please select the comp-off date (weekend/holiday only).
+                    </div>
+                </div>
+
+                <div class="edit-field-group">
+                    <label for="ExpiryCompOffDateUpdate">
+                        Expiry Comp-off Date
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="ExpiryCompOffDateUpdate" placeholder="DD/MM/YYYY" disabled readonly
+                            data-bind="value: expiryDate"
+                            style="background:#f3f4f6;cursor:not-allowed;color:#6b7280;" />
+                        <span
+                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                            style="font-size:18px;">event_busy</span>
+                    </div>
+                    <div class="field-error-msg" style="display:block;visibility:hidden;font-size:0.7rem;">placeholder
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="edit-field-group">
+                    <label for="startTimeUpdate">
+                        Start Time <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="startTimeUpdate" placeholder="HH:MM AM/PM"
+                            data-bind="value: start_time, enable: !$root.isReadOnly()" class="time-picker-update"
+                            autocomplete="off" />
+                        <span
+                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                            style="font-size:18px;">schedule</span>
+                    </div>
+                    <div id="err-start" class="field-error-msg">Please select start time.</div>
+                </div>
+                <div class="edit-field-group">
+                    <label for="endTimeUpdate">
+                        End Time <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="endTimeUpdate" placeholder="HH:MM AM/PM"
+                            data-bind="value: end_time, enable: !$root.isReadOnly()" class="time-picker-update"
+                            autocomplete="off" />
+                        <span
+                            class="material-icons absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+                            style="font-size:18px;">schedule</span>
+                    </div>
+                    <div id="err-end" class="field-error-msg">Please select end time.</div>
+                </div>
+            </div>
+
+            <div class="edit-field-group">
+                <label for="workinghoursupdate">
+                    Hours Worked <span class="text-red-500">*</span>
+                    <span class="text-xs text-gray-400 ml-1">(auto-calculated)</span>
+                </label>
+                <input type="number" id="workinghoursupdate" placeholder="Auto-calculated from times" step="0.01"
+                    readonly style="background:#f3f4f6;cursor:not-allowed;" data-bind="value: workhours" />
+                <div id="err-hours" class="field-error-msg"></div>
+            </div>
+
+            <div class="edit-field-group">
+                <label for="CompOffreasonupdate">
+                    Reason <span class="text-red-500">*</span>
+                </label>
+                <textarea id="CompOffreasonupdate" rows="4"
+                    placeholder="Please provide a reason for your comp-off request..."
+                    data-bind="value: reason, enable: !$root.isReadOnly()"></textarea>
+                <div id="err-reason" class="field-error-msg">Please enter a reason.</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-end space-x-3 mt-6 pt-4 border-t">
+                <button type="button" id="idSaveUpdate"
+                    class="px-6 py-2 rounded-md text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    data-bind="click: validationSave.bind(this, 'update')">
+                    <span class="material-icons text-sm align-middle mr-1">save</span> Update
+                </button>
+                <button type="button" id="idDeleteUpdate"
+                    class="px-6 py-2 rounded-md text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    data-bind="click: validationDelete.bind(this, 'Delete')" style="display:none;">
+                    <span class="material-icons text-sm align-middle mr-1">delete</span> Delete
+                </button>
+                <button type="button" id="cacel_edit"
+                    class="px-6 py-2 rounded-md text-sm font-medium text-gray-700 border border-gray-300 hover:bg-gray-50"
+                    data-bind="click: validationCancel.bind(this, 'Cancel'), text: $root.isReadOnly() ? 'Close' : 'Cancel'">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal fixed inset-0 bg-black bg-opacity-80 items-center justify-center z-50 hidden" id="previewModal">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden mx-4">
+            <div class="flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                <h3 class="text-2xl font-bold">File Preview</h3>
+                <button class="text-white hover:text-blue-200" onclick="closePreviewModal()">
+                    <span class="material-icons text-2xl">close</span>
+                </button>
+            </div>
+            <div class="p-6 bg-gray-50" id="previewContent"></div>
+            <div class="px-6 py-4 bg-gray-50 border-t flex justify-end">
+                <button class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+                    onclick="closePreviewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session expired modal -->
+    <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+            <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+            <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+            <div class="flex justify-end">
+                <button id="modalOkButton"
+                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spinner -->
+    <div data-bind="visible: AjaxLoading" id="rk-spinner"
+        style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;display:none;">
+        <span class="material-icons-outlined"
+            style="font-size:3rem;color:#4edc23;animation:rk-spin 1.5s linear infinite;">wb_sunny</span>
+    </div>
+
+    <!-- ════════════════════════════════════════════
+         SCRIPTS
+    ════════════════════════════════════════════ -->
+    <script>
+        // ── Flatpickr init on DOM ready ──────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function () {
+            var publicHolidays = $("#holidayList").val();
+            var expiryCompOffDate = $("#ExpiryCompOffDate").val();
+
+            flatpickr("#CompOffapplyDate", {
+                dateFormat: "d/m/Y",
+                onChange: function (selectedDates, dateStr, instance) {
+
+                    if (selectedDates.length > 0) {
+
+                        var selectedDate = selectedDates[0];
+                        var today = new Date();
+
+                        // Remove time part
+                        selectedDate.setHours(0, 0, 0, 0);
+                        today.setHours(0, 0, 0, 0);
+
+                        // ✅ 1️⃣ Future date validation (FIRST)
+                        if (selectedDate > today) {
+                            toastr.error("❌ Future date selection is not allowed.");
+                            instance.clear();
+                            return;
+                        }
+
+
+
+                        var day = selectedDate.getDay();
+                        var isWeekend = (day === 0 || day === 6);
+                        var isPublicHoliday = publicHolidays.indexOf(dateStr) !== -1;
+
+                        // ✅ 2️⃣ Weekend / Public Holiday validation
+                        if (!isWeekend && !isPublicHoliday) {
+                            toastr.warning("⚠️ Selected date must be a weekend or public holiday.");
+                            instance.clear();
+                            return;
+                        }
+
+                        var thirtyDaysAgo = new Date();
+                        thirtyDaysAgo.setHours(0, 0, 0, 0);
+                        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+                        if (selectedDate < thirtyDaysAgo) {
+                            toastr.error("❌ You can only apply within the last 30 days.");
+                            instance.clear();
+                            return;
+                        }
+                    }
+                }
+            });
+            flatpickr(".time-picker", {
+                enableTime: true, noCalendar: true,
+                dateFormat: "h:i K", time_24hr: false
+            });
+        });
+
+        // ── Helper: open / close SubList modal ──────────────────────────────────
+        function openSubList() {
+            var el = document.getElementById('SubList');
+            el.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSubList() {
+            var el = document.getElementById('SubList');
+            el.classList.remove('show');
+            document.body.style.overflow = '';
+            if (viewModel) viewModel.isReadOnly(false);
+            // Clear field error states
+            ['CompOffapplyDateupdate', 'startTimeUpdate', 'endTimeUpdate', 'workinghoursupdate', 'CompOffreasonupdate'].forEach(function (id) {
+                var f = document.getElementById(id);
+                if (f) f.classList.remove('field-error');
+            });
+            ['err-date', 'err-start', 'err-end', 'err-hours', 'err-reason'].forEach(function (id) {
+                var e = document.getElementById(id);
+                if (e) e.classList.remove('visible');
+            });
+        }
+
+        function openViewModal() {
+            var el = document.getElementById('view-modal');
+            el.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeViewModal() {
+            var el = document.getElementById('view-modal');
+            el.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Close modals on backdrop click
+        document.getElementById('SubList').addEventListener('click', function (e) {
+            if (e.target === this) closeSubList();
+        });
+        document.getElementById('view-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeViewModal();
+        });
+        // Close on Escape
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { closeSubList(); closeViewModal(); }
+        });
+        // Header close buttons
+        document.getElementById('sublist-close-btn').addEventListener('click', function () {
+            if (typeof viewModel !== 'undefined') viewModel.validationCancel('Cancel');
+            else closeSubList();
+        });
+        document.getElementById('close-modal').addEventListener('click', closeViewModal);
+        document.getElementById('modal-cancel-btn').addEventListener('click', closeViewModal);
+    </script>
+
+    <script>
+        // ── Utility ──────────────────────────────────────────────────────────────
+        function _logValidation(value) {
+            return value != null && value !== '' && value !== undefined && value !== 'NaN';
+        }
+        function toggleProfileDropdown() {
+            document.getElementById('profile-dropdown').classList.toggle('hidden');
+        }
+
+        // Preview modal
+        function previewAttachment(url, filename) {
+            var previewContent = document.getElementById('previewContent');
+            if (filename.toLowerCase().endsWith('.pdf')) {
+                previewContent.innerHTML = '<iframe src="' + url + '" width="100%" height="600px" class="border-0"></iframe>';
+            } else if (filename.toLowerCase().match(/\.(jpg|jpeg|png|gif)$/i)) {
+                previewContent.innerHTML = '<img src="' + url + '" alt="Attachment Preview" class="max-w-full object-contain">';
+            } else {
+                previewContent.innerHTML = '<div class="text-center"><p class="text-gray-600 mb-4">Preview not available.</p><a href="' + url + '" download="' + filename + '" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Download File</a></div>';
+            }
+            document.getElementById('previewModal').classList.add('active');
+        }
+        function closePreviewModal() {
+            document.getElementById('previewModal').classList.remove('active');
+            document.getElementById('previewContent').innerHTML = '';
+        }
+    </script>
+
+    <script>
+        // ── ViewModel ──────────────────────────────────────────────────────────────
+        var viewModel;
+
+        function ViewModel() {
+            var self = this;
+
+            // ── Observables ──
+            self.userName = ko.observable('');
+            self.userimageUrl = ko.observable('');
+            self.usersupervisor = ko.observable('');
+            self.userdepartment = ko.observable('');
+
+            self.userjoiningDate = ko.observable('');
+            self.userExpenseor = ko.observable('');
+            self.userinternalId = ko.observable('');
+            self.usercompanyname = ko.observable('');
+            self.empprofilecheck = ko.observable('');
+            self.profilesetting = ko.observable('');
+            self.menulistorgchart = ko.observable('');
+            self.menulistchangereq = ko.observable('');
+            self.menulistforsearch = ko.observableArray();
+            self.internalId = ko.observable();
+            self.fileName = ko.observable();
+            self.fileUrl = ko.observable();
+            self.date = ko.observable();
+            self.expiryDate = ko.observable();
+            self.startTime = ko.observable();
+            self.expiryDate = ko.observable();
+
+            self.endTime = ko.observable();
+            self.recordId = ko.observable();
+            self.reason = ko.observable();
+            self.workhours = ko.observable();
+            self.start_time = ko.observable();
+            self.end_time = ko.observable();
+            self.fromHalfDate = ko.observable();
+            self.finalapproved = ko.observable();
+            self.rejectedby = ko.observable();
+            self.nextapprover = ko.observable();
+            self.EmpID = ko.observable();
+            self.checkhalfday = ko.observable(false);
+            self.checkattachment = ko.observable();
+            self.checkattachmentmandat = ko.observable();
+            self.shiftid = ko.observable();
+            self.holidayList = ko.observableArray();
+            self.CompOffApplList = ko.observableArray();
+            self.currentPage = ko.observable(1);
+            self.itemsPerPage = 10;
+            self.selectedStatus = ko.observable('All');
+            self.selectedCompOffType = ko.observable('All');
+            self.LoadApplicationStatusList = ko.observableArray();
+            self.compOffTypes = ko.observableArray(['All', 'Full Day', 'Half Day']);
+            self.Error = ko.observable();
+            self.AjaxLoading = ko.observable(false);
+            self.isReadOnly = ko.observable(false);
+
+            // ── Company name helpers ──
+            self.displayCompanyName = ko.computed(function () {
+                var fullName = self.usercompanyname() || '';
+                if (fullName.includes('JCV')) {
+                    var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                    if (match) return match[0];
+                }
+                return fullName;
+            });
+            self.usercompanyname.subscribe(function (newValue) {
+                if (newValue) {
+                    var el = document.getElementById('companyNameDiv');
+                    if (el) el.setAttribute('data-tooltip', newValue);
+                }
+            });
+
+            // ── Hours calculation (apply form) ──
+            self.calculateHours = function () {
+                var start = self.startTime();
+                var end = self.endTime();
+                if (start && end) {
+                    try {
+                        function parseTime(t) {
+                            var p = t.match(/(\d+):(\d+)\s*(AM|PM)/i);
+                            if (!p) return null;
+                            var h = parseInt(p[1]), m = parseInt(p[2]), mer = p[3].toUpperCase();
+                            if (mer === 'PM' && h < 12) h += 12;
+                            if (mer === 'AM' && h === 12) h = 0;
+                            return h * 60 + m;
+                        }
+                        var sm = parseTime(start), em = parseTime(end);
+                        if (sm !== null && em !== null) {
+                            var diff = em - sm;
+                            if (diff < 0) diff += 1440;
+                            var hrs = Math.floor(diff / 60);
+                            var mins = diff % 60;
+                            self.workhours(hrs + '.' + (mins < 10 ? '0' : '') + mins);
+                        }
+                    } catch (e) { console.error(e); }
+                }
+            };
+
+            self.startTime.subscribe(self.calculateHours);
+            self.endTime.subscribe(self.calculateHours);
+
+            // ── Expiry date calculation ──
+            self.date.subscribe(function (newDate) {
+                if (newDate) {
+                    try {
+                        var parts = newDate.split('/');
+                        if (parts.length === 3) {
+                            var d = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+                            d.setDate(d.getDate() + 30);
+                            self.expiryDate(String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear());
+                        }
+                    } catch (e) { self.expiryDate(''); }
+                } else { self.expiryDate(''); }
+            });
+
+            // ── Status helpers ──
+            self.getStatusText = function (statusid) {
+                if (statusid == 4) return "Approved";
+                if (statusid == 1 || statusid == 7 || statusid == 6 || statusid == 11) return "Approval Pending From Supervisor";
+                return "Rejected";
+            };
+            self.normalizeStatusText = function (statusText) {
+                if (!statusText) return 'All';
+                var s = String(statusText).trim().replace(/\s*\/\s*\d+.*$/, '').trim();
+                if (/^pending\s*for\s*approval$/i.test(s)) return 'Approval Pending From Supervisor';
+                if (/^pending\s*supervisor\s*approval$/i.test(s)) return 'Approval Pending From Supervisor';
+                if (/^approval\s*pending\s*from\s*supervisor$/i.test(s)) return 'Approval Pending From Supervisor';
+                if (/^approval\s*pending$/i.test(s)) return 'Approval Pending From Supervisor';
+                if (/^approved$/i.test(s)) return 'Approved';
+                if (/^rejected?$/i.test(s)) return 'Rejected';
+                if (/^all\s*stat/i.test(s)) return 'All';
+                return s;
+            };
+            self.getStatusClass = function (statusid) {
+                return statusid == 4 ? "status-approved" :
+                    (statusid == 1 || statusid == 7 || statusid == 6 || statusid == 11) ? "status-pending" :
+                        "status-rejected";
+            };
+
+            // ── Filtered / paginated lists ──
+            self.filteredCompOffApplList = ko.computed(function () {
+                var data = self.CompOffApplList();
+                if (!data || !data.length) return [];
+                var statusFilter = self.selectedStatus();
+                var typeFilter = self.selectedCompOffType();
+                var normalizedWantedStatus = self.normalizeStatusText(statusFilter);
+
+                return ko.utils.arrayFilter(data, function (item) {
+                    var rawStatus = item.status || self.getStatusText(item.statusid);
+                    var itemStatus = self.normalizeStatusText(rawStatus);
+                    var statusMatch = normalizedWantedStatus === 'All' || itemStatus === normalizedWantedStatus;
+                    var typeMatch = true;
+                    if (typeFilter !== 'All') {
+                        typeMatch = typeFilter === 'Full Day' ? item.days === "1" : item.days === "0.5";
+                    }
+                    return statusMatch && typeMatch;
+                });
+            });
+
+            self.paginatedLeaveList = ko.computed(function () {
+                var data = self.filteredCompOffApplList();
+                if (!data || !data.length) return [];
+                var start = (self.currentPage() - 1) * self.itemsPerPage;
+                return data.slice(start, start + self.itemsPerPage);
+            });
+
+            // ── Summary counts ──
+            self.totalCount = ko.computed(function () { return self.CompOffApplList().length || 0; });
+            self.approvedCount = ko.computed(function () {
+                return ko.utils.arrayFilter(self.CompOffApplList(), function (i) {
+                    return self.normalizeStatusText(i.status || self.getStatusText(i.statusid)) === 'Approved';
+                }).length;
+            });
+            self.pendingCount = ko.computed(function () {
+                return ko.utils.arrayFilter(self.CompOffApplList(), function (i) {
+                    return self.normalizeStatusText(i.status || self.getStatusText(i.statusid)) === 'Approval Pending From Supervisor';
+                }).length;
+            });
+            self.rejectedCount = ko.computed(function () {
+                return ko.utils.arrayFilter(self.CompOffApplList(), function (i) {
+                    return self.normalizeStatusText(i.status || self.getStatusText(i.statusid)) === 'Rejected';
+                }).length;
+            });
+
+            // ── Table population ──
+            self.populateTable = function () {
+                var data = self.paginatedLeaveList();
+                if (!data.length && self.CompOffApplList().length > 0) {
+                    // Logic to handle if we are on a page that is now empty due to filtering
+                    if (self.currentPage() > 1) {
+                        self.currentPage(1);
+                        return;
+                    }
+                }
+
+                var windowWidth = $(window).width();
+                var isResponsive = windowWidth <= 1440;
+
+                var html = '<table id="tblCompOffApplList" class="table table-bordered table-hover w-full">';
+                html += '<thead class="bg-gray-50"><tr>';
+                if (isResponsive) html += '<th class="table-header" style="width: 50px;">View</th>';
+                html += '<th class="table-header">Document No</th>';
+                html += '<th class="table-header hide-mobile">Requested Date</th>';
+                html += '<th class="table-header hide-tablet">Comp-off Type</th>';
+                html += '<th class="table-header hide-small-laptop">Employee Name</th>';
+                html += '<th class="table-header hide-laptop">Note</th>';
+                html += '<th class="table-header">Status</th>';
+                html += '</tr></thead><tbody class="divide-y divide-gray-200">';
+
+                for (var i = 0; i < data.length; i++) {
+                    var r = data[i];
+                    var typeDisplay = r.days === "1" ? "Full Day" : r.days === "0.5" ? "Half Day" : r.days;
+                    var status = r.status || self.getStatusText(r.statusid);
+                    var color = status === 'Approved' ? 'bg-green-100 text-green-700' :
+                        status === 'Approval Pending From Supervisor' ? 'bg-yellow-100 text-yellow-700' :
+                            status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-orange-100 text-orange-700';
+
+                    html += '<tr class="compoff-request-row">';
+                    if (isResponsive) {
+                        html += '<td class="table-cell"><button class="expand-row-btn visible" onclick="toggleRowExpansion(this, ' + i + ')"><span class="material-icons text-sm">add</span></button></td>';
+                    }
+                    html += '<td class="table-cell text-gray-500"><span class="docno-link cursor-pointer text-indigo-600 hover:text-indigo-900 hover:underline" data-btn-id="' + r.id + '" data-status-id="' + r.statusid + '">' + r.docNo + '</span></td>';
+                    html += '<td class="table-cell text-gray-500 hide-mobile">' + r.Compoffdate + '</td>';
+                    html += '<td class="table-cell text-gray-500 hide-tablet">' + typeDisplay + '</td>';
+                    html += '<td class="table-cell text-gray-500 hide-small-laptop">' + r.EmpName + '</td>';
+                    html += '<td class="table-cell text-gray-500 hide-laptop">' + r.Note + '</td>';
+                    html += '<td class="table-cell text-center"><span class="status-badge ' + color + '" style="font-size:10px;">' + status + '</span></td>';
+                    html += '</tr>';
+
+                    if (isResponsive) {
+                        html += '<tr id="expanded-row-' + i + '" class="expanded-content-row hidden">';
+                        html += '<td colspan="10"><div class="expanded-content-container">';
+
+                        // Requested Date - hidden on < 576px
+                        html += '<div class="expanded-item show-mobile"><span class="expanded-item-label">Requested Date</span><span class="expanded-item-value">' + r.Compoffdate + '</span></div>';
+
+                        // Note - hidden on < 1440px
+                        html += '<div class="expanded-item show-laptop"><span class="expanded-item-label">Note</span><span class="expanded-item-value">' + (r.Note || 'N/A') + '</span></div>';
+
+                        // Employee Name - hidden on < 1024px
+                        html += '<div class="expanded-item show-small-laptop"><span class="expanded-item-label">Employee Name</span><span class="expanded-item-value">' + r.EmpName + '</span></div>';
+
+                        // Comp-off Type - hidden on < 768px
+                        html += '<div class="expanded-item show-tablet"><span class="expanded-item-label">Comp-off Type</span><span class="expanded-item-value">' + typeDisplay + '</span></div>';
+
+                        html += '</div></td></tr>';
+                    }
+                }
+                html += '</tbody></table>';
+                document.getElementById('ListBind').innerHTML = html;
+            };
+
+            self.updateTable = function () {
+                if (self.CompOffApplList().length > 0) self.populateTable();
+            };
+
+            self.currentPage.subscribe(function () { self.updateTable(); });
+            self.filteredCompOffApplList.subscribe(function () { self.updateTable(); });
+            self.selectedStatus.subscribe(function () { self.currentPage(1); self.updateTable(); });
+            self.selectedCompOffType.subscribe(function () { self.currentPage(1); self.updateTable(); });
+
+            // ── Clear filters ──
+            self.clearFilters = function () {
+                self.selectedCompOffType('All');
+                self.selectedStatus('All');
+                self.currentPage(1);
+            };
+
+            // ── Load menus ──
+            self.loadMenues = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({ command: 'LoadMenues', record: {} }, function (result) {
+                    parseMenu(result.data.menuList);
+                    self.menulistforsearch(result.data.menuList);
+                    searchOptions = self.menulistforsearch().filter(function (i) { return i.viewUrl && i.viewUrl !== ''; }).map(function (i) { return { name: i.title, url: i.viewUrl }; });
+                    for (var j = 0; j < result.data.menuList.length; j++) {
+                        var m = result.data.menuList[j];
+                        if (m.ChkHeader && m.title === "My Space") { self.empprofilecheck(m.viewUrl); self.profilesetting(m.title); }
+                        else if (m.ChkHeader && m.title === "Organizational Chart") { self.menulistorgchart(m.viewUrl); }
+                        else if (m.ChkHeader && m.title === "Emp Changes Request Form V2") { self.menulistchangereq(m.viewUrl); }
+                    }
+                    self.userName(result.data.username);
+                    self.usersupervisor(result.data.supervisor);
+                    self.userdepartment(result.data.department);
+                    self.userjoiningDate(result.data.joiningDate);
+                    self.userinternalId(result.data.internalId);
+                    self.usercompanyname(result.data.companyname);
+                    self.userExpenseor(result.data.Expenseor);
+                    self.userimageUrl(sessionStorage.getItem('imageURL'));
+                    self.Error(result.data.error);
+                    self.AjaxLoading(false);
+                });
+            };
+
+            // ── Load Comp-off list ──
+            self.LoadCompOffApplList = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({ command: 'LoadCompOffApplList', record: {} }, function (result) {
+                    self.holidayList(result.data.holidayList);
+                    self.LoadApplicationStatusList(result.data.LoadApplicationStatusList);
+                    self.fileUrl(result.data.fileUrl);
+                    self.fileName(result.data.fileName);
+                    $("#expurls").val(result.data.expuploadurl);
+                    var compData = (result.data.CompOffApplList || []).map(function (item) {
+                        item.statusClass = self.getStatusClass(item.statusid);
+                        return item;
+                    });
+                    self.CompOffApplList(compData);
+                    self.currentPage(1);
+                    self.populateTable();
+                    self.Error(result.data.error);
+                    self.AjaxLoading(false);
+                });
+            };
+
+            // ── Click handler: document number link ──
+            $(document).on("click", ".docno-link", function () {
+                var vls = $(this).data('btn-id');
+                var statusId = $(this).data('status-id');
+                self.isReadOnly(statusId == 4);
+
+
+                $("#hdvalue").val(vls);
+
+
+                // ── EDIT MODE ──
+                self.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'ViewCompOFFApplication',
+                    record: {}, recordId: vls, mode: 2
+                }, function (result) {
+                    //  alert("dataa" + JSON.stringify(result.data.leaveAppl))
+                    var appl = result.data.leaveAppl || {};
+
+                    // Populate KO observables
+                    self.date(appl.date || '');
+                    self.expiryDate(appl.expdate || '');
+                    self.reason(appl.reason || '');
+                    self.workhours(appl.workhours || '');
+                    self.start_time(appl.start_time || '');
+                    self.end_time(appl.end_time || '');
+                    self.recordId(appl.id || vls);
+
+
+
+
+                    // Populate DOM fields directly (KO binding also updates them)
+                    $("#CompOffapplyDateupdate").val(appl.date || '');
+                    $("#ExpiryCompOffDateUpdate").val(appl.expdate || '');
+                    $("#CompOffreasonupdate").val(appl.reason || '');
+                    $("#workinghoursupdate").val(appl.workhours || '');
+                    $("#startTimeUpdate").val(appl.start_time || '');
+                    $("#endTimeUpdate").val(appl.end_time || '');
+
+                    // Re-init the date picker on the update field with validations
+
+                    var publicHolidaysEdit = $("#holidayList").val() || "";
+
+                    // Convert holidays string to array safely
+                    var holidayArray = publicHolidaysEdit
+                        .split(',')
+                        .map(function (d) { return d.trim(); });
+
+                    var dpEl = document.getElementById('CompOffapplyDateupdate');
+                    if (dpEl._flatpickr) dpEl._flatpickr.destroy();
+
+                    flatpickr("#CompOffapplyDateupdate", {
+                        dateFormat: "d/m/Y",
+                        defaultDate: appl.date || null,
+
+                        onChange: function (selectedDates, dateStr, instance) {
+
+                            setFieldError('CompOffapplyDateupdate', 'err-date', false);
+
+                            if (selectedDates.length === 0) {
+                                self.date('');
+                                self.expiryDate('');
+                                $("#ExpiryCompOffDateUpdate").val('');
+                                return;
+                            }
+
+                            var selectedDate = selectedDates[0];
+                            var today = new Date();
+
+                            // Remove time part
+                            selectedDate.setHours(0, 0, 0, 0);
+                            today.setHours(0, 0, 0, 0);
+
+                            // ✅ 1️⃣ Future date validation
+                            if (selectedDate > today) {
+                                toastr.error("❌ Future date selection is not allowed.");
+                                instance.clear();
+                                return;
+                            }
+
+                            // ✅ 2️⃣ Only last 30 days allowed
+                            var thirtyDaysAgo = new Date();
+                            thirtyDaysAgo.setHours(0, 0, 0, 0);
+                            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+                            if (selectedDate < thirtyDaysAgo) {
+                                toastr.error("❌ You can only apply within the last 30 days.");
+                                instance.clear();
+                                return;
+                            }
+
+                            // ✅ 3️⃣ Weekend / Public holiday validation
+                            var day = selectedDate.getDay();
+                            var isWeekend = (day === 0 || day === 6);
+                            var isPublicHoliday = holidayArray.includes(dateStr);
+
+                            if (!isWeekend && !isPublicHoliday) {
+
+                                toastr.warning("⚠️ Selected date must be a weekend or public holiday.");
+
+                                setTimeout(function () {
+                                    instance.clear();
+                                    $("#CompOffapplyDateupdate").val('');
+                                    self.date('');
+                                    $("#ExpiryCompOffDateUpdate").val('');
+                                    self.expiryDate('');
+                                }, 10);
+
+                                return;
+                            }
+
+                            // ✅ 4️⃣ Valid date → Update observable & calculate expiry
+                            self.date(dateStr);
+
+                            var parts = dateStr.split('/');
+                            if (parts.length === 3) {
+
+                                var dObj = new Date(
+                                    parseInt(parts[2]),
+                                    parseInt(parts[1]) - 1,
+                                    parseInt(parts[0])
+                                );
+
+                                dObj.setDate(dObj.getDate() + 30);
+
+                                var dd = String(dObj.getDate()).padStart(2, '0');
+                                var mm = String(dObj.getMonth() + 1).padStart(2, '0');
+                                var yyyy = dObj.getFullYear();
+
+                                var expiry = dd + '/' + mm + '/' + yyyy;
+
+                                self.expiryDate(expiry);
+                                $("#ExpiryCompOffDateUpdate").val(expiry);
+                            }
+                        }
+                    });
+                    // Pre-fill expiry date if date is already set
+                    if (appl.date) {
+                        var parts = (appl.date).split('/');
+                        if (parts.length === 3) {
+                            var dObj = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
+                            dObj.setDate(dObj.getDate() + 30);
+                            var expStr = String(dObj.getDate()).padStart(2, '0') + '/' + String(dObj.getMonth() + 1).padStart(2, '0') + '/' + dObj.getFullYear();
+                            self.expiryDate(expStr);
+                            $("#ExpiryCompOffDateUpdate").val(expStr);
+                        }
+                    }
+
+                    // Re-init time pickers on the update fields
+                    document.querySelectorAll('.time-picker-update').forEach(function (el) {
+                        if (el._flatpickr) el._flatpickr.destroy();
+                        flatpickr(el, {
+                            enableTime: true, noCalendar: true,
+                            dateFormat: "h:i K", time_24hr: false,
+                            onChange: function () { recalcUpdateHours(); }
+                        });
+                    });
+                    // Pre-fill times if available
+                    if (appl.startTime) {
+                        var spEl = document.getElementById('startTimeUpdate');
+                        if (spEl._flatpickr) spEl._flatpickr.setDate(appl.startTime, false, "h:i K");
+                        else spEl.value = appl.startTime;
+                    }
+                    if (appl.endTime) {
+                        var epEl = document.getElementById('endTimeUpdate');
+                        if (epEl._flatpickr) epEl._flatpickr.setDate(appl.endTime, false, "h:i K");
+                        else epEl.value = appl.endTime;
+                    }
+
+                    // Show delete button
+                    if (self.isReadOnly()) {
+                        $("#idDeleteUpdate").hide();
+                        $("#idSaveUpdate").hide();
+                    } else {
+                        $("#idDeleteUpdate").show();
+                        $("#idSaveUpdate").show();
+                    }
+
+                    self.Error(result.data.error);
+                    self.AjaxLoading(false);
+
+                    // Open the modal
+                    openSubList();
+                });
+
+
+
+            });
+
+
+            // ── Hours recalculation for the edit modal ──
+            window.recalcUpdateHours = function () {
+                var startVal = $("#startTimeUpdate").val().trim();
+                var endVal = $("#endTimeUpdate").val().trim();
+                if (!startVal || !endVal) return;
+                function parseTime(t) {
+                    var p = t.match(/(\d+):(\d+)\s*(AM|PM)/i);
+                    if (!p) return null;
+                    var h = parseInt(p[1]), m = parseInt(p[2]), mer = p[3].toUpperCase();
+                    if (mer === 'PM' && h < 12) h += 12;
+                    if (mer === 'AM' && h === 12) h = 0;
+                    return h * 60 + m;
+                }
+                var sm = parseTime(startVal), em = parseTime(endVal);
+                if (sm !== null && em !== null) {
+                    var diff = em - sm;
+                    if (diff < 0) diff += 1440;
+                    var h = Math.floor(diff / 60);
+                    var m = diff % 60;
+                    var hrs = h + '.' + (m < 10 ? '0' : '') + m;
+                    $("#workinghoursupdate").val(hrs);
+                    self.workhours(hrs);
+                }
+            };
+
+            // Also recalc when typing directly (fallback)
+            $(document).on('change', '#startTimeUpdate, #endTimeUpdate', function () {
+                recalcUpdateHours();
+            });
+
+            // ── Validation helpers for edit modal ──
+            function setFieldError(fieldId, errId, hasError) {
+                var f = document.getElementById(fieldId);
+                var e = document.getElementById(errId);
+                if (!f || !e) return;
+                if (hasError) { f.classList.add('field-error'); e.classList.add('visible'); }
+                else { f.classList.remove('field-error'); e.classList.remove('visible'); }
+            }
+            function clearAllErrors() {
+                setFieldError('CompOffapplyDateupdate', 'err-date', false);
+                // Reset the error message text to default
+                var errDate = document.getElementById('err-date');
+                if (errDate) errDate.textContent = 'Please select the comp-off date (weekend/holiday only).';
+                setFieldError('startTimeUpdate', 'err-start', false);
+                setFieldError('endTimeUpdate', 'err-end', false);
+                setFieldError('workinghoursupdate', 'err-hours', false);
+                setFieldError('CompOffreasonupdate', 'err-reason', false);
+            }
+
+            // ── Save / Update ──
+            self.validationSave = function (str) {
+                var isUpdate = (str === 'update');
+                var id = $("#hdvalue").val();
+                var compoffDate, expdate, compreason, hoursworked, startTime, endTime;
+
+                if (isUpdate) {
+                    compoffDate = $("#CompOffapplyDateupdate").val().trim();
+                    startTime = $("#startTimeUpdate").val().trim();
+                    endTime = $("#endTimeUpdate").val().trim();
+                    compreason = $("#CompOffreasonupdate").val().trim();
+                    hoursworked = $("#workinghoursupdate").val();
+                    expdate = $("#ExpiryCompOffDateUpdate").val().trim();
+                } else {
+                    compoffDate = $("#CompOffapplyDate").val().trim();
+                    expdate = $("#ExpiryCompOffDate").val().trim();
+                    startTime = $("#startTime").val().trim();
+                    endTime = $("#endTime").val().trim();
+                    compreason = $("#CompOffreason").val().trim();
+                    hoursworked = $("#hours-worked").val();
+                }
+
+                // ── Validate ──
+                var isValid = true;
+                if (isUpdate) clearAllErrors();
+
+                if (!compoffDate) {
+                    if (isUpdate) setFieldError('CompOffapplyDateupdate', 'err-date', true);
+                    else toastr.error("Please select the Date of extra work.");
+                    isValid = false;
+                } else if (isUpdate) {
+                    // Validate it's a weekend or public holiday
+                    var phList = ["26/01/2025", "15/08/2025", "02/10/2025", "25/12/2026"];
+                    var dParts = compoffDate.split('/');
+                    if (dParts.length === 3) {
+                        var dCheck = new Date(parseInt(dParts[2]), parseInt(dParts[1]) - 1, parseInt(dParts[0]));
+                        var dayOfWeek = dCheck.getDay();
+                        var isWknd = (dayOfWeek === 0 || dayOfWeek === 6);
+                        var isPH = phList.indexOf(compoffDate) !== -1;
+                        if (!isWknd && !isPH) {
+                            setFieldError('CompOffapplyDateupdate', 'err-date', true);
+                            document.getElementById('err-date').textContent = 'Please select a weekend or public holiday date.';
+                            toastr.warning("⚠️ Selected date is a weekday. Please choose a weekend or public holiday.");
+                            isValid = false;
+                        }
+                    }
+                    // Also compute expiry if not already set
+                    if (isValid) {
+                        expdate = (function () {
+                            var p = compoffDate.split('/');
+                            var d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+                            d.setDate(d.getDate() + 30);
+                            return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+                        })();
+                    }
+                }
+                if (isUpdate && !startTime) {
+                    setFieldError('startTimeUpdate', 'err-start', true);
+                    isValid = false;
+                }
+                if (isUpdate && !endTime) {
+                    setFieldError('endTimeUpdate', 'err-end', true);
+                    isValid = false;
+                }
+
+                if (!compreason) {
+                    if (isUpdate) setFieldError('CompOffreasonupdate', 'err-reason', true);
+                    else toastr.error("Please enter reason.");
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    if (isUpdate) toastr.error("Please fix the highlighted fields.");
+                    return false;
+                }
+
+                // ── Submit ──
+                self.AjaxLoading(true);
+                var data = {
+                    command: "SaveCompOffLeaveApplication",
+                    rec: { applyDate: compoffDate, expdate: expdate, starttym: startTime, endtym: endTime, reason: compreason, workhours: hoursworked },
+                    id: id
+                };
+
+                self.LoadViaAjax(data, function (result) {
+                    self.AjaxLoading(false);
+                    //   alert("result: " + JSON.stringify(result));
+
+                    /* =======================
+                       SERVER RESPONSE CHECK
+                    ======================= */
+
+                    if (!result) {
+                        toastr.error("No response from server.");
+                        return;
+                    }
+
+                    /* 🔴 Top level failure */
+                    if (!result.success) {
+                        toastr.error("Unexpected server error.");
+                        return;
+                    }
+
+                    /* 🔴 Inner failure (your duplicate case) */
+                    if (result.data && result.data.success === false) {
+
+                        var msg = "Unexpected server error.";
+
+                        if (result.data.data &&
+                            result.data.data.failed &&
+                            result.data.data.failed.length > 0) {
+
+                            msg = result.data.data.failed[0].message.trim();
+                        }
+
+                        toastr.error(msg);   // 👉 Shows: Duplicate entry found for the same date.
+                        return;              // ⛔ STOP HERE
+                    }
+
+                    /* 🔴 Safety check (if failed array exists directly) */
+                    if (result.data?.data?.failed?.length > 0) {
+                        toastr.error(result.data.data.failed[0].message.trim());
+                        return;
+                    }
+
+                    /* ✅ SUCCESS CASE */
+                    var successMsg = "Comp Off submitted successfully.";
+
+                    if (result.data?.data?.success?.length > 0) {
+                        successMsg = result.data.data.success[0].message;
+                    }
+
+                    toastr.success(successMsg);
+
+                    // 1. Close the modal immediately (if in edit mode)
+                    closeSubList();
+
+                    // 2. Reset apply-form fields
+                    $("#CompOffapplyDate").val('');
+                    $("#CompOffreason").val('');
+                    $("#hours-worked").val('');
+
+                    // 3. Navigate back to list section and refresh
+                    var compoffRequestForm = document.getElementById('compoff-request-form');
+                    var compoffRequestSection = document.getElementById('compoff-request-section');
+                    if (compoffRequestForm) compoffRequestForm.classList.add('hidden');
+
+                    self.AjaxLoading(true);
+                    setTimeout(function () {
+                        if (compoffRequestSection) compoffRequestSection.classList.remove('hidden');
+                        self.LoadCompOffApplList();
+                        self.AjaxLoading(false);
+                    }, 500);
+                });
+            };
+
+            // ── Delete ──
+            self.validationDelete = function (str) {
+                if (!confirm("Are you sure you want to delete this comp-off request?")) return false;
+                var id = $("#hdvalue").val();
+                if (!id) { toastr.error("Record ID not found."); return false; }
+                self.AjaxLoading(true);
+                self.LoadViaAjax({ command: "DeleteCompOffLeaveApplication", id: id, record: {} }, function (result) {
+                    self.AjaxLoading(false);
+                    if (!result || !result.data) { toastr.error("Invalid response from server."); return; }
+
+                    // Success check: handles both array of messages and boolean success flag
+                    var isSuccess = false;
+                    var successMessages = [];
+
+                    if (result.data.success) {
+                        if (Array.isArray(result.data.success)) {
+                            if (result.data.success.length > 0) {
+                                isSuccess = true;
+                                successMessages = result.data.success;
+                            }
+                        } else if (result.data.success === true || result.data.success === "true") {
+                            isSuccess = true;
+                        }
+                    }
+
+                    if (isSuccess) {
+                        if (successMessages.length > 0) {
+                            successMessages.forEach(function (i) { toastr.success(i.message || "Deleted successfully"); });
+                        } else {
+                            toastr.success("Record deleted successfully.");
+                        }
+
+                        // 1. Close the modal immediately
+                        closeSubList();
+
+                        // 2. Ensure section visibility
+                        var compoffRequestForm = document.getElementById('compoff-request-form');
+                        var compoffRequestSection = document.getElementById('compoff-request-section');
+                        if (compoffRequestForm) compoffRequestForm.classList.add('hidden');
+
+                        // 3. Refresh list and show section
+                        self.AjaxLoading(true);
+                        setTimeout(function () {
+                            if (compoffRequestSection) compoffRequestSection.classList.remove('hidden');
+                            self.LoadCompOffApplList();
+                            self.AjaxLoading(false);
+                        }, 500);
+                    } else if (result.data.failed && result.data.failed.length) {
+                        result.data.failed.forEach(function (i) { toastr.error(i.message); });
+                    } else {
+                        toastr.error("Deletion failed or unexpected server response.");
+                    }
+                });
+            };
+
+            // ── Cancel / back to list ──
+            self.validationCancel = function (str) {
+                closeSubList();
+                var compoffRequestSection = document.getElementById('compoff-request-section');
+                var compoffRequestForm = document.getElementById('compoff-request-form');
+                compoffRequestForm.classList.add('hidden');
+                self.AjaxLoading(true);
+                setTimeout(function () {
+                    compoffRequestSection.classList.remove('hidden');
+                    self.LoadCompOffApplList();
+                    self.AjaxLoading(false);
+                }, 600);
+            };
+
+            // ── Apply comp-off button ──
+            self.validationNew = function (str) {
+                $("#hdvalue").val('');
+                self.date(null); self.startTime(null); self.endTime(null);
+                self.reason(null); self.workhours(null); self.expiryDate(null);
+                var dp = document.getElementById("CompOffapplyDate");
+                if (dp && dp._flatpickr) dp._flatpickr.clear();
+                document.querySelectorAll(".time-picker").forEach(function (p) { if (p._flatpickr) p._flatpickr.clear(); });
+                $("#CompOffreason, #hours-worked, #ExpiryCompOffDate, #shiftidval").val('');
+            };
+        }
+
+        // ── Bootstrap ──
+        // ── Initialization function (called when backend script is ready) ──
+        function initApp() {
+            if (sessionStorage.getItem('key') == null) {
+                $('#customModal').show();
+                $('#modalOkButton').on('click', function () {
+                    $('#customModal').hide();
+                    window.location.href = sessionStorage.getItem('LoginUrl') || '#';
+                });
+            }
+            if (typeof BaseViewModel !== 'undefined') {
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                viewModel.AjaxLoading(false);
+                viewModel.loadMenues();
+                viewModel.LoadCompOffApplList();
+            } else {
+                console.error("BaseViewModel is not defined. Ensure your backend script is loading correctly.");
+            }
+        }
+
+        $(document).ready(function () {
+            // Apply comp-off button → show form
+            document.getElementById('apply-compoff-btn').addEventListener('click', function () {
+                if (typeof viewModel !== 'undefined') viewModel.validationNew('New');
+                var s = document.getElementById('compoff-request-section');
+                var f = document.getElementById('compoff-request-form');
+                s.classList.add('hidden');
+                f.classList.remove('hidden');
+            });
+
+            // Cancel on apply form
+            $(document).on('click', '#cancel_request', function () {
+                if (typeof viewModel !== 'undefined') viewModel.validationCancel('Cancel');
+            });
+
+            // Mobile menu toggle
+            const mobBtn = document.getElementById('mobile-menu-button');
+            if (mobBtn) {
+                mobBtn.addEventListener('click', function () {
+                    const sidebar = document.querySelector('.main-sidebar');
+                    if (sidebar) {
+                        sidebar.classList.toggle('hidden');
+                        sidebar.classList.toggle('flex');
+                        sidebar.classList.toggle('z-40');
+                    }
+                });
+            }
+
+            // Global toggle function for row expansion
+            window.toggleRowExpansion = function (btn, index) {
+                const expandedRow = document.getElementById('expanded-row-' + index);
+                const icon = btn.querySelector('.material-icons');
+                if (expandedRow) {
+                    if (expandedRow.classList.contains('hidden')) {
+                        expandedRow.classList.remove('hidden');
+                        icon.textContent = 'remove';
+                    } else {
+                        expandedRow.classList.add('hidden');
+                        icon.textContent = 'add';
+                    }
+                }
+            };
+
+            // Responsive table update on resize
+            let resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    if (typeof viewModel !== 'undefined' && typeof viewModel.updateTable === 'function') {
+                        viewModel.updateTable();
+                    }
+                }, 250);
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        // Trigger initialization as soon as the script loads
+        DataExchange.onload = function () {
+            if (typeof initApp === 'function') initApp();
+        };
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+
+    <!-- Search functionality -->
+    <script>
+        let searchOptions = [];
+        var searchInput = document.getElementById('search-input');
+        var searchSuggestions = document.getElementById('search-suggestions');
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                var query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    var filtered = searchOptions.filter(function (o) { return o.name.toLowerCase().includes(query); });
+                    if (filtered.length) {
+                        filtered.forEach(function (o) {
+                            var div = document.createElement('div');
+                            div.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            div.textContent = o.name;
+                            div.addEventListener('mousedown', function () { window.location.href = o.url; });
+                            searchSuggestions.appendChild(div);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else { searchSuggestions.classList.add('hidden'); }
+                } else { searchSuggestions.classList.add('hidden'); }
+            });
+            searchInput.addEventListener('blur', function () {
+                setTimeout(function () { searchSuggestions.classList.add('hidden'); }, 150);
+            });
+        }
+    </script>
+
+
+</body>
+
+</html>

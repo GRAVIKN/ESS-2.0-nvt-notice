@@ -1,0 +1,1666 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Approve Expense</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+
+    <!-- <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+	<link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css">
+	
+	
+<link rel="stylesheet" href="https://cdn.datatables.net/2.2.1/css/dataTables.bootstrap.css"/>
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css"/>
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.dataTables.min.css"> -->
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        .clshide {
+            display: none !important;
+        }
+
+        .autoWithChild {
+            width: auto;
+        }
+
+        .DateWidth {
+            width: 100px !important;
+        }
+
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+    </script>
+
+    <script>
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observable();
+            self.menuList = ko.observableArray();
+            self.ExpenseList = ko.observableArray();
+            self.expensesList = ko.observableArray();
+            self.ApproveExpenseList = ko.observableArray();
+            self.RejectExpenseList = ko.observableArray();
+            self.tranDate = ko.observableArray();
+            self.expensedate = ko.observableArray();
+            self.userName = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.Headmemo = ko.observable();
+            self.date = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.joiningDate = ko.observable();
+            self.employee = ko.observable();
+            self.employeeList = ko.observableArray();
+            // self.EmpName = ko.observableArray();
+            self.companyname = ko.observable();
+            self.companyid = ko.observable();
+            self.shouldShowExpenselList = ko.observable(true);
+            self.shouldShowViewExpense = ko.observable(false);
+            self.shouldShowViewExpenseOnly = ko.observable(false);
+            self.imageURL = ko.observable();
+
+            self.EmpExpenseList = ko.observableArray();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.empExpensorName = ko.observable();
+            self.expapprover = ko.observable();
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageURL(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        $('#ExpSuper').val(result.data.Expenseor);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+
+            self.loadPendingExpenseList = function () {
+                self.showViewExpense();
+                DisplayLoadingDiv()
+                self.LoadViaAjax({
+                    command: 'loadPendingExpenseList',
+                    record: {}
+                },
+                    function (result) {
+                        self.ExpenseList(result.data.ExpenseList);
+                        self.employeeList(result.data.employeeList);
+                        self.Error(result.data.error);
+                        $('#tblExpenses').empty();
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblExpenses\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents +=
+                            "<th class=\"text-center chk_new sorting_disabled\"><input type=\"checkbox\" id=\"chk_new\" title=\"Select ALL\"></th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th>Name</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th>Memo</th>";
+                        tablecontents += "<th class=\"text-center\">Currency</th>";
+                        tablecontents += "<th class=\"text-right\">Amount</th>";
+                        tablecontents += "<th class=\"text-center sorting_disabled\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.ExpenseList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><input type=\"checkbox\" class=\"checkbox\" id=chkBox" +
+                                result.data.ExpenseList[i]["cnt"] + " value=" + result.data.ExpenseList[i][
+                                "id"
+                                ] + " name=" + result.data.ExpenseList[i]["id"] + " /></td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                "tranid"
+                            ] + "</td>";
+                            tablecontents += "<td>" + result.data.ExpenseList[i]["entity"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                "trandate"
+                            ] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"text-center; label label-warning\">" +
+                                result.data.ExpenseList[i]["approvalstatus"] + "</span></td>";
+
+                            tablecontents += "<td>" + result.data.ExpenseList[i]["memo"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                "currency"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-right\">" + result.data.ExpenseList[i][
+                                "amount"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + "<button data-btn-id=" + result.data
+                                .ExpenseList[i]["id"] +
+                                "  class=\"btn btn-primary btnViewExpenses \" style=\"font-weight: bold;min-width:50px;\" class=\"btn btn-info form-control btn-xs\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></td>";
+
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("example33").innerHTML = tablecontents;
+                        // $('#tblExpenses').DataTable({
+                        //     "aoColumnDefs": [{
+                        //         "bSortable": false,
+                        //         "aTargets": ["sorting_disabled"]
+                        //     }],
+                        //     "order": [
+                        //         [1, 'asc']
+                        //     ],
+                        // });
+                        $('#tblExpenses').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for: ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+
+                        HideLoadingDiv();
+                    });
+            }
+
+            //self.ViewExpenses = function(obj){  
+            self.ViewExpenses = $(document).on("click", ".btnViewExpenses", function () {
+                DisplayLoadingDiv();
+                var vls = $(this).data('btn-id');
+                self.ViewExpenseList();
+                self.LoadViaAjax({
+                    command: 'ViewExpensesForPending',
+                    recordId: vls,
+                    record: {}
+                }, //obj.id
+                    function (result) {
+                        var recordId = vls; //obj.id;				
+                        $("#recordId").val(recordId);
+                        self.expensesList(result.data.expensesList);
+                        self.tranDate(result.data.tranDate);
+                        self.Headmemo(result.data.Headmemo);
+                        self.empExpensorName(result.data.empExpensorName);
+                        self.expapprover(result.data.expapprover);
+                        self.Error(result.data.error);
+                        $("#idapprove").show();
+                        $("#idreject").show();
+                        HideLoadingDiv();
+                    });
+                //} 	
+            });
+
+            //self.ViewExpensesaprej = function(obj){  
+            self.ViewExpensesaprej = $(document).on("click", ".btnViewExpensesaprej", function () {
+                var vls = $(this).data('btn-id');
+                DisplayLoadingDiv();
+                self.ShowApproveRejlist();
+                self.LoadViaAjax({
+                    command: 'ViewExpensesForPending',
+                    recordId: vls,
+                    record: {}
+                }, //obj.id
+                    function (result) {
+                        var recordId = vls; //obj.id;
+                        $("#recordId").val(recordId);
+                        self.expensesList(result.data.expensesList);
+                        self.tranDate(result.data.tranDate);
+                        self.Headmemo(result.data.Headmemo);
+                        self.empExpensorName(result.data.empExpensorName);
+                        self.expapprover(result.data.expapprover);
+                        self.Error(result.data.error);
+                        $("#idapprove").hide();
+                        $("#idreject").hide();
+                        HideLoadingDiv();
+                    });
+                //}
+            });
+
+            self.loadApproveExpenseList = function () {
+                self.showViewExpense();
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'loadApproveExpenseList',
+                    record: {}
+                },
+                    function (result) {
+                        self.ApproveExpenseList(result.data.ApproveExpenseList);
+                        self.employeeList(result.data.employeeList);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblApproveExpenses\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th>Name</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th>Memo</th>";
+                        tablecontents += "<th class=\"text-center\">Currency</th>";
+                        tablecontents += "<th class=\"text-right\">Amount</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.ApproveExpenseList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.ApproveExpenseList[i][
+                                "tranid"
+                            ] + "</td>";
+                            tablecontents += "<td>" + result.data.ApproveExpenseList[i]["entity"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.ApproveExpenseList[i][
+                                "trandate"
+                            ] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"text-center; label label-success\">" +
+                                result.data.ApproveExpenseList[i]["approvalstatus"] + "</span></td>";
+
+                            tablecontents += "<td>" + result.data.ApproveExpenseList[i]["memo"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.ApproveExpenseList[i][
+                                "currency"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-right\">" + result.data.ApproveExpenseList[i][
+                                "amount"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + "<button data-btn-id=" + result.data
+                                .ApproveExpenseList[i]["id"] +
+                                "  class=\"btn btn-primary btnViewExpensesaprej \" style=\"font-weight: bold;min-width:50px;\" class=\"btn btn-info form-control btn-xs\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></td>";
+
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("example22").innerHTML = tablecontents;
+                        // $('#tblApproveExpenses').DataTable({
+                        //     columnDefs: [{
+                        //         orderable: false,
+                        //         targets: "no-sort"
+                        //     }]
+                        // });
+                        $('#tblApproveExpenses').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            }
+
+            self.loadRejectExpenseList = function () {
+                DisplayLoadingDiv();
+                self.showViewExpense();
+                self.LoadViaAjax({
+                    command: 'loadRejectExpenseList',
+                    record: {}
+                },
+                    function (result) {
+                        self.RejectExpenseList(result.data.RejectExpenseList);
+                        self.employeeList(result.data.employeeList);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblrejectExpenses\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th>Name</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th>Memo</th>";
+                        tablecontents += "<th class=\"text-center\">Currency</th>";
+                        tablecontents += "<th class=\"text-right\">Amount</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.RejectExpenseList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.RejectExpenseList[i][
+                                "tranid"
+                            ] + "</td>";
+                            tablecontents += "<td>" + result.data.RejectExpenseList[i]["entity"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.RejectExpenseList[i][
+                                "trandate"
+                            ] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"text-center; label label-danger\">" +
+                                result.data.RejectExpenseList[i]["approvalstatus"] + "</span></td>";
+
+                            tablecontents += "<td>" + result.data.RejectExpenseList[i]["memo"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.RejectExpenseList[i][
+                                "currency"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-right\">" + result.data.RejectExpenseList[i][
+                                "amount"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + "<button data-btn-id=" + result.data
+                                .RejectExpenseList[i]["id"] +
+                                "  class=\"btn btn-primary btnViewExpensesaprej \" style=\"font-weight: bold;min-width:50px;\" class=\"btn btn-info form-control btn-xs\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></td>";
+
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("example11").innerHTML = tablecontents;
+                        $('#tblrejectExpenses').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+                        // $(document).ready(function () {
+                        //     function initializeDataTable() {
+                        //         if (!$('#tblrejectExpenses').length) {
+                        //             console.warn("Table not found!");
+                        //             return;
+                        //         }
+
+                        //         if ($.fn.DataTable.isDataTable('#tblrejectExpenses')) {
+                        //             $('#tblrejectExpenses').DataTable().destroy();
+                        //         }
+
+                        //         setTimeout(function () {
+                        //             if (window.matchMedia("(max-width: 768px)").matches) {
+                        //                 new DataTable('#tblrejectExpenses', {
+                        //                     responsive: {
+                        //                         details: {
+                        //                             display: DataTable.Responsive.display.modal({
+                        //                                 header: function (row) {
+                        //                                     var data = row.data();
+                        //                                     return 'Details for ' + data[0] + ' ' + data[1];
+                        //                                 }
+                        //                             }),
+                        //                             renderer: DataTable.Responsive.renderer.tableAll({
+                        //                                 tableClass: 'table'
+                        //                             })
+                        //                         }
+                        //                     }
+                        //                 });
+                        //             } else {
+                        //                 $('#tblrejectExpenses').DataTable({
+                        //                     responsive: true,
+                        //                     details: {
+                        //                         display: DataTable.Responsive.display.modal({
+                        //                             header: function (row) {
+                        //                                 var data = row.data();
+                        //                                 return 'Details for ' + data[0] + ' ' + data[1];
+                        //                             }
+                        //                         }),
+                        //                         renderer: DataTable.Responsive.renderer.tableAll({
+                        //                             tableClass: 'table'
+                        //                         })
+                        //                     }
+                        //                 });
+                        //             }
+                        //         }, 200);
+                        //     }
+
+                        //     $(document).on('click', '#rejected_wrapper', function () {
+                        //         console.log("Initializing DataTable...");
+                        //         initializeDataTable();
+                        //     });
+                        // });
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            }
+
+            // self.loadEmployeeList = function () {
+            //     DisplayLoadingDiv();
+            //     self.showViewExpense();
+            //     self.LoadViaAjax({
+            //             command: 'LoadEmployeeList',
+            //             record: {}
+            //         },
+            //         function (result) {
+            //             self.employeeList(result.data.employeeList);
+            //             HideLoadingDiv();
+            //         });
+            // }
+
+            self.LoadPendingListEmpWise = function () {
+                var EmpID = $('#employees').val();
+                if (EmpID != "") {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'LoadPendingListEmpWise',
+                        employeeId: EmpID,
+                        record: {}
+                    },
+                        function (result) {
+                            self.ExpenseList(result.data.ExpenseList);
+                            $('#tblExpenses').empty();
+                            var tablecontents = "";
+                            tablecontents +=
+                                "<table id=\"tblExpenses\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                            tablecontents += "<thead>";
+                            tablecontents += "<tr>";
+                            tablecontents +=
+                                "<th class=\"text-center chk_new sorting_disabled\"><input type=\"checkbox\" id=\"chk_new\" title=\"Select ALL\"></th>";
+                            tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                            tablecontents += "<th>Name</th>";
+                            tablecontents += "<th class=\"text-center\">Date</th>";
+                            tablecontents += "<th class=\"text-center\">Status</th>";
+                            tablecontents += "<th>Memo</th>";
+                            tablecontents += "<th class=\"text-center\">Currency</th>";
+                            tablecontents += "<th class=\"text-right\">Amount</th>";
+                            tablecontents += "<th class=\"text-center sorting_disabled\">Actions</th>";
+                            tablecontents += "</tr>";
+                            tablecontents += "</thead>";
+                            tablecontents += "<tbody>";
+                            for (var i = 0; i < result.data.ExpenseList.length; i++) {
+                                tablecontents += "<tr>";
+                                tablecontents +=
+                                    "<td class=\"text-center\"><input type=\"checkbox\" class=\"checkbox\" id=chkBox" +
+                                    result.data.ExpenseList[i]["cnt"] + " value=" + result.data.ExpenseList[i][
+                                    "id"
+                                    ] + " name=" + result.data.ExpenseList[i]["id"] + " /></td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                    "tranid"
+                                ] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                    "entity"
+                                ] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                    "trandate"
+                                ] + "</td>";
+                                tablecontents +=
+                                    "<td class=\"text-center\"><span class=\"text-center; label label-warning\">" +
+                                    result.data.ExpenseList[i]["approvalstatus"] + "</span></td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                    "memo"
+                                ] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ExpenseList[i][
+                                    "currency"
+                                ] + "</td>";
+                                tablecontents += "<td class=\"text-right\">" + result.data.ExpenseList[i][
+                                    "amount"
+                                ] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + "<button data-btn-id=" + result
+                                    .data.ExpenseList[i]["id"] +
+                                    "  class=\"btn btn-primary btnViewExpenses \" style=\"font-weight: bold;min-width:50px;\" class=\"btn btn-info form-control btn-xs\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></td>";
+
+                                tablecontents += "</tr>";
+                            }
+                            tablecontents += "</tbody>";
+                            tablecontents += "<table>";
+                            document.getElementById("example33").innerHTML = tablecontents;
+
+
+                            $('#tblExpenses').DataTable({
+                                responsive: {
+                                    details: {
+                                        display: DataTable.Responsive.display.modal({
+                                            header: function (row) {
+                                                var data = row.data();
+                                                return 'Details for ' + data[0] + ' ' + data[1];
+                                            }
+                                        }),
+                                        renderer: DataTable.Responsive.renderer.tableAll({
+                                            tableClass: 'table'
+                                        })
+                                    }
+                                }
+                            });
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+                    viewModel.loadPendingExpenseList();
+                }
+            }
+
+            self.LoadApproveListEmpWise = function () {
+                //DisplayLoadingDiv();
+                var EmpID = $('#Searchemployees').val();
+                if (EmpID != "") {
+                    DisplayLoadingDiv();//CR 28-02-2025
+                    self.LoadViaAjax({
+                        command: 'LoadApproveListEmpWise',
+                        employeeId: EmpID,
+                        record: {}
+                    },
+                        function (result) {
+                            self.ApproveExpenseList(result.data.ApproveExpenseList);
+                            // alert(JSON.stringify(result.data.ApproveExpenseList));
+                            var tablecontents = "";
+                            tablecontents +=
+                                "<table id=\"tblApproveExpenses\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                            tablecontents += "<thead>";
+                            tablecontents += "<tr>";
+                            tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                            tablecontents += "<th>Name</th>";
+                            tablecontents += "<th class=\"text-center\">Date</th>";
+                            tablecontents += "<th class=\"text-center\">Status</th>";
+                            tablecontents += "<th>Memo</th>";
+                            tablecontents += "<th class=\"text-center\">Currency</th>";
+                            tablecontents += "<th class=\"text-right\">Amount</th>";
+                            tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                            tablecontents += "</tr>";
+                            tablecontents += "</thead>";
+                            tablecontents += "<tbody>";
+                            for (var i = 0; i < result.data.ApproveExpenseList.length; i++) {
+                                tablecontents += "<tr>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ApproveExpenseList[
+                                    i]["tranid"] + "</td>";
+                                tablecontents += "<td>" + result.data.ApproveExpenseList[i]["entity"] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ApproveExpenseList[
+                                    i]["trandate"] + "</td>";
+                                tablecontents +=
+                                    "<td class=\"text-center\"><span class=\"text-center; label label-success\">" +
+                                    result.data.ApproveExpenseList[i]["approvalstatus"] + "</span></td>";
+                                tablecontents += "<td>" + result.data.ApproveExpenseList[i]["memo"] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.ApproveExpenseList[
+                                    i]["currency"] + "</td>";
+                                tablecontents += "<td class=\"text-right\">" + result.data.ApproveExpenseList[i]
+                                ["amount"] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + "<button data-btn-id=" + result
+                                    .data.ApproveExpenseList[i]["id"] +
+                                    "  class=\"btn btn-primary btnViewExpensesaprej \" style=\"font-weight: bold;min-width:50px;\" class=\"btn btn-info form-control btn-xs\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></td>";
+
+                                tablecontents += "</tr>";
+                            }
+                            tablecontents += "</tbody>";
+                            tablecontents += "<table>";
+                            document.getElementById("example22").innerHTML = tablecontents;
+
+                            $('#tblApproveExpenses').DataTable({
+                                responsive: {
+                                    details: {
+                                        display: DataTable.Responsive.display.modal({
+                                            header: function (row) {
+                                                var data = row.data();
+                                                return 'Details for ' + data[0] + ' ' + data[1];
+                                            }
+                                        }),
+                                        renderer: DataTable.Responsive.renderer.tableAll({
+                                            tableClass: 'table'
+                                        })
+                                    }
+                                }
+                            });
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+                    viewModel.loadApproveExpenseList();
+                    //HideLoadingDiv();
+                }
+            }
+
+            self.LoadRejectedListEmpWise = function () {
+                // DisplayLoadingDiv();
+                var EmpID = $('#Rejexpemployee').val();
+                if (EmpID != "") {
+                    DisplayLoadingDiv();//CR 28-02-2025
+                    self.LoadViaAjax({
+                        command: 'LoadRejectedListEmpWise',
+                        employeeId: EmpID,
+                        record: {}
+                    },
+                        function (result) {
+                            // var rejectExpenseList = result.data.RejectExpenseList || [];
+                            self.RejectExpenseList(result.data.RejectExpenseList);
+                            //self.RejectExpenseList(result.data.RejectExpenseList);
+
+                            var tablecontents = "";
+                            tablecontents +=
+                                "<table id=\"tblrejectExpenses\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                            tablecontents += "<thead>";
+                            tablecontents += "<tr>";
+                            tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                            tablecontents += "<th>Name</th>";
+                            tablecontents += "<th class=\"text-center\">Date</th>";
+                            tablecontents += "<th class=\"text-center\">Status</th>";
+                            tablecontents += "<th>Memo</th>";
+                            tablecontents += "<th class=\"text-center\">Currency</th>";
+                            tablecontents += "<th class=\"text-right\">Amount</th>";
+                            tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                            tablecontents += "</tr>";
+                            tablecontents += "</thead>";
+                            tablecontents += "<tbody>";
+                            for (var i = 0; i < result.data.RejectExpenseList.length; i++) {
+                                tablecontents += "<tr>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.RejectExpenseList[i]
+                                ["tranid"] + "</td>";
+                                tablecontents += "<td>" + result.data.RejectExpenseList[i]["entity"] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.RejectExpenseList[i]
+                                ["trandate"] + "</td>";
+                                tablecontents +=
+                                    "<td class=\"text-center\"><span class=\"text-center; label label-danger\">" +
+                                    result.data.RejectExpenseList[i]["approvalstatus"] + "</span></td>";
+                                tablecontents += "<td>" + result.data.RejectExpenseList[i]["memo"] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + result.data.RejectExpenseList[i]
+                                ["currency"] + "</td>";
+                                tablecontents += "<td class=\"text-right\">" + result.data.RejectExpenseList[i][
+                                    "amount"
+                                ] + "</td>";
+                                tablecontents += "<td class=\"text-center\">" + "<button data-btn-id=" + result
+                                    .data.RejectExpenseList[i]["id"] +
+                                    "  class=\"btn btn-primary btnViewExpensesaprej \" style=\"font-weight: bold;min-width:50px;\" class=\"btn btn-info form-control btn-xs\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></td>";
+
+                                tablecontents += "</tr>";
+                            }
+                            tablecontents += "</tbody>";
+                            tablecontents += "<table>";
+                            document.getElementById("example11").innerHTML = tablecontents;
+
+
+                            $('#tblrejectExpenses').DataTable({
+                                responsive: {
+                                    details: {
+                                        display: DataTable.Responsive.display.modal({
+                                            header: function (row) {
+                                                var data = row.data();
+                                                return 'Details for ' + data[0] + ' ' + data[1];
+                                            }
+                                        }),
+                                        renderer: DataTable.Responsive.renderer.tableAll({
+                                            tableClass: 'table'
+                                        })
+                                    }
+                                }
+                            });
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+                    viewModel.loadRejectExpenseList();
+                    // HideLoadingDiv();
+                }
+            }
+
+            self.ShowApproveRejlist = function () {
+                self.shouldShowViewExpenseOnly(true);
+                self.shouldShowViewExpense(false);
+                self.shouldShowExpenselList(false);
+            }
+
+            self.ViewExpenseList = function () {
+                self.shouldShowExpenselList(false);
+                self.shouldShowViewExpense(true);
+                self.shouldShowViewExpenseOnly(false);
+            }
+
+            self.showViewExpense = function () {
+                self.shouldShowExpenselList(true);
+                self.shouldShowViewExpense(false);
+                self.shouldShowViewExpenseOnly(false);
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+
+            // insert start
+            self.UpdateExpenseApprove = function () {
+                var check = false;
+                var timeBillRecordId = [];
+                var tblLength = $("#tblExpenses tr").length;
+
+                for (var i = 0; i < tblLength; i++) {
+                    var records = "";
+                    if ($("#chkBox" + i).is(":checked") == true) {
+                        var recId = $("#chkBox" + i).attr("name");
+                        records = {
+                            recordId: recId
+                        };
+                        timeBillRecordId.push(records);
+                        check = true;
+                    }
+                }
+
+                if (check == true) {
+                    DisplayLoadingDiv();
+                    var data = {
+                        command: "UpdateExpenseApprove",
+                        recorddata: timeBillRecordId
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            viewModel.loadPendingExpenseList();
+                            viewModel.loadApproveExpenseList();
+                            viewModel.loadRejectExpenseList();
+                            HideLoadingDiv();
+                        }
+
+                        for (var i in result.data.data.failed) {
+                            viewModel.loadPendingExpenseList();
+                            viewModel.loadApproveExpenseList();
+                            viewModel.loadRejectExpenseList();
+                            self.Error(result.data.data.failed[i].message);
+                        }
+
+                    });
+
+                } else {
+                    alert("Please select atleast one Expense");
+                    viewModel.loadPendingExpenseList();
+                    viewModel.loadApproveExpenseList();
+                    viewModel.loadRejectExpenseList();
+                    HideLoadingDiv();
+                    return false;
+                }
+            }
+
+
+            self.UpdateExpenseReject = function () {
+                var check = false;
+                var timeBillRecordId = [];
+                var tblLength = $("#tblExpenses tr").length;
+
+                for (var i = 0; i < tblLength; i++) {
+                    var records = "";
+                    if ($("#chkBox" + i).is(":checked") == true) {
+                        var recId = $("#chkBox" + i).attr("name");
+                        records = {
+                            recordId: recId
+                        };
+                        timeBillRecordId.push(records);
+                        check = true;
+                    }
+                }
+
+                if (check == true) {
+                    DisplayLoadingDiv();
+                    var data = {
+                        command: "UpdateExpenseReject",
+                        recorddata: timeBillRecordId
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            viewModel.loadPendingExpenseList();
+                            viewModel.loadApproveExpenseList();
+                            viewModel.loadRejectExpenseList();
+                            HideLoadingDiv();
+                        }
+
+                        for (var i in result.data.data.failed) {
+                            viewModel.loadPendingExpenseList();
+                            viewModel.loadApproveExpenseList();
+                            viewModel.loadRejectExpenseList();
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                    });
+                } else {
+                    alert("Please select atleast one Expense");
+                    viewModel.loadPendingExpenseList();
+                    viewModel.loadApproveExpenseList();
+                    viewModel.loadRejectExpenseList();
+                    HideLoadingDiv();
+                    return false;
+                }
+            }
+
+
+            self.UpdateSingleExpenseApprove = function () {
+                var recId = $("#recordId").val();
+                check = true;
+                DisplayLoadingDiv();
+                var data = {
+                    command: "UpdateSingleExpenseApprove",
+                    recordId: recId
+                };
+
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        self.Message(result.data.data.success[i].message);
+                        viewModel.loadPendingExpenseList();
+                        viewModel.loadApproveExpenseList();
+                        viewModel.loadRejectExpenseList();
+                        HideLoadingDiv();
+                    }
+
+                    for (var i in result.data.data.failed) {
+                        viewModel.loadPendingExpenseList();
+                        viewModel.loadApproveExpenseList();
+                        viewModel.loadRejectExpenseList();
+                        self.Error(result.data.data.failed[i].message);
+                    }
+                });
+            }
+
+            self.UpdateSingleExpenseReject = function () {
+
+
+                var recId = $("#recordId").val();
+
+                check = true;
+                DisplayLoadingDiv();
+                var data = {
+                    command: "UpdateSingleExpenseReject",
+                    recordId: recId
+                };
+
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        self.Message(result.data.data.success[i].message);
+                        viewModel.loadPendingExpenseList();
+                        viewModel.loadApproveExpenseList();
+                        viewModel.loadRejectExpenseList();
+                        HideLoadingDiv();
+                    }
+
+                    for (var i in result.data.data.failed) {
+                        viewModel.loadPendingExpenseList();
+                        viewModel.loadApproveExpenseList();
+                        viewModel.loadRejectExpenseList();
+                        self.Error(result.data.data.failed[i].message);
+                    }
+                });
+            }
+        }; // end of view model
+    </script>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId" style="display: none;">
+        <div class="center">
+            <span class="spinner"></span>
+
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <input type="hidden" id="hdvalue" name="hdvalue">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Approve Expense</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /><input type="hidden" id="ExpSuper" /> </p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" data-bind="visible : shouldShowExpenselList">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Expense Applications</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <ul class="nav nav-pills">
+                                    <li class="active" style="font-weight: bold"><a href="#pending"
+                                            data-toggle="tab">Pending</a></li>
+                                    <li style="font-weight: bold"><a href="#approved" data-toggle="tab">Approved</a>
+                                    </li>
+                                    <li style="font-weight: bold"><a href="#rejected" id="rejected_wrapper"
+                                            data-toggle="tab">Rejected</a>
+                                    </li>
+                                </ul><br>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade in active" id="pending">
+                                        <div class="row">
+                                            <div class="col-md-1"><label>Employee:</label></div>
+                                            <div class="col-md-2"><select id="employees" class="form-control"
+                                                    data-bind="options : employeeList, event: {change: LoadPendingListEmpWise}, optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----'"></select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button class="btn btn-primary"
+                                                    data-bind="click:UpdateExpenseApprove"><i class="fa fa-check"></i>
+                                                    Approve</button>
+                                                <button class="btn btn-danger" data-bind="click:UpdateExpenseReject"><i
+                                                        class="fa fa-minus-circle"></i> Reject</button>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <input type="hidden" id="recordId" />
+                                                <div id="example33" class="table-responsive">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- approved -->
+                                    <div class="tab-pane fade" id="approved">
+                                        <div class="row">
+                                            <div class="col-md-1"><label>Employee:</label></div>
+                                            <div class="col-md-2"><select id="Searchemployees" class="form-control"
+                                                    data-bind="options : employeeList,event: {change:LoadApproveListEmpWise}, optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----'"></select>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div id="example22" class="table-responsive">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end approved -->
+
+                                    <!-- rejected -->
+                                    <div class="tab-pane fade" id="rejected">
+                                        <div class="row">
+                                            <div class="col-md-1"><label>Employee:</label></div>
+                                            <div class="col-md-2"><select id="Rejexpemployee" class="form-control"
+                                                    data-bind="options : employeeList,event: {change: LoadRejectedListEmpWise}, optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----'"></select>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div id="example11" class="table-responsive">
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- end rejected -->
+
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="box box-primary" data-bind="visible : shouldShowViewExpense">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">View Expense</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="col-md-12">
+                                    <div class="row">
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Employee&nbsp;Name&nbsp;: </label>
+                                            <input type="text" class="form-control" readonly id="idempname"
+                                                name="idempname" data-bind="value: empExpensorName" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Date&nbsp;:</label>
+                                            <input type="text" class="form-control" readonly id="expensedate"
+                                                name="expensedate" data-bind="value: tranDate" disabled />
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Expense&nbsp;Approver:</label>
+                                            <input type="text" class="form-control" readonly id="expapprover"
+                                                name="expapprover" data-bind="value: expapprover" disabled />
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-5 form-group">
+                                            <label>Memo&nbsp;:</label>
+                                            <textarea class="form-control" disabled id="memo" name="memo" cols="70"
+                                                rows="5" data-bind="value : Headmemo"></textarea>
+                                        </div>
+
+
+                                    </div>
+                                    <br>
+                                    <br>
+                                    <div class="row" style="overflow-x:auto;">
+                                        <table class="ttable-responsive table table-bordered table-hover"
+                                            id="ViewtblExpenses">
+                                            <thead>
+                                                <tr>
+
+                                                    <th class="text-center">Date</th>
+                                                    <th class="text-center">Category</th>
+                                                    <th class="text-center">Currency</th>
+                                                    <th style="display: none;" class="text-center">Customer</th>
+                                                    <th style="display: none;" class="text-center">Billable</th>
+                                                    <th class="text-center">Amount</th>
+                                                    <th class="text-center">Note</th>
+                                                    <!-- <th class="text-center">Attach File</th> -->
+                                                    <th class="text-center">Preview</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: expensesList">
+                                                <tr>
+
+                                                    <td class="text-center"><input type="text"
+                                                            class="form-control autoWithChild"
+                                                            data-bind="value: expensesDate" readonly="readonly" /></td>
+                                                    <td class="text-center">
+                                                        <input type="text" class="form-control autoWithChild" readonly
+                                                            id="categoryId" name="categoryId"
+                                                            data-bind="value: categoryId" disabled />
+                                                    </td>
+
+                                                    <td class="text-center"> <input type="text"
+                                                            class="form-control autoWithChild" readonly id="currencyID"
+                                                            name="currencyID" data-bind="value: currencyID" disabled />
+                                                    </td>
+                                                    <td style="display: none;" class="text-center"><input type="text"
+                                                            class="form-control" readonly id="custId" name="custId"
+                                                            data-bind="value: custId" disabled /></td>
+                                                    <td style="display: none;"><input type="checkbox"
+                                                            data-bind="checked: isbillable" name="isbillable"></td>
+
+                                                    <td class="text-center"><input type="text"
+                                                            class="form-control autoWithChild" data-bind="value: amount"
+                                                            readonly="readonly" /></td>
+                                                    <td class="text-center"><input type="text"
+                                                            class="form-control autoWithChild" data-bind="value: memo"
+                                                            readonly="readonly" /></td>
+
+
+                                                    <td class="text-center">
+                                                        <a class="previewblank"
+                                                            data-bind="attr: { href : attchmentFileurl}" target="_blank"
+                                                            title="Download">
+                                                            <div data-bind='text: attchmentFileName'></div>
+                                                        </a>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="panel-footer" id="divfooter">
+                                <button class="btn btn-primary margin" id='idapprove'
+                                    data-bind="click:UpdateSingleExpenseApprove"><i class="fa fa-check"></i>
+                                    Approve</button>
+                                <button class="btn btn-danger margin" id='idreject'
+                                    data-bind="click:UpdateSingleExpenseReject"><i class="fa fa-minus-circle"></i>
+                                    Reject</button>
+                                <button type="button" class="btn bg-orange  btn-flat margin"
+                                    data-bind="click : showViewExpense"><i class="fa fa-ban" aria-hidden="true"></i>
+                                    Cancel</button>
+                            </div>
+
+                        </div>
+                        <div class="box box-primary" data-bind="visible : shouldShowViewExpenseOnly">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">View Expense</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <div class="col-md-12">
+                                    <div class="row">
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Employee&nbsp;Name&nbsp;: </label>
+                                            <input type="text" class="form-control" readonly id="idempname"
+                                                name="idempname" data-bind="value: empExpensorName" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Date&nbsp;:</label>
+                                            <input type="text" class="form-control" readonly id="expensedate"
+                                                name="expensedate" data-bind="value: tranDate" disabled />
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Expense&nbsp;Approver:</label>
+                                            <input type="text" class="form-control" readonly id="expapprover"
+                                                name="expapprover" data-bind="value: expapprover" disabled />
+                                        </div>
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-5 form-group">
+                                            <label>Memo&nbsp;:</label>
+                                            <textarea class="form-control" disabled id="memo" name="memo" cols="70"
+                                                rows="5" data-bind="value : Headmemo"></textarea>
+                                        </div>
+
+
+                                    </div>
+                                    <br>
+                                    <br>
+                                    <div class="row" style="overflow-x:auto;">
+                                        <table class="ttable-responsive table table-bordered table-hover"
+                                            id="ViewtblExpensesaprrej">
+                                            <thead>
+                                                <tr>
+
+
+                                                    <th class="text-center">Date</th>
+                                                    <th class="text-center">Category</th>
+                                                    <th class="text-center">Currency</th>
+                                                    <th class="text-center" style="display: none;">Customer</th>
+                                                    <th class="text-center" style="display: none;">Billable</th>
+                                                    <th class="text-center">Amount</th>
+                                                    <th class="text-center">Note</th>
+                                                    <!-- <th class="text-center">Attach File</th> -->
+                                                    <th class="text-center">Preview</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody data-bind="foreach: expensesList">
+                                                <tr>
+
+                                                    <td class="text-center"><input type="text" class="form-control"
+                                                            data-bind="value: expensesDate" readonly="readonly" /></td>
+                                                    <td class="text-center">
+                                                        <input type="text" class="form-control" readonly id="categoryId"
+                                                            name="categoryId" data-bind="value: categoryId" disabled />
+                                                    </td>
+
+                                                    <td class="text-center"> <input type="text" class="form-control"
+                                                            readonly id="currencyID" name="currencyID"
+                                                            data-bind="value: currencyID" disabled /></td>
+
+                                                    <td class="text-center" style="display: none;"><input type="text"
+                                                            class="form-control" readonly id="custId" name="custId"
+                                                            data-bind="value: custId" disabled /></td>
+                                                    <td style="display: none;"><input type="checkbox"
+                                                            data-bind="checked: isbillable" name="isbillable" disabled>
+                                                    </td>
+
+                                                    <td class="text-center"><input type="text" class="form-control"
+                                                            data-bind="value: amount" readonly="readonly" /></td>
+                                                    <td class="text-center"><input type="text" class="form-control"
+                                                            data-bind="value: memo" readonly="readonly" /></td>
+
+                                                    <!-- <td class="text-center"><select class="form-control"
+                                                        readonly="readonly" style="-webkit-appearance: none;"
+                                                        data-bind="options: AttachfileList, optionsText: 'attchmentFileName', optionsValue: 'attchmentFile',attr: {id:'uploadDocUp'+refId, name: 'uploadDocUp'+refId}"></select>
+                                                </td> -->
+                                                    <td class="text-center">
+                                                        <a class="previewblank"
+                                                            data-bind="attr: { href : attchmentFileurl}" target="_blank"
+                                                            title="Download">
+                                                            <div data-bind='text: attchmentFileName'></div>
+                                                        </a>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                            <div class="panel-footer" id="divfooter1">
+                                <button type="button" class="btn bg-orange  btn-flat margin"
+                                    data-bind="click : showViewExpense"><i class="fa fa-ban" aria-hidden="true"></i>
+                                    Cancel</button>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+    <script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "none";
+                    if (menu[j].title == "Approve Expenses") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "none";
+                        if (menu[i].title == "Expense") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            //  viewModel.loadEmployeeList();
+            viewModel.loadPendingExpenseList();
+            viewModel.loadApproveExpenseList();
+            viewModel.loadRejectExpenseList();
+            $('[rel="tooltip"]').tooltip();
+
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnViewExpenses", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnViewExpensesaprej", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // $(document).ready(function() {     
+
+        // $('#approveDate').datepicker({
+        // 	//startDate: "today",
+        // 	format: "dd/m/yyyy",
+        // 	autoclose: true,
+        //     todayHighlight: true,
+        //     showButtonPanel: true
+        // }).datepicker("setDate", new Date());
+
+        // $('#SearchAppDate').datepicker({
+        // 	//startDate: "today",
+        // 	format: "dd/m/yyyy",
+        // 	autoclose: true,
+        //     todayHighlight: true,
+        //     showButtonPanel: true
+        // }).datepicker("setDate", new Date());
+
+        // $('#SearchRejDate').datepicker({
+        // 	//startDate: "today",
+        // 	format: "dd/m/yyyy",
+        // 	autoclose: true,
+        // 	todayHighlight: true
+        // }).datepicker("setDate", new Date());
+
+        // $('#approveDate').change(function(e){
+        //     _this = this;
+        // 	var className = $("#approveDate").val();
+
+        //     if(className==""){className="";}
+        //         $.each($("#tblExpenses tbody"), function() {
+        //         if($(this).datepicker().toLowerCase().indexOf(className.toLowerCase()) === -1)
+        //         	$(this).hide();
+        //         else
+        //             $(this).show();
+        //     });
+        // });
+
+        // $('#SearchAppDate').change(function(e){
+        //     _this = this;
+        // 	    var className = $("#SearchAppDate").val();
+        //     if(className==""){className="";}
+        //         $.each($("#tblApproveExpenses tbody tr"), function() {
+        //         if($(this).text().toLowerCase().indexOf(className.toLowerCase()) === -1)
+        //         	$(this).hide();
+        //         else
+        //             $(this).show();
+        //      });
+        // });
+
+        // $('#SearchRejDate').change(function(e){
+        //      _this = this;
+        // 	 	var className = $("#SearchRejDate").val();
+
+        //      if(className==""){className="";}
+        //         $.each($("#tblrejectExpenses tbody tr"), function() {
+        //         if($(this).text().toLowerCase().indexOf(className.toLowerCase()) === -1)
+        //         	$(this).hide();
+        //         else
+        //             $(this).show();
+        //     });
+        // });
+
+        // $('#chk_new').click(function(){
+        //     $(':checkbox.checkbox').prop('checked', this.checked);
+        // });
+
+        //});		
+    </script>
+
+    <script type="text/javascript">
+        jQuery(function ($) {
+            $('body').on('click', '#chk_new', function () {
+                $('.checkbox').prop('checked', this.checked);
+            });
+
+            $('body').on('click', '.checkbox', function () {
+                if ($(".checkbox").length == $(".checkbox:checked").length) {
+                    $("#chk_new").prop("checked", "checked");
+                } else {
+                    $("#chk_new").removeAttr("checked");
+                }
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

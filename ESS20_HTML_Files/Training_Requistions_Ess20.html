@@ -1,0 +1,3261 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Training Requistion </title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.css" />
+
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        .clshide {
+            display: none !important;
+        }
+
+        .autoWithChild {
+            width: auto;
+        }
+
+        .DateWidth {
+            width: 100px !important;
+        }
+
+        .yellow-label {
+            background-color: goldenrod;
+        }
+
+        .sky-blue-label {
+            background-color: rgb(73, 5, 72);
+        }
+
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .table-condensed {
+            font-size: 14px;
+        }
+
+        .partition {
+            height: 3px;
+            background-color: rgb(181, 90, 237);
+
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .linestyle {
+            width: 200px;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+
+
+        var viewModel;
+
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observableArray();
+            self.menuList = ko.observableArray();
+            self.userName = ko.observable();
+            self.internalId = ko.observable();
+            self.JoiningDate = ko.observable();
+            self.recordId = ko.observable();
+            self.imageUrl = ko.observable(sessionStorage.getItem('imageURL'));
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.VoucherTypeList = ko.observableArray();
+
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable(sessionStorage.getItem('LogoUrl'));
+            self.vieweditentrylist = ko.observable();
+            self.visaType = ko.observable();
+            self.loadTrainingReqList = ko.observableArray();
+            self.EmpName = ko.observable();
+            self.ToEmpName = ko.observable();
+
+            self.subsidiaryName = ko.observable();
+            self.departmentName = ko.observable();
+            self.TrainingType = ko.observable();
+
+            self.locName = ko.observable();
+            self.ReqDate = ko.observable();
+            self.Purpose = ko.observable();
+            self.Status = ko.observable();
+
+            self.firstname = ko.observable();
+            self.EmpID = ko.observable();
+            self.flagreadonly = ko.observable();
+            self.jobType = ko.observable();
+            self.loadtraininglist = ko.observableArray();
+            self.loadtraininglist = ko.observable();
+
+            self.TrainingForList = ko.observableArray();
+            self.TrainingtypeList = ko.observableArray();
+            self.SkillfutList = ko.observableArray();
+
+            self.TrainerList = ko.observableArray();
+            self.fromdateTopicList = ko.observableArray();
+            self.SubjectList = ko.observableArray();
+            self.TopicList = ko.observableArray();
+            self.TopicdateList = ko.observableArray();
+            self.TopicdateList2 = ko.observableArray();
+            self.TraningModeList = ko.observableArray();
+            self.empdesignation = ko.observableArray();
+            self.Trinwishlst = ko.observableArray();
+            self.EvalMethods = ko.observableArray();
+
+
+            self.FrequnecyContenetlist = ko.observableArray();
+            self.InternalContenetlist = ko.observableArray();
+            self.TrainingAidsList = ko.observableArray();
+            self.ExternalContentsList = ko.observableArray();
+            self.DepartmentList = ko.observableArray();
+
+
+            self.trainforlistid = ko.observable();
+            self.traintypelistid = ko.observable();
+            self.skilfuture = ko.observable();
+
+            self.trainerlistid22 = ko.observable();
+            self.trainerlistid = ko.observable();
+            self.subjectlistid = ko.observable();
+            self.topiclistid = ko.observable();
+            self.trainingmodelistid = ko.observable();
+            self.frequencylistid = ko.observable();
+            self.internallistid = ko.observable();
+            self.trainaidslistid = ko.observable();
+            self.extcontentlistid = ko.observable();
+            self.departmentid = ko.observable();
+            self.departmentidforhr = ko.observable();
+            self.servicename = ko.observable();
+            self.trainingtitle = ko.observable();
+            self.externaltryner = ko.observable();
+            self.frmsdate = ko.observable();
+            self.empevalue = ko.observable();
+
+            self.tosdates = ko.observable();
+            self.selectallemp = ko.observable();
+            self.memo = ko.observable();
+            self.trainingobjective = ko.observable();
+            self.traingdescri = ko.observable();
+
+            self.amts = ko.observable();
+            self.hrremark = ko.observable();
+            self.hodremark = ko.observable();
+            self.remark = ko.observable();
+
+            self.externalfaultyname = ko.observable();
+            self.loadEmployeeList = ko.observableArray();
+
+            self.loadtrainingrequistionalllsit_vent_new = function () {
+
+
+                DisplayLoadingDiv();
+                $("#idtrainingtype").val('');
+                $("#Formlist").show();
+                $('#idtrainerfrmdt2').val('');
+                $(".idexternaltrainer").hide();
+
+                $('#idtrainerfrmdt').val('');
+                $('#idtrainingobjective').val('');
+                $('#iddescription').val('');
+
+
+                $("#divtable").hide();
+                $("#idselectall").hide();
+                $("#idSaveevaluation").hide();
+                $("#SubListEvaluation").hide();
+                $("#assignedto").hide();
+
+
+                $("#SubList").hide();
+                self.LoadViaAjax({
+                    command: 'loadtrainingrequistionalllsit_vent_new', //ok
+                    record: {}
+                },
+                    function (result) {
+                        $("#idtrainerfrmdt2").val('');
+                        $("#idtopic").val('');
+                        $("#idsubject").val('');
+                        $("#idtrainerfrmdt").val('');
+                        $("#idtrainingtype").val('');
+
+
+
+
+                        self.loadtraininglist(result.data.loadtraininglist);
+                        self.TopicdateList(result.data.TopicdateList);
+                        self.TopicdateList2(result.data.TopicdateList2);
+                        self.loadEmployeeList(result.data.loadEmployeeList);
+                        //  alert(JSON.stringify(result.data.TopicdateList2))
+                        self.EmpName(result.data.EmpName);
+                        self.ToEmpName(result.data.ToEmpName);
+
+                        self.jobType(result.data.jobType);
+                        $("#hdjobtype").val(result.data.jobType);
+                        self.subsidiaryName(result.data.subsidiaryName);
+                        self.departmentName(result.data.departmentName);
+                        self.TrainingType(result.data.TrainingType);
+                        self.locName(result.data.locName);
+                        self.flagreadonly(result.data.flagreadonly);
+
+                        self.TrainingForList(result.data.TrainingForList);
+                        self.TrainingtypeList(result.data.TrainingtypeList);
+                        self.SkillfutList(result.data.SkillfutList);
+
+                        self.TrainerList(result.data.TrainerList);
+                        self.SubjectList(result.data.trainingSubjectList);
+
+                        self.TopicList(result.data.trainingTopicList);
+                        self.TraningModeList(result.data.TraningModeList);
+
+                        self.FrequnecyContenetlist(result.data.FrequnecyContenetlist);
+                        self.InternalContenetlist(result.data.InternalContenetlist);
+                        self.TrainingAidsList(result.data.TrainingAidsList);
+                        self.ExternalContentsList(result.data.ExternalContentsList);
+                        self.DepartmentList(result.data.DepartmentList);
+                        $("#hddepartment").val(result.data.departmentid);
+                        if (result.data.jobType == 4) {
+                            $("#idtraininforlist").val('');
+                            $("#iddepartment").prop("disabled", true);
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#idtraininforlist").removeAttr("disabled", true);
+                            $("#idsubmit").hide();
+                            $("#remark").prop("disabled", true);
+
+
+                        } else {
+
+                            $("#idtraininforlist").val('');
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false); // ravi
+                            $("#idsubmit").show();
+                            $("#remark").removeAttr("disabled");
+                        }
+                        //  alert("result.data.checktraisup"+result.data.checktraisup);
+                        if (result.data.checktraisup == true) {
+                            $("#idtraininforlist").prop("disabled", false);
+                            $("#divtable").hide();
+                            $("#idselectall").hide();
+                        } else {
+
+                            $("#idtraininforlist").prop("disabled", true);
+                            $("#divtable").hide();
+                            $("#idselectall").hide();
+                            $("#idtraininforlist").val('2');
+                        }
+
+
+
+                        self.userName(result.data.EmpName);
+                        document.getElementById("individuallist").innerHTML = "";
+
+                        // Start constructing the table
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tbltrainingindivi\" style=\"width:100%\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">ID</th>";
+                        tablecontents += "<th class=\"text-center\">Req&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;For</th>";
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;Requisition</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+
+                        for (var i = 0; i < result.data.loadtraininglist.length; i++) {
+                            var item = result.data.loadtraininglist[i];
+                            var approvalstatusColor =
+                                item["StatusID"] == 1
+                                    ? "label label-info"
+                                    : item["StatusID"] == 3
+                                        ? "label label-success"
+                                        : item["StatusID"] == 4
+                                            ? "label label-warning"
+                                            : item["StatusID"] == 16
+                                                ? "label label-primary"
+                                                : item["StatusID"] == 6
+                                                    ? "label label-info"
+                                                    : item["StatusID"] == 7
+                                                        ? "label label-warning"
+                                                        : item["StatusID"] == 8
+                                                            ? "label yellow-label"
+                                                            : item["StatusID"] == 9
+                                                                ? "label label-warning"
+                                                                : item["StatusID"] == 10
+                                                                    ? "label label-success"
+                                                                    : item["StatusID"] == 11
+                                                                        ? "label label-danger"
+                                                                        : item["StatusID"] == 12
+                                                                            ? "label label-warning"
+                                                                            : item["StatusID"] == 13
+                                                                                ? "label label-success"
+                                                                                : item["StatusID"] == 14
+                                                                                    ? "label label-warning"
+                                                                                    : item["StatusID"] == 15
+                                                                                        ? "label label-success"
+                                                                                        : item["StatusID"] == 17
+                                                                                            ? "label label-info"
+                                                                                            : "label label-warning";
+
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + item["id"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["name"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["empname"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["TrainingFor"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["TrainingType"] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"" +
+                                approvalstatusColor +
+                                "\">" +
+                                item["Status"] +
+                                "</span></td>";
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents +=
+                                "<li style=\"align: center;\"><button data-btn-id=" +
+                                item["id"] +
+                                " class=\"btnview btn btn-info form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></li>";
+
+                            if (item["btnFlag"] !== false) {
+                                tablecontents +=
+                                    "<li style=\"align: center;\"><button data-btn-id=" +
+                                    item["id"] +
+                                    " class=\"btnedit btn btn-primary form-control\"><i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"></i> Edit</button></li>";
+                            }
+
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+
+                        tablecontents += "</tbody>";
+                        tablecontents += "</table>";
+
+                        // Append the constructed table to the DOM
+                        document.getElementById("individuallist").innerHTML = tablecontents;
+
+                        // Destroy any existing DataTable and reinitialize
+                        if ($.fn.DataTable.isDataTable('#tbltrainingindivi')) {
+                            $('#tbltrainingindivi').DataTable().destroy();
+                        }                   
+                        $('#tbltrainingindivi').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll()
+                                }
+                            },
+                            // Initial sort: column 0, descending
+                            aaSorting: [[0, 'desc']],
+
+                            // Make columns with class "no-sort" unsortable
+                            columnDefs: [{
+                                orderable: false,
+                                targets: "no-sort"
+                            }]
+                        });
+
+
+                        // Hide the loading div and handle errors
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.loadtrainingrequistionalllsit_vent_new_assign = function () {
+
+
+                DisplayLoadingDiv();
+                $("#idtrainingtype").val('');
+                $("#Formlist").show();
+                $('#idtrainerfrmdt2').val('');
+                $(".idexternaltrainer").hide();
+
+                $('#idtrainerfrmdt').val('');
+                $('#idtrainingobjective').val('');
+                $('#iddescription').val('');
+
+                $("#divtable").hide();
+                $("#idselectall").hide();
+                $("#idSaveevaluation").hide();
+                $("#SubListEvaluation").hide();
+
+                $("#assignedto").hide();
+
+                $("#SubList").hide();
+                self.LoadViaAjax({
+                    command: 'loadtrainingrequistionalllsit_vent_new_assign',//ok
+                    record: {}
+                },
+                    function (result) {
+                        $("#idtrainerfrmdt2").val('');
+                        $("#idtopic").val('');
+                        $("#idsubject").val('');
+                        $("#idtrainerfrmdt").val('');
+                        $("#idtrainingtype").val('');
+
+
+
+
+                        self.loadtraininglist(result.data.loadtraininglist);
+                        self.TopicdateList(result.data.TopicdateList);
+                        self.TopicdateList2(result.data.TopicdateList2);
+                        self.loadEmployeeList(result.data.loadEmployeeList);
+                        //  alert(JSON.stringify(result.data.TopicdateList2))
+                        self.EmpName(result.data.EmpName);
+                        self.ToEmpName(result.data.ToEmpName);
+
+                        self.jobType(result.data.jobType);
+                        $("#hdjobtype").val(result.data.jobType);
+                        self.subsidiaryName(result.data.subsidiaryName);
+                        self.departmentName(result.data.departmentName);
+                        self.TrainingType(result.data.TrainingType);
+                        self.locName(result.data.locName);
+                        self.flagreadonly(result.data.flagreadonly);
+
+                        self.TrainingForList(result.data.TrainingForList);
+                        self.TrainingtypeList(result.data.TrainingtypeList);
+                        self.SkillfutList(result.data.SkillfutList);
+
+                        self.TrainerList(result.data.TrainerList);
+                        self.SubjectList(result.data.trainingSubjectList);
+                        self.TopicList(result.data.trainingTopicList);
+                        self.TraningModeList(result.data.TraningModeList);
+
+                        self.FrequnecyContenetlist(result.data.FrequnecyContenetlist);
+                        self.InternalContenetlist(result.data.InternalContenetlist);
+                        self.TrainingAidsList(result.data.TrainingAidsList);
+                        self.ExternalContentsList(result.data.ExternalContentsList);
+                        self.DepartmentList(result.data.DepartmentList);
+                        $("#hddepartment").val(result.data.departmentid);
+
+                        self.userName(result.data.EmpName);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tbltrainingassi\" style= \"width:100%\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+
+                        tablecontents += "<th class=\"text-center\">ID</th>";
+                        tablecontents += "<th class=\"text-center\">Req&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;For</th>";
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;Requisition</th>";
+                        // tablecontents += "<th class=\"text-center\">Training&nbsp;Date</th>";
+                        // tablecontents += "<th class=\"text-center\">Training&nbsp;Title</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadtraininglist.length; i++) {
+
+                            var approvalstatusColor = result.data.loadtraininglist[i]["StatusID"] ==
+                                1 ? "label label-info" : result.data.loadtraininglist[i][
+                                    "StatusID"
+                                ] == 3 ? "label label-success" :
+                                result.data.loadtraininglist[i][
+                                    "StatusID"
+                                ] == 4 ? "label label-warning" :
+                                    result.data.loadtraininglist[i][
+                                        "StatusID"
+                                    ] == 16 ? "label label-primary" :
+                                        result.data.loadtraininglist[i][
+                                            "StatusID"
+                                        ] == 6 ? "label label-info" :
+                                            result.data.loadtraininglist[i][
+                                                "StatusID"
+                                            ] == 7 ? "label label-warning" :
+                                                result.data.loadtraininglist[i][
+                                                    "StatusID"
+                                                ] == 8 ? "label yellow-label" :
+                                                    result.data.loadtraininglist[i][
+                                                        "StatusID"
+                                                    ] == 9 ? "label label-warning" :
+                                                        result.data.loadtraininglist[i][
+                                                            "StatusID"
+                                                        ] == 10 ? "label label-success" :
+                                                            result.data.loadtraininglist[i][
+                                                                "StatusID"
+                                                            ] == 11 ? "label label-danger" :
+                                                                result.data.loadtraininglist[i][
+                                                                    "StatusID"
+                                                                ] == 12 ? "label sky-blue-label" :
+                                                                    result.data.loadtraininglist[i][
+                                                                        "StatusID"
+                                                                    ] == 13 ? "label label-success" :
+                                                                        result.data.loadtraininglist[i][
+                                                                            "StatusID"
+                                                                        ] == 14 ? "label label-warning" :
+                                                                            result.data.loadtraininglist[i][
+                                                                                "StatusID"
+                                                                            ] == 15 ? "label label-success" :
+                                                                                result.data.loadtraininglist[i][
+                                                                                    "StatusID"
+                                                                                ] == 16 ? "label label-primary" :
+                                                                                    result.data.loadtraininglist[i][
+                                                                                        "StatusID"
+                                                                                    ] == 17 ? "label label-info" :
+
+
+                                                                                        result.data.loadtraininglist[i][
+                                                                                            "StatusID"
+                                                                                        ] == 1 ? "label label-info" :
+                                                                                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadtraininglist[i][
+                                "id"
+                            ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadtraininglist[i][
+                                "name"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadtraininglist[i][
+                                "empname"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadtraininglist[i][
+                                "TrainingFor"
+                            ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadtraininglist[i][
+                                "TrainingType"
+                            ] + "</td>";
+
+
+                            // tablecontents += "<td class=\"text-center\">" + result.data
+                            //     .loadtraininglist[i][
+                            //         "TariningDate"
+                            //     ] + "</td>";
+
+                            // tablecontents += "<td class=\"text-center\">" + result.data
+                            //     .loadtraininglist[i][
+                            //     "TrainingTitle"
+                            // ] + "</td>";
+
+                            // tablecontents += "<td class=\"text-center\">" + result.data
+                            //     .loadtraininglist[i][
+                            //         "Status"
+                            //     ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                approvalstatusColor +
+                                "\">" + result.data.loadtraininglist[i]["Status"] + "</span></td>";
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .loadtraininglist[i]["id"] +
+                                " class=\"btnview btn btn-info form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></li>";
+                            if (result.data.loadtraininglist[i]["btnFlag"] != false) {
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.loadtraininglist[i]["id"] +
+                                    " class=\"btnedit btn btn-primary form-control\"><i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"></i> Edit</button> </li>";
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.loadtraininglist[i]["id"] +
+                                    " class=\"btnDelteEntry btn btn-danger form-control\" name=\"itemDel0\"><i class=\"fa fa-trash fa-1x\" aria-hidden=\"true\"></i> Delete</button></li>";
+                            }
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        // document.getElementById("assignlist").innerHTML = tablecontents;
+                        //     $('#tbltrainingassi').DataTable({  columnDefs: [{ orderable: false, targets: "no-sort" }]});  
+                        document.getElementById("assignlist").innerHTML = tablecontents;
+                        // $('#tbltrainingassi').DataTable({
+                        //     aaSorting: [
+                        //         [0, 'desc']
+                        //     ],
+                        //     columnDefs: [{
+
+                        //         orderable: false,
+                        //         targets: "no-sort"
+                        //     }]
+                        // });
+                        $('#tbltrainingassi').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll()
+                                }
+                            },
+                            // Initial sort: column 0, descending
+                            aaSorting: [[0, 'desc']],
+
+                            // Make columns with class "no-sort" unsortable
+                            columnDefs: [{
+                                orderable: false,
+                                targets: "no-sort"
+                            }]
+                        });
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+                    });
+            }
+
+
+            self.viewEditTrainigreq_ven_new = $(document).on("click", ".btnview", function () {
+
+                $("#idSaveevaluation").hide();
+                var checkemp = $("#empcodes").val();
+                // alert(checkemp)
+
+                $(".idexternaltrainer").hide();
+                $("#divinternaltrainer").hide();
+                $("#Formlist").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+
+                $('#idtraininforlist').prop("disabled", true)
+                $('#idSave').hide();
+                $("#assignedto").hide();
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'viewEditTrainigreq_ven_new',//ok
+                    record: {},
+                    id: vls,
+                    mode: 1
+                },
+                    function (result) {
+
+
+                        self.EmpName(result.data.EmpName);
+                        self.ToEmpName(result.data.lodtrainingrequistionlist.ToEmpName);
+
+                        self.jobType(result.data.jobType);
+                        $("#hdjobtype").val(result.data.jobType);
+                        self.subsidiaryName(result.data.subsidiaryName);
+                        self.departmentName(result.data.departmentName);
+                        self.locName(result.data.locName);
+                        self.flagreadonly(result.data.flagreadonly);
+
+                        self.TrainingForList(result.data.TrainingForList);
+                        self.TrainingtypeList(result.data.TrainingtypeList);
+                        self.SkillfutList(result.data.SkillfutList);
+
+                        self.TrainerList(result.data.TrainerList);
+                        self.SubjectList(result.data.SubjectList);
+                        self.TopicList(result.data.TopicList);
+
+                        self.TopicdateList(result.data.TopicdateList);
+                        self.TopicdateList2(result.data.TopicdateList2);
+                        // alert("Todates"+JSON.stringify(result.data.TopicdateList2));
+                        self.TraningModeList(result.data.TopicList);
+                        self.FrequnecyContenetlist(result.data.FrequnecyContenetlist);
+                        self.InternalContenetlist(result.data.InternalContenetlist);
+                        self.TrainingAidsList(result.data.TrainingAidsList);
+                        self.ExternalContentsList(result.data.ExternalContentsList);
+                        self.DepartmentList(result.data.DepartmentList);
+                        self.trainforlistid(result.data.lodtrainingrequistionlist.trainforlistid);
+                        self.traintypelistid(result.data.lodtrainingrequistionlist.traintypelistid);
+                        self.skilfuture(result.data.lodtrainingrequistionlist.skilfuture);
+
+                        self.trainerlistid22(result.data.lodtrainingrequistionlist.trainerlistid22);
+
+                        self.subjectlistid(result.data.lodtrainingrequistionlist.subjectlistid);
+                        self.topiclistid(result.data.lodtrainingrequistionlist.topiclistid);
+                        self.trainingtitle(result.data.lodtrainingrequistionlist.trainingtitle);
+                        self.externaltryner(result.data.lodtrainingrequistionlist.externaltryner);
+                        self.frmsdate(result.data.lodtrainingrequistionlist.frmsdate);
+                        self.tosdates(result.data.lodtrainingrequistionlist.tosdates);
+                        self.empevalue(result.data.lodtrainingrequistionlist.empevalue);
+                        // alert(result.data.lodtrainingrequistionlist.empevalue)
+                        $('#empevalue').val(result.data.lodtrainingrequistionlist.empevalue);
+
+                        self.trainingmodelistid(result.data.lodtrainingrequistionlist.trainingmodelistid);
+                        self.frequencylistid(result.data.lodtrainingrequistionlist.frequencylistid);
+                        self.internallistid(result.data.lodtrainingrequistionlist.internallistid);
+                        self.extcontentlistid(result.data.lodtrainingrequistionlist.extcontentlistid);
+                        self.trainaidslistid(result.data.lodtrainingrequistionlist.trainaidslistid);
+                        self.departmentid(result.data.lodtrainingrequistionlist.departmentid);
+                        self.departmentidforhr(result.data.lodtrainingrequistionlist.departmentid);
+
+                        self.externalfaultyname(result.data.lodtrainingrequistionlist.externalfaultyname);
+                        self.servicename(result.data.lodtrainingrequistionlist.servicename);
+                        self.selectallemp(result.data.lodtrainingrequistionlist.selectallemp);
+                        self.memo(result.data.lodtrainingrequistionlist.memo);
+                        self.hrremark(result.data.lodtrainingrequistionlist.hrremark);
+                        self.hodremark(result.data.lodtrainingrequistionlist.hodremark);
+                        self.remark(result.data.lodtrainingrequistionlist.remark);
+
+                        self.trainingobjective(result.data.lodtrainingrequistionlist.trainingobjective);
+                        self.traingdescri(result.data.lodtrainingrequistionlist.traingdescri);
+
+                        self.amts(result.data.lodtrainingrequistionlist.amts);
+                        self.Status(result.data.lodtrainingrequistionlist.Status);
+                        // alert(result.data.lodtrainingrequistionlist.Status)
+                        $("#hdstatus").val(result.data.lodtrainingrequistionlist.StatusID);
+                        $("#hdvalue").val(result.data.lodtrainingrequistionlist.id);
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                        $("#remark").prop("disabled", true);
+                        if (_logValidation(result.data.lodtrainingrequistionlist.externaltryner)) {
+
+                            $(".idexternaltrainer").show();
+                            $(".idexternaltrainer").prop("disabled", true);
+                        } else {
+
+                            $("#divinternaltrainer").show();
+                            $("#idtrainertype22").prop("disabled", true);
+                        }
+                        if (result.data.lodtrainingrequistionlist.EmpNamevalue == checkemp && result.data.lodtrainingrequistionlist.empevalue === true && result.data.lodtrainingrequistionlist.Status == "Approved") {
+                            $("#idSaveevaluation").show();
+                            $("#assignedto").hide();
+                            $("#idSave").hide();
+
+
+
+                        }
+
+                        if (result.data.lodtrainingrequistionlist.externaltryner) {
+
+                            $("#divinternaltrainer").hide();
+                        }
+                        if (result.data.jobType == 4 && result.data.lodtrainingrequistionlist
+                            .trainforlistid == '1') {
+                            //  $("#idtraininforlist >option[value='3']").remove();
+                            $("#idtraininforlist").val('');
+
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#idtraininforlist").removeAttr("disabled", true);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false);
+                        }
+                        if (result.data.jobType == 4 && result.data.lodtrainingrequistionlist
+                            .trainforlistid == '') {
+
+                            $("#idtraininforlist").val('');
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false);
+                        }
+                        if (result.data.jobType == 4 && result.data.lodtrainingrequistionlist
+                            .trainforlistid == '3') {
+
+                            $("#idtraininforlist").val('');
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false);
+
+                        }
+
+
+
+
+                        // if(result.data.lodtrainingrequistionlist
+                        //     .trainforlistid == '3')
+                        //     {
+                        //         $("#deptbyhr").show();
+                        //        $("#divdepartmentnormal").hide();
+                        //     }
+                        //     else
+                        //     {
+                        //         $("#deptbyhr").hide();
+                        //          $("#divdepartmentnormal").show();
+                        //     }
+
+                        if (result.data.lodtrainingrequistionlist.selectallemp === false) {
+                            $('#selectemp').prop('checked', false);
+                        }
+                        if (result.data.lodtrainingrequistionlist.selectallemp === true) {
+                            $('#selectemp').prop('checked', true);
+                        }
+
+                        self.loadEmployeeList(result.data.loadEmployeeList);
+                        // alert(JSON.stringify(result.data.loadEmployeeList))
+
+                        if (result.data.lodtrainingrequistionlist.traintypelistid == 1) {
+                            $("#divinternaltrainer").show();
+                            $("#idtrainertype22").prop("disabled", true);
+                            $("#divinternaltrainingtype").show();
+                        }
+                        if (result.data.lodtrainingrequistionlist.traintypelistidss == 2) {
+                            $("#divinternaltrainer").hide();
+                            $("#divinternaltrainingtype").hide();
+                            $("#divexternaltypecontent").show();
+                            $("#divexternalfaultyname").show();
+                            $("#divsupportservices").show();
+                        }
+                        if (result.data.lodtrainingrequistionlist.trainforlistid == 4) {
+                            $("#assignedto").show();
+                        } else {
+                            $("#assignedto").hide();
+                        }
+                        $("#idSave").hide();
+                        $("#idsubmit").hide();
+                        $("#idsubmitupdate").hide();
+                        // $(".disabledcss").hide(); 
+
+                    });
+            });
+
+            self.edit_req_list = $(document).on("click", ".btnedit", function () {
+
+                $("#idSaveevaluation").hide();
+                var checkemp = $("#empcodes").val();
+                // alert(checkemp)
+
+                $(".idexternaltrainer").hide();
+                $("#divinternaltrainer").hide();
+                $("#Formlist").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+
+                $('#idtraininforlist').prop("disabled", true)
+                $('#idSave').hide();
+                $("#assignedto").hide();
+                $('#remark').prop("disabled", false)
+
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'viewEditTrainigreq_ven_new',
+                    record: {},
+                    id: vls,
+                    mode: 2
+                },
+                    function (result) {
+
+
+                        self.EmpName(result.data.EmpName);
+                        self.ToEmpName(result.data.ToEmpName);
+                        self.jobType(result.data.jobType);
+                        $("#hdjobtype").val(result.data.jobType);
+                        self.subsidiaryName(result.data.subsidiaryName);
+                        self.departmentName(result.data.departmentName);
+                        self.locName(result.data.locName);
+                        self.flagreadonly(result.data.flagreadonly);
+
+                        self.TrainingForList(result.data.TrainingForList);
+                        self.TrainingtypeList(result.data.TrainingtypeList);
+                        self.SkillfutList(result.data.SkillfutList);
+
+                        self.TrainerList(result.data.TrainerList);
+                        self.SubjectList(result.data.SubjectList);
+                        self.TopicList(result.data.TopicList);
+
+                        self.TopicdateList(result.data.TopicdateList);
+                        self.TopicdateList2(result.data.TopicdateList2);
+                        // alert("Todates"+JSON.stringify(result.data.TopicdateList2));
+                        self.TraningModeList(result.data.TopicList);
+                        self.FrequnecyContenetlist(result.data.FrequnecyContenetlist);
+                        self.InternalContenetlist(result.data.InternalContenetlist);
+                        self.TrainingAidsList(result.data.TrainingAidsList);
+                        self.ExternalContentsList(result.data.ExternalContentsList);
+                        self.DepartmentList(result.data.DepartmentList);
+                        self.trainforlistid(result.data.lodtrainingrequistionlist.trainforlistid);
+                        self.traintypelistid(result.data.lodtrainingrequistionlist.traintypelistid);
+                        self.skilfuture(result.data.lodtrainingrequistionlist.skilfuture);
+
+                        self.trainerlistid22(result.data.lodtrainingrequistionlist.trainerlistid22);
+
+                        self.subjectlistid(result.data.lodtrainingrequistionlist.subjectlistid);
+                        self.topiclistid(result.data.lodtrainingrequistionlist.topiclistid);
+                        self.trainingtitle(result.data.lodtrainingrequistionlist.trainingtitle);
+                        self.externaltryner(result.data.lodtrainingrequistionlist.externaltryner);
+                        self.frmsdate(result.data.lodtrainingrequistionlist.frmsdate);
+                        self.tosdates(result.data.lodtrainingrequistionlist.tosdates);
+                        self.empevalue(result.data.lodtrainingrequistionlist.empevalue);
+                        // alert(result.data.lodtrainingrequistionlist.empevalue)
+                        $('#empevalue').val(result.data.lodtrainingrequistionlist.empevalue);
+
+                        self.trainingmodelistid(result.data.lodtrainingrequistionlist.trainingmodelistid);
+                        self.frequencylistid(result.data.lodtrainingrequistionlist.frequencylistid);
+                        self.internallistid(result.data.lodtrainingrequistionlist.internallistid);
+                        self.extcontentlistid(result.data.lodtrainingrequistionlist.extcontentlistid);
+                        self.trainaidslistid(result.data.lodtrainingrequistionlist.trainaidslistid);
+                        self.departmentid(result.data.lodtrainingrequistionlist.departmentid);
+                        self.departmentidforhr(result.data.lodtrainingrequistionlist.departmentid);
+
+                        self.externalfaultyname(result.data.lodtrainingrequistionlist.externalfaultyname);
+                        self.servicename(result.data.lodtrainingrequistionlist.servicename);
+                        self.selectallemp(result.data.lodtrainingrequistionlist.selectallemp);
+                        self.memo(result.data.lodtrainingrequistionlist.memo);
+                        self.hrremark(result.data.lodtrainingrequistionlist.hrremark);
+                        self.hodremark(result.data.lodtrainingrequistionlist.hodremark);
+                        self.remark(result.data.lodtrainingrequistionlist.remark);
+
+                        self.trainingobjective(result.data.lodtrainingrequistionlist.trainingobjective);
+                        self.traingdescri(result.data.lodtrainingrequistionlist.traingdescri);
+
+                        self.amts(result.data.lodtrainingrequistionlist.amts);
+                        self.Status(result.data.lodtrainingrequistionlist.Status);
+                        // alert(result.data.lodtrainingrequistionlist.Status)
+                        $("#hdstatus").val(result.data.lodtrainingrequistionlist.StatusID);
+                        $("#hdvalue").val(result.data.lodtrainingrequistionlist.id);
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.Error(result.data.error);
+                        $("#iddepartment").prop("disabled", true);
+
+                        $("#remark").prop("disabled", false);
+                        HideLoadingDiv();
+
+                        if (_logValidation(result.data.lodtrainingrequistionlist.externaltryner)) {
+
+                            $(".idexternaltrainer").show();
+                            $(".idexternaltrainer").prop("disabled", true);
+                        } else {
+
+                            $("#divinternaltrainer").show();
+                            $("#idtrainertype22").prop("disabled", true);
+                        }
+                        if (result.data.lodtrainingrequistionlist.EmpNamevalue == checkemp && result.data.lodtrainingrequistionlist.empevalue === true && result.data.lodtrainingrequistionlist.Status == "Approved") {
+                            $("#idSaveevaluation").show();
+                            $("#assignedto").hide();
+                            $("#idSave").hide();
+
+
+                        }
+
+                        if (result.data.lodtrainingrequistionlist.externaltryner) {
+
+                            $("#divinternaltrainer").hide();
+                        }
+                        if (result.data.jobType == 4 && result.data.lodtrainingrequistionlist
+                            .trainforlistid == '1') {
+                            //  $("#idtraininforlist >option[value='3']").remove();
+                            $("#idtraininforlist").val('');
+
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#idtraininforlist").removeAttr("disabled", true);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false);
+                        }
+                        if (result.data.jobType == 4 && result.data.lodtrainingrequistionlist
+                            .trainforlistid == '') {
+
+                            $("#idtraininforlist").val('');
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false);
+                        }
+                        if (result.data.jobType == 4 && result.data.lodtrainingrequistionlist
+                            .trainforlistid == '3') {
+
+                            $("#idtraininforlist").val('');
+                            $("#iddepartment").val(result.data.departmentid);
+                            $("#iddepartment").prop("disabled", true);
+                            $("#idtraininforlist").prop("disabled", false);
+
+                        }
+
+
+
+
+                        // if(result.data.lodtrainingrequistionlist
+                        //     .trainforlistid == '3')
+                        //     {
+                        //         $("#deptbyhr").show();
+                        //        $("#divdepartmentnormal").hide();
+                        //     }
+                        //     else
+                        //     {
+                        //         $("#deptbyhr").hide();
+                        //          $("#divdepartmentnormal").show();
+                        //     }
+
+                        if (result.data.lodtrainingrequistionlist.selectallemp === false) {
+                            $('#selectemp').prop('checked', false);
+                        }
+                        if (result.data.lodtrainingrequistionlist.selectallemp === true) {
+                            $('#selectemp').prop('checked', true);
+                        }
+
+                        self.loadEmployeeList(result.data.loadEmployeeList);
+                        // alert(JSON.stringify(result.data.loadEmployeeList))
+
+                        if (result.data.lodtrainingrequistionlist.traintypelistid == 1) {
+                            $("#divinternaltrainer").show();
+                            $("#idtrainertype22").prop("disabled", true);
+                            $("#divinternaltrainingtype").show();
+                        }
+                        if (result.data.lodtrainingrequistionlist.traintypelistidss == 2) {
+                            $("#divinternaltrainer").hide();
+                            $("#divinternaltrainingtype").hide();
+                            $("#divexternaltypecontent").show();
+                            $("#divexternalfaultyname").show();
+                            $("#divsupportservices").show();
+                        }
+
+                        $("#idSave").hide();
+                        $("#idsubmit").hide();
+                        $("#idsubmitupdate").show();
+                        // $(".disabledcss").hide(); 
+
+                    });
+            });
+
+
+
+
+            self.btnDelteEntry = $(document).on("click", ".btnDelteEntry", function () {
+                var res = confirm("Are You Sure To Delete Record");
+                if ((res == true)) {
+                    DisplayLoadingDiv();
+                    var vls = $(this).data('btn-id');
+                    self.LoadViaAjax({
+                        command: 'DeleteTrainingrequisition',
+                        id: vls,
+                        record: {}
+                    }, //obj.id
+                        function (result) {
+                            for (var i in result.data.data.success) {
+                                self.Message(result.data.data.success[i].message);
+                            }
+                            for (var i in result.data.data.failed) {
+                                self.Error(result.data.data.failed[i].message);
+                            }
+                            viewModel.loadtrainingrequistionalllsit_vent_new();
+                            viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+
+                            HideLoadingDiv();
+                        });
+                } else {
+                    return false;
+                }
+            });
+
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        //self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageUrl(result.data.imageURL);
+                        self.LoginUrl(result.data.LoginUrl);
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        $('#empcodes').val(result.data.internalId)
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.JoiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+
+            self.validationNew = function (str) {
+                $("#Formlist").hide();
+                $("#SubList").show();
+                $("#SubListentry").show();
+                $("#SubListEvaluation").hide();
+                //  $("#isresigndate").datepicker("setDate", new Date());
+                $("#hdvalue").val('');
+                $("#hdstatus").val('1');
+                $("#idSave").show();
+                $("#idstatus").val('Initiated');
+
+                $("#idtrainertype22").val('');
+
+                $("#idtrainerfrmdt").val('');
+                $("#idtrainingtype").val('');
+
+                $("#idsubject").val('');
+                $("#idtopic").val('');
+                $("#idvoucher").val('');
+                $("#idtrainingtitle").val('');
+                $("#externaltryner").val('');
+
+
+                $("#idtrainingmode").val('');
+                $("#idfrequencytraining").val('');
+                $("#idexternaltypecontent").val('');
+                $("#idexternalfaultyname").val('');
+                $("#idsupportservices").val('');
+                $("#iditrainingaids").val('');
+                $("#divdepartmentnormal").show();
+                $("#memo").val('');
+                $("#hrremark").val('');
+                $("#hodremark").val('');
+                $("#remark").val('');
+                $('#selectemp').prop('checked', false);
+                // $("#deptbyhr").hide();
+                $("#idSave").text('Submit for Supervisor Approval');
+                var depts = $("#hddepartment").val();
+                $("#iddepartment").val(depts);
+                $("#idtraininforlist").val('2');
+                var checktrainingfor = $("#idtraininforlist").val();
+                if (checktrainingfor == '2') {
+                    $("#iddepartment").prop('disabled', true);
+                }
+                $("#idsubmitupdate").hide();
+            }
+
+            self.validationCancel = function (str) {
+                $("#Formlist").show();
+                $("#SubList").hide();
+
+                $("#hdvalue").val('')
+
+                viewModel.loadtrainingrequistionalllsit_vent_new();
+                viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+                location.reload();
+
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            // get subject list start
+
+            self.Getsubjectlist_ven_new = function (str) {
+
+                var trainforlistid = $("#idtrainingtype option:selected").val();
+                //  alert(trainforlistid);
+                $(".idexternaltrainer").hide();
+                $("#divinternaltrainer").hide();
+                $(".idexternaltrainer").val('');
+                $("#divinternaltrainer").val('');
+
+                if (trainforlistid == '4') {
+
+                    $(".idexternaltrainer").show();
+                } else {
+                    $("#divinternaltrainer").show();
+                    $("#idtrainertype22").prop("disabled", true);
+                }
+                if (trainforlistid) {
+
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Getsubjectlist_ven_newbytrainingid',//ok
+                        trainforlistid: trainforlistid,
+                        record: {}
+                    },
+                        function (result) {
+                            // self.loadEmployeeList(result.data.loadEmployeeList);
+                            // self.trainingSubjectList =(result.data.trainingSubjectList);
+                            self.SubjectList(result.data.trainingSubjectList);
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+
+            }
+            // get Subject list end
+
+
+            // get Topic list start
+
+            self.Gettopiclist_ven_new = function (str) {
+
+                var Subjectlistid = $("#idsubject option:selected").val();
+                var Department = $("#iddepartment option:selected").val();
+                //  alert(Subjectlistid);
+                if (Subjectlistid) {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Gettopiclist_ven_newbysubjectid',//ok
+                        Subjectlistid: Subjectlistid,
+                        Department: Department,
+                        record: {}
+                    },
+                        function (result) {
+                            // self.loadEmployeeList(result.data.loadEmployeeList);
+                            // self.trainingSubjectList =(result.data.trainingSubjectList);
+                            self.TopicList(result.data.trainingTopicList);
+                            //    alert("result.data.trainingTopicList"+JSON.stringify(result.data.trainingTopicList));
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+
+            }
+            // get Topic list end
+
+            // get Topic dates list start
+            self.Getfromdatelist_ven_new = function (str) {
+                var Topiclistid = $("#idtopic option:selected").val();
+                // alert(Topiclistid);
+                if (Topiclistid) {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Getfromdatelist_ven_newbytopicid',//ok
+                        Topiclistid: Topiclistid,
+                        record: {}
+                    },
+                        function (result) {
+
+                            self.TopicdateList(result.data.TopicdateList);
+                            //  alert("(result.data.TopicdateList"+JSON.stringify(result.data.TopicdateList));
+                            self.TrainerList(result.data.TrainerList);
+                            $("#idtrainerfrmdt").val(result.data.trainingfdate)
+
+                            $("#idtrainerfrmdt2").val(result.data.trainingtodate)
+                            $("#idexternaltrainer").val(result.data.externaltrainer)
+                            $("#idtrainertype22").val(result.data.internaltrain)
+                            $("#empevalue").val(result.data.emprevalution)
+                            $("#idtrainingobjective").val(result.data.topiconj)
+
+                            $("#idamts").val(result.data.trainingcost)
+
+                            $("#idskillfe").val(result.data.skillre)
+                            $("#iddescription").val(result.data.topicdesc)
+
+
+
+
+                            if (result.data.regenddatecheckstart == "FF") {
+                                alert("Registration Not Yet Started");
+                                $('#idtopic').val('');
+
+                            }
+                            if (result.data.regenddatecheckend == "T") {
+                                alert("Registration End Date Expired");
+                                $('#idtopic').val('');
+
+                            }
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+
+            }
+
+            // self.Gettodatelist_ven_new = function (str) {
+
+            //     var Topiclistid = $("#idtopic option:selected").val();
+            //     // alert(Topiclistid);
+            //     if (Topiclistid) {
+            //         DisplayLoadingDiv();
+            //         self.LoadViaAjax({
+            //             command: 'Gettodatelist_ven_new',
+            //             Topiclistid: Topiclistid,
+            //             record: {}
+            //         },
+            //             function (result) {
+
+            //                 self.TopicdateList2(result.data.TopicdateList2);
+            //                 //   alert("(result.data.TopicdateList2"+JSON.stringify(result.data.TopicdateList2));
+            //                 self.Error(result.data.error);
+            //                 HideLoadingDiv();
+            //             });
+            //     } else {
+
+            //     }
+
+            // }
+
+            // get Topic Date List end
+
+            self.Loaddepartmenwiseemployee = function (obj) {
+                $("#divtable").hide();
+                $("#idselectall").hide();
+
+                var jobtypeid = $("#hdjobtype").val();
+                var trainforlistid = $("#idtraininforlist option:selected").val();
+
+
+                if (trainforlistid == '2') {
+                    $("#divtable").hide();
+                    $("#idselectall").hide();
+                    $(".supervisorview").show();
+
+                } else {
+                    $("#divtable").show();
+                    $("#idselectall").show();
+                    $(".supervisorview").hide();
+                    $("#idSave").text('Submit for HR Approval');
+                }
+                var departmentid = $("#iddepartment option:selected").val();
+                if (_logValidation(trainforlistid) && _logValidation(departmentid)) {
+                    if (trainforlistid == 2) {
+                        var id = $("#hddepartment").val();
+                        $("#iddepartment").val(id);
+                        departmentid = id;
+                        $("#iddepartment").prop("disabled", true);
+                        $("#remark").removeAttr("disabled");
+                    } else {
+                        $("#iddepartment").prop("disabled", false);
+                        $("#remark").prop("disabled", true);
+                    }
+
+
+                    if (trainforlistid == 1 || jobtypeid == '4') {
+                        $("#idsubmit").hide();
+                    } else {
+                        $("#idsubmit").show();
+                    }
+
+
+                    if (trainforlistid) {
+                        DisplayLoadingDiv();
+                        self.LoadViaAjax({
+                            command: 'Loaddepartmenwiseemployee',//ok
+                            trainforlistid: trainforlistid,
+                            departmentid: departmentid,
+                            record: {}
+                        },
+                            function (result) {
+                                self.loadEmployeeList(result.data.loadEmployeeList);
+                               
+                                self.Error(result.data.error);
+                                HideLoadingDiv();
+                            });
+                    } else {
+
+                    }
+                }
+            }
+
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+
+                var jobtype = $("#hdjobtype").val();
+
+                var isvalid = true;
+                var id = $("#hdvalue").val();
+                var trainforlistid = $("#idtraininforlist option:selected").val();
+
+                var departmentid = $("#iddepartment option:selected").val();
+                var traintypelistid = $("#idtrainingtype option:selected").val();
+                var skilfuture = $("#idskillfe option:selected").val();
+                var frmsdate = $("#idtrainerfrmdt").val();
+                var tosdates = $("#idtrainerfrmdt2").val();
+                var trainingobjective = $("#idtrainingobjective").val();
+                var topicdescrp = $("#iddescription").val();
+                var amts = $("#idamts").val();
+                var subjectlistid = $("#idsubject option:selected").val();
+                var topiclistid = $("#idtopic option:selected").val();
+                var Empremark = $("#remark").val();
+                var externaltryner = $("#idexternaltrainer").val();
+                var empevalu = $("#empevalue").val();
+
+                var internaltrainer = $("#idtrainertype22 option:selected").val();
+
+
+                if (trainforlistid == 2) {
+
+
+                    if (trainforlistid === '') {
+                        $("#idtraininforlist").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idtraininforlist").removeClass("has-error");
+                    }
+                    //var Trainingmodevalues = TrainModeValue;
+                    if (departmentid === '') {
+                        $("#iddepartment").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#iddepartment").removeClass("has-error");
+                    }
+
+
+                    if (traintypelistid === '') {
+                        $("#traintypelistid").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#traintypelistid").removeClass("has-error");
+                    }
+
+                    if (topiclistid === '') {
+                        $("#idtopic").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idtopic").removeClass("has-error");
+                    }
+                } else {
+                    if (trainforlistid === '') {
+                        $("#idtraininforlist").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idtraininforlist").removeClass("has-error");
+                    }
+                }
+
+
+                if (trainforlistid == 4) {
+                    isvalid = false;
+                    var check = false;
+                    var records = [];
+                    var tblLength = $("#tblcomponant tr").length;
+                    //  alert("tblLength" + tblLength);
+                    if (tblLength > 0) {
+
+                        $("#tblcomponant tbody tr").each(function () {
+
+                            var ischeck = $(this).find('td:eq(0) input').is(':checked');
+
+                            //    alert(ischeck)
+                            if (ischeck === true) {
+
+                                var lnempid = $(this).find("td").eq(1).find("option:selected").val();
+                                var lndepid = $(this).find("td").eq(2).find("option:selected").val();
+                                var lndesig = $(this).find("td").eq(3).find("option:selected").val();
+                                var lntrytype = $(this).find("td").eq(5).find("option:selected").val();
+                                var lnsubj = $(this).find("td").eq(6).find("option:selected").val();
+                                var lntopic = $(this).find("td").eq(7).find("option:selected").val();
+
+                                var lnfrmdat = $(this).find("td").eq(8).find(":text").val();
+                                var lntoodat = $(this).find("td").eq(9).find(":text").val();
+                                var lntintertry = $(this).find("td").eq(10).find("option:selected").val();
+                                var lnexttry = $(this).find("td").eq(11).find(":text").val();
+                                var lnhours = $(this).find("td").eq(12).find(":text").val();
+                                var lntriobj = $(this).find("td").eq(13).find("#lntrainingobj").val();
+                                var lndescript = $(this).find("td").eq(14).find("#lndescript").val();
+                                var lnamount = $(this).find("td").eq(15).find(":text").val();
+                                var lnskillfe = $(this).find("td").eq(16).find(":text").val();
+                                var lnhodremarks = $(this).find("td").eq(17).find("#lnhodremark").val();
+                                var lnreq = $(this).find("td").eq(18).find(":text").val();
+
+
+
+                                var record = {
+                                    detailist: {
+                                        lnempid: lnempid,
+                                        lndepid: lndepid,
+                                        lndesig: lndesig,
+                                        lntrytype: lntrytype,
+                                        lnsubj: lnsubj,
+                                        lntopic: lntopic,
+                                        lnfrmdat: lnfrmdat,
+                                        lntoodat: lntoodat,
+                                        lntintertry: lntintertry,
+                                        lnexttry: lnexttry,
+                                        lnhours: lnhours,
+
+                                        lntriobj: lntriobj,
+                                        lndescript: lndescript,
+                                        lnamount: lnamount,
+                                        lnskillfe: lnskillfe,
+                                        lnhodremarks: lnhodremarks,
+                                        lnreq: lnreq,
+                                        Status: 12,
+                                    }
+                                };
+                                if (!_logValidation(lntopic)) {
+                                    alert("please enter the topic")
+                                    check = false;
+                                    isvalid = false;
+                                    return false;
+                                } else {
+                                    records.push(record);
+                                    check = true;
+                                }
+
+                            }
+                        })
+
+
+                    }
+                }
+                if (isvalid === true || check === true) {
+
+                    DisplayLoadingDiv();
+                    var data = {};
+                    var data = {
+                        command: "SaveTrainingRequistion_ven_new",//ok
+
+                        trainforlistid: trainforlistid,
+                        departmentid: departmentid,
+                        traintypelistid: traintypelistid,
+                        skilfuture: skilfuture,
+                        subjectlistid: subjectlistid,
+                        topiclistid: topiclistid,
+                        amts: amts,
+                        topicdescrp: topicdescrp,
+                        internaltrainer: internaltrainer,
+                        frmsdate: frmsdate,
+                        tosdates: tosdates,
+                        trainingobjective: trainingobjective,
+                        externaltryner: externaltryner,
+                        empevalu: empevalu,
+                        Empremark: Empremark,
+                        Status: 18,
+                        internalid: id,
+                        recordsuper: records
+                    };
+
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            $("#hdvalue").val(result.data.data.success[i].recordId);
+
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        if (str == "Hod") {
+                            viewModel.loadtrainingrequistionalllsit_vent_new();
+                            viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+                        }
+                        if (jobtype == 4) {
+                            viewModel.loadtrainingrequistionalllsit_vent_new();
+                            viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+                        }
+
+
+                        viewModel.loadtrainingrequistionalllsit_vent_new();
+                        viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+
+                        HideLoadingDiv();
+                    });
+
+
+                } else {
+                    alert("Please Select atleast one line")
+                    isvalid = false;
+                    return false;
+                }
+
+            }
+
+
+            // update entries
+            self.updatetrainingreq = function (str) {
+                var cmdName = str;
+
+                var jobtype = $("#hdjobtype").val();
+
+                var isvalid = true;
+                var id = $("#hdvalue").val();
+                var trainforlistid = $("#idtraininforlist option:selected").val();
+
+                var departmentid = $("#iddepartment option:selected").val();
+                var traintypelistid = $("#idtrainingtype option:selected").val();
+                var skilfuture = $("#idskillfe option:selected").val();
+                var frmsdate = $("#idtrainerfrmdt").val();
+                var tosdates = $("#idtrainerfrmdt2").val();
+                var trainingobjective = $("#idtrainingobjective").val();
+                var topicdescrp = $("#iddescription").val();
+                var amts = $("#idamts").val();
+                //  alert(amts)
+                var subjectlistid = $("#idsubject option:selected").val();
+                var topiclistid = $("#idtopic option:selected").val();
+                var Empremark = $("#remark").val();
+                var externaltryner = $("#idexternaltrainer").val();
+                var empevalu = $("#empevalue").val();
+                var internaltrainer = $("#idtrainertype22 option:selected").val();
+
+
+                if (trainforlistid == 2) {
+
+
+                    if (trainforlistid === '') {
+                        $("#idtraininforlist").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idtraininforlist").removeClass("has-error");
+                    }
+                    //var Trainingmodevalues = TrainModeValue;
+                    if (departmentid === '') {
+                        $("#iddepartment").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#iddepartment").removeClass("has-error");
+                    }
+
+
+                    if (traintypelistid === '') {
+                        $("#traintypelistid").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#traintypelistid").removeClass("has-error");
+                    }
+
+                    if (topiclistid === '') {
+                        $("#idtopic").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idtopic").removeClass("has-error");
+                    }
+                } else {
+                    if (trainforlistid === '') {
+                        $("#idtraininforlist").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idtraininforlist").removeClass("has-error");
+                    }
+                }
+
+
+                if (trainforlistid == 4) {
+                    isvalid = false;
+                    var check = false;
+                    var records = [];
+                    var tblLength = $("#tblcomponant tr").length;
+                    //  alert("tblLength" + tblLength);
+                    if (tblLength > 0) {
+
+                        $("#tblcomponant tbody tr").each(function () {
+
+                            var ischeck = $(this).find('td:eq(0) input').is(':checked');
+
+                            //    alert(ischeck)
+                            if (ischeck === true) {
+
+                                var lnempid = $(this).find("td").eq(1).find("option:selected").val();
+                                var lndepid = $(this).find("td").eq(2).find("option:selected").val();
+                                var lndesig = $(this).find("td").eq(3).find("option:selected").val();
+                                var lntrytype = $(this).find("td").eq(5).find("option:selected").val();
+                                var lnsubj = $(this).find("td").eq(6).find("option:selected").val();
+                                var lntopic = $(this).find("td").eq(7).find("option:selected").val();
+
+                                var lnfrmdat = $(this).find("td").eq(8).find(":text").val();
+                                var lntoodat = $(this).find("td").eq(9).find(":text").val();
+                                var lntintertry = $(this).find("td").eq(10).find("option:selected").val();
+                                var lnexttry = $(this).find("td").eq(11).find(":text").val();
+                                var lnhours = $(this).find("td").eq(12).find(":text").val();
+                                var lntriobj = $(this).find("td").eq(13).find("#lntrainingobj").val();
+                                var lndescript = $(this).find("td").eq(14).find("#lndescript").val();
+                                var lnamount = $(this).find("td").eq(15).find(":text").val();
+                                var lnskillfe = $(this).find("td").eq(16).find(":text").val();
+                                var lnhodremarks = $(this).find("td").eq(17).find("#lnhodremark").val();
+                                var lnreq = $(this).find("td").eq(18).find(":text").val();
+                                var record = {
+                                    detailist: {
+                                        lnempid: lnempid,
+                                        lndepid: lndepid,
+                                        lndesig: lndesig,
+                                        lntrytype: lntrytype,
+                                        lnsubj: lnsubj,
+                                        lntopic: lntopic,
+                                        lnfrmdat: lnfrmdat,
+                                        lntoodat: lntoodat,
+                                        lntintertry: lntintertry,
+                                        lnexttry: lnexttry,
+                                        lnhours: lnhours,
+                                        lntriobj: lntriobj,
+                                        lndescript: lndescript,
+                                        lnamount: lnamount,
+                                        lnskillfe: lnskillfe,
+                                        lnhodremarks: lnhodremarks,
+                                        lnreq: lnreq,
+                                        Status: 8,
+                                    }
+                                };
+                                if (!_logValidation(lntopic)) {
+                                    alert("please enter the topic")
+                                    check = false;
+                                    isvalid = false;
+                                    return false;
+                                } else {
+                                    records.push(record);
+                                    check = true;
+                                }
+
+                            }
+                        })
+
+
+                    }
+                }
+                if (isvalid === true || check === true) {
+
+                    DisplayLoadingDiv();
+                    var data = {};
+                    var data = {
+                        command: "updatetrainingreq", //not req
+
+                        trainforlistid: trainforlistid,
+                        departmentid: departmentid,
+                        traintypelistid: traintypelistid,
+                        skilfuture: skilfuture,
+                        subjectlistid: subjectlistid,
+                        topiclistid: topiclistid,
+                        internaltrainer: internaltrainer,
+                        frmsdate: frmsdate,
+                        tosdates: tosdates,
+                        topicdescrp: topicdescrp,
+                        trainingobjective: trainingobjective,
+                        amts: amts,
+                        externaltryner: externaltryner,
+                        empevalu: empevalu,
+                        Empremark: Empremark,
+                        Status: 12,
+                        internalid: id,
+                        recordsuper: records
+                    };
+
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            $("#hdvalue").val(result.data.data.success[i].recordId);
+
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        if (str == "Hod") {
+                            viewModel.loadtrainingrequistionalllsit_vent_new();
+                            viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+                        }
+                        if (jobtype == 4) {
+                            viewModel.loadtrainingrequistionalllsit_vent_new();
+                            viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+                        }
+
+
+                        viewModel.loadtrainingrequistionalllsit_vent_new();
+                        viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+                        HideLoadingDiv();
+                    });
+
+
+                } else {
+                    alert("Please Select atleast one line")
+                    isvalid = false;
+                    return false;
+                }
+
+            }
+            //  supervisor view validation start
+            // on training type
+            self.Getsubjectlist_ven_new_supervisor = $(document).on("select change", "td > select.linetraintype", function () {
+                // alert("triggred")
+                row = $(this).closest("tr");
+                first = row.find("td select.linetraintype").val();
+                //  alert("triggred" + first)
+                var selectElement = row.find("td select.linesubject");
+                selectElement.empty();
+                if (first != "") {
+
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Getsubjectlist_ven_newbytrainingid',//ok
+                        trainforlistid: first,
+                        record: {}
+                    },
+                        function (result) {
+                            //  self.SubjectList(result.data.trainingSubjectList);
+                            selectElement.prepend($("<option/>").val("").text("---Select---"));
+                            $.each(result.data.trainingSubjectList, function () {
+                                row.find("td select.linesubject").append($("<option/>").val(this.id).text(this.name));
+                            });
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+            });
+
+            // on Line subject field
+
+
+            self.Getlinetopics = $(document).on("select change", "td > select.linesubject", function () {
+                //alert("triggred")
+                row = $(this).closest("tr");
+                first = row.find("td select.linesubject").val();
+                // alert("triggred" + first)
+                var selectElement = row.find("td select.linetopic");
+                selectElement.empty();
+                if (first != '') {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Gettopiclist_ven_newbysubjectid',//ok
+                        Subjectlistid: first,
+                        Department: '',
+                        record: {}
+                    },
+                        function (result) {
+                            selectElement.prepend($("<option/>").val("").text("---Select---"));
+                            $.each(result.data.trainingTopicList, function () {
+                                row.find("td select.linetopic").append($("<option/>").val(this.id).text(this.name));
+                            });
+
+                            // self.TopicList(result.data.trainingTopicList);
+                            //    alert("result.data.trainingTopicList"+JSON.stringify(result.data.trainingTopicList));
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+            });
+            // on linetopic
+
+            self.Getdatesdetails = $(document).on("select change", "td > select.linetopic", function () {
+                //   alert("triggred")
+                row = $(this).closest("tr");
+                first = row.find("td select.linetopic").val();
+                //  alert("triggred" + first)
+
+                if (first != '') {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'Getfromdatelist_ven_newbytopicid',//ok
+                        Topiclistid: first,
+                        record: {}
+                    },
+                        function (result) {
+
+
+                            self.TrainerList(result.data.TrainerList);
+                            row.find(".lnfromdates").val(result.data.trainingfdate);
+                            row.find(".lntodates").val(result.data.trainingtodate);
+                            row.find(".lineinternaltrn").val(result.data.internaltrain);
+                            row.find(".lnextranal").val(result.data.externaltrainer);
+                            row.find(".lnhours").val(result.data.traihours);
+                            row.find(".lnevalreq").val(result.data.emprevalution);
+                            row.find(".lntrainingobj").val(result.data.topiconj);
+
+                            row.find(".lndescript").val(result.data.topicdesc);
+                            row.find(".lnamount").val(result.data.trainingcost);
+                            row.find(".lnskillfe").val(result.data.skillretext);
+
+
+                            if (result.data.regenddatecheckstart == "FF") {
+                                alert("Registration Not Yet Started");
+                                row.find(".linetopic").val('');
+
+                            }
+                            if (result.data.regenddatecheckend == "T") {
+                                alert("Registration Date Is Experied");
+                                row.find(".linetopic").val('');
+
+                            }
+
+
+
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+            });
+
+
+            // supervisor View Validation End
+            // Evaluation Buttion Start Here
+            self.empevaluationrec = function (obj) {
+                $("#SubListentry").hide();
+                $("#idSaveevaluation").hide();
+                $("#cancelbtn").hide();
+
+
+                $("#SubListEvaluation").show();
+                $("#divdepheadpart").hide();
+                $(".evalcancel").hide();
+
+                var Recinternalid = $("#hdvalue").val();
+              //  alert(Recinternalid);
+
+                if (Recinternalid) {
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax({
+                        command: 'GettrainingReqDetailsforevaluation',//inpro
+                        Recinternalid: Recinternalid,
+                        record: {}
+                    },
+                        function (result) {
+                            self.empdesignation(result.data.empdesignation);
+                            self.Trinwishlst(result.data.Trinwishlst);
+                            self.EvalMethods(result.data.EvalMethods);
+                            $("#idtesorno").prop("disabled", false)
+
+                            $("#idevalreqnum").val(result.data.evatrainreqnum);
+                            $("#idevatrineename").val(result.data.evatrainename);
+                            //   alert(result.data.evatrainename)
+                            $("#idevatrineenameeval").val(result.data.evatrainename);
+                            $("#idevatrineenamedep").val(result.data.evasuper);
+                            // alert(result.data.evasuper)
+                            $("#idevadesignation").val(result.data.evadesignation);
+                            if (result.data.evatrainer == "") {
+
+                                $("#idevatraineename").val(result.data.evainternal);
+                            } else {
+                                $("#idevatraineename").val(result.data.evatrainer);
+                            }
+                            if (result.data.evasuper == result.data.usercheck) {
+                                $("#divdepheadpart").show();
+                            } else {
+                                $("#divdepheadpart").hide();
+                            }
+                            $("#idevaobject").val(result.data.evaobject);
+                            $("#idevastartdate").val(result.data.evafrmdate);
+                            $("#idevaendate").val(result.data.evatoodate);
+
+                            $("#idsubjectss").val(result.data.Subjects);
+                            $("#idtopicss").val(result.data.topics);
+
+                            $("#idsubjectss2").val(result.data.Subjects2);
+                            $("#idtopicss2").val(result.data.topics2);
+
+                            if (result.data.evalcheckdate == 'F') {
+                                alert("You can not submit Evalution");
+                                $(".evalbtn").hide();
+                                $(".evalcancel").show();
+
+                            }
+                            // $("#evatrainreqnum").val(result.data.evasingby);
+                            //  $("#evatrainreqnum").val(result.data.evasuper);
+
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+
+                }
+
+            }
+
+
+            // save evaluation start
+            self.validationSaveEvaluation = function (str) {
+                var cmdName = str;
+                var TqNum = $("#idevalreqnum").val();
+                //  alert(TqNum)
+                var trineenames = $("#idevatrineename option:selected").val();
+                var trineenamessign = $("#idevatrineenameeval option:selected").val();
+                var depsign = $("#idevatrineenamedep option:selected").val();
+
+                //   alert(depsign)
+                var empdesig = $("#idevadesignation option:selected").val();
+                var Recinternalid = $("#hdvalue").val();
+                var traineename = $("#idevatraineename").val();
+                var obje = $("#idevaobject").val();
+                var frmdate = $("#idevastartdate").val();
+                var tdates = $("#idevaendate").val();
+                var checknoyes = $("#idtesorno option:selected").val();
+                var ifnos = $("#ifnowhy").val();
+                var ifyess = $("#ifyeswhy").val();
+                var subjestsss2 = $("#idsubjectss2").val();
+                var topicsss2 = $("#idtopicss2").val();
+
+                var methodssdep = $("#idmethoddep option:selected").val();
+                var aggreedep = $("#idaggreedep option:selected").val();
+                var ifnodep = $("#ifnowhydep").val();
+                var recomand = $("#idrecomdep option:selected").val();
+
+                var checks = "T";
+                if (checknoyes == "2" && ifnos == "") {
+
+                    $("#ifnowhy").addClass("has-error");
+                    $(".display_error").show();
+                    $("#ifnowhy").focus();
+                    return false;
+                }
+                if (checknoyes == "1" && ifyess == "") {
+
+                    $("#ifyeswhy").addClass("has-error");
+                    $(".display_error").show();
+                    $("#ifyeswhy").focus();
+                    return false;
+                }
+                DisplayLoadingDiv();
+                var data = {
+                    command: "validationSaveEvaluation",
+                    TqNum: TqNum,
+                    trineenames: trineenames,
+                    empdesig: empdesig,
+                    traineename: traineename,
+                    obje: obje,
+                    subjestsss2: subjestsss2,
+                    topicsss2: topicsss2,
+                    trineenamessign: trineenamessign,
+                    frmdate: frmdate,
+                    depsign: depsign,
+                    tdates: tdates,
+                    checknoyes: checknoyes,
+                    ifnos: ifnos,
+                    ifyess: ifyess,
+                    checks: checks,
+                    Recinternalid: Recinternalid,
+                    methodssdep: methodssdep,
+                    aggreedep: aggreedep,
+                    ifnodep: ifnodep,
+                    recomand: recomand
+
+
+                };
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        self.Message(result.data.data.success[i].message);
+                        $("#hdvalue").val(result.data.data.success[i].recordId);
+
+                    }
+                    for (var i in result.data.data.failed) {
+                        self.Error(result.data.data.failed[i].message);
+                    }
+                    //  
+                    HideLoadingDiv();
+                    viewModel.loadtrainingrequistionalllsit_vent_new();
+                    viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+
+
+
+                });
+
+
+
+
+            }
+
+            //  Save eavluation End
+
+            // Evaluation Button End Here
+
+
+        };
+
+
+
+
+    </script>
+
+    </script>
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" style="background-color: white;" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : JoiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a class="btn btn-default btn-flat" data-bind="attr : { href : LoginUrl}"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+
+                    <input type="hidden" id="hdvalue" name="hdvalue"><input type="hidden" id="hdTF" />
+                    <input type="hidden" id="hdstatus" name="hdstatus">
+                    <input type="hidden" id="hddepartment" name="hddepartment">
+                    <input type="hidden" id="hdjobtype" name="hdjobtype">
+                    <input type="hidden" id="empevalue" name="empevalue">
+                    <input type="hidden" id="empcodes" name="empcodes">
+
+
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Employee Training</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /> <input type="hidden" id="hdRequisitionid" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" id="Formlist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Training Requisition List</h3>
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-success" id="idNew"
+                                        data-bind="click: validationNew.bind(this, 'New')"><i class="fa fa-plus"></i>
+                                        Add New</button>
+                                </div>
+                            </div>
+                            <!-- <div class="box-body">
+                                <div id="ListBind" class="table-responsive">
+                                </div>
+                            </div> -->
+
+                            <div class="box-body">
+                                <ul class="nav nav-pills">
+                                    <li class="active"><a href="#individual"
+                                            data-toggle="tab">Individual&nbsp;/&nbsp;Assigned to Me</a></li>
+                                    <li><a href="#assigned" data-toggle="tab">Assigned&nbsp;by&nbsp;Me</a></li>
+
+                                </ul><br>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade in active" id="individual">
+                                        <div id="individuallist" class="table-responsive">
+                                        </div>
+                                    </div>
+                                    <!-- <div class="tab-pane fade" id="assigned">
+                                        <div id="assignlist" class="table-responsive">
+                                        </div>
+                                    </div> -->
+                                    <div class="tab-pane fade" id="assigned">
+                                        <div id="assignlist" class="table-responsive">
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="box box-primary" id="SubList" style="display:none;">
+
+                        <div class="box-body" id="SubListentry">
+
+                            <div class="box-header with-border" id="pagetitleentry">
+                                <h3 class="box-title"><b>Training Requisition Form </b></h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+
+
+                                <div class="row">
+                                    <div class="col-md-3 form-group">
+                                        <label>Training&nbsp;For:-</label>
+                                        <font color="red">*</font>
+                                        <select disabled class="form-control" id="idtraininforlist"
+                                            data-bind="options: TrainingForList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',  event : { change : Loaddepartmenwiseemployee }, value:trainforlistid "></select>
+                                    </div>
+
+                                    <div class="col-md-3 form-group" id="currentempname">
+                                        <label>Employee:-</label>
+                                        <font color="red">*</font>
+                                        <input type="text" disabled class="form-control" id="idempname"
+                                            data-bind="value:EmpName" />
+                                    </div>
+                                    <div class="col-md-3 form-group" id="assignedto">
+                                        <label>Assigned TO:-</label>
+                                        <input type="text" disabled class="form-control" id="assignedto"
+                                            data-bind="value:ToEmpName" />
+                                    </div>
+
+                                    <div class="col-md-3 form-group">
+                                        <label>Subsidiary:-</label>
+                                        <input type="text" disabled class="form-control" id="idsubsidiary"
+                                            data-bind="value:subsidiaryName" />
+                                    </div>
+
+                                    <div class="col-md-3 form-group" style="display: none;">
+                                        <label>Location:-</label>
+                                        <input type="text" disabled class="form-control" id="idlocation"
+                                            data-bind="value:locName" />
+                                    </div>
+
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-3 form-group" id='divdepartmentnormal'>
+                                        <label>Department:-</label>
+
+                                        <select disabled class="form-control" id="iddepartment"
+                                            data-bind="options: DepartmentList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---', value:departmentid, event : { change : Loaddepartmenwiseemployee },attr:{disabled:flagreadonly} "></select>
+                                    </div>
+
+                                    <div class="col-md-3 form-group supervisorview">
+                                        <label>Training&nbsp;Type:-</label>
+                                        <font color="red">*</font>
+                                        <select class="form-control select2" style="width: 100%;" id="idtrainingtype"
+                                            data-bind="options: TrainingtypeList, optionsText: 'name', optionsValue: 'id' ,event : { change : Getsubjectlist_ven_new },optionsCaption: '---Select---',value:traintypelistid,attr:{disabled:flagreadonly} "></select>
+                                    </div>
+                                    <div class="col-md-3 form-group supervisorview" id="divinternaltrainer">
+                                        <label>Internal&nbsp;Trainer&nbsp;Name:-</label>
+                                        <select class="form-control" style="width: 100%;" id="idtrainertype22" disabled
+                                            data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:trainerlistid22"></select>
+                                    </div>
+                                    <div class="col-md-3 form-group idexternaltrainer supervisorview">
+                                        <label>External Trainer:-</label>
+                                        <font color="red">*</font>
+                                        <input type="text" class="form-control" id="idexternaltrainer" disabled
+                                            data-bind="value:externaltryner" />
+                                    </div>
+                                    <div class="col-md-3 form-group supervisorview">
+                                        <label>Training&nbsp;From&nbsp;Date </label>
+                                        <input type="text" class="form-control" id="idtrainerfrmdt" disabled
+                                            data-bind="value:frmsdate" />
+                                    </div>
+
+
+
+
+                                </div>
+
+
+
+                                <div class="row">
+                                    <!-- <div class="col-md-3 form-group supervisorview">
+                                        <label>Training&nbsp;Objective:-</label>
+                                        <input type="text" class="form-control" id="idtrainingobjective" disabled
+                                            data-bind="value:trainingobjective,attr:{readonly:flagreadonly}" />
+
+                                    </div> -->
+
+                                    <div class="col-md-3 form-group supervisorview">
+                                        <label>Training&nbsp;Objective</label>
+                                        <div>
+                                            <textarea id="idtrainingobjective" name="idtrainingobjective" rows="3"
+                                                cols="30" disabled maxlength="200"
+                                                data-bind="value:trainingobjective,attr:{readonly:flagreadonly}"></textarea>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3 form-group supervisorview">
+                                        <label>Subject:-</label>
+                                        <select class="form-control select2" style="width: 100%;" id="idsubject"
+                                            data-bind="options: SubjectList, optionsText: 'name', optionsValue: 'id',event : { change : Gettopiclist_ven_new } , optionsCaption: '---Select---',value:subjectlistid,attr:{disabled:flagreadonly} "></select>
+                                    </div>
+
+                                    <div class="col-md-3 form-group supervisorview">
+                                        <label>Topic:-</label>
+                                        <select class="form-control" style="width: 100%;" id="idtopic"
+                                            data-bind="options: TopicList, optionsText: 'name', optionsValue: 'id',event : { change : Getfromdatelist_ven_new} , optionsCaption: '---Select---',value:topiclistid,attr:{disabled:flagreadonly} "></select>
+                                    </div>
+                                    <div class="col-md-3 form-group supervisorview">
+                                        <label>Training&nbsp;To&nbsp;Date </label>
+                                        <input type="text" class="form-control" id="idtrainerfrmdt2" disabled
+                                            data-bind="value:tosdates" />
+
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Memo</label>
+                                    <textarea name="memo" id="memo" cols="35" rows="3" class="form-control"
+                                        data-bind="value:memo,attr:{disabled:flagreadonly}"></textarea>
+
+                                </div>
+
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Training&nbsp;Title:-</label>
+                                    <input type="text" class="form-control" id="idtrainingtitle"
+                                        data-bind="value:trainingtitle,attr:{readonly:flagreadonly}" />
+
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Mode&nbsp;of&nbsp;Training:-</label>
+                                    <select class="form-control select2" style="width: 100%;" id="idtrainingmode"
+                                        data-bind="options: TraningModeList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:trainingmodelistid,attr:{disabled:flagreadonly} "></select>
+                                </div>
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Frequency&nbsp;of&nbsp;Training:-</label>
+                                    <select class="form-control select2" style="width: 100%;" id="idfrequencytraining"
+                                        data-bind="options: FrequnecyContenetlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:frequencylistid,attr:{disabled:flagreadonly} "></select>
+                                </div>
+                                <div class="col-md-3 for+m-group" id="divinternaltrainingtype" style="display:none;">
+                                    <label>Intrnal&nbsp;Training&nbsp;Type&nbsp;Content:-</label>
+                                    <select class="form-control select2" style="width: 100%;" id="idinternaltraining"
+                                        data-bind="options: InternalContenetlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:internallistid,attr:{disabled:flagreadonly} "></select>
+                                </div>
+
+                                <div class="col-md-3 form-group" style="display:none;" id="divexternaltypecontent">
+                                    <label>External&nbsp;Type&nbsp;Content:-</label>
+                                    <select class="form-control select2" style="width: 100%;" id="idexternaltypecontent"
+                                        data-bind="options: ExternalContentsList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:extcontentlistid,attr:{disabled:flagreadonly} "></select>
+                                </div>
+
+                                <div class="col-md-3 form-group" style="display:none;" id="divexternalfaultyname">
+                                    <label>External&nbsp;Faculty&nbsp;Name:-</label>
+                                    <input type="text" class="form-control" id="idexternalfaultyname"
+                                        data-bind="value:externalfaultyname,attr:{readonly:flagreadonly}" />
+                                </div>
+
+
+                                <div class="col-md-3 form-group" style="display:none;" id="divsupportservices">
+                                    <label>Support&nbsp;Services&nbsp;Name:-</label>
+                                    <input type="text" class="form-control" id="idsupportservices"
+                                        data-bind="value:servicename,attr:{readonly:flagreadonly}" />
+                                </div>
+
+
+
+
+
+
+                            </div>
+
+                            <div class="row" style="margin-left:5px;">
+
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Training&nbsp;Aids:-</label>
+                                    <select class="form-control select2" style="width: 100%;" multiple
+                                        id="iditrainingaids" style="height: 80px;"
+                                        data-bind="options: TrainingAidsList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',selectedOptions:trainaidslistid,attr:{disabled:flagreadonly} "></select>
+                                </div>
+
+                                <div class="col-md-3 form-group supervisorview">
+                                    <label>Description</label>
+                                    <div>
+                                        <textarea id="iddescription" name="iddescription" rows="3" cols="30" disabled
+                                            maxlength="200"
+                                            data-bind="value:traingdescri,attr:{readonly:flagreadonly}"></textarea>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 form-group supervisorview">
+                                    <label>Amount</label>
+                                    <input type="text" class="form-control" id="idamts" disabled
+                                        data-bind="value:amts, attr:{readonly:flagreadonly}" />
+                                </div>
+
+                                <div class="col-md-3 form-group supervisorview" disabled>
+                                    <label>Skills&nbsp;Future&nbsp;Subsidy&nbsp;(Yes / No)</label>
+
+                                    <select class="form-control " style="width: 100%;" id="idskillfe" disabled
+                                        data-bind="options: SkillfutList, optionsText: 'name', optionsValue: 'id',optionsCaption: '---Select---',value:skilfuture"></select>
+                                </div>
+
+                                <div class="col-md-3 form-group supervisorview">
+                                    <label>Status:-</label>
+                                    <input type="text" disabled class="form-control" id="idstatus"
+                                        data-bind="value:Status" />
+
+                                </div>
+
+
+                            </div>
+
+                            <div class="row" style="margin-left:5px;">
+                                <div class="col-md-3 form-group supervisorview">
+                                    <label>Employee&nbsp;Remark</label>
+                                    <textarea name="remark" id="remark" cols="35" rows="3" class="form-control"
+                                        data-bind="value:remark,attr:{disabled:flagreadonly}"
+                                        class="form-control"></textarea>
+
+                                </div>
+                                <div class="col-md-3 form-group supervisorview">
+                                    <label>HR&nbsp;Remark</label>
+                                    <textarea disabled name="hrremark" id="hrremark" cols="35" rows="3"
+                                        class="form-control" data-bind="value:hrremark"> ></textarea>
+
+                                </div>
+
+                                <div class="col-md-3 form-group supervisorview">
+                                    <label>Supervisor&nbsp;Remark</label>
+                                    <textarea disabled name="hodremark" id="hodremark" cols="35" rows="3"
+                                        class="form-control" data-bind="value:hodremark"> ></textarea>
+
+                                </div>
+
+
+
+
+
+                                <!-- <div class="col-md-3 form-group"style="display: none;" id="idselectall" >
+                                            <br>
+                                            <input type="checkbox" id="selectemp" name="selectemp">
+                                            <label for="selectemp">Select all Employee</label>
+                                        </div> -->
+
+
+                            </div>
+
+
+
+                            <div class="row" style="overflow-x:auto;" id="divtable">
+
+                                <div class="col-md-12 table-responsive" style="overflow-y:scroll;height:500px;">
+                                    <table
+                                        class="table table-bordered table-striped dataTable table-condensed table-responsive"
+                                        id="tblcomponant" style="width: 100%;height:50%;border: 1px;">
+
+                                        <thead>
+                                            <tr style="background:darkgray;">
+                                                <th class="text-center col-md-1 chk_new sorting_disabled">
+                                                    <label>Select&nbsp;All</label>
+                                                    <input type="checkbox" id="chk_new" title="Select ALL">
+                                                </th>
+                                                <!-- <th class="text-center col-md-1">
+                                                            Select
+                                                        </th> -->
+                                                <th class="text-center col-md-3">
+                                                    Employee</th>
+
+                                                <th class="text-center  col-md-3">
+                                                    Department</th>
+
+                                                <th class="text-center  col-md-3">
+                                                    Trainee Designation</th>
+                                                <th class="text-center  col-md-3">
+                                                    Subsidiary</th>
+                                                <th class="text-center  col-md-3">
+                                                    Training Types</th>
+                                                <th class="text-center  col-md-3">
+                                                    Subject</th>
+                                                <th class="text-center  col-md-3">
+                                                    Topic</th>
+                                                <th class="text-center  col-md-3">
+                                                    Training From Date</th>
+                                                <th class="text-center  col-md-3">
+                                                    Training To Date</th>
+                                                <th class="text-center  col-md-3">
+                                                    Internal:Trainer Name</th>
+                                                <th class="text-center  col-md-3">
+                                                    External Trainer Name (Mr/Mrs)</th>
+                                                <th class="text-center  col-md-3">
+                                                    Training Hours</th>
+                                                <th class="text-center  col-md-3">
+                                                    Training Objective</th>
+                                                <th class="text-center  col-md-3">
+                                                    Description</th>
+                                                <th class="text-center  col-md-3">
+                                                    Amount</th>
+                                                <th class="text-center  col-md-3">
+                                                    Skills&nbsp;Future&nbsp;Subsidy&nbsp;(Yes / No)</th>
+                                                <th class="text-center  col-md-3">
+                                                    Supervisor&nbsp;Remark</th>
+                                                <th class="text-center  col-md-3" style="display:none;">
+                                                    Evaluation Reqired</th>
+
+
+
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach : loadEmployeeList ">
+                                            <tr>
+                                                <td>
+                                                    <input type="checkbox" id="empselction"
+                                                        class="checkbox autoWithChild" name="empselction"
+                                                        data-bind="checked: chkempdetailselect">
+                                                </td>
+                                                <td> <select disabled class="form-control lineemploye linestyle" id="lineemploye"
+                                                        
+                                                        data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:empId"></select>
+                                                </td>
+                                                <td><select disabled class="form-control linedept linestyle"
+                                                        id="linedept"
+                                                        data-bind="options: DepartmentList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:deptID"></select>
+                                                </td>
+                                                <!-- start -->
+                                                <td><select disabled class="form-control linedept linestyle"
+                                                        id="linedesig"
+                                                        data-bind="options: empdesignation, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:empdesign"></select>
+                                                </td>
+                                                <td><input disabled class="form-control autoWithChild" type="text"
+                                                        data-bind="value:empsubs" /></td>
+                                                <td> <select class="form-control linetraintype linestyle"
+                                                        id="linetraintype"
+                                                        data-bind="options: TrainingtypeList, optionsText: 'name', optionsValue: 'id',optionsCaption: '---Select---'"></select>
+                                                </td>
+
+                                                <td> <select class="form-control linestyle linesubject" id="linesubject"
+                                                        data-bind="options: SubjectList, optionsText: 'name', optionsValue: 'id',optionsCaption: '---Select---'"></select>
+                                                </td>
+
+                                                <td> <select class="form-control linestyle linetopic" id="linetopic"
+                                                        data-bind="options: TopicList, optionsText: 'name', optionsValue: 'id',optionsCaption: '---Select---'"></select>
+                                                </td>
+                                                <td><input class="form-control autoWithChild lnfromdates" disabled
+                                                        type="text" /></td>
+                                                <td><input class="form-control autoWithChild lntodates" disabled
+                                                        type="text" /></td>
+                                                <td> <select class="form-control lineinternaltrn linestyle" disabled
+                                                        id="lineinternaltrn"
+                                                        data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---'"></select>
+                                                </td>
+                                                <td><input class="form-control autoWithChild lnextranal" type="text"
+                                                        disabled />
+                                                </td>
+                                                <td><input class="form-control autoWithChild lnhours" type="text"
+                                                        disabled />
+                                                </td>
+                                                <td style="width:25px"><textarea disabled
+                                                        class="form-control autoWithChild lntrainingobj"
+                                                        id="lntrainingobj" name="lntrainingobj"></textarea></td>
+
+                                                <td style="width:25px"><textarea disabled
+                                                        class="form-control autoWithChild lndescript" id="lndescript"
+                                                        name="lndescript"></textarea></td>
+                                                <td><input class="form-control autoWithChild lnamount" type="text"
+                                                        disabled />
+                                                </td>
+                                                <td><input class="form-control autoWithChild lnskillfe" type="text"
+                                                        disabled />
+                                                </td>
+                                                <td style="width:25px"><textarea
+                                                        class="form-control autoWithChild lnhodremark" id="lnhodremark"
+                                                        name="HOD Remark"></textarea></td>
+                                                <td style="display:none;"><input
+                                                        class="form-control autoWithChild lnevalreq" disabled
+                                                        type="text" /></td>
+
+
+
+
+
+                                                <td style="padding-top: 13px;" class="disabledcss"><a
+                                                        href='javascript:void(0);' class='remove' title="Delete "
+                                                        style="color: #f10505;"><span
+                                                            class='glyphicon glyphicon-remove'></span></a>
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+                        <div class="box-footer">
+                            <button type="button" class="btn btn-primary" id="idSave"
+                                data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+                                    aria-hidden="true"></i>
+                                Save</button>
+
+
+                            <button type="button" class="btn btn-primary " id="idsubmitupdate"
+                                data-bind="click: updatetrainingreq.bind(this, 'update')"><i class="fa fa-floppy-o"
+                                    aria-hidden="true"></i>
+                                Update</button>
+
+                            <button type="button" class="btn btn-primary" id="idSaveevaluation"
+                                data-bind="click: empevaluationrec.bind(this, 'Eval')"><i class="fa fa-floppy-o"
+                                    aria-hidden="true"></i>
+                                Employee Training Evaluation</button>
+                            <button class="btn bg-orange" id="cancelbtn"
+                                data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                    aria-hidden="true"></i>
+                                Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- evaluation table start -->
+                    <div class="box-body" id="SubListEvaluation">
+
+                        <div class="box-header with-border" id="pagetitleentry">
+                            <h3 class="box-title"><b>Employee Evaluation Form</b></h3>
+                            <div class="box-tools pull-right">
+                            </div>
+                        </div>
+                        <hr style="border-color: red;">
+                        <div class="col-md-12">
+
+                            <div class="box-header with-border">
+                                <h5 class="box-title" style="padding-top: 0px;"><b>Profile:-</b></h5>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-3 form-group">
+                                    <label>Requisition&nbsp;#</label>
+                                    <input type="text" disabled class="form-control" id="idevalreqnum" />
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Trainee&nbsp;Name</label>
+                                    <select class="form-control " style="width: 100%;" disabled id="idevatrineename"
+                                        data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id'"></select>
+
+                                </div>
+                                <!-- <div class="col-md-3 form-group">
+                                            <label>Trainee&nbsp;Name</label>
+                                            <input type="text" disabled class="form-control" id="idevatrineename" />
+                                        </div> -->
+                                <div class="col-md-3 form-group">
+                                    <label>Employee&nbsp;Designation</label>
+                                    <select class="form-control select2" style="width: 100%;" disabled
+                                        id="idevadesignation"
+                                        data-bind="options: empdesignation, optionsText: 'name', optionsValue: 'id'"></select>
+
+                                    <!-- <input type="text" disabled class="form-control" id="idevadesignation" /> -->
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Trainer&nbsp;Name</label>
+                                    <input type="text" disabled class="form-control" id="idevatraineename" />
+                                </div>
+
+
+                            </div>
+                            <div class="row">
+                                <!-- <div class="col-md-3 form-group">
+                                        <label>Objective</label>
+                                        <input type="text" disabled class="form-control" id="idevaobject" />
+                                    </div> -->
+                                <div class="col-md-3 form-group ">
+                                    <label>Objective</label>
+                                    <div>
+                                        <textarea id="idevaobject" name="idevaobject" rows="3" cols="30" disabled
+                                            maxlength="200"></textarea>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 form-group">
+                                    <label>Start&nbsp;Date</label>
+                                    <input type="text" disabled class="form-control" id="idevastartdate" />
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>End&nbsp;Date</label>
+                                    <input type="text" disabled class="form-control" id="idevaendate" />
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Subject</label>
+                                    <input type="text" disabled class="form-control" id="idsubjectss" />
+                                </div>
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Subject</label>
+                                    <input type="text" disabled class="form-control" id="idsubjectss2" />
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Topic</label>
+                                    <input type="text" disabled class="form-control" id="idtopicss" />
+                                </div>
+                                <div class="col-md-3 form-group" style="display:none;">
+                                    <label>Topic</label>
+                                    <input type="text" disabled class="form-control" id="idtopicss2" />
+                                </div>
+
+
+
+                            </div>
+                            <hr style="border-color: red;">
+                            <div class="row">
+                                <div class="box-header with-border">
+                                    <h5 class="box-title"><b>Evaluation:-</b></h5>
+                                    <div class="box-tools pull-right">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 form-group">
+                                    <label>Did&nbsp;you&nbsp;apply&nbsp;what&nbsp;you&nbsp;have&nbsp;
+                                        learnt&nbsp;in&nbsp;the
+                                        &nbsp;training&nbsp;in&nbsp;your&nbsp;work?</label>
+                                    <select class="form-control select2" style="width: 50%;" id="idtesorno"
+                                        data-bind="options: Trinwishlst, optionsText: 'name', optionsValue: 'id',event : { change : onchangeyesorno }"></select>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>If&nbsp;no,&nbsp;why?</label>
+                                    <div>
+                                        <textarea id="ifnowhy" name="ifnowhy" rows="3" cols="30" disabled
+                                            maxlength="200"></textarea>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 form-group">
+                                    <label>If&nbsp;yes,&nbsp;please&nbsp;highlight&nbsp;
+                                        which&nbsp;aspects&nbsp;of&nbsp;your&nbsp;work&nbsp;have&nbsp;
+                                        improved/changed&nbsp;after&nbsp;the&nbsp;training?</label>
+                                    <div>
+                                        <textarea id="ifyeswhy" name="ifyeswhy" rows="3" cols="30"
+                                            maxlength="200"></textarea>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 form-group">
+                                    <label>Signed&nbsp;by&nbsp;trainee:</label>
+                                    <select class="form-control " style="width: 100%;" disabled id="idevatrineenameeval"
+                                        data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id'"></select>
+
+                                </div>
+
+
+
+                            </div>
+
+                            <hr style="border-color: red;">
+                            <div class="row" id="divdepheadpart">
+                                <div class="box-header with-border">
+                                    <h5 class="box-title">
+                                        <b>To&nbsp;be&nbsp;filled&nbsp;in&nbsp;by&nbsp;Dept&nbsp;Head:-</b>
+                                    </h5>
+                                    <div class="box-tools pull-right">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 form-group">
+                                    <label>Method&nbsp;Of&nbsp;Evaluation&nbsp;
+                                        (Can&nbsp;Be&nbsp;More&nbsp;Than&nbsp;
+                                        One&nbsp;Evaluation&nbsp;Method&nbsp;Deployed):</label>
+                                    <select class="form-control select2" style="width: 50%;" id="idmethoddep" disabled
+                                        data-bind="options: EvalMethods, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---'"></select>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Do&nbsp;You&nbsp;Agree&nbsp;That&nbsp;The&nbsp;
+                                        Training&nbsp;Has&nbsp;Helped&nbsp;The&nbsp;Trainee&nbsp;
+                                        Improve&nbsp;The&nbsp;Specific&nbsp;Aspects&nbsp;Of&nbsp;
+                                        His/ Her&nbsp;Work&nbsp;Mentioned&nbsp;Above?&nbsp;(Yes/No)</label>
+                                    <select class="form-control select2" style="width: 50%;" id="idaggreedep" disabled
+                                        data-bind="options: Trinwishlst, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---'"></select>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>If&nbsp;no,&nbsp;why?</label>
+                                    <div>
+                                        <textarea id="ifnowhydep" name="ifnowhy" rows="3" cols="30" disabled
+                                            maxlength="200"></textarea>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-3 form-group">
+                                    <label>Do&nbsp;You&nbsp;Recommend&nbsp;The&nbsp;Training&nbsp;To&nbsp;Be&nbsp;
+                                        Provided&nbsp;To&nbsp;Other&nbsp;Staff?&nbsp;(Yes/No)</label>
+                                    <select class="form-control select2" style="width: 50%;" id="idrecomdep" disabled
+                                        data-bind="options: Trinwishlst, optionsText: 'name', optionsValue: 'id',optionsCaption: '---Select---'"></select>
+                                </div>
+
+                                <div class="col-md-3 form-group">
+                                    <label>Signed&nbsp;by&nbsp;Dep&nbsp;Head:</label>
+                                    <select class="form-control" style="width: 100%;" disabled id="idevatrineenamedep"
+                                        data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id'"></select>
+
+                                </div>
+
+
+
+
+                            </div>
+
+
+
+                        </div>
+                        <div class="box-footer evalbtn">
+                            <button type="button" class="btn btn-primary" id="idSave"
+                                data-bind="click: validationSaveEvaluation.bind(this, 'eval')"><i class="fa fa-floppy-o"
+                                    aria-hidden="true"></i>
+                                Save</button>
+                            <button class="btn bg-orange" data-bind="click: validationCancel.bind(this, 'Cancel')"><i
+                                    class="fa fa-ban" aria-hidden="true"></i>
+                                Cancel</button>
+                        </div>
+                        <div class="box-footer evalcancel">
+
+                            <button class="btn bg-orange" data-bind="click: validationCancel.bind(this, 'Cancel')"><i
+                                    class="fa fa-ban" aria-hidden="true"></i>
+                                Cancel</button>
+                        </div>
+                    </div>
+
+
+                    <!-- evaluation table end -->
+
+                </div>
+        </div>
+    </div>
+    </section>
+    </div>
+
+    <footer class="main-footer">
+        <div class="pull-right hidden-xs">
+            <b></b>
+        </div>
+        <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+    </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+        </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.4/js/responsive.dataTables.js"></script>
+    <script>
+        $(function () {
+            $('.select2').select2()
+        })
+    </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "none";
+                    if (menu[j].title == " Employee Training") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "none";
+                        if (menu[i].title == " Employee Training") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '" style="height: auto;"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[
+                                    i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        jQuery(function ($) {
+            $('body').on('click', '#chk_new', function () {
+                $('.checkbox').prop('checked', this.checked);
+            });
+
+            $('body').on('click', '.checkbox', function () {
+                if ($(".checkbox").length == $(".checkbox:checked").length) {
+                    $("#chk_new").prop("checked", "checked");
+                } else {
+                    $("#chk_new").removeAttr("checked");
+                }
+                // SetdateTable();
+            });
+
+        });
+
+        function onchangetrainingtype() {
+            var trainingtypeid = $("#idtrainingtype option:selected").val();
+            if (trainingtypeid == 1) {
+                $("#divinternaltrainer").show();
+                $("#idtrainertype22").prop("disabled", true);
+                $("#divinternaltrainingtype").show();
+                $("#divexternaltypecontent").hide();
+                $("#divexternalfaultyname").hide();
+                $("#divsupportservices").hide();
+
+            }
+            if (trainingtypeid == 2) {
+                $("#divinternaltrainer").hide();
+                $("#divinternaltrainingtype").hide();
+                $("#divexternaltypecontent").show();
+                $("#divexternalfaultyname").show();
+                $("#divsupportservices").show();
+            }
+        }
+
+        function onchangeyesorno() {
+            var checkyesorno = $("#idtesorno option:selected").val();
+            if (checkyesorno == 2) {
+
+                $('#ifnowhy').prop("disabled", false);
+                $('#ifyeswhy').attr("disabled", "disabled");
+            } else {
+                $('#ifnowhy').prop("disabled", true);
+                $('#ifyeswhy').prop("disabled", false);
+
+            }
+
+
+        }
+
+
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadtrainingrequistionalllsit_vent_new();
+            viewModel.loadtrainingrequistionalllsit_vent_new_assign();
+
+
+        });
+
+        $(document).ready(function () {
+            var menu = $('#menu');
+            parseMenu(menu, JSON.menu);
+
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            today = dd + '/' + mm + '/' + yyyy;
+
+
+
+
+
+
+
+            $(function () {
+                $('#datetimepicker3').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker4').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+
+
+
+
+            $('#selectemp').click(function () {
+                $('input:checkbox').prop('checked', this.checked);
+            });
+
+            // jQuery(function ($) {
+            //     $('body').on('click', '#selectemp', function () {
+            //         $('.checkbox').prop('checked', this.checked);
+            //     });
+
+            //     $('body').on('click', '.checkbox', function () {
+            //         if ($(".checkbox").length == $(".checkbox:checked").length) {
+            //             $("#empselction").prop("checked", "checked");
+            //         } else {
+            //             $("#empselction").removeAttr("checked");
+            //         }
+            //     });
+            // });
+
+
+
+            // $("#checkallusers").change(function () {
+            //     var checked = $(this).is(':checked'); // Checkbox state
+
+            //     // Select all
+            //     if (checked) {
+
+            //        $("#tblcomponant tbody tr").each(function () {
+            //        }
+
+
+            //         // $('#sel_users option').each(function () {
+            //         //     $(this).prop('selected', true);
+            //         // });
+            //     // } else {
+            //     //     // Deselect All
+            //     //     $('#sel_users option').each(function () {
+            //     //         $(this).prop('selected', false);
+            //     //     });
+            //     }
+
+            $(document).on('click', '.remove', function () {
+                var trIndex = $(this).closest("tr").index();
+                row = $(this).closest("tr");
+
+
+                if (trIndex > 0) {
+                    $(this).closest("tr").remove();
+                } else {
+                    var rowCount = $('#tblcomponant  >tbody >tr').length;
+                    if (rowCount === 1) {
+                        $('#tblcomponant tbody').append($('#tblcomponant tbody tr:last')
+                            .clone()
+                            .find(
+                                "input")
+                            .val("").end());
+                    }
+                    $(this).closest("tr").remove();
+                }
+            });
+
+
+
+            $('[rel="tooltip"]').tooltip();
+        });
+           // CR 06-03-2025 new added
+           $(document).ready(function () {
+            $(document).on("click", ".btnview", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // CR 06-03-2025 end
+    </script>
+
+</body>
+
+</html>

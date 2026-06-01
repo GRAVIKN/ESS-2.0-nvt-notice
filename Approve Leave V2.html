@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Approve Leave List</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <link
+    href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+    rel="stylesheet" />
+
+    <style>
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+        .sidebar-menu .treeview-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Remove default dropdown indicator styles */
+        .sidebar-menu .toggle-child-menu {
+            cursor: default;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .sidebar-menu .treeview:hover .treeview-menu {
+                display: block !important;
+            }
+
+            .sidebar-menu .treeview.active .treeview-menu {
+                display: block !important;
+            }
+        }
+
+        .previewblank {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .previewblank:hover {
+            color: #1d4ed8;
+        }
+
+        /* Ensure tooltips work properly */
+        #companyNameDiv {
+            position: relative;
+            pointer-events: auto;
+        }
+
+        /* Prevent native browser tooltip */
+        #companyNameDiv[title] {
+            position: relative;
+        }
+
+        /* Custom tooltip using data-tooltip attribute */
+        #companyNameDiv[data-tooltip]:hover::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            bottom: 100%;
+            border: 6px solid transparent;
+            border-bottom-color: #1d3b62;
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        #companyNameDiv[data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 0;
+            top: calc(100% + 6px);
+            background: #1d3b62;
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5), 0 4px 8px rgba(0, 0, 0, 0.15);
+            pointer-events: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+            min-width: max-content;
+            animation: tooltipFadeIn 0.2s ease-out;
+        }
+
+        @keyframes tooltipFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        div#explistpage {
+            border: 1px solid #3c8dbc;
+        }
+
+        div#profile-dropdown {
+            border: 1px solid #3c8dbc;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+            </ul>
+        </section>
+
+    </aside>
+
+    <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Approve Leave") {
+                                isActive = "bg-blue-500 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <main>
+            <header class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 heading">Leave Approval Hub</h1>
+
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative w-96 mb-hidden">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                            data-bind="attr: { href:empprofilecheck}">
+                            <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171513&c=TSTDRV2067005&h=ptNr_1W5v3ypagwONTWptHVCQYZb8QIHePzU9HeWmUMKtQQv" width="26" height="26" alt="myspace"/></span>My Space
+                        </a>
+                        <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                        data-bind="attr: { href:menulistchangereq}">
+                        <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex" width="26" height="26" alt="changereq"/></span>Change Request Form
+                    </a>
+                    <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                    data-bind="attr: { href:menulistorgchart}">
+                    <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR" width="26" height="26" alt="orgchart"/></span>Organizational Chart
+                </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="relative w-100 desk-hidden">
+                <input id="search-input-new"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                    placeholder="Search for Payslip, Leave Request..." type="text" />
+                <span
+                    class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                <div id="search-suggestions-new"
+                    class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                </div>
+            </div>
+            <div class="neumorphism-card p-5 mb-4" hidden>
+                <div hidden>
+
+                    <div>
+                        <input type="hidden" id="hdvalue" name="hdvalue">
+                        <input type="hidden" id="hhdjobtype" name="hhdjobtype">
+                        <input type="hidden" id="empcodes" name="empcodes">
+
+                    </div>
+
+
+                </div>
+            </div>
+            <section class="grid grid-cols-1 gap-8">
+                <!-- ravikumar -->
+
+                <div class="flex-1 p-6">
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm" id="explistpage">
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6" id="Exploadlist">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="startDate">Start
+                                    Date</label>
+                                <input type="date"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    id="startDate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="endDate">End
+                                    Date</label>
+                                <input type="date"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    id="endDate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" for="employeeName">Search
+                                    With Employee
+                                    Name</label>
+                                <input type="text"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    id="employeeName" placeholder="Search employee"
+                                    data-bind="value: employeeNameFilter, valueUpdate: 'input'">
+                            </div>
+
+                        </div>
+                        <div
+                            class="flex flex-col md:flex-row md:justify-between md:items-center mb-6 space-y-4 md:space-y-0">
+                            <div class="flex flex-wrap justify-center gap-3 md:gap-6">
+                                <button
+                                    class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-yellow-300 hover:bg-yellow-200 active:bg-yellow-300 active:text-yellow-900"
+                                    id="pendingBtn">Pending</button>
+                                <button
+                                    class="px-4 py-2 bg-green-100 text-green-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-green-300 hover:bg-green-200 active:bg-green-300 active:text-green-900"
+                                    id="approvedBtn">Approved</button>
+                                <button
+                                    class="px-4 py-2 bg-red-100 text-red-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-red-300 hover:bg-red-200 active:bg-red-300 active:text-red-900"
+                                    id="rejectedBtn">Rejected</button>
+                                <button
+                                    class="px-4 py-2 bg-orange-100 text-orange-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-orange-300 hover:bg-orange-200 active:bg-orange-300 active:text-orange-900"
+                                    id="canceledBtn">Cancelled</button>
+                                <button
+                                    class="px-4 py-2 bg-orange-100 text-orange-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-orange-300 hover:bg-orange-200 active:bg-orange-300 active:text-orange-900"
+                                    id="pendingCanceledBtn">Pending Cancellation</button>
+                            </div>
+                            <div class="flex flex-wrap justify-center md:justify-end items-center space-x-4"
+                                data-bind="visible: filterStatus() === 'Approval Pending From Supervisor / 1' && selectedLeavesrec().length > 0">
+
+                                <button
+                                    class="flex items-center justify-center px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700 w-full sm:w-auto md:w-auto"
+                                    data-bind="click: bulkApprove">
+                                    <span class="material-icons mr-2">check_circle</span>
+                                    Bulk Approve
+                                </button>
+
+                                <button
+                                    class="flex items-center justify-center px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700 w-full sm:w-auto md:w-auto mt-2 md:mt-0"
+                                    data-bind="click: bulkReject">
+                                    <span class="material-icons mr-2">cancel</span>
+                                    Bulk Reject
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pending Tab Table -->
+                        <div class="tab-content" id="pending-tab"
+                            data-bind="visible: filterStatus() === 'Approval Pending From Supervisor / 1'">
+                            <div class="expense-list-container overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <div class="flex items-center">
+                                                    <input type="checkbox" data-bind="checked: selectAllChecked"
+                                                        class="mr-2 w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                        title="Select All" id="select-all-header-checkbox">
+                                                    <span>Select</span>
+                                                </div>
+                                            </th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Employee</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Document</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Applied Date</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Dates</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Req-Days</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Status</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200" data-bind="foreach: paginatedLeaveList">
+                                        <tr class="hover:bg-gray-50 transition-colors duration-200"
+                                            data-bind="attr: { 'data-status': approvalstatus.toLowerCase() }">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <input type="checkbox" data-bind="checked: $root.isSelected(id)" />
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- <img alt="Employee" class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist || 'https://via.placeholder.com/40' }" /> -->
+                                                    <img class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                                    <div class="font-medium text-gray-900" data-bind="text: empname">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="font-medium text-blue-600 hover:underline cursor-pointer"
+                                                    data-bind="click: function() {
+                                                $('#hdvalue').val(id);
+                                                var leaveData = {
+                                                    id: id,
+                                                    employeeName: empname,
+                                                    documentNo: docNo,
+                                                    date: date,
+                                                    headmemo:fromDate ,
+                                                    leavestatus: approvalstatus,
+                                                    currencyAmt:toDate,
+                                                    leaveType: leaveType,
+                                                    Days:reqdays,
+                                                      attachname:AttfileName,
+                                                     attachurl:AttfileUrl,
+                                                      reason: reason
+                                                };
+                                                openModal(approvalstatus.toLowerCase(), leaveData);
+                                            }" role="link" tabindex="0" aria-label="Open document number details">
+                                                    <div data-bind="text: docNo"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: leaveType">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: date"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900 font-medium"
+                                                data-bind="text: fromDate + ' -> ' + toDate"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: reqdays"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border"
+                                                    data-bind="css: {
+                                                'bg-yellow-100 text-yellow-800 border-yellow-300': approvalstatus == 'Approval Pending From Supervisor / 1' || approvalstatus == 'Approval Pending From Supervisor / 2' || approvalstatus == 'Approval Pending From Supervisor / 3',
+                                                'bg-green-100 text-green-800 border-green-300': approvalstatus == 'Approved',
+                                                'bg-red-100 text-red-800 border-red-300': approvalstatus == 'Rejected '
+                                            }">
+                                                    <span class="material-icons text-sm mr-1"
+                                                        data-bind="text: (approvalstatus == 'Approval Pending From Supervisor / 1' || approvalstatus == 'Approval Pending From Supervisor / 2' || approvalstatus == 'Approval Pending From Supervisor / 3') ? 'schedule' : approvalstatus === 'Approved' ? 'check_circle' : 'cancel'"></span>
+                                                    <span data-bind="text: approvalstatus"></span>
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <!-- ko if: approvalstatus == 'Approval Pending From Supervisor / 1' || approvalstatus == 'Approval Pending From Supervisor / 2' || approvalstatus == 'Approval Pending From Supervisor / 3' -->
+                                                <div class="flex space-x-2">
+                                                    <button
+                                                        class="text-green-600 hover:text-green-800 transition-colors duration-200"
+                                                        data-bind="click: function() { $root.approveLeave(id); }"
+                                                        title="Approve">
+                                                        <span class="material-icons">check_circle</span>
+                                                    </button>
+                                                    <button
+                                                        class="text-red-600 hover:text-red-800 transition-colors duration-200"
+                                                        data-bind="click: function() { $root.rejectLeave(id); }"
+                                                        title="Reject">
+                                                        <span class="material-icons">cancel</span>
+                                                    </button>
+                                                </div>
+                                                <!-- /ko -->
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody data-bind="if: filteredLeaveList().length === 0">
+                                        <tr>
+                                            <td colspan="8" class="px-4 py-4 text-center text-gray-500">No pending leave
+                                                applications found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex justify-between items-center mt-6" id="Exppagenum">
+                                <span class="text-sm text-gray-600"
+                                    data-bind="text: 'Showing ' + (Math.min((currentPage() - 1) * itemsPerPage + 1, filteredLeaveList().length)) + ' to ' + Math.min(currentPage() * itemsPerPage, filteredLeaveList().length) + ' of ' + filteredLeaveList().length + ' results'"></span>
+                                <div class="flex items-center">
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentPage() > 1) currentPage(currentPage() - 1); }">Previous</button>
+                                    <!-- ko foreach: Array(Math.ceil(filteredLeaveList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                    <button class="px-3 py-1 mx-1 rounded-md" data-bind="text: $data,
+                                               css: { 'bg-blue-600 text-white': $root.currentPage() === $data,
+                                                      'bg-gray-200 text-gray-700': $root.currentPage() !== $data },
+                                               click: function() { $root.currentPage($data); }"></button>
+                                    <!-- /ko -->
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentPage() < Math.ceil(filteredLeaveList().length / itemsPerPage)) currentPage(currentPage() + 1); }">Next</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Approved Tab Table -->
+                        <div class="tab-content" id="approved-tab" data-bind="visible: filterStatus() === 'Approved'">
+                            <div class="expense-list-container overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Employee</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Document</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Applied Date</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Dates</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Req-Days</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200"
+                                        data-bind="foreach: paginatedApprovedLeaveList">
+                                        <tr class="hover:bg-gray-50 transition-colors duration-200"
+                                            data-bind="attr: { 'data-status': approvalstatus.toLowerCase() }">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- <img alt="Employee" class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist || 'https://via.placeholder.com/40' }" /> -->
+                                                    <img class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+
+                                                    <div class="font-medium text-gray-900" data-bind="text: empname">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="font-medium text-blue-600 hover:underline cursor-pointer"
+                                                    data-bind="click: function() {
+                                                    $('#hdvalue').val(id);
+                                                    var leaveData = {
+                                                        id: id,
+                                                        employeeName: empname,
+                                                        documentNo: docNo,
+                                                        date: date,
+                                                        headmemo:fromDate ,
+                                                        leavestatus: approvalstatus,
+                                                        currencyAmt:toDate,
+                                                        leaveType: leaveType,
+                                                        Days:reqdays,
+                                                          attachname:AttfileName,
+                                                         attachurl:AttfileUrl,
+                                                          reason: reason
+                                                    };
+                                                    openModal(approvalstatus.toLowerCase(), leaveData);
+                                                }" role="link" tabindex="0" aria-label="Open document number details">
+                                                    <div data-bind="text: docNo"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: leaveType">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: date"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900 font-medium"
+                                                data-bind="text: fromDate + ' -> ' + toDate"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: reqdays"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border bg-green-100 text-green-800 border-green-300">
+                                                    <span class="material-icons text-sm mr-1">check_circle</span>
+                                                    <span data-bind="text: approvalstatus"></span>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody data-bind="if: filteredApprovedLeaveList().length === 0">
+                                        <tr>
+                                            <td colspan="6" class="px-4 py-4 text-center text-gray-500">No approved
+                                                leave applications found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex justify-between items-center mt-6" id="Approvedpagenum">
+                                <span class="text-sm text-gray-600"
+                                    data-bind="text: 'Showing ' + (Math.min((currentApprovedPage() - 1) * itemsPerPage + 1, filteredApprovedLeaveList().length)) + ' to ' + Math.min(currentApprovedPage() * itemsPerPage, filteredApprovedLeaveList().length) + ' of ' + filteredApprovedLeaveList().length + ' results'"></span>
+                                <div class="flex items-center">
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentApprovedPage() > 1) currentApprovedPage(currentApprovedPage() - 1); }">Previous</button>
+                                    <!-- ko foreach: Array(Math.ceil(filteredApprovedLeaveList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                    <button class="px-3 py-1 mx-1 rounded-md" data-bind="text: $data,
+                                                   css: { 'bg-blue-600 text-white': $root.currentApprovedPage() === $data,
+                                                          'bg-gray-200 text-gray-700': $root.currentApprovedPage() !== $data },
+                                                   click: function() { $root.currentApprovedPage($data); }"></button>
+                                    <!-- /ko -->
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentApprovedPage() < Math.ceil(filteredApprovedLeaveList().length / itemsPerPage)) currentApprovedPage(currentApprovedPage() + 1); }">Next</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rejected Tab Table -->
+                        <div class="tab-content" id="rejected-tab" data-bind="visible: filterStatus() === 'Rejected '">
+                            <div class="expense-list-container overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Employee</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Document</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Applied Date</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Dates</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Req-Days</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200"
+                                        data-bind="foreach: paginatedRejectedLeaveList">
+                                        <tr class="hover:bg-gray-50 transition-colors duration-200"
+                                            data-bind="attr: { 'data-status': approvalstatus.toLowerCase() }">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- <img alt="Employee" class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist || 'https://via.placeholder.com/40' }" /> -->
+                                                    <img class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                                    <div class="font-medium text-gray-900" data-bind="text: empname">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="font-medium text-blue-600 hover:underline cursor-pointer"
+                                                    data-bind="click: function() {
+                                                    $('#hdvalue').val(id);
+                                                    var leaveData = {
+                                                        id: id,
+                                                        employeeName: empname,
+                                                        documentNo: docNo,
+                                                        date: date,
+                                                        headmemo:fromDate ,
+                                                        leavestatus: approvalstatus,
+                                                        currencyAmt:toDate,
+                                                        leaveType: leaveType,
+                                                        Days:reqdays,
+                                                          attachname:AttfileName,
+                                                         attachurl:AttfileUrl,
+                                                          reason: reason
+                                                    };
+                                                    openModal(approvalstatus.toLowerCase(), leaveData);
+                                                }" role="link" tabindex="0" aria-label="Open document number details">
+                                                    <div data-bind="text: docNo"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: leaveType">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: date"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900 font-medium"
+                                                data-bind="text: fromDate + ' -> ' + toDate"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: reqdays"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border bg-red-100 text-red-800 border-red-300">
+                                                    <span class="material-icons text-sm mr-1">cancel</span>
+                                                    <span data-bind="text: approvalstatus"></span>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody data-bind="if: filteredRejectedLeaveList().length === 0">
+                                        <tr>
+                                            <td colspan="6" class="px-4 py-4 text-center text-gray-500">No rejected
+                                                leave applications found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex justify-between items-center mt-6" id="Rejectedpagenum">
+                                <span class="text-sm text-gray-600"
+                                    data-bind="text: 'Showing ' + (Math.min((currentRejectedPage() - 1) * itemsPerPage + 1, filteredRejectedLeaveList().length)) + ' to ' + Math.min(currentRejectedPage() * itemsPerPage, filteredRejectedLeaveList().length) + ' of ' + filteredRejectedLeaveList().length + ' results'"></span>
+                                <div class="flex items-center">
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentRejectedPage() > 1) currentRejectedPage(currentRejectedPage() - 1); }">Previous</button>
+                                    <!-- ko foreach: Array(Math.ceil(filteredRejectedLeaveList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                    <button class="px-3 py-1 mx-1 rounded-md" data-bind="text: $data,
+                                                   css: { 'bg-blue-600 text-white': $root.currentRejectedPage() === $data,
+                                                          'bg-gray-200 text-gray-700': $root.currentRejectedPage() !== $data },
+                                                   click: function() { $root.currentRejectedPage($data); }"></button>
+                                    <!-- /ko -->
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentRejectedPage() < Math.ceil(filteredRejectedLeaveList().length / itemsPerPage)) currentRejectedPage(currentRejectedPage() + 1); }">Next</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cancelled Tab Table -->
+                        <div class="tab-content" id="canceled-tab" data-bind="visible: filterStatus() === 'Cancelled'">
+                            <div class="expense-list-container overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Employee</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Document</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Applied Date</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Dates</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Req-Days</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200"
+                                        data-bind="foreach: paginatedCanceledLeaveList">
+                                        <tr class="hover:bg-gray-50 transition-colors duration-200"
+                                            data-bind="attr: { 'data-status': approvalstatus.toLowerCase() }">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- <img alt="Employee" class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist || 'https://via.placeholder.com/40' }" /> -->
+                                                    <img class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                                    <div class="font-medium text-gray-900" data-bind="text: empname">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="font-medium text-blue-600 hover:underline cursor-pointer"
+                                                    data-bind="click: function() {
+                                                    $('#hdvalue').val(id);
+                                                    var leaveData = {
+                                                        id: id,
+                                                        employeeName: empname,
+                                                        documentNo: docNo,
+                                                        date: date,
+                                                        headmemo:fromDate ,
+                                                        leavestatus: approvalstatus,
+                                                        currencyAmt:toDate,
+                                                        leaveType: leaveType,
+                                                        Days:reqdays,
+                                                          attachname:AttfileName,
+                                                         attachurl:AttfileUrl,
+                                                          reason: reason
+                                                    };
+                                                    openModal(approvalstatus.toLowerCase(), leaveData);
+                                                }" role="link" tabindex="0" aria-label="Open document number details">
+                                                    <div data-bind="text: docNo"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: leaveType">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: date"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900 font-medium"
+                                                data-bind="text: fromDate + ' -> ' + toDate"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: reqdays"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border bg-orange-100 text-orange-800 border-orange-300">
+                                                    <span class="material-icons text-sm mr-1">cancel</span>
+                                                    <span data-bind="text: approvalstatus"></span>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody data-bind="if: filteredCanceledLeaveList().length === 0">
+                                        <tr>
+                                            <td colspan="6" class="px-4 py-4 text-center text-gray-500">No
+                                                cancelled
+                                                leave applications found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex justify-between items-center mt-6" id="Canceledpagenum">
+                                <span class="text-sm text-gray-600"
+                                    data-bind="text: 'Showing ' + (Math.min((currentCanceledPage() - 1) * itemsPerPage + 1, filteredCanceledLeaveList().length)) + ' to ' + Math.min(currentCanceledPage() * itemsPerPage, filteredCanceledLeaveList().length) + ' of ' + filteredCanceledLeaveList().length + ' results'"></span>
+                                <div class="flex items-center">
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentCanceledPage() > 1) currentCanceledPage(currentCanceledPage() - 1); }">Previous</button>
+                                    <!-- ko foreach: Array(Math.ceil(filteredCanceledLeaveList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                    <button class="px-3 py-1 mx-1 rounded-md" data-bind="text: $data,
+                                                   css: { 'bg-blue-600 text-white': $root.currentCanceledPage() === $data,
+                                                          'bg-gray-200 text-gray-700': $root.currentCanceledPage() !== $data },
+                                                   click: function() { $root.currentCanceledPage($data); }"></button>
+                                    <!-- /ko -->
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentCanceledPage() < Math.ceil(filteredCanceledLeaveList().length / itemsPerPage)) currentCanceledPage(currentCanceledPage() + 1); }">Next</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Cancelled Tab Table -->
+                        <div class="tab-content" id="pending-canceled-tab"
+                            data-bind="visible: filterStatus() === 'Pending Cancelled'">
+                            <!-- <div class="flex items-center space-x-4 mb-4"
+                                data-bind="visible: filterStatus() === 'Pending Cancelled' && selectedPendingCancelLeaves().length > 0">
+                                <button
+                                    class="flex items-center justify-center px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700"
+                                    data-bind="click: bulkCancelApprove">
+                                    <span class="material-icons mr-2">check_circle</span>
+                                    Bulk Cancel Approve
+                                </button>
+                                <button
+                                    class="flex items-center justify-center px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700"
+                                    data-bind="click: bulkCancelReject">
+                                    <span class="material-icons mr-2">cancel</span>
+                                    Bulk Cancel Reject
+                                </button>
+                            </div> -->
+                            <div class="expense-list-container overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <!-- <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                <div class="flex items-center">
+                                                    <input type="checkbox" data-bind="checked: selectAllPendingCancelChecked"
+                                                        class="mr-2 w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+                                                        title="Select All" id="select-all-pending-cancel-header-checkbox">
+                                                    <span>Select</span>
+                                                </div>
+                                            </th> -->
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Employee</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Document</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Applied Date</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Dates</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Req-Days</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Status</th>
+                                            <th
+                                                class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                                Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200"
+                                        data-bind="foreach: paginatedPendingCancelLeaveList">
+                                        <tr class="hover:bg-gray-50 transition-colors duration-200"
+                                            data-bind="attr: { 'data-status': approvalstatus.toLowerCase() }">
+                                            <!-- <td class="px-4 py-4 whitespace-nowrap">
+                                                <input type="checkbox" data-bind="checked: $root.isPendingCancelSelected(id)" />
+                                            </td> -->
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <!-- <img alt="Employee" class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist || 'https://via.placeholder.com/40' }" /> -->
+                                                    <img class="w-10 h-10 rounded-full mr-3"
+                                                        data-bind="attr: { src: imgurllist ? imgurllist : $root.userimageUrl() }" />
+                                                    <div class="font-medium text-gray-900" data-bind="text: empname">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="font-medium text-blue-600 hover:underline cursor-pointer"
+                                                    data-bind="click: function() {
+                                                    $('#hdvalue').val(id);
+                                                    var leaveData = {
+                                                        id: id,
+                                                        employeeName: empname,
+                                                        documentNo: docNo,
+                                                        date: date,
+                                                        headmemo:fromDate ,
+                                                        leavestatus: approvalstatus,
+                                                        currencyAmt:toDate,
+                                                        leaveType: leaveType,
+                                                        Days:reqdays,
+                                                          attachname:AttfileName,
+                                                         attachurl:AttfileUrl,
+                                                          reason: reason
+                                                    };
+                                                    openModal(approvalstatus.toLowerCase(), leaveData);
+                                                }" role="link" tabindex="0" aria-label="Open document number details">
+                                                    <div data-bind="text: docNo"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: leaveType">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: date"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-900 font-medium"
+                                                data-bind="text: fromDate + ' -> ' + toDate"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500"
+                                                data-bind="text: reqdays"></td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <span
+                                                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border bg-orange-100 text-orange-800 border-orange-300">
+                                                    <span class="material-icons text-sm mr-1">cancel</span>
+                                                    <span data-bind="text: approvalstatus"></span>
+                                                </span>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex space-x-2">
+                                                    <button
+                                                        class="text-green-600 hover:text-green-800 transition-colors duration-200"
+                                                        data-bind="click: function() { $root.cancelApproveLeave(id); }"
+                                                        title="Approve Cancel">
+                                                        <span class="material-icons">check_circle</span>
+                                                    </button>
+                                                    <button
+                                                        class="text-red-600 hover:text-red-800 transition-colors duration-200"
+                                                        data-bind="click: function() { $root.cancelRejectLeave(id); }"
+                                                        title="Reject Cancel">
+                                                        <span class="material-icons">cancel</span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody data-bind="if: filteredPendingCancelLeaveList().length === 0">
+                                        <tr>
+                                            <td colspan="8" class="px-4 py-4 text-center text-gray-500">No
+                                                pending cancelled
+                                                leave applications found.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="flex justify-between items-center mt-6" id="PendingCanceledpagenum">
+                                <span class="text-sm text-gray-600"
+                                    data-bind="text: 'Showing ' + (Math.min((currentPendingCancelPage() - 1) * itemsPerPage + 1, filteredPendingCancelLeaveList().length)) + ' to ' + Math.min(currentPendingCancelPage() * itemsPerPage, filteredPendingCancelLeaveList().length) + ' of ' + filteredPendingCancelLeaveList().length + ' results'"></span>
+                                <div class="flex items-center">
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentPendingCancelPage() > 1) currentPendingCancelPage(currentPendingCancelPage() - 1); }">Previous</button>
+                                    <!-- ko foreach: Array(Math.ceil(filteredPendingCancelLeaveList().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                    <button class="px-3 py-1 mx-1 rounded-md"
+                                        data-bind="text: $data,
+                                                   css: { 'bg-blue-600 text-white': $root.currentPendingCancelPage() === $data,
+                                                          'bg-gray-200 text-gray-700': $root.currentPendingCancelPage() !== $data },
+                                                   click: function() { $root.currentPendingCancelPage($data); }"></button>
+                                    <!-- /ko -->
+                                    <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                        data-bind="click: function() { if (currentPendingCancelPage() < Math.ceil(filteredPendingCancelLeaveList().length / itemsPerPage)) currentPendingCancelPage(currentPendingCancelPage() + 1); }">Next</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+        </main>
+
+
+        </div>
+        <div class="modal fixed inset-0 bg-black bg-opacity-60 items-center justify-center z-50 hidden" id="LeaveModal">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden mx-4">
+                <div
+                    class="flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                    <h3 class="text-2xl font-bold">Leave Details</h3>
+                    <button
+                        class="text-white hover:text-blue-200 transition-colors duration-200 p-1 rounded-full hover:bg-blue-800"
+                        onclick="closeModal()">
+                        <span class="material-icons text-2xl">close</span>
+                    </button>
+                </div>
+
+                <!-- Leave Summary Section -->
+                <div class="p-6 bg-gray-50 border-b">
+                    <table class="w-full max-w-3xl bg-white border border-gray-200 rounded-lg">
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Employee</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalEmployeeName">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Document No</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalDocumentNo">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Date</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalapplyDate">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Status</td>
+                                <td class="px-4 py-2 text-sm font-medium" id="modalleaveStatus">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Days</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modalreuestdays">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Reason</td>
+                                <td class="px-4 py-2">
+                                    <textarea
+                                        class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded p-2 resize-none"
+                                        id="modalreason" rows="3" disabled>-</textarea>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    From date</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modelfromdate">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    To date</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modeltodate">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Leave Type</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modelleavetype">-</td>
+                            </tr>
+                            <tr>
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Attachment</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalAttachment">
+                                    <a id="modalAttachmenturl" href="#"
+                                        onclick="if(this.href !== '#') { window.open(this.href, 'attachment', 'width=800,height=600'); return false; }"
+                                        class="text-blue-600 hover:text-blue-800 underline"></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-gray-800" hidden id="recid"></p>
+                </div>
+
+
+
+                <!-- Actions Section -->
+                <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3" id="modalActions">
+                    <button
+                        class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors duration-200 font-medium"
+                        onclick="closeModal()">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+        <script>
+            const modal = document.getElementById('LeaveModal');
+            const modalActions = document.getElementById('modalActions');
+
+            // Elements for dynamic content
+            const modalEmployeeName = document.getElementById('modalEmployeeName');
+            const recid = document.getElementById('recid');
+            const modalDocumentNo = document.getElementById('modalDocumentNo');
+            const modalleaveStatus = document.getElementById('modalleaveStatus');
+            const modalapplyDate = document.getElementById('modalapplyDate');
+            const modalreuestdays = document.getElementById('modalreuestdays');
+            const modalreason = document.getElementById('modalreason');
+            const modelfromdate = document.getElementById('modelfromdate');
+            const modeltodate = document.getElementById('modeltodate');
+            const modelleavetype = document.getElementById('modelleavetype');
+            const modalAttachmenturl = document.getElementById('modalAttachmenturl');
+
+            function openModal(status, leaveData) {
+                modal.classList.remove('hidden');
+                modal.classList.add('active');
+                let statusText = '';
+                modalActions.innerHTML = ''; // Clear previous buttons
+
+                // Populate modal with dynamic data if provided
+                if (leaveData) {
+                    recid.textContent = leaveData.id || '';
+                    modalEmployeeName.textContent = leaveData.employeeName || '';
+                    modalDocumentNo.textContent = leaveData.documentNo || '';
+                    modalleaveStatus.textContent = leaveData.leavestatus || '';
+                    modalapplyDate.textContent = leaveData.date || '';
+                    modalreuestdays.textContent = leaveData.Days || '';
+                    modalreason.value = leaveData.reason || '';
+                    modelfromdate.textContent = leaveData.headmemo || '';
+                    modeltodate.textContent = leaveData.currencyAmt || '';
+                    modelleavetype.textContent = leaveData.leaveType || '';
+                    modalAttachmenturl.href = leaveData.attachurl || '#';
+                    modalAttachmenturl.textContent = leaveData.attachname ? 'View Attachment' : '';
+                }
+                if (status === 'approval pending from supervisor / 1' || status === 'approval pending from supervisor / 2' || status === 'approval pending from supervisor / 3') {
+                    var levelMatch = status.match(/\/(\d+)/);
+                    var level = levelMatch ? levelMatch[1] : '1';
+                    statusText = status;
+                    const approveButton = document.createElement('button');
+                    approveButton.className = 'px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center mr-2';
+                    approveButton.innerHTML = '<span class="material-icons mr-2">check_circle</span> Approve';
+                    approveButton.onclick = function () { viewModel.approveLeave(leaveData.id); closeModal(); };
+                    modalActions.appendChild(approveButton);
+                    const rejectButton = document.createElement('button');
+                    rejectButton.className = 'px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center';
+                    rejectButton.innerHTML = '<span class="material-icons mr-2">cancel</span> Reject';
+                    rejectButton.onclick = function () { viewModel.rejectLeave(leaveData.id); closeModal(); };
+                    modalActions.appendChild(rejectButton);
+                } else if (status === 'approved') {
+                    statusText = 'Approved';
+                } else if (status === 'Rejected ') {
+                    statusText = 'Rejected ';
+                } else if (status === 'cancelled') {
+                    statusText = 'Cancelled';
+                } else if (status === 'pending cancelled' || status === 'Pending Cancelled') {
+                    statusText = 'Pending Cancelled';
+                    const approveCancelButton = document.createElement('button');
+                    approveCancelButton.className = 'px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 flex items-center mr-2';
+                    approveCancelButton.innerHTML = '<span class="material-icons mr-2">check_circle</span> Approve Cancel';
+                    approveCancelButton.onclick = function () { viewModel.cancelApproveLeave(leaveData.id); closeModal(); };
+                    modalActions.appendChild(approveCancelButton);
+                    const rejectCancelButton = document.createElement('button');
+                    rejectCancelButton.className = 'px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center';
+                    rejectCancelButton.innerHTML = '<span class="material-icons mr-2">cancel</span> Reject Cancel';
+                    rejectCancelButton.onclick = function () { viewModel.cancelRejectLeave(leaveData.id); closeModal(); };
+                    modalActions.appendChild(rejectCancelButton);
+                }
+
+                modalleaveStatus.textContent = statusText || leaveData.leavestatus;
+
+                // Add close button
+                const closeButton = document.createElement('button');
+                closeButton.className = 'px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors duration-200 font-medium ml-2';
+                closeButton.textContent = 'Close';
+                closeButton.onclick = closeModal;
+                modalActions.appendChild(closeButton);
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                modal.classList.add('hidden');
+            }
+
+            // Close modal if escape key is pressed
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            // Close modal if clicked outside of it
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        </script>
+
+
+        <!-- ravikumar -->
+        </section>
+
+        <div class="p-8">
+        </div>
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        </script>
+        <script type="text/javascript">
+            var viewModel;
+            function ViewModel() {
+
+                var self = this;
+                self.userName = ko.observable('');
+                self.userimageUrl = ko.observable('');
+                self.usersupervisor = ko.observable('');
+                self.userdepartment = ko.observable('');
+                self.userjoiningDate = ko.observable('');
+                self.userExpenseor = ko.observable('');
+                self.userinternalId = ko.observable('');
+                self.usercompanyname = ko.observable('');
+                // Computed observable to display "JCV & Associates" without ellipsis
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('JCV')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('JCV & Associate') === 0) {
+                            return 'JCV & Associates';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+                self.menulistforsearch = ko.observableArray();
+                self.empprofilecheck = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+                self.ApprovalList = ko.observableArray();
+                self.ApprovalTabList = ko.observableArray();
+                self.RejectTabList = ko.observableArray();
+                self.CanceledTabList = ko.observableArray();
+                self.pendingCancelTabList = ko.observableArray();
+                self.selectedLeavesrec = ko.observableArray();
+                self.selectedPendingCancelLeaves = ko.observableArray();
+                self.currentPage = ko.observable(1);
+                self.currentApprovedPage = ko.observable(1);
+                self.currentRejectedPage = ko.observable(1);
+                self.currentCanceledPage = ko.observable(1);
+                self.currentPendingCancelPage = ko.observable(1);
+                self.itemsPerPage = 10;
+                self.filterStatus = ko.observable('Approval Pending From Supervisor / 1');
+
+                self.startDate = ko.observable('');
+                self.endDate = ko.observable('');
+                self.employeeNameFilter = ko.observable('');
+
+                // Helper function to normalize dates (extracted to avoid duplication)
+                function normalizeDate(d) {
+                    if (!d) return null;
+                    var nd = new Date(d);
+                    nd.setHours(0, 0, 0, 0);
+                    return nd;
+                }
+
+                // Helper function to parse date strings
+                function parseDate(dateStr) {
+                    if (!dateStr) return null;
+                    var parts = dateStr.split('/');
+                    if (parts.length === 3) {
+                        var dt = new Date(parts[2], parts[1] - 1, parts[0]);
+                        dt.setHours(0, 0, 0, 0);
+                        return dt;
+                    }
+                    var dt = new Date(dateStr);
+                    dt.setHours(0, 0, 0, 0);
+                    return dt;
+                }
+
+                self.filteredLeaveList = ko.computed(function () {
+                    var start = self.startDate() ? normalizeDate(self.startDate()) : null;
+                    var end = self.endDate() ? normalizeDate(self.endDate()) : null;
+                    var employeeFilter = self.employeeNameFilter() ? self.employeeNameFilter().toLowerCase() : '';
+                    var currentStatus = self.filterStatus();
+
+                    return self.ApprovalList().filter(function (item) {
+                        var itemDate = parseDate(item.date);
+                        if (itemDate) {
+                            itemDate.setHours(0, 0, 0, 0);
+                        }
+
+                        // For pending tab, show all pending statuses (/1, /2, /3)
+                        // For rejected tab, filter by status 'Rejected '
+                        var statusMatch = true;
+                        if (currentStatus === 'Rejected ') {
+                            statusMatch = item.approvalstatus === 'Rejected ';
+                        } else if (currentStatus === 'Approval Pending From Supervisor / 1') {
+                            // Show all pending statuses (Approval Pending From Supervisor / 1, /2, /3)
+                            statusMatch = item.approvalstatus == 'Approval Pending From Supervisor / 1' || item.approvalstatus == 'Approval Pending From Supervisor / 2' || item.approvalstatus == 'Approval Pending From Supervisor / 3';
+                        }
+
+                        var startMatch = !start || (itemDate && itemDate >= start);
+                        var endMatch = !end || (itemDate && itemDate <= end);
+                        var employeeMatch = !employeeFilter || (item.empname && item.empname.toLowerCase().includes(employeeFilter));
+                        return statusMatch && startMatch && endMatch && employeeMatch;
+                    });
+                });
+
+                self.paginatedLeaveList = ko.computed(function () {
+                    var list = self.filteredLeaveList();
+                    var start = (self.currentPage() - 1) * self.itemsPerPage;
+                    return list.slice(start, start + self.itemsPerPage);
+                });
+
+                // Filtered approved leave list
+                self.filteredApprovedLeaveList = ko.computed(function () {
+                    var start = self.startDate() ? normalizeDate(self.startDate()) : null;
+                    var end = self.endDate() ? normalizeDate(self.endDate()) : null;
+                    var employeeFilter = self.employeeNameFilter() ? self.employeeNameFilter().toLowerCase() : '';
+
+                    return self.ApprovalTabList().filter(function (item) {
+                        var itemDate = parseDate(item.date);
+                        if (itemDate) {
+                            itemDate.setHours(0, 0, 0, 0);
+                        }
+                        var startMatch = !start || (itemDate && itemDate >= start);
+                        var endMatch = !end || (itemDate && itemDate <= end);
+                        var employeeMatch = !employeeFilter || (item.empname && item.empname.toLowerCase().includes(employeeFilter));
+                        return startMatch && endMatch && employeeMatch;
+                    });
+                });
+
+                // Paginated approved leave list
+                self.paginatedApprovedLeaveList = ko.computed(function () {
+                    var list = self.filteredApprovedLeaveList();
+                    var start = (self.currentApprovedPage() - 1) * self.itemsPerPage;
+                    return list.slice(start, start + self.itemsPerPage);
+                });
+
+                // Filtered rejected leave list
+                self.filteredRejectedLeaveList = ko.computed(function () {
+                    var start = self.startDate() ? normalizeDate(self.startDate()) : null;
+                    var end = self.endDate() ? normalizeDate(self.endDate()) : null;
+                    var employeeFilter = self.employeeNameFilter() ? self.employeeNameFilter().toLowerCase() : '';
+
+                    return self.RejectTabList().filter(function (item) {
+                        var itemDate = parseDate(item.date);
+                        if (itemDate) {
+                            itemDate.setHours(0, 0, 0, 0);
+                        }
+                        var startMatch = !start || (itemDate && itemDate >= start);
+                        var endMatch = !end || (itemDate && itemDate <= end);
+                        var employeeMatch = !employeeFilter || (item.empname && item.empname.toLowerCase().includes(employeeFilter));
+                        return startMatch && endMatch && employeeMatch;
+                    });
+                });
+
+                // Paginated rejected leave list
+                self.paginatedRejectedLeaveList = ko.computed(function () {
+                    var list = self.filteredRejectedLeaveList();
+                    var start = (self.currentRejectedPage() - 1) * self.itemsPerPage;
+                    return list.slice(start, start + self.itemsPerPage);
+                });
+
+                // Filtered canceled leave list
+                self.filteredCanceledLeaveList = ko.computed(function () {
+                    var start = self.startDate() ? normalizeDate(self.startDate()) : null;
+                    var end = self.endDate() ? normalizeDate(self.endDate()) : null;
+                    var employeeFilter = self.employeeNameFilter() ? self.employeeNameFilter().toLowerCase() : '';
+
+                    return self.CanceledTabList().filter(function (item) {
+                        var itemDate = parseDate(item.date);
+                        if (itemDate) {
+                            itemDate.setHours(0, 0, 0, 0);
+                        }
+                        var startMatch = !start || (itemDate && itemDate >= start);
+                        var endMatch = !end || (itemDate && itemDate <= end);
+                        var employeeMatch = !employeeFilter || (item.empname && item.empname.toLowerCase().includes(employeeFilter));
+                        return startMatch && endMatch && employeeMatch;
+                    });
+                });
+
+                // Paginated canceled leave list
+                self.paginatedCanceledLeaveList = ko.computed(function () {
+                    var list = self.filteredCanceledLeaveList();
+                    var start = (self.currentCanceledPage() - 1) * self.itemsPerPage;
+                    return list.slice(start, start + self.itemsPerPage);
+                });
+
+                // Filtered pending canceled leave list
+                self.filteredPendingCancelLeaveList = ko.computed(function () {
+                    var start = self.startDate() ? normalizeDate(self.startDate()) : null;
+                    var end = self.endDate() ? normalizeDate(self.endDate()) : null;
+                    var employeeFilter = self.employeeNameFilter() ? self.employeeNameFilter().toLowerCase() : '';
+
+                    return self.pendingCancelTabList().filter(function (item) {
+                        var itemDate = parseDate(item.date);
+                        if (itemDate) {
+                            itemDate.setHours(0, 0, 0, 0);
+                        }
+                        var startMatch = !start || (itemDate && itemDate >= start);
+                        var endMatch = !end || (itemDate && itemDate <= end);
+                        var employeeMatch = !employeeFilter || (item.empname && item.empname.toLowerCase().includes(employeeFilter));
+                        return startMatch && endMatch && employeeMatch;
+                    });
+                });
+
+                // Paginated pending canceled leave list
+                self.paginatedPendingCancelLeaveList = ko.computed(function () {
+                    var list = self.filteredPendingCancelLeaveList();
+                    var start = (self.currentPendingCancelPage() - 1) * self.itemsPerPage;
+                    return list.slice(start, start + self.itemsPerPage);
+                });
+
+                // Get all visible pending items (for select all functionality)
+                self.visiblePendingItems = ko.computed(function () {
+                    var currentStatus = self.filterStatus();
+                    if (currentStatus !== 'Approval Pending From Supervisor / 1') {
+                        return [];
+                    }
+                    // Return all items in pending tab for select all functionality
+                    return self.paginatedLeaveList();
+                });
+
+                // Get all visible pending cancelled items (for select all functionality)
+                self.visiblePendingCancelItems = ko.computed(function () {
+                    var currentStatus = self.filterStatus();
+                    if (currentStatus !== 'Pending Cancelled') {
+                        return [];
+                    }
+                    // Return all items in pending cancelled tab for select all functionality
+                    return self.paginatedPendingCancelLeaveList();
+                });
+
+                // Function to check if an item is selected (returns computed observable)
+                self.isSelected = function (itemId) {
+                    // Create a computed that checks if this specific itemId is in the selected array
+                    var computed = ko.computed({
+                        read: function () {
+                            return self.selectedLeavesrec().indexOf(itemId) !== -1;
+                        },
+                        write: function (value) {
+                            var selectedArray = self.selectedLeavesrec().slice();
+                            var index = selectedArray.indexOf(itemId);
+
+                            if (value && index === -1) {
+                                selectedArray.push(itemId);
+                            } else if (!value && index !== -1) {
+                                selectedArray.splice(index, 1);
+                            }
+
+                            self.selectedLeavesrec(selectedArray);
+                        }
+                    });
+                    return computed;
+                };
+
+                // Computed observable for select all checkbox state
+                self.selectAllChecked = ko.computed({
+                    read: function () {
+                        var visiblePending = self.visiblePendingItems();
+                        if (visiblePending.length === 0) return false;
+                        var selectedArray = self.selectedLeavesrec();
+                        return visiblePending.every(function (item) {
+                            return selectedArray.indexOf(item.id) !== -1;
+                        });
+                    },
+                    write: function (value) {
+                        var visiblePending = self.visiblePendingItems();
+                        if (visiblePending.length === 0) return;
+
+                        var selectedArray = self.selectedLeavesrec().slice();
+
+                        if (value) {
+                            // Select all visible pending items
+                            visiblePending.forEach(function (item) {
+                                if (item && item.id !== undefined && item.id !== null) {
+                                    if (selectedArray.indexOf(item.id) === -1) {
+                                        selectedArray.push(item.id);
+                                    }
+                                }
+                            });
+                        } else {
+                            // Deselect all visible pending items
+                            var idsToRemove = visiblePending.map(function (item) {
+                                return item && item.id !== undefined ? item.id : null;
+                            }).filter(function (id) { return id !== null; });
+
+                            selectedArray = selectedArray.filter(function (id) {
+                                return idsToRemove.indexOf(id) === -1;
+                            });
+                        }
+
+                        // Update the observable array
+                        self.selectedLeavesrec(selectedArray);
+                    }
+                });
+
+                // Function to check if a pending cancelled item is selected (returns computed observable)
+                self.isPendingCancelSelected = function (itemId) {
+                    // Create a computed that checks if this specific itemId is in the selected pending cancel array
+                    var computed = ko.computed({
+                        read: function () {
+                            return self.selectedPendingCancelLeaves().indexOf(itemId) !== -1;
+                        },
+                        write: function (value) {
+                            var selectedArray = self.selectedPendingCancelLeaves().slice();
+                            var index = selectedArray.indexOf(itemId);
+
+                            if (value && index === -1) {
+                                selectedArray.push(itemId);
+                            } else if (!value && index !== -1) {
+                                selectedArray.splice(index, 1);
+                            }
+
+                            self.selectedPendingCancelLeaves(selectedArray);
+                        }
+                    });
+                    return computed;
+                };
+
+                // Computed observable for select all checkbox state (Pending Cancelled tab)
+                self.selectAllPendingCancelChecked = ko.computed({
+                    read: function () {
+                        var visiblePendingCancel = self.visiblePendingCancelItems();
+                        if (visiblePendingCancel.length === 0) return false;
+                        var selectedArray = self.selectedPendingCancelLeaves();
+                        return visiblePendingCancel.every(function (item) {
+                            return selectedArray.indexOf(item.id) !== -1;
+                        });
+                    },
+                    write: function (value) {
+                        var visiblePendingCancel = self.visiblePendingCancelItems();
+                        if (visiblePendingCancel.length === 0) return;
+
+                        var selectedArray = self.selectedPendingCancelLeaves().slice();
+
+                        if (value) {
+                            // Select all visible pending cancelled items
+                            visiblePendingCancel.forEach(function (item) {
+                                if (item && item.id !== undefined && item.id !== null) {
+                                    if (selectedArray.indexOf(item.id) === -1) {
+                                        selectedArray.push(item.id);
+                                    }
+                                }
+                            });
+                        } else {
+                            // Deselect all visible pending cancelled items
+                            var idsToRemove = visiblePendingCancel.map(function (item) {
+                                return item && item.id !== undefined ? item.id : null;
+                            }).filter(function (id) { return id !== null; });
+
+                            selectedArray = selectedArray.filter(function (id) {
+                                return idsToRemove.indexOf(id) === -1;
+                            });
+                        }
+
+                        // Update the observable array
+                        self.selectedPendingCancelLeaves(selectedArray);
+                    }
+                });
+                self.approveLeave = function (id) {
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "ApproveLeave",
+                        recordId: id,
+                        record: {}
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                                result.data.data.success.forEach(function (item) {
+                                    self.Message(item.message);
+                                });
+                                viewModel.Loadleavelistforapprove();
+                                self.AjaxLoading(false);
+                            }
+                            if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                                result.data.data.failed.forEach(function (item) {
+                                    self.Error(item.message);
+                                });
+                            }
+                        }
+                    });
+                };
+
+                self.rejectLeave = function (id) {
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "RejectLeave",
+                        recordId: id,
+                        record: {}
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                                result.data.data.success.forEach(function (item) {
+                                    self.Message(item.message);
+                                });
+                                viewModel.Loadleavelistforapprove();
+                                self.AjaxLoading(false);
+                            }
+                            if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                                result.data.data.failed.forEach(function (item) {
+                                    self.Error(item.message);
+                                });
+                            }
+                        }
+                    });
+                };
+
+                self.bulkApprove = function () {
+                    if (self.selectedLeavesrec().length === 0) {
+                        self.Error('Please select at least one Record to approve.');
+                        return;
+                    }
+
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "UpdateSingleLeaveApprove",
+                        recordIds: self.selectedLeavesrec()
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                                result.data.data.success.forEach(function (item) {
+                                    self.Message(item.message);
+                                });
+                            }
+                            if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                                result.data.data.failed.forEach(function (item) {
+                                    self.Error(item.message);
+                                });
+                            }
+                        }
+                        self.selectedLeavesrec([]);
+                        viewModel.Loadleavelistforapprove();
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                self.bulkReject = function () {
+                    if (self.selectedLeavesrec().length === 0) {
+                        self.Error('Please select at least one Record to reject.');
+                        return;
+                    }
+
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "UpdateSingleLeaveReject",
+                        recordIds: self.selectedLeavesrec()
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                                result.data.data.success.forEach(function (item) {
+                                    self.Message(item.message);
+                                });
+                            }
+                            if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                                result.data.data.failed.forEach(function (item) {
+                                    self.Error(item.message);
+                                });
+                            }
+                        }
+                        self.selectedLeavesrec([]);
+                        viewModel.Loadleavelistforapprove();
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                self.cancelApproveLeave = function (id) {
+                    self.AjaxLoading(true);
+                    // alert("approve cancel");
+                    // return;
+                    var data = {
+                        command: "ApproveSingleCancelLeave",
+                        recordId: id,
+                        record: {}
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                                result.data.data.success.forEach(function (item) {
+                                    self.Message(item.message);
+                                });
+                                viewModel.loadPendingCancelLeaves();
+                                self.AjaxLoading(false);
+                            }
+                            if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                                result.data.data.failed.forEach(function (item) {
+                                    self.Error(item.message);
+                                });
+                            }
+                        }
+                    });
+                };
+
+                self.cancelRejectLeave = function (id) {
+
+                    self.AjaxLoading(true);
+                    //   alert("reject cancel");
+                    //   alert(id);
+
+                    var data = {
+                        command: "RejectSingleCancelLeave",
+                        recordId: id,
+                        record: {}
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                                result.data.data.success.forEach(function (item) {
+                                    self.Message(item.message);
+                                });
+                                viewModel.loadPendingCancelLeaves();
+                                self.AjaxLoading(false);
+                            }
+                            if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                                result.data.data.failed.forEach(function (item) {
+                                    self.Error(item.message);
+                                });
+                            }
+                        }
+                    });
+                };
+
+                // self.bulkCancelApprove = function () {
+                //     if (self.selectedPendingCancelLeaves().length === 0) {
+                //         self.Error('Please select at least one Record to cancel approve.');
+                //         return;
+                //     }
+
+                //     self.AjaxLoading(true);
+                //     var data = {
+                //         command: "UpdateSingleLeaveApprove",
+                //         recordIds: self.selectedPendingCancelLeaves()
+                //     };
+
+                //     self.LoadViaAjax(data, function (result) {
+                //         if (result && result.data && result.data.data) {
+                //             if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                //                 result.data.data.success.forEach(function (item) {
+                //                     self.Message(item.message);
+                //                 });
+                //             }
+                //             if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                //                 result.data.data.failed.forEach(function (item) {
+                //                     self.Error(item.message);
+                //                 });
+                //             }
+                //         }
+                //         self.selectedPendingCancelLeaves([]);
+                //         viewModel.loadPendingCancelLeaves();
+                //         self.AjaxLoading(false);
+                //     });
+                // };
+
+                // self.bulkCancelReject = function () {
+                //     if (self.selectedPendingCancelLeaves().length === 0) {
+                //         self.Error('Please select at least one Record to cancel reject.');
+                //         return;
+                //     }
+
+                //     self.AjaxLoading(true);
+                //     var data = {
+                //         command: "UpdateSingleLeaveReject",
+                //         recordIds: self.selectedPendingCancelLeaves()
+                //     };
+
+                //     self.LoadViaAjax(data, function (result) {
+                //         if (result && result.data && result.data.data) {
+                //             if (result.data.data.success && Array.isArray(result.data.data.success)) {
+                //                 result.data.data.success.forEach(function (item) {
+                //                     self.Message(item.message);
+                //                 });
+                //             }
+                //             if (result.data.data.failed && Array.isArray(result.data.data.failed)) {
+                //                 result.data.data.failed.forEach(function (item) {
+                //                     self.Error(item.message);
+                //                 });
+                //             }
+                //         }
+                //         self.selectedPendingCancelLeaves([]);
+                //         viewModel.loadPendingCancelLeaves();
+                //         self.AjaxLoading(false);
+                //     });
+                // };
+
+
+                self.Error = ko.observable('');
+                self.AjaxLoading = ko.observable(false);
+
+                self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                                 if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                }else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }     
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }  
+                            }
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+                            self.usercompanyname(result.data.companyname);
+                            // Update title attribute directly after setting company name
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                };
+                self.Loadleavelistforapprove = function () {
+
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadPendingLeaveApplList',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                var pendingList = result.data.pendingLeaveApplList || [];
+
+                                // Ensure each item has a unique ID
+                                pendingList.forEach(function (item, index) {
+                                    if (!item.id || item.id === '' || item.id === null || item.id === undefined) {
+                                        item.id = 'temp_' + Date.now() + '_' + index;
+                                    }
+                                });
+
+                                self.ApprovalList(pendingList);
+                                self.Error(result.data.error);
+                            }
+                            self.AjaxLoading(false);
+
+
+                        });
+
+
+                }
+                // CR 18-11-2025 start approve tab logic function
+                self.loadApprovedLeaveApplList = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadApprovedLeaveApplList',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                try {
+                                    var approvedList = result.data.approvedLeaveApplList;
+
+                                    // Ensure approvedList is an array
+                                    if (!Array.isArray(approvedList)) {
+                                        approvedList = [];
+                                    }
+
+                                    // Normalize the data structure to match expected field names
+                                    var normalizedList = approvedList.map(function (item) {
+                                        if (!item || typeof item !== 'object') {
+                                            return null;
+                                        }
+                                        return {
+                                            id: item.id || item.recordId || item.leaveId || '',
+                                            empname: item.empname || item.employeeName || item.empName || item.name || '',
+                                            docNo: item.docNo || item.documentNo || item.documentNumber || '',
+                                            date: item.date || item.appliedDate || item.applicationDate || '',
+                                            fromDate: item.fromDate || item.startDate || item.from || '',
+                                            toDate: item.toDate || item.endDate || item.to || '',
+                                            reqdays: item.reqdays || item.requestedDays || item.days || item.reqDays || '',
+                                            approvalstatus: item.approvalstatus || item.status || item.approvalStatus || 'Approved',
+                                            leaveType: item.leaveType || item.leaveCategory || item.type || '',
+                                            imgurllist: item.imgurllist || item.imageUrl || item.imgUrl || item.employeeImage || '',
+                                            AttfileName: item.AttfileName || item.attachmentName || item.attachName || '',
+                                            AttfileUrl: item.AttfileUrl || item.attachmentUrl || item.attachUrl || '',
+                                            reason: item.reason || item.reasonText || item.comments || ''
+                                        };
+                                    }).filter(function (item) { return item !== null; }); // Remove any null items
+
+                                    self.ApprovalTabList(normalizedList);
+                                    if (result.data.error) {
+                                        self.Error(result.data.error);
+                                    }
+                                } catch (error) {
+                                    self.Error('Error loading approved leave applications: ' + (error.message || error));
+                                    self.ApprovalTabList([]);
+                                }
+                            } else {
+                                self.ApprovalTabList([]);
+                                if (result && result.data && result.data.error) {
+                                    self.Error(result.data.error);
+                                } else {
+                                    self.Error('No data received from server');
+                                }
+                            }
+                            self.AjaxLoading(false);
+                        });
+
+                }
+
+                self.loadRejectedLeaveApplList = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'loadRejectedLeaveApplList',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                try {
+                                    var rejectList = result.data.rejectedLeaveApplList;
+                                    // Ensure rejectList is an array
+                                    if (!Array.isArray(rejectList)) {
+                                        rejectList = [];
+                                    }
+
+                                    // Normalize the data structure to match expected field names
+                                    var normalizedrejectList = rejectList.map(function (item) {
+                                        if (!item || typeof item !== 'object') {
+                                            return null;
+                                        }
+                                        return {
+                                            id: item.id || item.recordId || item.leaveId || '',
+                                            empname: item.empname || item.employeeName || item.empName || item.name || '',
+                                            docNo: item.docNo || item.documentNo || item.documentNumber || '',
+                                            date: item.date || item.appliedDate || item.applicationDate || '',
+                                            fromDate: item.fromDate || item.startDate || item.from || '',
+                                            toDate: item.toDate || item.endDate || item.to || '',
+                                            reqdays: item.reqdays || item.requestedDays || item.days || item.reqDays || '',
+                                            approvalstatus: item.approvalstatus || item.status || item.approvalStatus || 'Rejected ',
+                                            leaveType: item.leaveType || item.leaveCategory || item.type || '',
+                                            imgurllist: item.imgurllist || item.imageUrl || item.imgUrl || item.employeeImage || '',
+                                            AttfileName: item.AttfileName || item.attachmentName || item.attachName || '',
+                                            AttfileUrl: item.AttfileUrl || item.attachmentUrl || item.attachUrl || '',
+                                            reason: item.reason || item.reasonText || item.comments || ''
+                                        };
+                                    }).filter(function (item) { return item !== null; }); // Remove any null items
+
+                                    self.RejectTabList(normalizedrejectList);
+                                    if (result.data.error) {
+                                        self.Error(result.data.error);
+                                    }
+                                } catch (error) {
+                                    self.Error('Error loading reject leave applications: ' + (error.message || error));
+                                    self.RejectTabList([]);
+                                }
+                            } else {
+                                self.RejectTabList([]);
+                                if (result && result.data && result.data.error) {
+                                    self.Error(result.data.error);
+                                } else {
+                                    self.Error('No data received from server');
+                                }
+                            }
+                            self.AjaxLoading(false);
+                        });
+
+                }
+
+                self.loadCanceledLeaveApplList = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'loadCanceledLeaveApplList',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                try {
+                                    // alert(JSON.stringify(result));
+                                    var canceledList = result.data.cancelLeaveApplList;
+                                    // alert(" result.data.cancelLeaveApplList"+JSON.stringify( result.data.cancelLeaveApplList));
+                                    // Ensure canceledList is an array
+                                    if (!Array.isArray(canceledList)) {
+                                        canceledList = [];
+                                    }
+                                    // Normalize the data structure to match expected field names
+                                    var normalizedCanceldList = canceledList.map(function (item) {
+                                        if (!item || typeof item !== 'object') {
+                                            return null;
+                                        }
+                                        return {
+                                            id: item.id || item.recordId || item.leaveId || '',
+                                            empname: item.empname || item.employeeName || item.empName || item.name || '',
+                                            docNo: item.docNo || item.documentNo || item.documentNumber || '',
+                                            date: item.date || item.appliedDate || item.applicationDate || '',
+                                            fromDate: item.fromDate || item.startDate || item.from || '',
+                                            toDate: item.toDate || item.endDate || item.to || '',
+                                            reqdays: item.reqdays || item.requestedDays || item.days || item.reqDays || '',
+                                            approvalstatus: item.approvalstatus || item.status || item.approvalStatus || 'Pending Cancelled',
+                                            leaveType: item.leaveType || item.leaveCategory || item.type || '',
+                                            imgurllist: item.imgurllist || item.imageUrl || item.imgUrl || item.employeeImage || '',
+                                            AttfileName: item.AttfileName || item.attachmentName || item.attachName || '',
+                                            AttfileUrl: item.AttfileUrl || item.attachmentUrl || item.attachUrl || '',
+                                            reason: item.reason || item.reasonText || item.comments || ''
+                                        };
+                                    }).filter(function (item) { return item !== null; }); // Remove any null items
+
+                                    self.CanceledTabList(normalizedCanceldList);
+                                    if (result.data.error) {
+                                        self.Error(result.data.error);
+                                    }
+                                } catch (error) {
+                                    self.Error('Error loading canceled leave applications: ' + (error.message || error));
+                                    self.CanceledTabList([]);
+                                }
+                            } else {
+                                self.CanceledTabList([]);
+                                if (result && result.data && result.data.error) {
+                                    self.Error(result.data.error);
+                                } else {
+                                    self.Error('No data received from server');
+                                }
+                            }
+                            self.AjaxLoading(false);
+                        });
+
+                }
+                self.loadPendingCancelLeaves = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'loadPendingCancelLeaves',
+                        record: {}
+                    },
+                        function (result) {
+                            if (result && result.data) {
+                                try {
+                                    var pendingcancelList = result.data.pendingcancelLeaveApplList;
+                                    // alert(" result.data.pendingcancelLeaveApplList"+JSON.stringify( result.data.pendingcancelLeaveApplList));
+                                    // Ensure canceledList is an array
+                                    if (!Array.isArray(pendingcancelList)) {
+                                        pendingcancelList = [];
+                                    }
+
+                                    // Normalize the data structure to match expected field names
+                                    var normalizedPendingCanceldList = pendingcancelList.map(function (item) {
+                                        if (!item || typeof item !== 'object') {
+                                            return null;
+                                        }
+                                        return {
+                                            id: item.id || item.recordId || item.leaveId || '',
+                                            empname: item.empname || item.employeeName || item.empName || item.name || '',
+                                            docNo: item.docNo || item.documentNo || item.documentNumber || '',
+                                            date: item.date || item.appliedDate || item.applicationDate || '',
+                                            fromDate: item.fromDate || item.startDate || item.from || '',
+                                            toDate: item.toDate || item.endDate || item.to || '',
+                                            reqdays: item.reqdays || item.requestedDays || item.days || item.reqDays || '',
+                                            approvalstatus: item.approvalstatus || item.status || item.approvalStatus || 'Pending Cancelled',
+                                            leaveType: item.leaveType || item.leaveCategory || item.type || '',
+                                            imgurllist: item.imgurllist || item.imageUrl || item.imgUrl || item.employeeImage || '',
+                                            AttfileName: item.AttfileName || item.attachmentName || item.attachName || '',
+                                            AttfileUrl: item.AttfileUrl || item.attachmentUrl || item.attachUrl || '',
+                                            reason: item.reason || item.reasonText || item.comments || ''
+                                        };
+                                    }).filter(function (item) { return item !== null; }); // Remove any null items
+
+                                    self.pendingCancelTabList(normalizedPendingCanceldList);
+                                    if (result.data.error) {
+                                        self.Error(result.data.error);
+                                    }
+                                } catch (error) {
+                                    self.Error('Error loading pending canceled leave applications: ' + (error.message || error));
+                                    self.pendingCancelTabList([]);
+                                }
+                            } else {
+                                self.pendingCancelTabList([]);
+                                if (result && result.data && result.data.error) {
+                                    self.Error(result.data.error);
+                                } else {
+                                    self.Error('No data received from server');
+                                }
+                            }
+                            self.AjaxLoading(false);
+                        });
+
+                }
+
+                // CR 18-11-2025 end approve tab logic
+
+            }
+        </script>
+        <script>
+            $(window).on("load", function () {
+                if (sessionStorage.getItem('key') == null) {
+                    $('#customModal').show();
+                    $('#modalOkButton').on('click', function () {
+                        $('#customModal').hide();
+                        window.location.href = sessionStorage.getItem('LoginUrl') || 'https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1495&deploy=1&compid=11644962&ns-at=AAEJ7tMQbj2l5DX9kI3uKC1fGXtyfkq0U9KEsHyA7P4ab3gVSSM';
+                    });
+                }
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                // Set initial title attribute after binding
+                setTimeout(function () {
+                    if (viewModel.usercompanyname()) {
+                        viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                    }
+                }, 300);
+                viewModel.AjaxLoading(false);
+                viewModel.loadMenues();
+                viewModel.Loadleavelistforapprove();
+
+                // Set Pending button as active by default
+                $('#pendingBtn').addClass('bg-yellow-300 text-yellow-900 font-semibold');
+
+                $('#pendingBtn').click(function () {
+                    viewModel.filterStatus('Approval Pending From Supervisor / 1');
+                    viewModel.currentPage(1);
+                    // Load pending data
+                    viewModel.Loadleavelistforapprove();
+                    // Clear selected items when switching tabs
+                    viewModel.selectedLeavesrec([]);
+                    viewModel.selectedPendingCancelLeaves([]);
+                    // Update button styles
+                    $('#pendingBtn').addClass('bg-yellow-300 text-yellow-900 font-semibold').removeClass('bg-yellow-100 text-yellow-800');
+                    $('#approvedBtn').removeClass('bg-green-300 text-green-900 font-semibold').addClass('bg-green-100 text-green-800');
+                    $('#rejectedBtn').removeClass('bg-red-300 text-red-900 font-semibold').addClass('bg-red-100 text-red-800');
+                    $('#canceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                    $('#pendingCanceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                });
+
+                $('#approvedBtn').click(function () {
+                    viewModel.filterStatus('Approved');
+                    viewModel.currentApprovedPage(1);
+                    // Load approved data
+                    viewModel.loadApprovedLeaveApplList();
+                    // Clear selected items when switching tabs
+                    viewModel.selectedLeavesrec([]);
+                    // Update button styles
+                    $('#approvedBtn').addClass('bg-green-300 text-green-900 font-semibold').removeClass('bg-green-100 text-green-800');
+                    $('#pendingBtn').removeClass('bg-yellow-300 text-yellow-900 font-semibold').addClass('bg-yellow-100 text-yellow-800');
+                    $('#rejectedBtn').removeClass('bg-red-300 text-red-900 font-semibold').addClass('bg-red-100 text-red-800');
+                    $('#canceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                    $('#pendingCanceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                });
+
+                $('#rejectedBtn').click(function () {
+                    viewModel.filterStatus('Rejected ');
+                    viewModel.currentRejectedPage(1);
+                    // Load rejected data
+                    viewModel.loadRejectedLeaveApplList();
+                    // Clear selected items when switching tabs
+                    viewModel.selectedLeavesrec([]);
+                    // Update button styles
+                    $('#rejectedBtn').addClass('bg-red-300 text-red-900 font-semibold').removeClass('bg-red-100 text-red-800');
+                    $('#pendingBtn').removeClass('bg-yellow-300 text-yellow-900 font-semibold').addClass('bg-yellow-100 text-yellow-800');
+                    $('#approvedBtn').removeClass('bg-green-300 text-green-900 font-semibold').addClass('bg-green-100 text-green-800');
+                    $('#canceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                    $('#pendingCanceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                });
+
+                $('#canceledBtn').click(function () {
+                    viewModel.filterStatus('Cancelled');
+                    viewModel.currentCanceledPage(1);
+                    // Load canceled data
+                    viewModel.loadCanceledLeaveApplList();
+                    // Clear selected items when switching tabs
+                    viewModel.selectedLeavesrec([]);
+                    // Update button styles
+                    $('#canceledBtn').addClass('bg-orange-300 text-orange-900 font-semibold').removeClass('bg-orange-100 text-orange-800');
+                    $('#pendingBtn').removeClass('bg-yellow-300 text-yellow-900 font-semibold').addClass('bg-yellow-100 text-yellow-800');
+                    $('#approvedBtn').removeClass('bg-green-300 text-green-900 font-semibold').addClass('bg-green-100 text-green-800');
+                    $('#rejectedBtn').removeClass('bg-red-300 text-red-900 font-semibold').addClass('bg-red-100 text-red-800');
+                    $('#pendingCanceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                });
+
+                $('#pendingCanceledBtn').click(function () {
+                    viewModel.filterStatus('Pending Cancelled');
+                    viewModel.currentPendingCancelPage(1);
+                    // Load pending canceled data
+                    viewModel.loadPendingCancelLeaves();
+                    // Clear selected items when switching tabs
+                    viewModel.selectedLeavesrec([]);
+                    viewModel.selectedPendingCancelLeaves([]);
+                    // Update button styles
+                    $('#pendingCanceledBtn').addClass('bg-orange-300 text-orange-900 font-semibold').removeClass('bg-orange-100 text-orange-800');
+                    $('#pendingBtn').removeClass('bg-yellow-300 text-yellow-900 font-semibold').addClass('bg-yellow-100 text-yellow-800');
+                    $('#approvedBtn').removeClass('bg-green-300 text-green-900 font-semibold').addClass('bg-green-100 text-green-800');
+                    $('#rejectedBtn').removeClass('bg-red-300 text-red-900 font-semibold').addClass('bg-red-100 text-red-800');
+                    $('#canceledBtn').removeClass('bg-orange-300 text-orange-900 font-semibold').addClass('bg-orange-100 text-orange-800');
+                });
+
+                $('#startDate').on('change', function () {
+                    var start = this.value;
+                    var end = viewModel.endDate();
+                    if (end && new Date(start) > new Date(end)) {
+                        toastr.error('Start date cannot be after end date.');
+                        this.value = viewModel.startDate();
+                        return;
+                    }
+                    viewModel.startDate(start);
+                    viewModel.currentPage(1);
+                    viewModel.currentApprovedPage(1);
+                    viewModel.currentRejectedPage(1);
+                    viewModel.currentCanceledPage(1);
+                    viewModel.currentPendingCancelPage(1);
+                });
+
+                $('#endDate').on('change', function () {
+                    var end = this.value;
+                    var start = viewModel.startDate();
+                    if (start && new Date(end) < new Date(start)) {
+                        toastr.error('End date cannot be before start date.');
+                        this.value = viewModel.endDate();
+                        return;
+                    }
+                    viewModel.endDate(end);
+                    viewModel.currentPage(1);
+                    viewModel.currentApprovedPage(1);
+                    viewModel.currentRejectedPage(1);
+                    viewModel.currentCanceledPage(1);
+                    viewModel.currentPendingCancelPage(1);
+                });
+
+                // Dark mode functionality with event delegation
+                document.addEventListener('click', function (event) {
+                    if (event.target.id === 'dark-mode-toggle' || event.target.closest('#dark-mode-toggle')) {
+                        document.body.classList.toggle('dark-mode');
+
+                        // Optional: Save preference to localStorage
+                        const isDarkMode = document.body.classList.contains('dark-mode');
+                        localStorage.setItem('darkMode', isDarkMode);
+                    }
+                });
+
+                // Optional: Load saved dark mode preference on page load
+                document.addEventListener('DOMContentLoaded', function () {
+                    const savedDarkMode = localStorage.getItem('darkMode');
+                    if (savedDarkMode === 'true') {
+                        document.body.classList.add('dark-mode');
+                    }
+                });
+            });
+        </script>
+        <script>
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+            function _logValidation(value) {
+                return value != null && value !== '' && value !== undefined && value !== 'NaN';
+            }
+            // Toggle profile dropdown
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            const searchInputNew = document.getElementById('search-input-new');
+            const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            searchInputNew.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestionsNew.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestionsNew.appendChild(suggestionItem);
+                        });
+                        searchSuggestionsNew.classList.remove('hidden');
+                    } else {
+                        searchSuggestionsNew.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestionsNew.classList.remove('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestionsNew.classList.add('hidden');
+                }, 150);
+            });
+        </script>
+
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+</body>
+
+</html>

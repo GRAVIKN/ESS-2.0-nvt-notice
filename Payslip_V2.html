@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NuSmart PaySlip</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111827",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1F2937",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F9FAFB",
+                        "subtext-light": "#6B7280",
+                        "subtext-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+
+        .nav-item:hover .material-symbols-outlined,
+        .nav-item:hover span,
+        .nav-item.active .material-symbols-outlined,
+        .nav-item.active span {
+            color: var(--primary-color);
+        }
+
+        :root {
+            --primary-color: #3B82F6;
+        }
+    </style>
+    <style>
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-white h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div class="text-2xl font-bold text-blue-600 mb-10 dark:text-blue-400" data-bind="text: usercompanyname">
+        </div>
+        <div class="text-2xl font-bold text-gold-600 mb-10 dark:text-blue-100">Main Hub</div>
+
+        <section class="sidebar flex-grow overflow-auto">
+
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+        <div class="mt-auto">
+            <a class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                href="#">
+                <span class="material-icons-outlined mr-4">support_agent</span>Support
+            </a>
+            <button
+                class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+                id="dark-mode-toggle">
+                <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-2 ml-0 md:ml-[calc(var(--sidebar-width)+0px)]" style="padding-left: 0px;">
+        <header class="flex justify-between items-center mb-4c pl-5 pt-5">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 heading">Pay Slip</h1>
+            </div>
+
+
+            <div class="flex items-center gap-6">
+
+                <div class="relative w-96">
+                    <input
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                        placeholder="Search for Payslip, OT Request..." type="text" />
+                    <span
+                        class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                </div>
+
+                <!-- Notification -->
+                <div class="relative">
+                    <span
+                        class="material-icons-outlined text-gray-600 cursor-pointer text-3xl">notifications_none</span>
+                    <span
+                        class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-gray-50">7</span>
+                </div>
+
+                <!-- User Menu -->
+                <div class="relative group">
+                    <button class="flex items-center focus:outline-none">
+                        <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                    </button>
+                    <div
+                        class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden group-hover:block neumorphism-card p-4">
+                        <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                            <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                class="w-16 h-16 rounded-full">
+                            <div>
+                                <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                <p class="text-sm text-gray-500">Since</p>
+                                <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                            </div>
+                        </div>
+                        <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100" href="#">
+                            <span class="material-icons-outlined mr-3">person_outline</span>Profile Settings
+                        </a>
+                        <a class="flex items-center p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-700"
+                            href="https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=2178&deploy=1&compid=TSTDRV2067005&ns-at=AAEJ7tMQcoltFUa7dL7eZq4cyrb1xPl0DX8rkGjI84w0amfx97M&file=171364">
+                            <span class="material-icons-outlined mr-3">person_outline</span>Profile Change Request
+                            Settings
+                        </a>
+                        <div class="border-t mt-2 pt-2">
+                            <a id="logoutButton" class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50"
+                                href="#">
+                                <span class="material-icons-outlined mr-3">logout</span>Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="flex-1 p-6 space-y-6">
+            <div class="flex items-center space-x-1 text-sm text-subtext-light dark:text-subtext-dark">
+                <a class="hover:underline" href="#">Dashboard</a>
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+                <span>Payslips</span>
+            </div>
+            <div class="bg-card-light dark:bg-card-dark rounded-lg border border-border-light dark:border-border-dark">
+                <div class="border-b border-border-light dark:border-border-dark">
+                    <div class="px-4">
+                        <nav class="flex -mb-px space-x-6" id="payslip-tabs">
+                            <a class="py-4 px-1 border-b-2 border-primary text-primary font-medium text-sm"
+                                data-tab="my-payslips" href="#">
+                                My Own Payslips
+                            </a>
+                            <a class="py-4 px-1 border-b-2 border-transparent text-subtext-light dark:text-subtext-dark hover:text-text-light dark:hover:text-text-dark hover:border-gray-300 dark:hover:border-gray-600 font-medium text-sm"
+                                data-tab="subordinate-payslips" href="#">
+                                Subordinates Payslips
+                            </a>
+                        </nav>
+                    </div>
+                </div>
+                <div class="p-4 space-y-4" id="my-payslips-content">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-semibold text-text-light dark:text-text-dark">My Own Payslips
+                            </h2>
+                            <p class="text-sm text-subtext-light dark:text-subtext-dark">View and download your
+                                monthly payslips.</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="relative">
+                                <select id="ddlYearList"
+                                    class="pl-3 pr-8 py-2 w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary text-sm text-text-light dark:text-text-dark"
+                                    data-bind="options: YearList, optionsText: 'yearName', optionsValue: 'yearId', value: selectedYear, optionsCaption: 'Select Year'">
+                                </select>
+                            </div>
+                            <div class="relative">
+                                <select id="ddlGetMonth"
+                                    class="pl-3 pr-8 py-2 w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary text-sm text-text-light dark:text-text-dark"
+                                    data-bind="options: MonthList, optionsText: 'MonthName', optionsValue: 'MonthId', value: selectedMonth, optionsCaption: 'All Months'">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="my-payslip-details"></div>
+                    <div
+                        class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-start space-x-3 border border-blue-200 dark:border-blue-800">
+                        <span class="material-symbols-outlined text-primary mt-1">security</span>
+                        <div>
+                            <p class="text-sm font-medium text-text-light dark:text-text-dark">Your payslip contains
+                                sensitive information.</p>
+                            <p class="text-sm text-subtext-light dark:text-subtext-dark">For more details on how we
+                                protect your data, please see our <button
+                                    class="text-primary hover:underline font-medium" id="faq-link">Payslip Security
+                                    FAQs</button>.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4 space-y-4 hidden" id="subordinate-payslips-content">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-semibold text-text-light dark:text-text-dark">Subordinates
+                                Payslips</h2>
+                            <p class="text-sm text-subtext-light dark:text-subtext-dark">View and download your
+                                subordinates' monthly payslips.</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <!-- <div class="relative w-full sm:w-auto">
+                                <select id="ddlYearList2"
+                                    class="pl-3 pr-8 py-2 w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary text-sm text-text-light dark:text-text-dark"
+                                    data-bind="options: YearList, optionsText: 'yearName', optionsValue: 'yearId', value: selectedYear, optionsCaption: 'Select Year'">
+                                </select>
+                            </div> -->
+                            <!-- <div class="relative w-full sm:w-auto">
+                                <select id="ddlGetMonth2"
+                                    class="pl-3 pr-8 py-2 w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary text-sm text-text-light dark:text-text-dark"
+                                    data-bind="options: MonthList, optionsText: 'MonthName', optionsValue: 'MonthId', value: selectedMonth, optionsCaption: 'All Months'">
+                                </select>
+                            </div> -->
+                            <div class="relative w-full sm:w-64">
+                                <span
+                                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-subtext-light dark:text-subtext-dark">person_search</span>
+                                <select
+                                    class="pl-10 pr-4 py-2 w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-primary focus:border-primary text-sm text-text-light dark:text-text-dark"
+                                    id="subordinate-select"
+                                    data-bind="options: loadempsuperList, optionsText: 'name', optionsValue: 'id', value: selectedSubordinate, optionsCaption: 'Select subordinate'">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="payslip-content-area">
+                        <div class="text-center py-16 px-4" id="select-prompt">
+                            <div
+                                class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
+                                <span class="material-symbols-outlined text-primary text-3xl">people</span>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-text-light dark:text-text-dark">Select a
+                                Subordinate</h3>
+                            <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">Choose a subordinate
+                                from the dropdown above to view their payslips.</p>
+                        </div>
+                        <div class="hidden" id="payslip-details">
+                        </div>
+                        <div class="hidden text-center py-16 px-4" id="subordinate-loading">
+                            <div
+                                class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
+                                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-text-light dark:text-text-dark">Loading Subordinate
+                                Data...</h3>
+                            <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">Please wait while we fetch
+                                the latest information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden" id="faq-modal"
+        role="dialog">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-card-light dark:bg-card-dark">
+            <div class="mt-3 text-center">
+                <div
+                    class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900">
+                    <span class="material-symbols-outlined text-primary">info</span>
+                </div>
+                <h3 class="text-lg leading-6 font-medium text-text-light dark:text-text-dark mt-2">Payslip Security</h3>
+                <div class="mt-2 px-7 py-3">
+                    <p class="text-sm text-subtext-light dark:text-subtext-dark">
+                        Please use your TIN ID or DOB to access the downloaded payslip.
+                    </p>
+                </div>
+                <div class="items-center px-4 py-3">
+                    <button
+                        class="px-4 py-2 bg-primary text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        id="close-modal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Global variables and functions
+        let myPayslipDetails;
+        let myPayslipsPage = 1; // current page for My Own Payslips
+        let subordinatePayslipsPage = 1; // current page for Subordinates Payslips
+        const PAGE_SIZE = 12; // items per page
+
+        function renderMyPayslips() {
+            // Get data from the backend
+            const payslipData = (viewModel && viewModel.paysliplistList) ? viewModel.paysliplistList() : [];
+            const selectedYear = (viewModel && viewModel.selectedYear) ? viewModel.selectedYear() : null;
+
+            // Filter data by selected year and month
+            let filteredData = payslipData;
+            const selectedMonth = (viewModel && viewModel.selectedMonth) ? viewModel.selectedMonth() : null;
+
+            if (selectedYear) {
+                // console.log('Selected year ID:', selectedYear);
+                // Get the year name from the selected year ID
+                const yearList = (viewModel && viewModel.YearList) ? viewModel.YearList() : [];
+                const selectedYearObj = yearList.find(year => year.yearId === selectedYear);
+                const selectedYearName = selectedYearObj ? selectedYearObj.yearName : selectedYear;
+                // console.log('Selected year name:', selectedYearName);
+
+                filteredData = payslipData.filter(p => {
+                    // Filter by year first
+                    const monthYear = p.refpayrollmonth || '';
+                    const yearMatch = monthYear.includes(selectedYearName);
+
+                    // If month is also selected, filter by month as well
+                    if (selectedMonth) {
+                        // console.log('Selected month ID:', selectedMonth);
+                        // Get the month name from the selected month ID
+                        const monthList = (viewModel && viewModel.MonthList) ? viewModel.MonthList() : [];
+                        const selectedMonthObj = monthList.find(month => month.MonthId === selectedMonth);
+                        const selectedMonthName = selectedMonthObj ? selectedMonthObj.MonthName : selectedMonth;
+                        // console.log('Selected month name:', selectedMonthName);
+
+                        // Check if the month name is in the refpayrollmonth field
+                        const monthMatch = monthYear.includes(selectedMonthName);
+                        return yearMatch && monthMatch;
+                    }
+
+                    return yearMatch;
+                });
+            }
+
+            // Pagination calculations
+            const totalItems = filteredData.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+            if (myPayslipsPage > totalPages) myPayslipsPage = totalPages;
+            if (myPayslipsPage < 1) myPayslipsPage = 1;
+            const startIndex = (myPayslipsPage - 1) * PAGE_SIZE;
+            const endIndex = Math.min(startIndex + PAGE_SIZE, totalItems);
+            const pageItems = filteredData.slice(startIndex, endIndex);
+
+            let content = '';
+
+            if (totalItems > 0) {
+                content = `
+                    <div class="overflow-x-auto border border-border-light dark:border-border-dark rounded-lg">
+                        <table class="w-full text-sm text-left text-subtext-light dark:text-subtext-dark">
+                            <thead class="text-xs text-subtext-light dark:text-subtext-dark uppercase bg-gray-50 dark:bg-gray-700">
+                                <tr>
+                                    <th class="p-4" scope="col">#</th>
+                                    <th class="p-4" scope="col">Month/Year</th>
+                                    <th class="p-4" scope="col">Pay Period</th>
+                                    <th class="p-4" scope="col">Currency</th>
+                                    <th class="p-4" scope="col">Monthly Salary</th>
+                                    <th class="p-4 text-right" scope="col">PaySlips</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${pageItems.map((p, index) => `
+                                    <tr class="bg-card-light dark:bg-card-dark border-b dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-600">
+                                        <td class="p-4 font-medium text-text-light dark:text-text-dark">${p.cnt || (startIndex + index + 1)}</td>
+                                        <td class="p-4 font-medium text-text-light dark:text-text-dark">${p.refpayrollmonth || 'N/A'}</td>
+                                        <td class="p-4 text-text-light dark:text-text-dark">${p.period || 'N/A'}</td>
+                                        <td class="p-4 text-text-light dark:text-text-dark">${p.Currency || 'N/A'}</td>
+                                        <td class="p-4 text-text-light dark:text-text-dark">${p.NetIncome || 'N/A'}</td>
+                                        <td class="p-4 text-right">
+                                            <a href="${p.PdfUrl || '#'}" class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-white bg-primary rounded-lg hover:bg-blue-600 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800" download="">
+                                                <span class="material-symbols-outlined text-sm mr-1">download</span> Download
+                                            </a>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                     <div class="p-4 flex items-center justify-between text-sm text-subtext-light dark:text-subtext-dark">
+                        <span>Showing ${totalItems === 0 ? 0 : (startIndex + 1)} to ${endIndex} of ${totalItems} entries</span>
+                        <div class="inline-flex items-center space-x-1">
+                            <button class="px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" data-action="prev" ${myPayslipsPage === 1 ? 'disabled' : ''}>
+                                <span class="material-symbols-outlined text-base">chevron_left</span>
+                            </button>
+                            <button class="px-3 py-1 rounded-md bg-primary text-white" disabled>${myPayslipsPage}</button>
+                            <button class="px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" data-action="next" ${myPayslipsPage === totalPages ? 'disabled' : ''}>
+                                <span class="material-symbols-outlined text-base">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                    `;
+            } else {
+                content = `
+                    <div class="text-center py-16 px-4">
+                        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-900">
+                            <span class="material-symbols-outlined text-yellow-500 text-3xl">folder_off</span>
+                        </div>
+                        <h3 class="mt-4 text-lg font-medium text-text-light dark:text-text-dark">No Payslips Found</h3>
+                        <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">There are no payslips available for you at this time.</p>
+                    </div>
+                    `;
+            }
+
+            myPayslipDetails.innerHTML = content;
+
+            // Wire up pagination controls
+            const prevBtn = myPayslipDetails.querySelector('button[data-action="prev"]');
+            const nextBtn = myPayslipDetails.querySelector('button[data-action="next"]');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    if (myPayslipsPage > 1) {
+                        myPayslipsPage--;
+                        renderMyPayslips();
+                    }
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', function () {
+                    const maxPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+                    if (myPayslipsPage < maxPages) {
+                        myPayslipsPage++;
+                        renderMyPayslips();
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('#payslip-tabs a');
+            const myPayslipsContent = document.getElementById('my-payslips-content');
+            const subordinatePayslipsContent = document.getElementById('subordinate-payslips-content');
+            myPayslipDetails = document.getElementById('my-payslip-details');
+            const faqLink = document.getElementById('faq-link');
+            const faqModal = document.getElementById('faq-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            faqLink.addEventListener('click', () => {
+                faqModal.classList.remove('hidden');
+            });
+            closeModalBtn.addEventListener('click', () => {
+                faqModal.classList.add('hidden');
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target === faqModal) {
+                    faqModal.classList.add('hidden');
+                }
+            });
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // Show loading state
+                    if (viewModel) {
+                        viewModel.AjaxLoading(true);
+                    }
+
+                    // Update tab appearance
+                    tabs.forEach(t => {
+                        t.classList.remove('border-primary', 'text-primary');
+                        t.classList.add('border-transparent', 'text-subtext-light', 'dark:text-subtext-dark', 'hover:text-text-light', 'dark:hover:text-text-dark', 'hover:border-gray-300', 'dark:hover:border-gray-600');
+                    });
+                    this.classList.add('border-primary', 'text-primary');
+                    this.classList.remove('border-transparent', 'text-subtext-light', 'dark:text-subtext-dark', 'hover:text-text-light', 'dark:hover:text-text-dark', 'hover:border-gray-300', 'dark:hover:border-gray-600');
+
+                    const tabId = this.getAttribute('data-tab');
+
+                    // Switch tabs and refresh data
+                    if (tabId === 'my-payslips') {
+                        myPayslipsPage = 1;
+                        // Hide subordinate content and show my payslips content
+                        myPayslipsContent.classList.remove('hidden');
+                        subordinatePayslipsContent.classList.add('hidden');
+
+                        // Clear any subordinate loading states
+                        const selectPrompt = document.getElementById('select-prompt');
+                        const payslipDetails = document.getElementById('payslip-details');
+                        const subordinateLoading = document.getElementById('subordinate-loading');
+
+                        if (selectPrompt) selectPrompt.classList.add('hidden');
+                        if (payslipDetails) payslipDetails.classList.add('hidden');
+                        if (subordinateLoading) subordinateLoading.classList.add('hidden');
+
+                        // Clear subordinate filter values
+                        if (viewModel) {
+                            viewModel.selectedSubordinate(null);
+                            viewModel.selectedYear(null);
+                            viewModel.selectedMonth(null);
+                        }
+
+                        // Refresh my payslips data 
+                        // Refreshing My Own Payslips data...
+
+                        if (viewModel && viewModel.LoadLeaveApplListpayslip) {
+                            viewModel.LoadLeaveApplListpayslip();
+                        } else {
+                            // console.log('LoadLeaveApplListpayslip function not found');
+                            if (viewModel) viewModel.AjaxLoading(false);
+                        }
+                    } else {
+                        subordinatePayslipsPage = 1;
+                        // Hide my payslips content and show subordinate content
+                        myPayslipsContent.classList.add('hidden');
+                        subordinatePayslipsContent.classList.remove('hidden');
+
+                        // Clear subordinate filter values when switching to subordinate tab
+                        if (viewModel) {
+                            viewModel.selectedSubordinate(null);
+                            viewModel.selectedYear(null);
+                            viewModel.selectedMonth(null);
+                        }
+
+                        // Show loading indicator for subordinate payslips
+                        const selectPrompt = document.getElementById('select-prompt');
+                        const payslipDetails = document.getElementById('payslip-details');
+                        const subordinateLoading = document.getElementById('subordinate-loading');
+
+                        if (selectPrompt) selectPrompt.classList.remove('hidden');
+                        if (payslipDetails) payslipDetails.classList.add('hidden');
+                        if (subordinateLoading) subordinateLoading.classList.add('hidden');
+
+                        // Refresh subordinate payslips data
+
+                        if (viewModel && viewModel.loadSubOrdinatepayslip) {
+                            viewModel.loadSubOrdinatepayslip();
+                        } else {
+
+                            if (viewModel) viewModel.AjaxLoading(false);
+                        }
+                    }
+                });
+            });
+            const subordinateSelect = document.getElementById('subordinate-select');
+            const payslipContentArea = document.getElementById('payslip-content-area');
+            const selectPrompt = document.getElementById('select-prompt');
+            const payslipDetails = document.getElementById('payslip-details');
+        });
+
+    </script>
+    <script>
+        // Move renderSubordinatePayslips to global scope so it can be accessed by jQuery event handlers
+        function renderSubordinatePayslips(subordinateId) {
+
+
+            // Get dynamic data from viewModel
+            const subordinateList = (viewModel && viewModel.loadempsuperList) ? viewModel.loadempsuperList() : [];
+            const payslipList = (viewModel && viewModel.paysliplistListSubordinate) ? viewModel.paysliplistListSubordinate() : [];
+
+
+
+            // Hide loading indicator and show details
+            const subordinateLoading = document.getElementById('subordinate-loading');
+            const selectPrompt = document.getElementById('select-prompt');
+            const payslipDetails = document.getElementById('payslip-details');
+
+
+            if (subordinateLoading) subordinateLoading.classList.add('hidden');
+            if (selectPrompt) selectPrompt.classList.add('hidden');
+
+            // Find the selected subordinate
+            const subordinate = subordinateList.find(emp => emp.id == subordinateId);
+            // console.log('Found subordinate:', subordinate);
+
+            let content = '';
+            if (subordinate) {
+
+                // Filter payslips for the selected subordinate
+                const subordinatePayslips = payslipList.filter(payslip => {
+                    // console.log('Checking payslip:', payslip);
+                    // console.log('payslip.internalID:', payslip.internalID, 'subordinateId:', subordinateId);
+                    // console.log('payslip.empId:', payslip.empId, 'subordinateId:', subordinateId);
+                    // console.log('payslip.id:', payslip.id, 'subordinateId:', subordinateId);
+                    // console.log('payslip.employeeId:', payslip.employeeId, 'subordinateId:', subordinateId);
+                    // console.log('payslip.empCode:', payslip.empCode, 'subordinateId:', subordinateId);
+
+                    // Try multiple possible ID fields and type conversions
+                    // Based on the data structure, internalID is the key field
+                    const matches = (
+                        payslip.internalID == subordinateId ||
+                        payslip.empId == subordinateId ||
+                        payslip.id == subordinateId ||
+                        payslip.employeeId == subordinateId ||
+                        payslip.empCode == subordinateId ||
+                        payslip.internalID == parseInt(subordinateId) ||
+                        payslip.empId == parseInt(subordinateId) ||
+                        payslip.id == parseInt(subordinateId) ||
+                        payslip.employeeId == parseInt(subordinateId) ||
+                        payslip.internalID == String(subordinateId) ||
+                        payslip.empId == String(subordinateId) ||
+                        payslip.id == String(subordinateId) ||
+                        payslip.employeeId == String(subordinateId)
+                    );
+
+                    // console.log('Match result:', matches);
+                    return matches;
+                });
+
+
+
+                // If no payslips found with filtering, try showing all payslips as fallback
+                let finalPayslips = subordinatePayslips;
+                if (subordinatePayslips.length === 0 && payslipList.length > 0) {
+
+                    finalPayslips = payslipList;
+                }
+
+                if (finalPayslips.length > 0) {
+                    // Pagination for subordinate payslips
+                    const totalItems = finalPayslips.length;
+                    const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+                    if (subordinatePayslipsPage > totalPages) subordinatePayslipsPage = totalPages;
+                    if (subordinatePayslipsPage < 1) subordinatePayslipsPage = 1;
+                    const startIndex = (subordinatePayslipsPage - 1) * PAGE_SIZE;
+                    const endIndex = Math.min(startIndex + PAGE_SIZE, totalItems);
+                    const pageItems = finalPayslips.slice(startIndex, endIndex);
+                    content = `
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div class="bg-background-light dark:bg-card-dark p-4 rounded-lg border border-border-light dark:border-border-dark flex items-center space-x-3">
+                                <div class="bg-blue-100 dark:bg-blue-900 p-2 rounded-full">
+                                    <span class="material-symbols-outlined text-blue-500">badge</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-subtext-light dark:text-subtext-dark">Employee ID</p>
+                                    <p class="font-semibold text-text-light dark:text-text-dark">${subordinate.id || 'N/A'}</p>
+                                </div>
+                            </div>
+                            <div class="bg-background-light dark:bg-card-dark p-4 rounded-lg border border-border-light dark:border-border-dark flex items-center space-x-3">
+                                <div class="bg-green-100 dark:bg-green-900 p-2 rounded-full">
+                                    <span class="material-symbols-outlined text-green-500">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-subtext-light dark:text-subtext-dark">Employee Name</p>
+                                    <p class="font-semibold text-text-light dark:text-text-dark">${subordinate.name || 'N/A'}</p>
+                                </div>
+                            </div>
+                            <div class="bg-background-light dark:bg-card-dark p-4 rounded-lg border border-border-light dark:border-border-dark flex items-center space-x-3">
+                                <div class="bg-purple-100 dark:bg-purple-900 p-2 rounded-full">
+                                    <span class="material-symbols-outlined text-purple-500">work</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-subtext-light dark:text-subtext-dark">Status</p>
+                                    <p class="font-semibold text-text-light dark:text-text-dark">Active</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto border border-border-light dark:border-border-dark rounded-lg">
+                            <table class="w-full text-sm text-left text-subtext-light dark:text-subtext-dark">
+                                <thead class="text-xs text-subtext-light dark:text-subtext-dark uppercase bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="p-4" scope="col">#</th>
+                                        <th class="p-4" scope="col">Employee Name</th>
+                                        <th class="p-4" scope="col">Pay Component</th>
+                                        <th class="p-4" scope="col">From Date</th>
+                                        <th class="p-4" scope="col">To Date</th>
+                                        <th class="p-4" scope="col">Amount</th>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${pageItems.map((p, index) => `
+                                        <tr class="bg-card-light dark:bg-card-dark border-b dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-600">
+                                            <td class="p-4 font-medium text-text-light dark:text-text-dark">${p.cnt || (startIndex + index + 1)}</td>
+                                            <td class="p-4 font-medium text-text-light dark:text-text-dark">${p.employeeName || 'N/A'}</td>
+                                            <td class="p-4 text-text-light dark:text-text-dark">${p.payComponent || 'N/A'}</td>
+                                            <td class="p-4 text-text-light dark:text-text-dark">${p.fromDate || 'N/A'}</td>
+                                            <td class="p-4 text-text-light dark:text-text-dark">${p.toDate || 'N/A'}</td>
+                                            <td class="p-4 text-text-light dark:text-text-dark">${p.amount || 'N/A'}</td>
+                                           
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                         <div class="p-4 flex items-center justify-between text-sm text-subtext-light dark:text-subtext-dark">
+                            <span>Showing ${totalItems === 0 ? 0 : (startIndex + 1)} to ${endIndex} of ${totalItems} entries</span>
+                            <div class="inline-flex items-center space-x-1">
+                                <button class="px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" data-action="sub-prev" ${subordinatePayslipsPage === 1 ? 'disabled' : ''}>
+                                    <span class="material-symbols-outlined text-base">chevron_left</span>
+                                </button>
+                                <button class="px-3 py-1 rounded-md bg-primary text-white" disabled>${subordinatePayslipsPage}</button>
+                                <button class="px-2 py-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700" data-action="sub-next" ${subordinatePayslipsPage === totalPages ? 'disabled' : ''}>
+                                    <span class="material-symbols-outlined text-base">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                        `;
+                } else {
+                    content = `
+                        <div class="text-center py-16 px-4">
+                            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-900">
+                                <span class="material-symbols-outlined text-yellow-500 text-3xl">folder_off</span>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-text-light dark:text-text-dark">No Payslips Found</h3>
+                            <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">There are no payslips available for the selected subordinate.</p>
+                        </div>
+                        `;
+                }
+                if (payslipDetails) {
+                    payslipDetails.innerHTML = content;
+                    payslipDetails.classList.remove('hidden');
+                    // Wire subordinate pagination
+                    const prevBtn = payslipDetails.querySelector('button[data-action="sub-prev"]');
+                    const nextBtn = payslipDetails.querySelector('button[data-action="sub-next"]');
+                    if (prevBtn) {
+                        prevBtn.addEventListener('click', function () {
+                            if (subordinatePayslipsPage > 1) {
+                                subordinatePayslipsPage--;
+                                renderSubordinatePayslips(subordinateId);
+                            }
+                        });
+                    }
+                    if (nextBtn) {
+                        nextBtn.addEventListener('click', function () {
+                            const maxPages = Math.max(1, Math.ceil((finalPayslips || []).length / PAGE_SIZE));
+                            if (subordinatePayslipsPage < maxPages) {
+                                subordinatePayslipsPage++;
+                                renderSubordinatePayslips(subordinateId);
+                            }
+                        });
+                    }
+                } else {
+                    // console.error('payslipDetails element not found!');
+                }
+                if (selectPrompt) {
+                    selectPrompt.classList.add('hidden');
+                }
+            } else {
+                // console.log('No subordinate found for ID:', subordinateId);
+                if (payslipDetails) {
+                    payslipDetails.innerHTML = '';
+                    payslipDetails.classList.add('hidden');
+                }
+                if (selectPrompt) {
+                    selectPrompt.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Make function globally accessible
+        window.renderSubordinatePayslips = renderSubordinatePayslips;
+        // console.log('renderSubordinatePayslips function defined and attached to window object');
+    </script>
+    <script>
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            ul.innerHTML = '';
+            var DashVariant = 0;
+
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"><span class="material-icons-outlined mr-4">edit</span>' + menu[j].title + '</a></li>';
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu pl-6" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul>';
+
+                if (menu[i].ChkHeader === true && ["Emp DashBoard", "Password Rest V2", "Apply Expenses V2", "Approve Expenses V2", "Expenses Hub", "Leaves Hub", "OT Request 2.0", "Time Sheet 2.0", "PaySlip V2"].includes(menu[i].title)) {
+                    if (Sublistr == '<ul class="treeview-menu pl-6" id="' + DashVariant + '" style="display:none;"></ul>') {
+                        var isActive = "";
+                        if (menu[i].title == "Time Sheet Entry V2") {
+                            isActive = "bg-blue-500 text-white font-semibold rounded-lg";
+                        }
+                        var li = document.createElement('li');
+                        if (isActive) li.className = isActive;
+                        li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700') + '"><span class="material-icons-outlined mr-4">dashboard</span><span>' + menu[i].title + '</span></a>';
+                        ul.appendChild(li);
+
+                    }
+                    else {
+                        var li = document.createElement('li');
+                        li.className = "treeview";
+                        li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 toggle-child-menu"><span class="material-icons-outlined mr-4">list</span><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                        ul.appendChild(li);
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+            // Add click event listeners to toggle child menus
+            var toggles = document.querySelectorAll('.toggle-child-menu');
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var nextUl = this.nextElementSibling;
+                    if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                        nextUl.style.display = 'block';
+                    } else {
+                        nextUl.style.display = 'none';
+                    }
+                });
+            });
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const sidebar = document.querySelector('.main-sidebar');
+            mobileMenuButton.addEventListener('click', () => {
+                if (sidebar.classList.contains('hidden')) {
+                    sidebar.classList.remove('hidden');
+                } else {
+                    sidebar.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+    <div data-bind="visible: AjaxLoading" id="rk-spinner"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+        <span class="material-icons-outlined"
+            style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+    </div>
+
+    <style>
+        /* RK letter spinner styles */
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            /* blue-500 */
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+                /* blue-600 */
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+    </script>
+    <script type="text/javascript">
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.joiningDate = ko.observable();
+            self.Jobtitle = ko.observable();
+            self.paysliplistList = ko.observableArray();
+            self.menuList = ko.observableArray();
+            self.holidayList = ko.observableArray();
+            self.userName = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.joiningDate = ko.observable();
+            self.imageURL = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.companyname = ko.observable();
+            self.usercompanyname = ko.observable('');
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.internalId = ko.observable();
+            self.userimageUrl = ko.observable('');
+            self.userjoiningDate = ko.observable('');
+            self.YearList = ko.observableArray();
+            self.selectedYear = ko.observable();
+            self.MonthList = ko.observableArray();
+            self.selectedMonth = ko.observable();
+            // Subordinate payslip data
+            self.paysliplistListSubordinate = ko.observableArray();
+            self.loadempsuperList = ko.observableArray();
+            self.monthlist = ko.observableArray();
+            self.monthperiodlist = ko.observableArray();
+            self.selectedSubordinate = ko.observable();
+            self.LoadLeaveApplListpayslip = function () {
+                // DisplayLoadingDiv();
+                self.AjaxLoading(true);
+                self.LoadViaAjax({ command: 'LoadLeaveApplListpayslip_v2', record: {} },
+                    function (result) {
+
+                        self.paysliplistList(result.data.paysliplistList);
+                        self.YearList.removeAll();
+                        if (result.data.YearList && Array.isArray(result.data.YearList)) {
+                            result.data.YearList.forEach(function (year) {
+                                self.YearList.push(year);
+                            });
+                            //console.log('YearList populated:', self.YearList());
+                        } else {
+                            // console.log('YearList is not an array or is undefined:', result.data.YearList);
+                        }
+                        // Render the payslips after data is loaded
+                        if (typeof renderMyPayslips === 'function') {
+                            renderMyPayslips();
+                        }
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                        // HideLoadingDiv();
+                    });
+            }
+
+            self.GetPaymonthList = function () {
+                var YearId = $('#ddlYearList').val();
+
+                $("#tblpayslip").hide();
+
+                if (YearId != "") {
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'GetPaymonthList',
+                        YearId: YearId,
+                        record: {}
+                    },
+                        function (result) {
+
+                            self.MonthList.removeAll();
+                            if (result.data.MonthList && Array.isArray(result.data.MonthList)) {
+                                result.data.MonthList.forEach(function (month) {
+                                    self.MonthList.push(month);
+                                });
+                                // console.log('MonthList populated:', self.MonthList());
+                            } else {
+                                // console.log('MonthList is not an array or is undefined:', result.data.MonthList);
+                            }
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                } else {
+                    //  console.log('YearId is empty, clearing MonthList');
+                    self.MonthList.removeAll();
+                }
+            }
+
+            self.loadSubOrdinatepayslip = function () {
+                self.AjaxLoading(true);
+                // console.log('Loading subordinate payslip data...');
+
+                // Set a timeout to ensure loading state is cleared
+                const loadingTimeout = setTimeout(function () {
+
+                    self.AjaxLoading(false);
+                    const subordinateLoading = document.getElementById('subordinate-loading');
+                    const selectPrompt = document.getElementById('select-prompt');
+                    if (subordinateLoading) subordinateLoading.classList.add('hidden');
+                    if (selectPrompt) selectPrompt.classList.remove('hidden');
+                }, 5000); // 10 second timeout
+
+                self.LoadViaAjax({ command: 'loadSubOrdinatepayslip_V2', record: {} },
+                    function (result) {
+                        clearTimeout(loadingTimeout); // Clear timeout on success
+                        // console.log('=== loadSubOrdinatepayslip_V2 Backend Response ===');
+                        // console.log('Full result:', result);
+                        // console.log('result.data:', result.data);
+                        // console.log('paysliplistListSubordinate:', result.data.paysliplistListSubordinate);
+                        // console.log('loadempsuperList:', result.data.loadempsuperList);
+                        // console.log('YearList:', result.data.YearList);
+                        // console.log('monthlist:', result.data.monthlist);
+                        // console.log('monthperiodlist:', result.data.monthperiodlist);
+
+                        self.paysliplistListSubordinate(result.data.paysliplistListSubordinate);
+                        self.loadempsuperList(result.data.loadempsuperList);
+                        self.YearList(result.data.YearList);
+                        self.monthlist(result.data.monthlist);
+                        self.monthperiodlist(result.data.monthperiodlist);
+
+                        // console.log('=== After setting observables ===');
+                        // console.log('self.paysliplistListSubordinate():', self.paysliplistListSubordinate());
+                        // console.log('self.loadempsuperList():', self.loadempsuperList());
+
+                        // Hide subordinate loading indicator and show select prompt
+                        const subordinateLoading = document.getElementById('subordinate-loading');
+                        const selectPrompt = document.getElementById('select-prompt');
+                        if (subordinateLoading) subordinateLoading.classList.add('hidden');
+                        if (selectPrompt) selectPrompt.classList.remove('hidden');
+
+                        self.AjaxLoading(false);
+                    },
+                    function (error) {
+                        clearTimeout(loadingTimeout); // Clear timeout on error
+                        console.error('Error loading subordinate payslip data:', error);
+
+                        // Hide subordinate loading indicator and show select prompt
+                        const subordinateLoading = document.getElementById('subordinate-loading');
+                        const selectPrompt = document.getElementById('select-prompt');
+                        if (subordinateLoading) subordinateLoading.classList.add('hidden');
+                        if (selectPrompt) selectPrompt.classList.remove('hidden');
+
+                        self.AjaxLoading(false);
+                    });
+            }
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({ command: 'LoadMenues', record: {} },
+                    function (result) {
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageURL(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        self.menuList(result.data.menuList);
+                        self.usercompanyname(result.data.companyname);
+                        self.userimageUrl(sessionStorage.getItem('imageURL'));
+                        self.userjoiningDate(result.data.joiningDate);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+        };
+
+    </script>
+    <script>
+
+
+        $(window).on("load", function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.LoadLeaveApplListpayslip();
+            viewModel.loadSubOrdinatepayslip();
+
+            // Subscribe to paysliplistList changes to automatically refresh the display
+            viewModel.paysliplistList.subscribe(function (newValue) {
+                if (typeof renderMyPayslips === 'function') {
+                    renderMyPayslips();
+                }
+            });
+
+            // Subscribe to selectedYear changes to filter payslips by year
+            viewModel.selectedYear.subscribe(function (newValue) {
+                myPayslipsPage = 1;
+                if (typeof renderMyPayslips === 'function') {
+                    renderMyPayslips();
+                }
+            });
+
+            // Subscribe to selectedMonth changes to filter payslips by month
+            viewModel.selectedMonth.subscribe(function (newValue) {
+                myPayslipsPage = 1;
+                if (typeof renderMyPayslips === 'function') {
+                    renderMyPayslips();
+                }
+            });
+
+            // Add change event handlers for year dropdowns
+            $('#ddlYearList, #ddlYearList2').on('change', function () {
+                // console.log('Year dropdown changed, calling GetPaymonthList');
+                viewModel.GetPaymonthList();
+            });
+
+            // Add change event handler for subordinate select
+            $('#subordinate-select').on('change', function () {
+                const subordinateId = $(this).val();
+                subordinatePayslipsPage = 1;
+                // console.log('=== Subordinate Select Change Event ===');
+                // console.log('Subordinate selected:', subordinateId);
+                // console.log('renderSubordinatePayslips function exists:', typeof renderSubordinatePayslips === 'function');
+                // console.log('Current viewModel state:');
+                // console.log('viewModel.loadempsuperList():', viewModel ? viewModel.loadempsuperList() : 'viewModel not available');
+                // console.log('viewModel.paysliplistListSubordinate():', viewModel ? viewModel.paysliplistListSubordinate() : 'viewModel not available');
+
+                if (typeof renderSubordinatePayslips === 'function') {
+                    renderSubordinatePayslips(subordinateId);
+                } else {
+                    //console.error('renderSubordinatePayslips function not found! Trying alternative approach...');
+                    // Fallback: try to call the function from window scope
+                    if (typeof window.renderSubordinatePayslips === 'function') {
+                        window.renderSubordinatePayslips(subordinateId);
+                    } else {
+                        console.error('renderSubordinatePayslips function not found in any scope!');
+                        // Show error message to user
+                        const payslipDetails = document.getElementById('payslip-details');
+                        if (payslipDetails) {
+                            payslipDetails.innerHTML = `
+                                <div class="text-center py-16 px-4">
+                                    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-900">
+                                        <span class="material-symbols-outlined text-red-500 text-3xl">error</span>
+                                    </div>
+                                    <h3 class="mt-4 text-lg font-medium text-text-light dark:text-text-dark">Function Error</h3>
+                                    <p class="mt-1 text-sm text-subtext-light dark:text-subtext-dark">renderSubordinatePayslips function not found. Please refresh the page.</p>
+                                </div>
+                            `;
+                            payslipDetails.classList.remove('hidden');
+                        }
+                    }
+                }
+            });
+
+            // Initial render after viewModel is created
+            renderMyPayslips();
+
+            const toggle = document.getElementById('dark-mode-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-mode');
+                });
+            }
+        });
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>

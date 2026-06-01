@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>NuSmart Employee Change Request</title>
+
+  <!-- Preconnect to speed up font/CDN loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin />
+
+  <!-- Tailwind loaded ONCE with all needed plugins (previously loaded twice) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+
+  <!-- Icon fonts merged into a single request where possible -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons|Material+Icons+Outlined" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap"
+    rel="stylesheet" />
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" rel="stylesheet" />
+  <link href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" rel="stylesheet" />
+  <link
+    href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+    rel="stylesheet" />
+
+  <!-- Defer non-critical JS so it doesn't block HTML parsing -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <script defer src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#3B82F6",
+            "background-light": "#F9FAFB",
+            "background-dark": "#111827",
+            "card-light": "#FFFFFF",
+            "card-dark": "#1F2937",
+            "text-light": "#1F2937",
+            "text-dark": "#F9FAFB",
+            "subtext-light": "#6B7280",
+            "subtext-dark": "#9CA3AF",
+            "border-light": "#E5E7EB",
+            "border-dark": "#374151"
+          },
+          fontFamily: { display: ["Inter", "sans-serif"] },
+          borderRadius: { DEFAULT: "0.5rem" }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===== CSS Variables (merged from multiple :root blocks) ===== */
+    :root {
+      --primary-color: #3B82F6;
+      --primary-blue: #2563eb;
+      --primary-blue-dark: #1d4ed8;
+      --sidebar-width: 280px;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --white: #ffffff;
+      --red-500: #ef4444;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-300: #93c5fd;
+      --blue-400: #60a5fa;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      --green-50: #f0fdf4;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ===== Modal ===== */
+    .modal { display: none; }
+    .modal.active { display: flex; }
+
+    /* ===== Dark mode (consolidated, duplicates removed) ===== */
+    .dark-mode {
+      background-color: #1a202c;
+      color: #e2e8f0;
+    }
+    .dark-mode .neumorphism-card {
+      background-color: #2d3748;
+      box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+      border-color: #4a5568;
+    }
+    .dark-mode .neumorphism-card:hover {
+      box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+    }
+    .dark-mode .text-gray-800 { color: #e2e8f0; }
+    .dark-mode .text-gray-600 { color: #a0aec0; }
+    .dark-mode .text-gray-500 { color: #718096; }
+    .dark-mode .bg-white      { background-color: #2d3748; }
+    .dark-mode .bg-gray-50    { background-color: #1a202c; }
+    .dark-mode .border-gray-200 { border-color: #4a5568; }
+    .dark-mode .hover\:bg-gray-100:hover { background-color: #4a5568; }
+
+    /* ===== Sidebar menu (duplicate removed) ===== */
+    .sidebar-menu .header {
+      color: #FFD700;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+    }
+    .sidebar-menu .treeview { position: relative; }
+    .sidebar-menu .treeview:hover .treeview-menu { display: block !important; }
+
+    .group:hover .group-hover\:opacity-100 {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .group:hover .group-hover\:scale-100 { transform: scale(1); }
+    .group:hover ~ main { filter: blur(4px); }
+
+    /* ===== Section card (duplicate removed) ===== */
+    .section-container {
+      border: 1px solid #e5e7eb;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      background-color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+    .dark-mode .section-container {
+      border-color: #4a5568;
+      background-color: #2d3748;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+    }
+
+    .header-shadow {
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-20px) scale(0.95); opacity: 0; }
+      to   { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .fade-in  { animation: fadeIn 0.3s ease-out; }
+    .slide-in { animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+    /* ===== Sidebar scrollbar ===== */
+    .sidebar {
+      scrollbar-width: thin;
+      scrollbar-color: #90a4ae #1f2937;
+    }
+    .sidebar::-webkit-scrollbar       { width: 8px; }
+    .sidebar::-webkit-scrollbar-track { background: #1f2937; border-radius: 10px; }
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: #64748b;
+      border-radius: 10px;
+      border: 2px solid #1f2937;
+    }
+    .sidebar::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+
+    :root[data-theme='light'] .sidebar::-webkit-scrollbar-track { background: #f1f1f1; }
+    :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-color: #f1f1f1;
+    }
+    :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+
+    .dark-mode .sidebar                         { scrollbar-color: #4a5568 #2d3748; }
+    .dark-mode .sidebar::-webkit-scrollbar-track { background: #2d3748; }
+    .dark-mode .sidebar::-webkit-scrollbar-thumb { background: #4a5568; }
+    .dark-mode .sidebar::-webkit-scrollbar-thumb:hover { background: #718096; }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .nav-item:hover .material-symbols-outlined,
+    .nav-item:hover span,
+    .nav-item.active .material-symbols-outlined,
+    .nav-item.active span {
+      color: var(--primary-color);
+    }
+
+    #bulk-actions         { display: none; }
+    #bulk-actions.active  { display: flex; }
+    .tab-content          { display: none; }
+    .tab-content.active   { display: block; }
+
+    /* ===== Tables ===== */
+    .table-container {
+      max-height: 500px;
+      overflow: auto;
+      position: relative;
+    }
+    .table-container table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+    }
+    .dark .table-container thead,
+    .dark .table-container thead th {
+      background-color: #1E1E1E;
+    }
+    .dark .table-container thead th { border-bottom-color: #374151; }
+
+    /* ===== Sidebar items ===== */
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      padding: 0.625rem 1rem;
+      border-radius: 0.5rem;
+      color: #374151;
+      transition: all 200ms;
+    }
+    .sidebar-item:hover        { background-color: #f3f4f6; }
+    .sidebar-item.active       { background-color: #dbeafe; color: #2563eb; font-weight: 600; }
+    .sidebar-item .material-icons { margin-right: 0.75rem; color: #6b7280; }
+    .sidebar-item.active .material-icons { color: #2563eb; }
+
+    /* ===== Forms (merged from two blocks) ===== */
+    .form-input {
+      width: 100%;
+      padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+      font-size: 1rem;
+      line-height: 1.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px #c7d2fe;
+    }
+
+    /* ===== Tables helpers ===== */
+    .table-header {
+      padding: 0.75rem 1.5rem;
+      text-align: left;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 500;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .table-cell {
+      padding: 1rem 1.5rem;
+      white-space: nowrap;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    /* ===== Status badges ===== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 500;
+    }
+    .status-approved  { background-color: #dcfce7; color: #166534; }
+    .status-pending   { background-color: #fef3c7; color: #92400e; }
+    .status-rejected  { background-color: #fee2e2; color: #991b1b; }
+    .status-cancelled { background-color: #f3f4f6; color: #1f2937; }
+
+    /* ===== Tabs / buttons ===== */
+    .active-tab        { background-color: var(--primary-blue); color: var(--white); }
+    .inactive-tab:hover { background-color: var(--gray-200); }
+    .btn-submit        { background-color: var(--primary-blue); }
+    .btn-submit:hover  { background-color: var(--primary-blue-dark); }
+    .btn-cancel:hover  { background-color: #f1f5f9; }
+
+    /* ===== Drag & drop ===== */
+    .drag-drop-zone {
+      border: 2px dashed var(--blue-300);
+      transition: all 0.3s ease;
+    }
+    .drag-drop-zone:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+      border-color: var(--blue-400);
+    }
+    .drag-drop-zone.drag-over {
+      border-color: var(--green-500);
+      background-color: var(--green-50);
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+    }
+    .cloud-upload-icon { transition: transform 0.3s ease; }
+    .drag-drop-zone:hover .cloud-upload-icon { transform: translateY(-2px); }
+
+    /* ===== Page-specific borders ===== */
+    .bg-white.p-6.rounded-lg.shadow-sm.mb-6,
+    div#leavelistpage,
+    div#profile-dropdown {
+      border: 1px solid #3c8dbc;
+    }
+
+    /* ===== RK letter spinner (moved up from bottom of file) ===== */
+    #rk-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      font-size: 3rem;
+      color: #3b82f6;
+      height: 100px;
+      user-select: none;
+      letter-spacing: 0.5rem;
+      animation: rk-spin 1.5s linear infinite;
+    }
+    @keyframes rk-spin {
+      0%   { transform: rotate(0deg);   color: #3b82f6; }
+      50%  { transform: rotate(180deg); color: #2563eb; }
+      100% { transform: rotate(360deg); color: #3b82f6; }
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       Mobile        : < 576px
+       Tablet        : 576px – 768px
+       Small Laptop  : 768px – 1024px
+       Laptop/Desktop: 1024px – 1440px
+       Large Screen  : > 1440px
+       ===================================================================== */
+
+    /* ---------- Mobile : < 576px ---------- */
+    @media (max-width: 575.98px) {
+      :root { --sidebar-width: 100%; }
+
+      body { font-size: 14px; }
+
+      /* Main layout: single column, no sidebar offset */
+      main.flex-1 {
+        margin-left: 0 !important;
+        padding: 1rem !important;
+        padding-top: 4rem !important; /* leave room for the mobile-menu button */
+      }
+
+      /* Sidebar becomes a slide-over sheet */
+      .main-sidebar {
+        width: 85% !important;
+        max-width: 320px;
+        z-index: 60;
+        transition: transform 0.3s ease;
+      }
+
+      /* Header: stack vertically */
+      header.flex.justify-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      header .flex.items-center.gap-6 {
+        width: 100%;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      /* Search bar: full-width */
+      .relative.w-96 { width: 100% !important; }
+
+      /* Page heading scales down */
+      h1.text-3xl { font-size: 1.5rem !important; line-height: 2rem; }
+
+      /* Card padding */
+      .bg-white.rounded-lg.shadow-lg { padding: 1rem !important; }
+
+      /* Change-request 3-col grid collapses to single column and arrow hides */
+      .grid.md\:grid-cols-\[1fr_auto_1fr\] {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+      }
+      .change-arrow { display: none !important; }
+      .relative.h-full.flex.items-center.justify-center:has(.change-arrow) { display: none !important; }
+
+      /* Inputs touch-friendly */
+      input, select, textarea {
+        font-size: 16px !important; /* prevents iOS zoom on focus */
+        padding: 0.625rem 0.75rem !important;
+      }
+
+      /* Form action buttons full-width, stacked */
+      .border-t.flex.justify-end.gap-3 {
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+      }
+      .border-t.flex.justify-end.gap-3 button { width: 100%; justify-content: center; }
+
+      /* Table: allow horizontal scroll, tighter cells */
+      .table-container, #changeRequestTable { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      #changeRequestTable th,
+      #changeRequestTable td { padding: 0.5rem 0.75rem !important; font-size: 0.75rem; }
+
+      /* Modal: nearly full-screen, scrollable body */
+      #detailModal .sm\:max-w-5xl {
+        max-width: 100% !important;
+        margin: 0.5rem !important;
+        border-radius: 0.75rem;
+      }
+      #detailModal .px-6  { padding-left: 1rem !important;  padding-right: 1rem !important;  }
+      #detailModal .py-6  { padding-top:  1rem !important;  padding-bottom: 1rem !important; }
+      #detailModal .grid.md\:grid-cols-2 { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
+      #detailModal .md\:col-span-2 .grid.md\:grid-cols-3 { grid-template-columns: 1fr !important; }
+
+      /* Profile dropdown: full-width, positioned near the trigger */
+      #profile-dropdown {
+        position: fixed !important;
+        left: 1rem; right: 1rem; top: 4rem;
+        width: auto !important;
+      }
+    }
+
+    /* ---------- Tablet : 576px – 768px ---------- */
+    @media (min-width: 576px) and (max-width: 767.98px) {
+      :root { --sidebar-width: 240px; }
+
+      main.flex-1 {
+        margin-left: 0 !important;
+        padding: 1.25rem !important;
+        padding-top: 4rem !important;
+      }
+      .main-sidebar { width: 260px !important; z-index: 60; }
+
+      header.flex.justify-between {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .relative.w-96 { width: 320px !important; }
+
+      h1.text-3xl { font-size: 1.75rem !important; }
+
+      .bg-white.rounded-lg.shadow-lg { padding: 1.25rem !important; }
+
+      .grid.md\:grid-cols-\[1fr_auto_1fr\] {
+        grid-template-columns: 1fr !important;
+        gap: 1.25rem !important;
+      }
+      .change-arrow { display: none !important; }
+
+      #detailModal .sm\:max-w-5xl { max-width: 92% !important; }
+      #detailModal .grid.md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr) !important; }
+
+      #changeRequestTable th,
+      #changeRequestTable td { padding: 0.625rem 1rem !important; font-size: 0.8125rem; }
+    }
+
+    /* ---------- Small Laptop : 768px – 1024px ---------- */
+    @media (min-width: 768px) and (max-width: 1023.98px) {
+      :root { --sidebar-width: 220px; }
+
+      main.flex-1 {
+        margin-left: calc(var(--sidebar-width) + 16px) !important;
+        padding: 1.5rem !important;
+      }
+      .main-sidebar { width: var(--sidebar-width) !important; padding: 1rem !important; }
+
+      .relative.w-96 { width: 280px !important; }
+      h1.text-3xl { font-size: 2rem !important; }
+
+      /* Keep 3-col grid but tighten gaps */
+      .grid.md\:grid-cols-\[1fr_auto_1fr\] { gap: 1.5rem 1rem !important; }
+
+      #detailModal .sm\:max-w-5xl { max-width: 90% !important; }
+      #detailModal .grid.md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 1rem !important; }
+    }
+
+    /* ---------- Laptop / Desktop : 1024px – 1440px ---------- */
+    @media (min-width: 1024px) and (max-width: 1440px) {
+      :root { --sidebar-width: 260px; }
+
+      main.flex-1 {
+        margin-left: calc(var(--sidebar-width) + 20px) !important;
+        padding: 2rem !important;
+      }
+      .relative.w-96 { width: 360px !important; }
+
+      #detailModal .sm\:max-w-5xl { max-width: 64rem !important; }
+    }
+
+    /* ---------- Large Screen : > 1440px ---------- */
+    @media (min-width: 1441px) {
+      :root { --sidebar-width: 300px; }
+
+      main.flex-1 {
+        margin-left: calc(var(--sidebar-width) + 32px) !important;
+        padding: 2.5rem 3rem !important;
+        max-width: 1600px;
+      }
+      .main-sidebar { width: var(--sidebar-width) !important; }
+      .relative.w-96 { width: 420px !important; }
+
+      h1.text-3xl { font-size: 2.25rem !important; }
+
+      /* Give the change-request grid more breathing room */
+      .grid.md\:grid-cols-\[1fr_auto_1fr\] { gap: 2rem 3rem !important; }
+
+      #detailModal .sm\:max-w-5xl { max-width: 72rem !important; }
+      #detailModal .grid.md\:grid-cols-2 { gap: 1.25rem !important; }
+    }
+
+    /* ---------- Universal small-screen helpers ---------- */
+    @media (max-width: 767.98px) {
+      /* Hide heavy blur filter when sidebar hovers — costly on low-end mobile */
+      .group:hover ~ main { filter: none; }
+
+      /* Stop body scroll when the mobile sidebar is open */
+      body.sidebar-open { overflow: hidden; }
+    }
+
+    /* High-DPI / retina: sharper borders */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .section-container,
+      .neumorphism-card { border-width: 0.5px; }
+    }
+
+    /* Print */
+    @media print {
+      .main-sidebar,
+      #mobile-menu-button,
+      #rk-spinner,
+      #profile-dropdown,
+      .border-t.flex.justify-end.gap-3,
+      #addNewButtonContainer { display: none !important; }
+
+      main.flex-1 { margin-left: 0 !important; padding: 0 !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .bg-white, .bg-slate-50 { background: #fff !important; }
+      * { box-shadow: none !important; }
+    }
+  </style>
+</head>
+
+<body class="flex bg-gray-50">
+  <!-- Mobile menu button -->
+  <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md" aria-label="Toggle navigation">
+    <span class="material-icons-outlined text-3xl">menu</span>
+  </button>
+
+  <aside
+    class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+    style="width: var(--sidebar-width);">
+    <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+         data-bind="text: displayCompanyName" style="cursor: help;"></div>
+    <hr />
+    <section class="sidebar flex-grow overflow-auto">
+      <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu"></ul>
+    </section>
+  </aside>
+
+  <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+    <script>
+      /**
+       * Optimized: O(n) instead of O(n²) via HeaderId -> children[] map.
+       * Uses DocumentFragment to reduce reflows, and template literals for readability.
+       */
+      function parseMenu(menu) {
+        var ul = document.getElementById('sidebarmenu');
+        if (!ul || !Array.isArray(menu)) return;
+        ul.innerHTML = '';
+
+        // Build child map in one pass (O(n))
+        var childrenByHeader = {};
+        for (var j = 0; j < menu.length; j++) {
+          var item = menu[j];
+          if (item.ChkChild === true) {
+            (childrenByHeader[item.HeaderId] = childrenByHeader[item.HeaderId] || []).push(item);
+          }
+          // Blank viewUrl if fileId is invalid (kept from original)
+          if (!_logValidation(item.fileId)) {
+            item.viewUrl = "";
+          }
+        }
+
+        var frag = document.createDocumentFragment();
+
+        for (var i = 0; i < menu.length; i++) {
+          var current = menu[i];
+          if (!(current.ChkHeader === true) || current.title === "My Profile V2") continue;
+
+          var children = childrenByHeader[current.id] || [];
+          var hasChildren = children.length > 0;
+
+          var li = document.createElement('li');
+
+          if (!hasChildren) {
+            var isActive = current.title === "Apply OT Request V2";
+            if (isActive) li.className = "bg-gray-700 text-white font-semibold rounded-lg";
+            li.innerHTML =
+              '<a href="' + (current.viewUrl || '#') + '" class="flex items-center p-3 rounded-lg ' +
+              (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700') +
+              '"><span>' + current.title + '</span></a>';
+          } else {
+            var subLi = '';
+            for (var k = 0; k < children.length; k++) {
+              var c = children[k];
+              subLi +=
+                '<li class="relative group"><a href="' + (c.viewUrl || '#') +
+                '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' +
+                c.title + '</a></li>';
+            }
+            var dropdown =
+              '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform">' +
+                '<div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2">' +
+                  '<div class="grid grid-cols-1 gap-1">' +
+                    '<ul class="treeview-menu" id="' + i + '" style="display:none;">' + subLi + '</ul>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+
+            li.className = "treeview group";
+            li.innerHTML =
+              '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700">' +
+                '<span>' + current.title + '</span>' +
+                '<span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span>' +
+              '</a>' + dropdown;
+          }
+
+          frag.appendChild(li);
+        }
+
+        // Support + Dark-mode items appended once
+        var supportItem = document.createElement('li');
+        supportItem.innerHTML =
+          '<a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700" href="#">' +
+            '<span class="material-icons-outlined mr-4">support_agent</span>Support' +
+          '</a>';
+
+        var darkModeItem = document.createElement('li');
+        darkModeItem.innerHTML =
+          '<a><button class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700" id="dark-mode-toggle">' +
+            '<span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode' +
+          '</button></a>';
+
+        frag.appendChild(supportItem);
+        frag.appendChild(darkModeItem);
+        ul.appendChild(frag);
+
+        $(document).trigger("resize");
+
+        // Delegate submenu toggles once
+        ul.querySelectorAll('.toggle-child-menu').forEach(function (toggle) {
+          toggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            var next = this.nextElementSibling;
+            if (!next) return;
+            next.style.display = (next.style.display === 'none' || next.style.display === '') ? 'block' : 'none';
+          });
+        });
+
+        // Mobile sidebar toggle (null-safe, locks body scroll, closes on outside click)
+        var mobileMenuButton = document.getElementById('mobile-menu-button');
+        var sidebar = document.querySelector('.main-sidebar');
+        if (mobileMenuButton && sidebar) {
+          mobileMenuButton.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var wasHidden = sidebar.classList.contains('hidden');
+            sidebar.classList.toggle('hidden');
+            document.body.classList.toggle('sidebar-open', wasHidden);
+          });
+          document.addEventListener('click', function (e) {
+            if (window.innerWidth >= 768) return; // desktop: always visible
+            if (sidebar.classList.contains('hidden')) return;
+            if (sidebar.contains(e.target) || mobileMenuButton.contains(e.target)) return;
+            sidebar.classList.add('hidden');
+            document.body.classList.remove('sidebar-open');
+          });
+          // Reset on resize back to desktop
+          window.addEventListener('resize', function () {
+            if (window.innerWidth >= 768) {
+              document.body.classList.remove('sidebar-open');
+            }
+          });
+        }
+      }
+    </script>
+
+    <main>
+      <header class="flex justify-between items-center mb-4">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800 heading">Change Request Form</h1>
+          <p>Review current information and submit your requested changes.</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="relative w-96 mb-hidden">
+            <input id="search-input"
+                   class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                   placeholder="Search for Payslip, Leave Request..." type="text" />
+            <span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+            <div id="search-suggestions"
+                 class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+            </div>
+          </div>
+
+          <div class="relative">
+            <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()" aria-label="Profile menu">
+              <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+            </button>
+            <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                 id="profile-dropdown">
+              <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                <img data-bind="attr: { src: userimageUrl }" alt="User avatar" class="w-16 h-16 rounded-full" />
+                <div>
+                  <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                  <p class="text-sm text-gray-500">Since</p>
+                  <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                </div>
+              </div>
+              <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                 data-bind="attr: { href: empprofilecheck }">
+                <span class="material-icons-outlined mr-3">
+                  <img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171513&c=TSTDRV2067005&h=ptNr_1W5v3ypagwONTWptHVCQYZb8QIHePzU9HeWmUMKtQQv" width="26" height="26" alt="myspace" loading="lazy" />
+                </span>My Space
+              </a>
+              <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                 data-bind="attr: { href: menulistchangereq }">
+                <span class="material-icons-outlined mr-3">
+                  <img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex" width="26" height="26" alt="changereq" loading="lazy" />
+                </span>Change Request Form
+              </a>
+              <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                 data-bind="attr: { href: menulistorgchart }">
+                <span class="material-icons-outlined mr-3">
+                  <img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR" width="26" height="26" alt="orgchart" loading="lazy" />
+                </span>Organizational Chart
+              </a>
+              <div class="border-t mt-2 pt-2">
+                <a id="logoutButton" class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                  <span class="material-icons-outlined mr-3">logout</span>Logout
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 sm:p-8">
+        <div id="formContainer" class="space-y-8">
+          <div id="addNewButtonContainer" class="flex items-center gap-4">
+            <button id="addNewButton"
+                    class="bg-primary text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-primary/90">
+              <span class="material-icons">add</span>
+              <span>Add New</span>
+            </button>
+          </div>
+
+          <!-- List table -->
+          <div id="changeRequestTable" class="mt-6 overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700 border border-slate-200 dark:border-slate-700 rounded-lg">
+              <thead class="bg-slate-50 dark:bg-slate-800">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Document No</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Created On</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Current Status</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700"
+                     data-bind="foreach: employeechangeRequestFormListdata">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400 cursor-pointer hover:text-primary dark:hover:text-indigo-400"
+                      data-bind="text: empId, click: $parent.openDetailModal.bind($parent, $data)"></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400" data-bind="text: empName"></td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm">
+                    <span class="px-2 py-1 text-xs font-medium rounded-full" data-bind="text: approvalStatus, css: {
+                      'bg-yellow-100 text-yellow-800 dark:text-yellow-300': approvalStatus === 'Pending Approval' || approvalStatus === 'Pending',
+                      'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300': approvalStatus === 'Approved',
+                      'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300': approvalStatus === 'Rejected',
+                      'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300': !approvalStatus || (approvalStatus !== 'Pending Approval' && approvalStatus !== 'Pending' && approvalStatus !== 'Approved' && approvalStatus !== 'Rejected')
+                    }"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Form -->
+          <div id="changeRequestForm" class="hidden">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex-shrink-0">
+                <img alt="Employee profile picture" class="h-16 w-16 rounded-full object-cover"
+                     data-bind="attr: { src: imageUrl }" />
+              </div>
+              <div class="flex-grow">
+                <h2 class="text-lg font-semibold text-slate-800 dark:text-slate-100" data-bind="text: EmpName"></h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400" data-bind="text: departmentName"></p>
+              </div>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-700 mb-6"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-x-8 gap-y-6 items-start">
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white md:mb-2">Current Information</h3>
+              <div class="hidden md:block"></div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white md:mb-2">Requested Changes</h3>
+
+              <!-- Profile image -->
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">Profile Image</label>
+                <div class="w-24 h-24 rounded-md overflow-hidden bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center cursor-not-allowed">
+                  <img alt="image" class="w-full h-full object-cover" data-bind="attr: { src: imageUrl }" />
+                </div>
+              </div>
+              <div class="relative h-full flex items-center justify-center">
+                <span class="material-icons-outlined text-slate-400 dark:text-slate-500 transform change-arrow mt-7">arrow_forward</span>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1" for="image">Profile Image</label>
+                <div id="dropZone"
+                     class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-300 dark:border-slate-600 border-dashed rounded-md transition-colors">
+                  <div class="space-y-1 text-center">
+                    <span id="uploadIcon" class="material-icons-outlined text-4xl text-slate-400 dark:text-slate-500">image</span>
+                    <div id="uploadTextContainer" class="flex text-sm text-slate-600 dark:text-slate-400">
+                      <label class="relative cursor-pointer bg-white dark:bg-slate-900 rounded-md font-medium text-primary hover:text-indigo-500 focus-within:outline-none" for="uploadDocUp">
+                        <span id="uploadFileText">Upload a file</span>
+                        <input class="sr-only" id="uploadDocUp" name="uploadDocUp" type="file" accept=".jpg,.jpeg,.png" />
+                      </label>
+                      <p id="dragDropText" class="pl-1">or drag and drop</p>
+                    </div>
+                    <p id="fileSizeText" class="text-xs text-slate-500 dark:text-slate-500">PNG, JPG up to 10MB</p>
+                    <img id="previewImage" src="" alt="Preview"
+                         style="display:none; margin:auto; max-height:150px; border-radius:8px; cursor:pointer;"
+                         title="Click to change image" />
+                  </div>
+                  <input type="hidden" id="expurls" />
+                  <input type="hidden" id="ImgData" />
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">Email</label>
+                <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                       disabled type="email" data-bind="value: Emailfrom" />
+              </div>
+              <div class="relative h-full flex items-center justify-center">
+                <span class="material-icons-outlined text-slate-400 dark:text-slate-500 transform change-arrow mt-7">arrow_forward</span>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1" for="Toemail">Email</label>
+                <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                       id="Toemail" placeholder="Enter new email address" type="email" />
+              </div>
+
+              <!-- Mobile Phone -->
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">Mobile Phone</label>
+                <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                       disabled type="tel" data-bind="value: MobilePhoneFrom" />
+              </div>
+              <div class="relative h-full flex items-center justify-center">
+                <span class="material-icons-outlined text-slate-400 dark:text-slate-500 transform change-arrow mt-7">arrow_forward</span>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1" for="Tomobile_phone">Mobile Phone</label>
+                <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                       id="Tomobile_phone" placeholder="Enter new mobile phone" type="tel" />
+              </div>
+
+              <!-- Home Phone -->
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">Home Phone</label>
+                <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                       disabled type="tel" data-bind="value: HomePhoneFrom" />
+              </div>
+              <div class="relative h-full flex items-center justify-center">
+                <span class="material-icons-outlined text-slate-400 dark:text-slate-500 transform change-arrow mt-7">arrow_forward</span>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1" for="Tohome_phone">Home Phone</label>
+                <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                       id="Tohome_phone" placeholder="Enter new home phone" type="tel" />
+              </div>
+
+              <!-- Address (from) -->
+              <div class="space-y-4">
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Address</label>
+                <div>
+                  <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Street</label>
+                  <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                         disabled type="text" data-bind="value: streetfrom" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Address 2</label>
+                    <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                           disabled type="text" data-bind="value: Statefrom" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">City</label>
+                    <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                           disabled type="text" data-bind="value: Cityfrom" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Zip Code</label>
+                  <input class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                         disabled type="text" data-bind="value: ZipCodefrom" />
+                </div>
+              </div>
+              <div class="relative h-full flex items-center justify-center">
+                <span class="material-icons-outlined text-slate-400 dark:text-slate-500 transform change-arrow mt-7">arrow_forward</span>
+              </div>
+              <!-- Address (to) -->
+              <div class="space-y-4">
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400">Address</label>
+                <div>
+                  <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" for="Tostreet_address">Street</label>
+                  <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                         id="Tostreet_address" placeholder="e.g. 123 Main St" type="text" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" for="Tostate">Address 2</label>
+                    <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                           id="Tostate" placeholder="e.g. IL" type="text" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" for="Tocity">City</label>
+                    <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                           id="Tocity" placeholder="e.g. Springfield" type="text" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" for="Tozip_code">Zip Code</label>
+                  <input class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                         id="Tozip_code" placeholder="e.g. 62704" type="text" />
+                </div>
+              </div>
+
+              <!-- Marital Status -->
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1">Marital Status</label>
+                <select class="w-full bg-slate-100 dark:bg-slate-700/50 border-slate-200 dark:border-slate-600 rounded-md shadow-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                        id="marital_status"
+                        data-bind="options: maritalstatuslist, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: MaritalStatusFromId"
+                        disabled></select>
+              </div>
+              <div class="relative h-full flex items-center justify-center">
+                <span class="material-icons-outlined text-slate-400 dark:text-slate-500 transform change-arrow mt-7">arrow_forward</span>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-600 dark:text-slate-400 mb-1" for="Tomarital_status">Marital Status</label>
+                <select class="w-full bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:ring-primary focus:border-primary"
+                        id="Tomarital_status"
+                        data-bind="options: maritalstatuslist, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---'"></select>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-slate-700 pt-6 flex justify-end gap-3">
+              <button id="cancelFormButton"
+                      class="px-4 py-2 rounded-md bg-white dark:bg-slate-700 text-sm font-semibold text-slate-900 dark:text-slate-200 shadow-sm ring-1 ring-inset ring-slate-300 dark:ring-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600"
+                      type="button">Cancel</button>
+              <button class="inline-flex justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      type="submit" data-bind="click: validationSave.bind(this, 'Save')">Submit Request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true" data-bind="click: closeDetailModal"></div>
+      <div class="inline-block align-bottom bg-white dark:bg-slate-800 rounded-xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-5xl sm:w-full border border-slate-200 dark:border-slate-700">
+        <div class="bg-gradient-to-r from-primary to-indigo-600 px-6 py-5 border-b border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="material-icons-outlined text-white text-2xl">description</span>
+              <h3 class="text-xl font-bold text-white" id="modal-title">Change Request Details</h3>
+            </div>
+            <button type="button"
+                    class="text-white/80 hover:text-white hover:bg-white/20 rounded-full p-1.5 transition-colors"
+                    data-bind="click: closeDetailModal" aria-label="Close">
+              <span class="material-icons-outlined text-2xl">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 dark:bg-slate-900 px-6 py-6 max-h-[70vh] overflow-y-auto">
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">person</span>Full Name
+                </label>
+                <div class="text-base font-medium text-slate-900 dark:text-slate-100" data-bind="text: selectedRecordEmpName"></div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">image</span>Profile Image
+                </label>
+                <div class="w-28 h-28 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-700/50 flex items-center justify-center border-2 border-slate-200 dark:border-slate-600 shadow-inner">
+                  <img alt="Profile" class="w-full h-full object-cover"
+                       data-bind="attr: { src: selectedRecordImageTo() || selectedRecordImageUrl() || imageUrl() }" />
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">email</span>Email
+                </label>
+                <div class="text-sm text-slate-900 dark:text-slate-100 font-medium" data-bind="text: selectedRecordEmailTo() || 'N/A'"></div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">phone_android</span>Mobile Phone
+                </label>
+                <div class="text-sm text-slate-900 dark:text-slate-100 font-medium" data-bind="text: selectedRecordMobilePhoneTo() || 'N/A'"></div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">phone</span>Home Phone
+                </label>
+                <div class="text-sm text-slate-900 dark:text-slate-100 font-medium" data-bind="text: selectedRecordHomePhoneTo() || 'N/A'"></div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">alternate_email</span>Alternate Email
+                </label>
+                <div class="text-sm text-slate-900 dark:text-slate-100 font-medium" data-bind="text: selectedRecordAlternateEmailTo() || 'N/A'"></div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">favorite</span>Marital Status
+                </label>
+                <div class="text-sm text-slate-900 dark:text-slate-100 font-medium" data-bind="text: selectedRecordMaritalStatus() || 'N/A'"></div>
+              </div>
+
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">location_on</span>State
+                </label>
+                <div class="text-sm text-slate-900 dark:text-slate-100 font-medium" data-bind="text: selectedRecordTostate() || 'N/A'"></div>
+              </div>
+
+              <!-- Approval status: uses a single computed key to drive CSS (was a bunch of OR comparisons) -->
+              <div class="bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm"
+                   data-bind="visible: selectedRecordApprovalStatus">
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">
+                  <span class="material-icons-outlined text-sm align-middle mr-1">info</span>Current Status
+                </label>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm"
+                      data-bind="text: selectedRecordApprovalStatus, css: {
+                        'bg-yellow-100 text-yellow-800 dark:text-yellow-300 border border-yellow-300 dark:border-yellow-700': selectedApprovalClass() === 'pending',
+                        'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300 border border-green-300 dark:border-green-700': selectedApprovalClass() === 'approved',
+                        'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300 border border-red-300 dark:border-red-700': selectedApprovalClass() === 'rejected',
+                        'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-300 dark:border-blue-700': selectedApprovalClass() === 'other'
+                      }">
+                  <span class="material-icons-outlined text-sm" data-bind="css: {
+                    'text-yellow-700 dark:text-yellow-300': selectedApprovalClass() === 'pending',
+                    'text-green-700 dark:text-green-300':  selectedApprovalClass() === 'approved',
+                    'text-red-700 dark:text-red-300':      selectedApprovalClass() === 'rejected',
+                    'text-blue-700 dark:text-blue-300':    selectedApprovalClass() === 'other'
+                  }">info</span>
+                </span>
+              </div>
+
+              <!-- Address -->
+              <div class="md:col-span-2 bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+                <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-4 uppercase tracking-wide flex items-center gap-2">
+                  <span class="material-icons-outlined text-lg">home</span>Address
+                </label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Street</label>
+                    <div class="text-sm text-slate-900 dark:text-slate-100 font-medium bg-slate-50 dark:bg-slate-700/50 px-3 py-2 rounded border border-slate-200 dark:border-slate-600"
+                         data-bind="text: selectedRecordTostreet() || 'N/A'"></div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">City</label>
+                    <div class="text-sm text-slate-900 dark:text-slate-100 font-medium bg-slate-50 dark:bg-slate-700/50 px-3 py-2 rounded border border-slate-200 dark:border-slate-600"
+                         data-bind="text: selectedRecordTocity() || 'N/A'"></div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Zip Code</label>
+                    <div class="text-sm text-slate-900 dark:text-slate-100 font-medium bg-slate-50 dark:bg-slate-700/50 px-3 py-2 rounded border border-slate-200 dark:border-slate-600"
+                         data-bind="text: selectedRecordZipCode() || 'N/A'"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 px-6 py-4 border-t border-slate-200 dark:border-slate-700 flex justify-end gap-3">
+          <button type="button"
+                  class="px-6 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-colors flex items-center gap-2"
+                  data-bind="click: closeDetailModal">
+            <span class="material-icons-outlined text-base">check</span>
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading spinner -->
+  <div data-bind="visible: AjaxLoading" id="rk-spinner"
+       style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+    <span class="material-icons-outlined"
+          style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+  </div>
+
+  <script>
+    // Inject dynamic script / favicon from sessionStorage
+    (function injectDynamicAssets() {
+      var url = sessionStorage.getItem('Url');
+      if (url) {
+        var s = document.createElement('script');
+        s.src = url;
+        document.body.appendChild(s);
+      }
+      var logoUrl = sessionStorage.getItem('LogoUrl');
+      if (logoUrl) {
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel  = 'shortcut icon';
+        link.href = logoUrl;
+        document.head.appendChild(link);
+      }
+    })();
+  </script>
+
+  <script>
+    /* ===========================================================
+       Main ViewModel (cleaned up: duplicates removed, helpers DRY'd)
+       =========================================================== */
+    var viewModel;
+    var loginUrl = "";
+
+    // Utility: safe falsy-check (was `_logValidation`)
+    function _logValidation(value) {
+      return value !== null && value !== undefined && value !== '' && value !== 'NaN';
+    }
+
+    // Extracted once: classifies approval status into a single token
+    function classifyApproval(status) {
+      if (status === 'Pending Approval' || status === 'Pending') return 'pending';
+      if (status === 'Approved') return 'approved';
+      if (status === 'Rejected') return 'rejected';
+      return 'other';
+    }
+
+    function ViewModel() {
+      var self = this;
+
+      // --- observables (duplicates from original removed) ---
+      self.joiningDate   = ko.observable();
+      self.Jobtitle      = ko.observable();
+      self.paysliplistList = ko.observableArray();
+      self.menuList      = ko.observableArray();
+      self.holidayList   = ko.observableArray();
+      self.userName      = ko.observable();
+      self.empprofilecheck   = ko.observable('');
+      self.menulistorgchart  = ko.observable('');
+      self.menulistchangereq = ko.observable('');
+      self.imageUrl    = ko.observable();
+      self.imageURL    = ko.observable();
+      self.empName     = ko.observable();
+      self.empCode     = ko.observable();
+      self.department  = ko.observable();
+      self.supervisor  = ko.observable();
+      self.companyname = ko.observable();
+      self.usercompanyname = ko.observable('');
+
+      self.displayCompanyName = ko.computed(function () {
+        var fullName = self.usercompanyname() || '';
+        if (fullName && fullName.indexOf('JCV') !== -1) {
+          var match = fullName.match(/JCV\s*&\s*Associates?/i);
+          if (match) return match[0];
+          if (fullName.indexOf('JCV & Associate') === 0) return 'JCV & Associates';
+        }
+        return fullName;
+      });
+      self.companyNameTitle = ko.computed(function () { return self.usercompanyname() || ''; });
+
+      self.updateCompanyNameTitle = function (companyName) {
+        if (!companyName) return;
+        var attempts = 0, maxAttempts = 5;
+        var run = function () {
+          attempts++;
+          var el = document.getElementById('companyNameDiv');
+          if (el) {
+            el.setAttribute('data-tooltip', companyName);
+            el.removeAttribute('title');
+            if (el.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+              setTimeout(run, 100);
+            }
+          } else if (attempts < maxAttempts) {
+            setTimeout(run, 100);
+          }
+        };
+        setTimeout(run, 50);
+      };
+
+      self.usercompanyname.subscribe(function (v) { if (v) self.updateCompanyNameTitle(v); });
+
+      self.LoginUrl    = ko.observable();
+      self.LogoUrl     = ko.observable();
+      self.internalId  = ko.observable();
+      self.userimageUrl    = ko.observable('');
+      self.userjoiningDate = ko.observable('');
+      self.employeechangeRequestList     = ko.observableArray();
+      self.employeechangeRequestFormListdata = ko.observableArray();
+      self.imageUrlTo = ko.observable();
+      self.firstname  = ko.observable();
+      self.EmpID      = ko.observable();
+      self.flagreadonly = ko.observable();
+      self.phoneTo    = ko.observable();
+      self.aleternateEmailfrom = ko.observable();
+      self.phoneFrom  = ko.observable();
+      self.alternateEmailTo = ko.observable();
+      self.locName    = ko.observable();
+      self.HomePhoneFrom = ko.observable();
+      self.MobilePhoneTo = ko.observable();
+      self.emailTo    = ko.observable();
+      self.MobilePhoneFrom = ko.observable();
+      self.MaritalStatusFromId = ko.observable();
+      self.maritalstatuslist = ko.observable();
+      self.EmpName    = ko.observable();
+      self.subsidiaryName = ko.observable();
+      self.departmentName = ko.observable();
+      self.AdderssFrom = ko.observable();
+      self.streetfrom  = ko.observable();
+      self.Cityfrom    = ko.observable();
+      self.Statefrom   = ko.observable();
+      self.ZipCodefrom = ko.observable();
+      self.Emailfrom   = ko.observable();
+
+      // Modal observables
+      self.selectedRecordEmpName    = ko.observable();
+      self.selectedRecordImageUrl   = ko.observable();
+      self.selectedRecordImageTo    = ko.observable();
+      self.selectedRecordEmailTo    = ko.observable();
+      self.selectedRecordMobilePhoneTo = ko.observable();
+      self.selectedRecordHomePhoneTo   = ko.observable();
+      self.selectedRecordAlternateEmailTo = ko.observable();
+      self.selectedRecordMaritalStatus    = ko.observable();
+      self.selectedRecordTostreet = ko.observable();
+      self.selectedRecordTocity   = ko.observable();
+      self.selectedRecordTostate  = ko.observable();
+      self.selectedRecordZipCode  = ko.observable();
+      self.selectedRecordApprovalStatus = ko.observable();
+      self.LinkYourChangeRequestMenu    = ko.observable();
+
+      // Single computed replaces 8 nearly-identical `css:` comparisons in the view
+      self.selectedApprovalClass = ko.computed(function () {
+        return classifyApproval(self.selectedRecordApprovalStatus());
+      });
+
+      self.openDetailModal = function (record) {
+        if (!record) return;
+        var r = ko.toJS ? ko.toJS(record) : record;
+
+        self.selectedRecordEmpName(r.empName || r.EmpName || '');
+        self.selectedRecordImageUrl(r.imageUrl || r.ImageUrl || '');
+        self.selectedRecordImageTo(r.imageTo || r.ImageTo || '');
+        self.selectedRecordEmailTo(r.emailTo || r.EmailTo || r.alternateEmailTo || r.AlternateEmailTo || '');
+        self.selectedRecordMobilePhoneTo(r.phoneTo || '');
+        self.selectedRecordHomePhoneTo(r.HomePhoneTo || r.homePhoneTo || '');
+        self.selectedRecordAlternateEmailTo(r.alternateEmailTo || r.AlternateEmailTo || '');
+
+        // Marital status: id → display name, single lookup
+        var maritalStatusId = r.MaritalStatusTo || r.maritalStatusTo || r.MaritalStatus || '';
+        var maritalStatusName = '';
+        if (maritalStatusId && self.maritalstatuslist && self.maritalstatuslist()) {
+          var list = ko.toJS ? ko.toJS(self.maritalstatuslist()) : self.maritalstatuslist();
+          if (Array.isArray(list)) {
+            var found = list.find(function (item) {
+              return item.id == maritalStatusId || item.Id == maritalStatusId || item.value == maritalStatusId;
+            });
+            maritalStatusName = found ? (found.name || found.Name || found.text || found.Text) : maritalStatusId;
+          }
+        }
+        self.selectedRecordMaritalStatus(maritalStatusName || maritalStatusId || '');
+
+        self.selectedRecordTostreet(r.StreetTo || '');
+        self.selectedRecordTocity(r.CityTo || '');
+        self.selectedRecordTostate(r.stateTo || '');
+        self.selectedRecordZipCode(r.zipCodeTo || '');
+        self.selectedRecordApprovalStatus(r.approvalStatus || r.ApprovalStatus || '');
+
+        document.getElementById('detailModal').classList.remove('hidden');
+      };
+
+      self.closeDetailModal = function () {
+        document.getElementById('detailModal').classList.add('hidden');
+      };
+
+      self.loadMenues = function () {
+        self.LoadViaAjax({ command: 'LoadMenues', record: {} }, function (result) {
+          var d = result.data;
+          self.userName(d.username);
+          self.internalId(d.internalid);
+          self.imageURL(sessionStorage.getItem('imageURL'));
+          self.LoginUrl(d.LoginUrl);
+          loginUrl = d.LoginUrl;
+          self.department(d.department);
+          self.supervisor(d.supervisor);
+          self.empCode(d.empCode);
+          self.companyname(d.companyname);
+          self.LogoUrl(d.LogoUrl);
+          $("#Loginurl").val(d.LoginUrl);
+          self.Jobtitle(d.Jobtitle);
+          self.joiningDate(d.joiningDate);
+          self.menuList(d.menuList);
+          self.usercompanyname(d.companyname);
+          self.userimageUrl(sessionStorage.getItem('imageURL'));
+          self.userjoiningDate(d.joiningDate);
+          parseMenu(d.menuList);
+
+          // Single pass — was inside loadMenues loop
+          for (var j = 0; j < d.menuList.length; j++) {
+            var m = d.menuList[j];
+            if (m.ChkHeader !== true) continue;
+            if (m.title === "My Space")                     self.empprofilecheck(m.viewUrl);
+            else if (m.title === "Organizational Chart")     self.menulistorgchart(m.viewUrl);
+            else if (m.title === "Emp Changes Request Form V2") self.menulistchangereq(m.viewUrl);
+          }
+          self.Error(d.error);
+        });
+      };
+
+      self.loadEmployeeChangeRequestEntry = function () {
+        self.AjaxLoading(true);
+        $("#Formlist").show();
+        $("#SubList").hide();
+        $("#idSavein").hide();
+        $("#cancelId").hide();
+
+        self.LoadViaAjax({ command: 'loadEmployeeChangeRequestEntry_V2', record: {} }, function (result) {
+          var d = result.data;
+          self.employeechangeRequestList(d.employeechangeRequestList);
+          self.employeechangeRequestFormListdata(d.employeechangeRequestFormListdata);
+          self.EmpName(d.EmpName);
+          self.subsidiaryName(d.subsidiaryName);
+          self.departmentName(d.departmentName);
+          self.locName(d.locName);
+          self.flagreadonly(d.flagreadonly);
+
+          var firstEntry = (d.employeechangeRequestList && d.employeechangeRequestList[0]) || {};
+          self.imageUrl(firstEntry.imageUrl || "https://lh3.googleusercontent.com/aida-public/AB6AXuBzVLvLKPNFXBfgJ8ambyE3pQhJ7vLn6GL5i13Fr-me1TzuIRE1sgFMcOzhO7KU1Rvnu7vZ7mGEozOFP87-jbcmNuG851nH0rXVWibbGSnEgQpKqR72NTR8nuGHH5CSce0TcTtscm3Oq6HTVqUdWBwrpS1Qvh0IsuXGFQ1qQQd93jhQY0AFbPXkNPrCyxCP9guyPL1ZJDfeCZE1Hk6MP_j_A1TcrrvG0H3kA2sXu5MfsStAchp8JyRQ6HHs8AuSztXNyJBROs55kqY");
+
+          self.aleternateEmailfrom(firstEntry.aleternateEmailfrom);
+          self.phoneFrom(firstEntry.phoneFrom);
+          self.MobilePhoneFrom(firstEntry.MobilePhoneFrom);
+          self.HomePhoneFrom(firstEntry.HomePhoneFrom);
+          self.MaritalStatusFromId(firstEntry.MaritalStatusFromId);
+          $("#expurls").val(d.expuploadurl);
+          self.maritalstatuslist(d.maritalstatuslist);
+          self.AdderssFrom(firstEntry.Adderss);
+          self.streetfrom(firstEntry.streetfrom);
+          self.Cityfrom(firstEntry.Cityfrom);
+          self.Statefrom(firstEntry.Statefrom);
+          self.ZipCodefrom(firstEntry.ZipCodefrom);
+          self.Emailfrom(firstEntry.emailFrom);
+          self.AjaxLoading(false);
+          self.Error(d.error);
+        });
+      };
+
+      self.validationSave = function (str) {
+        var data = {
+          command: "SaveEmpchangeRequest",
+          cmdName: str,
+          mobileNumberTo:  $("#Tomobile_phone").val(),
+          homePhoneTo:     $("#Tohome_phone").val(),
+          imageTo:         $("#ImgData").val(),
+          marriageStatusTo: $("#Id_maritalstatusTo").val(),
+          emailTo:         $("#Toemail").val(),
+          Department:      $("#idempdept").val(),
+          empNameTo:       $("#ToFull_name").val(),
+          Tostreet:        $("#Tostreet_address").val(),
+          Tocity:          $("#Tocity").val(),
+          Tostate:         $("#Tostate").val(),
+          zipCode:         $("#Tozip_code").val(),
+          maritalStatus:   $("#Tomarital_status").val(),
+          record: []
+        };
+
+        self.AjaxLoading(true);
+        self.LoadViaAjax(data, function (result) {
+          var success = result.data.data.success || [];
+          var failed  = result.data.data.failed  || [];
+          var hasSuccess = false, hasFailed = false;
+
+          for (var i = 0; i < success.length; i++) { self.Message(success[i].message); hasSuccess = true; }
+          for (var j = 0; j < failed.length;  j++) { self.Error(failed[j].message);   hasFailed  = true; }
+
+          if (hasSuccess && !hasFailed) {
+            $('#changeRequestForm').addClass('hidden');
+            $('#changeRequestTable').removeClass('hidden');
+            $('#addNewButtonContainer').removeClass('hidden');
+            $('#formContainer').addClass('space-y-8');
+          }
+
+          viewModel.loadEmployeeChangeRequestEntry();
+          self.AjaxLoading(false);
+        });
+        return true;
+      };
+
+      self.ExitUrl = ko.computed(function () { return $('#Loginurl').val(); });
+    }
+  </script>
+
+  <script>
+    /* ============================================================
+       Page bootstrap (single $(document).ready, cached selectors)
+       ============================================================ */
+    (function () {
+      // Fields to reset when toggling the form
+      var FORM_FIELDS = ['#ToFull_name','#uploadDocUp','#Toemail','#Tomobile_phone','#Tohome_phone',
+                         '#Tostreet_address','#Tocity','#Tostate','#Tozip_code','#Tomarital_status'];
+
+      function clearForm(alsoClearExpUrls) {
+        for (var i = 0; i < FORM_FIELDS.length; i++) { $(FORM_FIELDS[i]).val(''); }
+        $("#previewImage").attr('src', '').hide();
+        $("#ImgData").val('');
+        if (alsoClearExpUrls) $("#expurls").val('');
+        // Show upload text elements again
+        $("#uploadIcon, #uploadTextContainer, #fileSizeText").show();
+      }
+
+      $(window).on("load", function () {
+        if (sessionStorage.getItem('key') == null) {
+          $('#customModal').show();
+          $('#modalOkButton').on('click', function () {
+            $('#customModal').hide();
+            window.location.href = sessionStorage.getItem('LoginUrl') ||
+              'https://3579395-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1782&deploy=1&compid=3579395_SB1&ns-at=AAEJ7tMQX58d6TWpO_wCrSLz5YPzHTkjdZBd8VMW5G309PrOARo';
+          });
+        }
+
+        if (typeof BaseViewModel === 'function') {
+          ViewModel.prototype = new BaseViewModel();
+        }
+        viewModel = new ViewModel();
+        ko.applyBindings(viewModel);
+
+        setTimeout(function () {
+          if (viewModel.usercompanyname()) viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+        }, 300);
+
+        viewModel.AjaxLoading(false);
+        viewModel.loadMenues();
+        viewModel.loadEmployeeChangeRequestEntry();
+      });
+
+      $(document).ready(function () {
+        // Single-flight handler for Add-New / Cancel that both reset the form
+        $('#addNewButton').on('click', function () {
+          $('#changeRequestForm').removeClass('hidden');
+          $('#changeRequestTable').addClass('hidden');
+          $('#addNewButtonContainer').addClass('hidden');
+          $('#formContainer').removeClass('space-y-8');
+          clearForm(false);
+        });
+
+        $('#cancelFormButton').on('click', function () {
+          if (viewModel && viewModel.AjaxLoading) viewModel.AjaxLoading(true);
+          $('#changeRequestForm').addClass('hidden');
+          $('#changeRequestTable').removeClass('hidden');
+          $('#addNewButtonContainer').removeClass('hidden');
+          $('#formContainer').addClass('space-y-8');
+          clearForm(true);
+          if (viewModel && viewModel.loadEmployeeChangeRequestEntry) viewModel.loadEmployeeChangeRequestEntry();
+          if (viewModel && viewModel.AjaxLoading) viewModel.AjaxLoading(false);
+        });
+
+        // File upload wiring (moved out of inline onchange)
+        var uploadInput = document.getElementById('uploadDocUp');
+        if (uploadInput) {
+          uploadInput.addEventListener('change', function (e) { handleFiles(e.target.files); });
+        }
+
+        // Click preview to reopen file picker
+        var previewImage = $("#previewImage");
+        if (previewImage.length && previewImage.is(":visible") && previewImage.attr("src")) {
+          $("#uploadIcon, #uploadTextContainer, #fileSizeText").hide();
+        }
+        previewImage.on('click', function () { $("#uploadDocUp").click(); });
+
+        // Drag & drop
+        var dropZone = document.getElementById('dropZone');
+        if (dropZone) {
+          ['dragenter','dragover','dragleave','drop'].forEach(function (eventName) {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+          });
+          ['dragenter','dragover'].forEach(function (e) { dropZone.addEventListener(e, highlight, false); });
+          ['dragleave','drop'].forEach(function (e) { dropZone.addEventListener(e, unhighlight, false); });
+          dropZone.addEventListener('drop', function (e) {
+            var files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length > 0) handleFiles(files);
+          }, false);
+        }
+
+        function preventDefaults(e) { e.preventDefault(); e.stopPropagation(); }
+        function highlight()  { dropZone.classList.add('bg-blue-50', 'dark:bg-blue-900/20', 'border-blue-400'); }
+        function unhighlight(){ dropZone.classList.remove('bg-blue-50', 'dark:bg-blue-900/20', 'border-blue-400'); }
+      });
+
+      // Expose small helpers globally for inline handlers
+      window.hideUploadText = function () { $("#uploadIcon, #uploadTextContainer, #fileSizeText").hide(); };
+      window.showUploadText = function () { $("#uploadIcon, #uploadTextContainer, #fileSizeText").show(); };
+
+      window.handleFiles = function (f) {
+        if (!f || !f[0]) return;
+        var file     = f[0];
+        var fileName = (file.name || '').toLowerCase();
+        var maxSize  = 10 * 1024 * 1024; // 10 MB
+
+        if (!/\.(jpg|jpeg|png)$/.test(fileName)) {
+          alert("Please Select Valid Format (.jpg, .jpeg, .png)");
+          var el = document.getElementById("uploadDocUp"); if (el) el.value = "";
+          return;
+        }
+        if (file.size >= maxSize) {
+          alert('Warning!\n File should be less than 10MB');
+          var el2 = document.getElementById("uploadDocUp"); if (el2) el2.value = "";
+          return;
+        }
+
+        var expurlsuite = $("#expurls").val();
+        var fd = new FormData();
+        fd.append('uploadFile', file);
+
+        $.ajax({
+          url: expurlsuite + "&flag=",
+          method: 'POST',
+          data: fd,
+          contentType: false,
+          processData: false,
+          beforeSend: function () {
+            if (viewModel && viewModel.AjaxLoading) viewModel.AjaxLoading(true);
+          },
+          success: function (data) {
+            try {
+              var jsonR = JSON.parse(data);
+              $("#ImgData").val(jsonR.fileId || '');
+
+              if (jsonR.fileUrl) {
+                $("#previewImage").attr("src", jsonR.fileUrl).show();
+                window.hideUploadText();
+              } else {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                  $("#previewImage").attr("src", e.target.result).show();
+                  window.hideUploadText();
+                };
+                reader.readAsDataURL(file);
+              }
+            } catch (err) {
+              console.error('Upload response parse error', err);
+              alert("Upload failed: invalid response");
+            }
+            if (viewModel && viewModel.AjaxLoading) viewModel.AjaxLoading(false);
+          },
+          error: function () {
+            alert("Upload failed");
+            if (viewModel && viewModel.AjaxLoading) viewModel.AjaxLoading(false);
+          }
+        });
+      };
+    })();
+  </script>
+
+  <script>
+    /* ============================================================
+       Search + profile dropdown (null-safe; original threw when
+       'clockInBtn' was missing and halted downstream handlers)
+       ============================================================ */
+    (function () {
+      window.toggleProfileDropdown = function () {
+        var dropdown = document.getElementById('profile-dropdown');
+        if (dropdown) dropdown.classList.toggle('hidden');
+      };
+
+      var searchInput       = document.getElementById('search-input');
+      var searchSuggestions = document.getElementById('search-suggestions');
+      var searchOptions     = [];
+
+      if (searchInput && searchSuggestions) {
+        searchInput.addEventListener('input', function () {
+          var query = this.value.toLowerCase();
+          searchSuggestions.innerHTML = '';
+          if (!query) {
+            searchSuggestions.classList.add('hidden');
+            return;
+          }
+          var filtered = searchOptions.filter(function (o) {
+            return o.name.toLowerCase().indexOf(query) !== -1;
+          });
+          if (filtered.length === 0) {
+            searchSuggestions.classList.add('hidden');
+            return;
+          }
+          var frag = document.createDocumentFragment();
+          filtered.forEach(function (option) {
+            var item = document.createElement('div');
+            item.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+            item.textContent = option.name;
+            item.addEventListener('mousedown', function () { window.location.href = option.url; });
+            frag.appendChild(item);
+          });
+          searchSuggestions.appendChild(frag);
+          searchSuggestions.classList.remove('hidden');
+        });
+
+        searchInput.addEventListener('focus', function () {
+          if (this.value) searchSuggestions.classList.remove('hidden');
+        });
+        searchInput.addEventListener('blur', function () {
+          setTimeout(function () { searchSuggestions.classList.add('hidden'); }, 150);
+        });
+      }
+
+      // Null-safe clockIn / shiftModal wiring (these elements are NOT in this page,
+      // so the original unconditional getElementById(...).addEventListener threw a
+      // TypeError that stopped the rest of the script from running).
+      var clockInBtn    = document.getElementById('clockInBtn');
+      var cancelShiftBtn = document.getElementById('cancelShiftBtn');
+      var shiftModal    = document.getElementById('shiftModal');
+      if (clockInBtn && shiftModal) {
+        clockInBtn.addEventListener('click', function () { shiftModal.classList.remove('hidden'); });
+      }
+      if (cancelShiftBtn && shiftModal) {
+        cancelShiftBtn.addEventListener('click', function () { shiftModal.classList.add('hidden'); });
+      }
+
+      window.getCurrentDate = function () {
+        var n = new Date();
+        return String(n.getDate()).padStart(2,'0') + '/' +
+               String(n.getMonth()+1).padStart(2,'0') + '/' + n.getFullYear();
+      };
+      window.getCurrentTime = function () {
+        var n = new Date();
+        var h = n.getHours();
+        var m = String(n.getMinutes()).padStart(2,'0');
+        var ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return String(h).padStart(2,'0') + ':' + m + ' ' + ampm;
+      };
+    })();
+  </script>
+</body>
+
+</html>

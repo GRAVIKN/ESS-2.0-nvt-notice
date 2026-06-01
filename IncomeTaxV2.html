@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Income Tax Declaration</title>
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'sm': '576px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1440px',
+                    '2xl': '1536px'
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <link
+        href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+        rel="stylesheet" />
+
+    <style>
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24
+        }
+
+        .nav-item:hover .material-symbols-outlined,
+        .nav-item:hover span,
+        .nav-item.active .material-symbols-outlined,
+        .nav-item.active span {
+            color: var(--primary-color);
+        }
+
+        :root {
+            --primary-color: #3B82F6;
+        }
+
+        #bulk-actions {
+            display: none;
+        }
+
+        #bulk-actions.active {
+            display: flex;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Fixed table headers */
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .table-container table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .dark .table-container thead {
+            background-color: #1E1E1E;
+        }
+
+        .dark .table-container thead th {
+            background-color: #1E1E1E;
+            border-bottom-color: #374151;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            color: #374151;
+            transition: all 200ms;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .sidebar-item.active {
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .sidebar-item .material-icons {
+            margin-right: 0.75rem;
+            color: #6b7280;
+        }
+
+        .sidebar-item.active .material-icons {
+            color: #2563eb;
+        }
+
+        .form-input {
+            width: 100%;
+            padding-left: 0.75rem;
+            padding-right: 2.5rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #c7d2fe;
+        }
+
+        .table-header {
+            padding: 0.75rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table-cell {
+            padding: 1rem 1.5rem;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            line-height: 1rem;
+            font-weight: 500;
+        }
+
+        .status-approved {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-cancelled {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        .bg-white.p-6.rounded-lg.shadow-sm.mb-6 {
+            border: 1px solid #3c8dbc;
+        }
+
+        /* Removed duplicate/redundant id styles */
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+    <main class="flex-1 py-6 px-4 md:px-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    if (menu[i].ChkHeader === true && !["My Space", "Organizational Chart", "Emp Changes Request Form V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Apply OT Request V2") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <section>
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <div class="w-full md:w-auto flex justify-between items-center">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 heading transition-all"
+                        data-bind="text: showForm() ? 'Submit IT Declaration' : 'My Income Tax Declarations'"></h1>
+                </div>
+                <div class="flex gap-3 sm:gap-4 flex-wrap w-full md:w-auto mt-2 md:mt-0 order-2 md:order-none">
+                    <button
+                        class="w-full sm:w-auto flex justify-center items-center gap-2 px-4 sm:px-6 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all font-medium shadow-lg shadow-blue-200"
+                        data-bind="click: addNewRecord, visible: showList">
+                        <span class="material-icons-outlined">add</span>
+                        Add New Declaration
+                    </button>
+                    <button
+                        class="w-full sm:w-auto flex justify-center items-center gap-2 px-4 sm:px-6 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-all font-medium"
+                        data-bind="click: cancelForm, visible: showForm">
+                        <span class="material-icons-outlined">arrow_back</span>
+                        Back to List
+                    </button>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-4 w-full md:w-auto mt-2 md:mt-0 order-1 md:order-none">
+                    <div class="relative flex-grow md:w-96">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+
+                    <div class="relative shrink-0">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:empprofilecheck}">
+                                <span class="material-icons-outlined mr-3">
+                                    person_outline
+                                </span>
+                                <span data-bind="text: profilesetting"></span>
+
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                style="display: none;" data-bind="attr: { href:menulistchangereq}">
+                                <span class="material-icons-outlined mr-3"><img
+                                        src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex"
+                                        width="26" height="26" alt="changereq" /></span>Change Request Form
+                            </a>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                style="display: none;" data-bind="attr: { href:menulistorgchart}">
+                                <span class="material-icons-outlined mr-3"><img
+                                        src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR"
+                                        width="26" height="26" alt="orgchart" /></span>Organizational Chart
+                            </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Income Tax List Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 md:p-6 mb-8 mt-4"
+                data-bind="visible: showList">
+                <!-- add header here like status -->
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-100">
+                                <th class="w-10 p-4 text-sm font-semibold text-gray-500 sm:hidden"></th>
+                                <th class="p-4 text-sm font-semibold text-gray-500">Financial Year</th>
+                                <th class="p-4 text-sm font-semibold text-gray-500 hidden sm:table-cell">Regime</th>
+                                <th class="p-4 text-sm font-semibold text-gray-500 hidden sm:table-cell">Status</th>
+                                <!-- <th class="p-4 text-sm font-semibold text-gray-500 hidden md:table-cell">Submission Date</th> -->
+                                <th class="p-4 text-sm font-semibold text-gray-500 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach: filteredIncomeTaxList">
+                            <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                                <td class="p-4 sm:hidden">
+                                    <button class="flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200" data-bind="click: $parent.toggleRow">
+                                        <span class="material-icons-outlined text-sm" data-bind="text: $parent.isRowExpanded($data) ? 'remove' : 'add'">add</span>
+                                    </button>
+                                </td>
+                                <td class="p-4 text-sm font-medium text-gray-700"
+                                    data-bind="text: $data.financialYear || $data.Year || ''"></td>
+                                <td class="p-4 text-sm text-gray-600 hidden sm:table-cell"
+                                    data-bind="text: $data.regime || $data.regimeType || ''"></td>
+                                <td class="p-4 hidden sm:table-cell">
+                                    <span class="px-3 py-1 rounded-full text-xs font-medium"
+                                        data-bind="text: $data.status || $data.Status || '', css: $data.statusClass || ''"></span>
+                                </td>
+                                <!-- <td class="p-4 text-sm text-gray-600 hidden md:table-cell" data-bind="text: $data.submissionDate || ''"></td> -->
+                                <td class="p-4 text-center">
+                                    <div class="flex items-center justify-center gap-1">
+                                        <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                                            title="View Details" data-bind="click: $parent.viewRecord">
+                                            <span class="material-icons-outlined"
+                                                style="font-size: 20px;">visibility</span>
+                                        </button>
+                                        <button
+                                            class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                                            title="Edit"
+                                            data-bind="click: $parent.editRecord, visible: ($data.status || $data.Status) == 'Pending Approval'">
+                                            <span class="material-icons-outlined" style="font-size: 20px;">edit</span>
+                                        </button>
+                                        <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                            title="Delete"
+                                            data-bind="click: $parent.deleteRecord, visible: ($data.status || $data.Status) == 'Pending Approval'">
+                                            <span class="material-icons-outlined" style="font-size: 20px;">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50/80 sm:hidden border-b border-gray-100" data-bind="visible: $parent.isRowExpanded($data)">
+                                <td colspan="5" class="p-4">
+                                    <div class="grid grid-cols-1 gap-3 text-sm">
+                                        <div class="flex justify-between border-b border-gray-100 pb-2">
+                                            <span class="font-semibold text-gray-500">Regime:</span> 
+                                            <span class="text-gray-700" data-bind="text: $data.regime || $data.regimeType || ''"></span>
+                                        </div>
+                                        <div class="flex justify-between pb-1">
+                                            <span class="font-semibold text-gray-500">Status:</span> 
+                                            <span class="px-3 py-1 rounded-full text-xs font-medium" data-bind="text: $data.status || $data.Status || '', css: $data.statusClass || ''"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tbody data-bind="if: filteredIncomeTaxList().length === 0">
+                            <tr>
+                                <td colspan="5" class="p-8 text-center text-gray-500">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <span
+                                            class="material-icons-outlined text-4xl mb-2 text-gray-300">search_off</span>
+                                        <p>No income tax records found matching your search.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- Pagination Nav -->
+                    <div class="flex items-center justify-between border-t border-gray-100 bg-white px-4 py-3 sm:px-6 mt-4 rounded-xl">
+                        <div class="flex flex-1 justify-between sm:hidden">
+                            <button class="relative inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                                <span class="material-icons-outlined text-sm">arrow_back</span>
+                            </button>
+                            <button class="relative ml-3 inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                                <span class="material-icons-outlined text-sm">arrow_forward</span>
+                            </button>
+                        </div>
+                        <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm text-gray-700">
+                                    Showing <span class="font-medium">1</span> to <span class="font-medium" data-bind="text: filteredIncomeTaxList().length"></span> of <span class="font-medium" data-bind="text: filteredIncomeTaxList().length"></span> results
+                                </p>
+                            </div>
+                            <div>
+                                <nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
+                                    <button class="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">
+                                        <span class="material-icons-outlined text-sm">arrow_back</span>
+                                    </button>
+                                    <button aria-current="page" class="relative z-10 inline-flex items-center bg-blue-600 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">1</button>
+                                    <button class="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0">
+                                        <span class="material-icons-outlined text-sm">arrow_forward</span>
+                                    </button>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- IT Declaration Form Section -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-8" data-bind="visible: showForm">
+                <input type="hidden" id="hdvalue" />
+                <input type="hidden" id="hdstatus" />
+                <input type="hidden" id="expurls" name="expurls" />
+                <input type="hidden" id="expfldid" name="expfldid" />
+                <input type="hidden" id="fileData" name="fileData" />
+                <div class="flex flex-col gap-8">
+                    <!-- Basic Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-gray-600">Financial Year <span
+                                    class="text-red-500">*</span></label>
+                            <select class="form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                data-bind="options: YearList, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: itYear, attr: { disabled: flagreadonly }"></select>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-gray-600">Status</label>
+                            <input type="text" class="form-input rounded-xl bg-gray-50 border-gray-200" readonly
+                                data-bind="value: Status" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-gray-600">Tax Regime <span
+                                    class="text-red-500">*</span></label>
+                            <select class="form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                data-bind="options: RegimeList, optionsText: 'name', optionsValue: 'id',optionsCaption: '---Select---', value: taxRegime, attr: { disabled: flagreadonly }"></select>
+                        </div>
+                    </div>
+
+                    <!-- Employee Info Section -->
+                    <div
+                        class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-6 p-4 sm:p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-400 uppercase">Employee Name</span>
+                            <span class="text-sm font-semibold text-gray-700" data-bind="text: userName"></span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-400 uppercase">Subsidiary</span>
+                            <span class="text-sm font-semibold text-gray-700" data-bind="text: SubsidiaryName"></span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-400 uppercase">Country</span>
+                            <span class="text-sm font-semibold text-gray-700" data-bind="text: Country"></span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-400 uppercase">PAN Number</span>
+                            <span class="text-sm font-semibold text-gray-700" data-bind="text: PanNo"></span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-400 uppercase">Date of Birth</span>
+                            <span class="text-sm font-semibold text-gray-700" data-bind="text: birthdate"></span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <span class="text-xs font-medium text-gray-400 uppercase">Joining Date</span>
+                            <span class="text-sm font-semibold text-gray-700" data-bind="text: JoiningDate"></span>
+                        </div>
+                    </div>
+
+                    <!-- Additional Details -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" style="display: none;">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-gray-600">From Date</label>
+                            <input type="date" class="form-input rounded-xl border-gray-200"
+                                data-bind="value: FromDate, attr: { readonly: flagreadonly }" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-semibold text-gray-600">To Date</label>
+                            <input type="date" class="form-input rounded-xl border-gray-200"
+                                data-bind="value: EndDate, attr: { readonly: flagreadonly }" />
+                        </div>
+
+                    </div>
+
+
+                    <!-- Checkboxes -->
+
+
+                    <!-- Tabs Section Wrapper conditionally shown -->
+                    <div data-bind="visible: taxRegime() == 2">
+                        <!-- Tabs Section -->
+                        <div class="mt-8 border-b border-gray-200">
+                            <nav class="-mb-px flex gap-6" aria-label="Tabs">
+                                <button
+                                    class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors"
+                                    data-bind="click: function() { activeTab('tab1') }, css: activeTab() === 'tab1' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'">
+                                    Other Investments
+                                </button>
+                                <button
+                                    class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors"
+                                    data-bind="click: function() { activeTab('tab2') }, css: activeTab() === 'tab2' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'">
+                                    Investments
+                                </button>
+                            </nav>
+                        </div>
+
+                        <!-- Tab 1 Content -->
+                        <div class="mt-4" data-bind="visible: activeTab() === 'tab1'">
+                            <div class="flex justify-between items-center mb-4 md:hidden">
+                                <h3 class="font-semibold text-gray-700">Other Investment Lists</h3>
+                                <button class="p-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors flex items-center gap-1" data-bind="click: $root.addOtherInvestment, visible: !$root.flagreadonly() && !$root.isViewMode()">
+                                    <span class="material-icons-outlined" style="font-size: 20px;">add</span> <span class="font-medium text-sm pr-1">Add</span>
+                                </button>
+                            </div>
+                            <div class="border border-gray-100 rounded-xl overflow-hidden">
+                                <table class="w-full text-left border-collapse block md:table">
+                                    <thead class="hidden md:table-header-group">
+                                        <tr class="bg-gray-50 border-b border-gray-100">
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Other Investment Lists
+                                            </th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Tax Limit Amount</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Declared Amount</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Approved Amount</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Attachment</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600 text-center">
+                                                <button
+                                                    class="p-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
+                                                    data-bind="click: $root.addOtherInvestment, visible: !$root.flagreadonly() && !$root.isViewMode()"><span
+                                                        class="material-icons-outlined"
+                                                        style="font-size: 20px;">add</span></button>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: otherInvestmentList" class="block md:table-row-group">
+                                        <tr class="block md:table-row border border-gray-200 md:border-b md:border-t-0 md:border-x-0 md:border-gray-50 mb-4 md:mb-0 rounded-lg md:rounded-none bg-white hover:bg-gray-50 transition-colors p-4 md:p-0">
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Other Investment Lists</div>
+                                                <select
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="options: $parent.ItTaxList, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: othInvetmentListID, enable: !$parent.flagreadonly()"></select>
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Tax Limit Amount</div>
+                                                <input type="number"
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="value: taxLimitAmount, attr: { readonly: $parent.flagreadonly }" />
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Declared Amount</div>
+                                                <input type="number"
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="value: taxdeclarationamount, attr: { readonly: $parent.flagreadonly }" />
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Approved Amount</div>
+                                                <input type="number"
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="value: approvamount, attr: { readonly: $parent.flagreadonly }" />
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Attachment</div>
+                                                    <!-- view mode -->
+                                                    <div data-bind="if: $parent.isViewMode()">
+                                                        <span data-bind="if: $data.othinvfileUrl && $data.othinvfileUrl()">
+                                                            <a data-bind="attr: { href: $data.othinvfileUrl }" target="_blank"
+                                                                class="text-blue-600 underline text-sm break-all">View</a>
+                                                        </span>
+                                                        <span data-bind="ifnot: $data.othinvfileUrl && $data.othinvfileUrl()">N/A</span>
+                                                    </div>
+                                                    <!-- edit mode -->
+                                                    <div data-bind="ifnot: $parent.isViewMode()">
+                                                        <div class="relative group">
+                                                            <div class="flex items-center justify-center w-full">
+                                                                <label
+                                                                    class="flex flex-col items-center justify-center w-full h-20 border-2 border-dashed rounded-xl cursor-pointer bg-[var(--blue-50)] hover:bg-[var(--blue-100)] transition-all drag-drop-zone relative"
+                                                                    data-bind="css: { 'bg-green-50 border-green-400': ($data.othattchmentFileName && $data.othattchmentFileName()) || ($data.othinvfileUrl && $data.othinvfileUrl()) }">
+
+                                                                    <!-- Visibility Link (Floating) -->
+                                                                    <div class="absolute top-1 right-1 flex gap-1 z-10"
+                                                                        onclick="event.stopPropagation()">
+                                                                        <a data-bind="attr: { href: $data.othinvfileUrl }, visible: $data.othinvfileUrl && $data.othinvfileUrl()"
+                                                                            target="_blank"
+                                                                            class="p-1 bg-white/80 rounded-lg shadow-sm text-blue-600 hover:bg-white transition-colors pointer-events-auto"
+                                                                            title="View existing file">
+                                                                            <span class="material-icons-outlined"
+                                                                                style="font-size: 16px;">visibility</span>
+                                                                        </a>
+                                                                    </div>
+
+                                                                    <div class="flex flex-col items-center justify-center p-2 text-center"
+                                                                        id="uploadText"
+                                                                        data-bind="visible: !($data.othattchmentFileName && $data.othattchmentFileName())">
+                                                                        <span
+                                                                            class="material-icons text-[var(--primary-blue)] text-sm cloud-upload-icon">cloud_upload</span>
+                                                                        <p
+                                                                            class="text-[10px] text-[var(--gray-500)] font-medium">
+                                                                            Click or Drag</p>
+                                                                    </div>
+
+                                                                    <div class="flex flex-col items-center justify-center p-2 text-center hidden"
+                                                                        id="fileNameDisplay"
+                                                                        data-bind="visible: $data.othattchmentFileName && $data.othattchmentFileName()">
+                                                                        <span
+                                                                            class="material-icons text-green-500 text-sm">check_circle</span>
+                                                                        <p class="text-[10px] text-[var(--primary-blue)] font-semibold truncate w-32"
+                                                                            data-bind="text: $data.othattchmentFileName()"></p>
+                                                                    </div>
+
+                                                                    <input type="file" class="hidden uploadDocUp"
+                                                                        data-bind="attr: { disabled: $parent.flagreadonly }" />
+                                                                </label>
+                                                            </div>
+                                                            <input type="hidden" class="fileData"
+                                                                data-bind="value: othinvfileData" />
+                                                            <input type="hidden" class="attfiles"
+                                                                data-bind="value: othattchmentFileName" />
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+
+                                            <td class="block md:table-cell p-2 md:p-4 text-center mt-2 md:mt-0 pt-4 md:pt-4 border-t border-gray-100 md:border-0">
+                                                <button
+                                                    class="p-1.5 w-full flex justify-center items-center gap-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg transition-colors md:w-auto md:bg-transparent"
+                                                    title="Delete"
+                                                    data-bind="click: $parent.removeOtherInvestment, visible: !$parent.flagreadonly()">
+                                                    <span class="material-icons-outlined text-base md:text-[20px]">delete</span>
+                                                    <span class="md:hidden font-medium text-sm">Remove</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2 Content -->
+                        <div class="mt-4" data-bind="visible: activeTab() === 'tab2'">
+                            <div class="flex justify-between items-center mb-4 md:hidden">
+                                <h3 class="font-semibold text-gray-700">Investment List</h3>
+                                <button class="p-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors flex items-center gap-1" data-bind="click: $root.addInvestment, visible: !$root.flagreadonly() && !$root.isViewMode()">
+                                    <span class="material-icons-outlined" style="font-size: 20px;">add</span> <span class="font-medium text-sm pr-1">Add</span>
+                                </button>
+                            </div>
+                            <div class="border border-gray-100 rounded-xl overflow-hidden">
+                                <table class="w-full text-left border-collapse block md:table">
+                                    <thead class="hidden md:table-header-group">
+                                        <tr class="bg-gray-50 border-b border-gray-100">
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Investment</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Declared Amount</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Approved Amount</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600">Attachment</th>
+                                            <th class="p-4 text-sm font-semibold text-gray-600 text-center">
+                                                <button
+                                                    class="p-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
+                                                    data-bind="click: $root.addInvestment, visible: !$root.flagreadonly() && !$root.isViewMode()"><span
+                                                        class="material-icons-outlined"
+                                                        style="font-size: 20px;">add</span></button>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: InvestmentList" class="block md:table-row-group">
+                                        <tr class="block md:table-row border border-gray-200 md:border-b md:border-t-0 md:border-x-0 md:border-gray-50 mb-4 md:mb-0 rounded-lg md:rounded-none bg-white hover:bg-gray-50 transition-colors p-4 md:p-0">
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Investment List</div>
+                                                <select
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="options: $parent.InvstmentdetailList, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: investmentID, enable: !$parent.flagreadonly()"></select>
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Declared Amount</div>
+                                                <input type="number"
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="value: decamount, attr: { readonly: $parent.flagreadonly }" />
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Approved Amount</div>
+                                                <input type="number"
+                                                    class="w-full form-input rounded-xl border-gray-200 focus:ring-blue-500"
+                                                    data-bind="value: appecamount, attr: { readonly: $parent.flagreadonly }" />
+                                            </td>
+                                            <td class="block md:table-cell p-2 md:p-4 text-sm text-gray-700">
+                                                <div class="font-semibold text-gray-500 mb-1 md:hidden">Attachment</div>
+                                                    <!-- view mode -->
+                                                    <div data-bind="if: $parent.isViewMode()">
+                                                        <span data-bind="if: $data.invfileUrl && $data.invfileUrl()">
+                                                            <a data-bind="attr: { href: $data.invfileUrl }" target="_blank"
+                                                                class="text-blue-600 underline text-sm break-all">View</a>
+                                                        </span>
+                                                        <span data-bind="ifnot: $data.invfileUrl && $data.invfileUrl()">N/A</span>
+                                                    </div>
+                                                    <!-- edit mode -->
+                                                    <div data-bind="ifnot: $parent.isViewMode()">
+                                                        <div class="relative group">
+                                                            <div class="flex items-center justify-center w-full">
+                                                                <label
+                                                                    class="flex flex-col items-center justify-center w-full h-20 border-2 border-dashed rounded-xl cursor-pointer bg-[var(--blue-50)] hover:bg-[var(--blue-100)] transition-all drag-drop-zone relative"
+                                                                    data-bind="css: { 'bg-green-50 border-green-400': ($data.invattchmentFileName && $data.invattchmentFileName()) || ($data.invfileUrl && $data.invfileUrl()) }">
+
+                                                                    <!-- Visibility Link (Floating) -->
+                                                                    <div class="absolute top-1 right-1 flex gap-1 z-10"
+                                                                        onclick="event.stopPropagation()">
+                                                                        <a data-bind="attr: { href: $data.invfileUrl }, visible: $data.invfileUrl && $data.invfileUrl()"
+                                                                            target="_blank"
+                                                                            class="p-1 bg-white/80 rounded-lg shadow-sm text-blue-600 hover:bg-white transition-colors pointer-events-auto"
+                                                                            title="View existing file">
+                                                                            <span class="material-icons-outlined"
+                                                                                style="font-size: 16px;">visibility</span>
+                                                                        </a>
+                                                                    </div>
+
+                                                                    <div class="flex flex-col items-center justify-center p-2 text-center"
+                                                                        id="uploadText"
+                                                                        data-bind="visible: !($data.invattchmentFileName && $data.invattchmentFileName())">
+                                                                        <span
+                                                                            class="material-icons text-[var(--primary-blue)] text-sm cloud-upload-icon">cloud_upload</span>
+                                                                        <p
+                                                                            class="text-[10px] text-[var(--gray-500)] font-medium">
+                                                                            Click or Drag</p>
+                                                                    </div>
+
+                                                                    <div class="flex flex-col items-center justify-center p-2 text-center hidden"
+                                                                        id="fileNameDisplay"
+                                                                        data-bind="visible: $data.invattchmentFileName && $data.invattchmentFileName()">
+                                                                        <span
+                                                                            class="material-icons text-green-500 text-sm">check_circle</span>
+                                                                        <p class="text-[10px] text-[var(--primary-blue)] font-semibold truncate w-32"
+                                                                            data-bind="text: $data.invattchmentFileName()"></p>
+                                                                    </div>
+
+                                                                    <input type="file" class="hidden uploadDocUp"
+                                                                        data-bind="attr: { disabled: $parent.flagreadonly }" />
+                                                                </label>
+                                                            </div>
+                                                            <input type="hidden" class="fileData"
+                                                                data-bind="value: invfileData" />
+                                                            <input type="hidden" class="attfiles"
+                                                                data-bind="value: invattchmentFileName" />
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                            <td class="block md:table-cell p-2 md:p-4 text-center mt-2 md:mt-0 pt-4 md:pt-4 border-t border-gray-100 md:border-0">
+                                                <button
+                                                    class="p-1.5 w-full flex justify-center items-center gap-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg transition-colors md:w-auto md:bg-transparent"
+                                                    title="Delete"
+                                                    data-bind="click: $parent.removeInvestment, visible: !$parent.flagreadonly()">
+                                                    <span class="material-icons-outlined text-base md:text-[20px]">delete</span>
+                                                    <span class="md:hidden font-medium text-sm">Remove</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4 mt-8 pt-8 border-t border-gray-100">
+                        <button
+                            class="w-full sm:w-auto px-4 sm:px-8 py-3 rounded-xl border border-gray-200 text-gray-600 font-bold hover:bg-gray-50 transition-all"
+                            data-bind="click: cancelForm">Cancel</button>
+                        <button
+                            class="w-full sm:w-auto px-4 sm:px-8 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200"
+                            data-bind="click: saveDeclaration, visible: !flagreadonly()">Submit Declaration</button>
+                    </div>
+                </div>
+
+        </section>
+
+        <!-- Preview Modal -->
+
+
+
+        <script>
+
+
+
+
+
+            // Close modal if escape key is pressed
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            // Close modal if clicked outside of it
+
+
+
+
+
+
+        </script>
+        <!-- ravikumar -->
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden px-4 flex items-center justify-center">
+            <div
+                class="relative bg-white rounded-lg shadow-lg p-4 sm:p-6 w-full max-w-sm">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteConfirmModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden px-4 flex items-center justify-center">
+            <div
+                class="relative bg-white rounded-2xl shadow-xl p-4 sm:p-6 w-full max-w-sm">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center mb-4">
+                        <span class="material-icons-outlined text-red-600"
+                            style="font-size: 28px;">delete_forever</span>
+                    </div>
+                    <h2 class="text-lg font-semibold text-gray-800 mb-2">Delete Declaration?</h2>
+                    <p class="text-gray-500 text-sm mb-6">Are you sure you want to delete this income tax declaration?
+                        This action cannot be undone.</p>
+                    <div class="flex gap-3 w-full">
+                        <button id="cancelDeleteBtn"
+                            class="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">Cancel</button>
+                        <button id="confirmDeleteBtn"
+                            class="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+        </script>
+
+        <script>
+            $(window).load(function () {
+
+                if (sessionStorage.getItem('key') == null) {
+                    $('#customModal').show();
+                    $('#modalOkButton').on('click', function () {
+                        $('#customModal').hide();
+                        window.location.href = sessionStorage.getItem('LoginUrl') || 'https://3579395-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1782&deploy=1&compid=3579395_SB1&ns-at=AAEJ7tMQX58d6TWpO_wCrSLz5YPzHTkjdZBd8VMW5G309PrOARo';
+                    });
+                }
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                viewModel.AjaxLoading(false);
+                viewModel.loadMenues();
+
+
+            });
+
+            $(document).ready(function () {
+                $('[rel="tooltip"]').tooltip();
+            });
+
+
+        </script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $(document).on("click", ".btnview", function () {
+                    $(".dtr-modal").remove();
+                });
+            });
+            $(document).ready(function () {
+                $(document).on("click", ".btnedit", function () {
+                    $(".dtr-modal").remove();
+                });
+            });
+            $(document).ready(function () {
+                $(document).on("click", ".btndelete", function () {
+                    $(".dtr-modal").remove();
+                });
+            });
+            function DisplayLoadingDiv() {
+                var loading = $(".loading");
+                loading.show();
+            }
+
+            function HideLoadingDiv() {
+                var loading = $(".loading");
+                loading.hide();
+            }
+
+            var viewModel;
+            function ViewModel() {
+
+                var self = this;
+                self.userName = ko.observable();
+                self.menulistforsearch = ko.observableArray();
+                self.empprofilecheck = ko.observable('');
+                self.profilesetting = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+                self.internalId = ko.observable();
+                self.userName = ko.observable('');
+                self.userimageUrl = ko.observable('');
+                self.usersupervisor = ko.observable('');
+                self.userdepartment = ko.observable('');
+                self.userjoiningDate = ko.observable('');
+                self.userExpenseor = ko.observable('');
+                self.userinternalId = ko.observable('');
+                self.usercompanyname = ko.observable('');
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('Golten')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/Golten\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0];
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('Golten') === 0) {
+                            return 'Golten';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+                self.employeelist = ko.observableArray();
+                self.EmpID = ko.observable();
+
+
+
+
+
+                self.Error = ko.observable();
+                self.AjaxLoading = ko.observable(false);
+
+
+
+
+
+
+
+
+
+                self.searchQuery = ko.observable('');
+                self.incomeTaxList = ko.observableArray([]);
+                self.loadItDeclarationList = self.incomeTaxList;
+
+                // Form Observables
+                self.itYear = ko.observable();
+                self.taxRegime = ko.observable();
+                self.Status = ko.observable();
+                self.birthdate = ko.observable();
+                self.PanNo = ko.observable();
+                self.JoiningDate = ko.observable();
+                self.SubsidiaryName = ko.observable();
+                self.Country = ko.observable();
+                self.YearList = ko.observableArray();
+                self.Country = ko.observable();
+                self.ItTaxList = ko.observableArray();
+                self.InvstmentdetailList = ko.observableArray();
+                self.RegimeList = ko.observableArray();
+                self.flagreadonly = ko.observable(false);
+                self.otherInvestmentList = ko.observableArray([]);
+                self.InvestmentList = ko.observableArray([]);
+                self.fileUrl = ko.observable('');
+                self.fileName = ko.observable('');
+                self.taxSlab = ko.observable();
+                self.FromDate = ko.observable();
+                self.EndDate = ko.observable();
+                self.totalHouseRentAmount = ko.observable();
+                self.housingLoanIntrestAmount = ko.observable();
+                self.otherIncomeSource = ko.observable();
+                self.mediclaimlimit = ko.observable();
+                self.isRentApplicable = ko.observable(false);
+                self.is12bapplicable = ko.observable(false);
+
+                self.showForm = ko.observable(false);
+                self.showList = ko.observable(true);
+                self.isEditMode = ko.observable(false);
+                self.isViewMode = ko.observable(false);
+                self.isPopulatingData = ko.observable(false);
+                self.activeTab = ko.observable('tab1');
+
+                self.isRevertingTaxRegime = false;
+                self.previousTaxRegime = undefined;
+
+                self.taxRegime.subscribe(function (oldValue) {
+                    self.previousTaxRegime = oldValue;
+                }, null, "beforeChange");
+
+                self.taxRegime.subscribe(function (newValue) {
+                    if (self.isRevertingTaxRegime) {
+                        self.isRevertingTaxRegime = false;
+                        return;
+                    }
+
+                    if (newValue && !self.isPopulatingData()) {
+                        var shouldClear = true;
+
+                        // Skip alert if selecting Old Regime (assuming ID is 2)
+                        // Show alert for any other regime selection.
+                        if (self.previousTaxRegime !== undefined && self.previousTaxRegime !== newValue) {
+                            if (newValue == 2) {
+                                shouldClear = true; // No alert for Old Regime
+                            } else {
+                                shouldClear = confirm("Changing the Tax Regime will clear your current investment list data. Do you want to proceed?");
+                            }
+                        }
+
+                        if (shouldClear) {
+                            self.otherInvestmentList([]);
+                            self.InvestmentList([]);
+                            self.addOtherInvestment();
+                            self.addInvestment();
+                        } else {
+                            self.isRevertingTaxRegime = true;
+                            self.taxRegime(self.previousTaxRegime);
+                        }
+                    }
+                });
+
+                self.filteredIncomeTaxList = ko.computed(function () {
+                    var query = self.searchQuery().toLowerCase();
+                    if (!query) {
+                        return self.incomeTaxList();
+                    } else {
+                        return ko.utils.arrayFilter(self.incomeTaxList(), function (item) {
+                            var year = (item.Year || item.financialYear || '').toString().toLowerCase();
+                            var status = (item.Status || item.status || '').toString().toLowerCase();
+                            var regime = (item.regimeType || item.regime || '').toString().toLowerCase();
+                            return (year.indexOf(query) !== -1) ||
+                                (status.indexOf(query) !== -1) ||
+                                (regime.indexOf(query) !== -1);
+                        });
+                    }
+                });
+
+                self.toggleRow = function(item) {
+                    if (item && item.isExpanded && ko.isObservable(item.isExpanded)) {
+                        item.isExpanded(!item.isExpanded());
+                    } else {
+                        item.isExpanded = ko.observable(true);
+                        // Force a refresh of the observable array if it wasn't tracked initially
+                        var currentList = self.incomeTaxList();
+                        self.incomeTaxList([]);
+                        self.incomeTaxList(currentList);
+                    }
+                };
+
+                self.isRowExpanded = function(item) {
+                    if (item && item.isExpanded && ko.isObservable(item.isExpanded)) {
+                        return item.isExpanded();
+                    }
+                    return false;
+                };
+
+                self.LoadItDclarationList = function () {
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadItDclarationList',
+                        record: {}
+                    }, function (result) {
+
+                        if (result && result.data) {
+
+                            $("#expurls").val(result.data.expuploadurl);
+                            $("#expfldid").val(result.data.expfolderid);
+                            
+                            var declarations = result.data.loadItDeclarationList || [];
+                            declarations.forEach(function(item) {
+                                item.isExpanded = ko.observable(false);
+                            });
+                            self.incomeTaxList(declarations);
+                            self.RegimeList(result.data.RegimeList || []);
+                            self.YearList(result.data.YearList || []);
+                            self.JoiningDate(result.data.JoiningDate || "");
+                            self.SubsidiaryName(result.data.SubsidiaryName || "");
+                            self.Country(result.data.Country || "");
+                            self.PanNo(result.data.PanNo || "");
+                            self.birthdate(result.data.birthdate || "");
+                            self.ItTaxList(result.data.ItTaxList || []);
+                            self.otherInvestmentList((result.data.otherInvestmentList || []).map(function (item) {
+                                return {
+                                    othInvetmentListID: ko.observable(item.othInvetmentListID || ''),
+                                    taxLimitAmount: ko.observable(item.taxLimitAmount || ''),
+                                    taxdeclarationamount: ko.observable(item.taxdeclarationamount || ''),
+                                    approvamount: ko.observable(item.approvamount || ''),
+                                    othinvfileData: ko.observable(item.othinvfileData || ''),
+                                    othattchmentFileName: ko.observable(item.othattchmentFileName || ''),
+                                    othinvfileUrl: ko.observable(item.othinvfileUrl || '')
+                                };
+                            }));
+                            self.InvstmentdetailList(result.data.InvstmentdetailList || []);
+                            self.InvestmentList((result.data.InvestmentList || []).map(function (item) {
+                                return {
+                                    investmentID: ko.observable(item.investmentID || ''),
+                                    decamount: ko.observable(item.decamount || ''),
+                                    appecamount: ko.observable(item.appecamount || ''),
+                                    invfileData: ko.observable(item.invfileData || ''),
+                                    invattchmentFileName: ko.observable(item.invattchmentFileName || ''),
+                                    invfileUrl: ko.observable(item.invfileUrl || '')
+                                };
+                            }));
+
+
+
+                        }
+
+                        self.AjaxLoading(false);
+
+                    }, function (error) {
+
+                        console.error("LoadItDclarationList Error", error);
+                        self.AjaxLoading(false);
+
+                    });
+
+                };
+
+                self.viewRecord = function (record) {
+                    var id = record.id || record.ID;
+                    self.isViewMode(true);
+                    self.isEditMode(false);
+                    self.fetchDeclarationDetails(id, 1);
+                };
+
+                self.editRecord = function (record) {
+                    var id = record.id || record.ID;
+                    self.isViewMode(false);
+                    self.isEditMode(true);
+                    self.fetchDeclarationDetails(id, 2);
+                };
+
+                self.fetchDeclarationDetails = function (id, mode) {
+                    self.AjaxLoading(true);
+                    $("#hdvalue").val(id);
+                    self.LoadViaAjax({
+                        command: 'ViewEditITdeclarationList',
+                        record: {},
+                        id: id,
+                        mode: mode
+                    }, function (result) {
+                        try {
+                            if (!result || !result.data || !result.data.loaditdeclarationlist) {
+                                toastr.error("Invalid response data from server");
+                                self.AjaxLoading(false);
+                                return;
+                            }
+                            var data = result.data.loaditdeclarationlist;
+                            self.isPopulatingData(true);
+                        self.itYear(data.itYear);
+                        self.taxRegime(data.taxRegime);
+                        self.taxSlab(data.taxSlab);
+                        self.FromDate(data.FromDate);
+                        self.EndDate(data.EndDate);
+                        self.totalHouseRentAmount(data.totalHouseRentAmount);
+                        self.housingLoanIntrestAmount(data.housingLoanIntrestAmount);
+                        self.otherIncomeSource(data.otherIncomeSource);
+                        self.mediclaimlimit(data.mediclaimlimit);
+                        self.isRentApplicable(data.isRentApplicable);
+                        self.is12bapplicable(data.is12bapplicable);
+                        self.Status(data.Status);
+                        $("#hdstatus").val(data.StatusID);
+
+                        self.otherInvestmentList((result.data.otherInvestmentList || []).map(function (item) {
+                            return {
+                                othInvetmentListID: ko.observable(item.othInvetmentListID || ''),
+                                taxLimitAmount: ko.observable(item.taxLimitAmount || ''),
+                                taxdeclarationamount: ko.observable(item.taxdeclarationamount || ''),
+                                approvamount: ko.observable(item.approvamount || ''),
+                                othinvfileData: ko.observable(item.othinvfileData || ''),
+                                othattchmentFileName: ko.observable(item.othattchmentFileName || ''),
+                                othinvfileUrl: ko.observable(item.othinvfileUrl || '')
+                            };
+                        }));
+                        self.InvestmentList((result.data.InvestmentList || []).map(function (item) {
+                            return {
+                                investmentID: ko.observable(item.investmentID || ''),
+                                decamount: ko.observable(item.decamount || ''),
+                                appecamount: ko.observable(item.appecamount || ''),
+                                invfileData: ko.observable(item.invfileData || ''),
+                                invattchmentFileName: ko.observable(item.invattchmentFileName || ''),
+                                invfileUrl: ko.observable(item.invfileUrl || '')
+                            };
+                        }));
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.fileName(data.fileName);
+                        self.fileUrl(data.fileUrl);
+
+                        self.showList(false);
+                        self.showForm(true);
+                        self.AjaxLoading(false);
+                        self.isPopulatingData(false);
+                        } catch (e) {
+                            console.error("Error processing declaration details:", e);
+                            toastr.error("Error loading declaration: " + (e.message || "Unknown error"));
+                            self.AjaxLoading(false);
+                        }
+                    }, function (error) {
+                        console.error("AJAX Error fetching declaration:", error);
+                        toastr.error("Failed to fetch declaration details");
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                self.deleteRecordToDelete = null;
+                self.deleteRecord = function (record) {
+                    self.deleteRecordToDelete = record;
+                    $('#deleteConfirmModal').removeClass('hidden');
+                };
+
+                self.addNewRecord = function () {
+                    self.isViewMode(false);
+                    self.isEditMode(false);
+                    self.showList(false);
+                    self.showForm(true);
+
+                    $("#hdvalue").val('');
+                    $("#hdstatus").val('1');
+                    self.itYear('');
+                    self.taxRegime('');
+                    self.Status('Pending Approval');
+                    self.FromDate('');
+                    self.EndDate('');
+                    self.totalHouseRentAmount('');
+                    self.housingLoanIntrestAmount('');
+                    self.otherIncomeSource('');
+                    self.mediclaimlimit('0');
+                    self.isRentApplicable(false);
+                    self.is12bapplicable(false);
+                    self.otherInvestmentList([]);
+                    self.InvestmentList([]);
+                    self.addOtherInvestment();
+                    self.addInvestment();
+                    self.fileName('');
+                    self.fileUrl('');
+                    self.flagreadonly(false);
+                };
+
+                self.addOtherInvestment = function () {
+                    self.otherInvestmentList.push({
+                        othInvetmentListID: ko.observable(''),
+                        taxLimitAmount: ko.observable(''),
+                        taxdeclarationamount: ko.observable(''),
+                        approvamount: ko.observable(''),
+                        othinvfileData: ko.observable(''),
+                        othattchmentFileName: ko.observable(''),
+                        othinvfileUrl: ko.observable('')
+                    });
+                };
+
+                self.removeOtherInvestment = function (row) {
+                    if (self.otherInvestmentList().length === 1) {
+                        row.othInvetmentListID('');
+                        row.taxLimitAmount('');
+                        row.taxdeclarationamount('');
+                        row.approvamount('');
+                        row.othinvfileData('');
+                        row.othattchmentFileName('');
+                    } else {
+                        self.otherInvestmentList.remove(row);
+                    }
+                };
+
+                self.addInvestment = function () {
+                    self.InvestmentList.push({
+                        investmentID: ko.observable(''),
+                        decamount: ko.observable(''),
+                        appecamount: ko.observable(''),
+                        invfileData: ko.observable(''),
+                        invattchmentFileName: ko.observable(''),
+                        invfileUrl: ko.observable('')
+                    });
+                };
+
+                self.removeInvestment = function (row) {
+                    if (self.InvestmentList().length === 1) {
+                        row.investmentID('');
+                        row.decamount('');
+                        row.appecamount('');
+                        row.invfileData('');
+                        row.invattchmentFileName('');
+                    } else {
+                        self.InvestmentList.remove(row);
+                    }
+                };
+
+                self.cancelForm = function () {
+                    self.showForm(false);
+                    self.showList(true);
+                    self.LoadItDclarationList();
+                };
+
+                self.handleFiles = $(document).on("change", "td input.uploadDocUp", function (f) {
+                    var expurlsuite = $("#expurls").val();
+                    var expfldids = $("#expfldid").val();
+                    var f = this.files
+                    row = $(this).closest("tr");
+                    var image = $(this).val();
+
+                    // Display the selected file name
+                    if (this.files.length > 0) {
+                        var fileName = this.files[0].name;
+                        row.find("#fileNameDisplay p").text(fileName).parent().removeClass("hidden");
+                        row.find("#uploadText").addClass("hidden");
+                    } else {
+                        row.find("#fileNameDisplay p").text("").parent().addClass("hidden");
+                        row.find("#uploadText").removeClass("hidden");
+                    }
+
+                    var checkimg = image.toLowerCase();
+                    var FileSize = this.files[0].size;
+
+                    if (_logValidation(FileSize)) {
+                        FileSize = FileSize / 1024;
+                    }
+
+                    var maxSize = "10000";
+
+                    if (checkimg.match(/(\.zip|\.ZIP|\.jpg|\.JPG|\.jpeg|\.JPEG|\.pdf|\.PDF|\.docx|\.DOCX)$/)) {
+                        if (FileSize < maxSize) {
+                            for (var i = 0; i < f.length; i++) {
+                                var fd = new FormData();
+                                fd.append('uploadFile', this.files[0]);
+
+                                $.ajax({
+                                    url: expurlsuite + "&flag=" + "ESSEXPENCE" + "&expfldids=" + expfldids,
+                                    method: 'POST',
+                                    data: fd,
+                                    contentType: false,
+                                    processData: false,
+                                    beforeSend: function () {
+                                        self.AjaxLoading(true);
+                                    },
+                                    success: function (data) {
+                                        var jsonR = JSON.parse(data);
+                                        row.find(".fileData").val(jsonR.fileId);
+                                        row.find(".attfiles").val('');
+
+                                        // Update Knockout observables if available
+                                        var rowData = ko.dataFor(row[0]);
+                                        if (rowData) {
+                                            if (rowData.othinvfileData) {
+                                                rowData.othinvfileData(jsonR.fileId);
+                                                rowData.othattchmentFileName(fileName);
+                                            } else if (rowData.invfileData) {
+                                                rowData.invfileData(jsonR.fileId);
+                                                rowData.invattchmentFileName(fileName);
+                                            }
+                                        }
+                                        self.AjaxLoading(false);
+                                    }.bind(this)
+                                });
+                            }
+                        } else {
+                            alert('Warning!\n File should be less than 10MB');
+                            row.find(".fileData").val("");
+                            $(this).val("");
+                            $(this).focus();
+                            row.find("#fileNameDisplay p").text("").parent().addClass("hidden");
+                            row.find("#uploadText").removeClass("hidden");
+                        }
+                    } else {
+                        alert("Please Select Valid Format");
+                        row.find(".fileData").val("");
+                        $(this).val("");
+                        $(this).focus();
+                        row.find("#fileNameDisplay p").text("").parent().addClass("hidden");
+                        row.find("#uploadText").removeClass("hidden");
+                    }
+                });
+
+                $(document).on('dragover', '.drag-drop-zone', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $(this).addClass('drag-over');
+                });
+
+                $(document).on('dragleave', '.drag-drop-zone', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $(this).removeClass('drag-over');
+                });
+
+                $(document).on('drop', '.drag-drop-zone', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    $(this).removeClass('drag-over');
+
+                    var files = e.originalEvent.dataTransfer.files;
+                    if (files.length > 0) {
+                        var fileInput = $(this).find('input.uploadDocUp')[0];
+                        if (fileInput) {
+                            fileInput.files = files;
+                            $(fileInput).trigger('change');
+                        }
+                    }
+                });
+
+                self.handleFileSelect = function (data, event, row) {
+                    // Handled by jQuery listener
+                };
+
+                self.handleFileDrop = function (data, event, row) {
+                    // Handled by jQuery listener
+                };
+
+                self.readFile = function (file, row) {
+                    // Handled by AJAX upload now
+                };
+
+                self.handleMainFileSelect = function (data, event) {
+                    var file = event.target.files[0];
+                    if (file) {
+                        var reader = new FileReader();
+                        reader.onload = function (e) {
+                            var base64Data = e.target.result.split(',')[1];
+                            self.fileName(file.name);
+                            $("#fileData").val(base64Data);
+                        };
+                        reader.readAsDataURL(file);
+                        event.target.value = '';
+                    }
+                };
+
+
+
+                self.saveDeclaration = function () {
+
+                    var id = $("#hdvalue").val();
+                    var itYear = self.itYear();
+
+                    if (!itYear) {
+                        toastr.error("Please select a year");
+                        return;
+                    }
+
+                    self.AjaxLoading(true);
+
+                    var data = {
+                        command: "SaveITdeclaration",
+                        itYear: itYear,
+                        birthdate: self.birthdate(),
+                        panNo: self.PanNo(),
+                        taxRegime: self.taxRegime(),
+                        internalid: id,
+                        taxSlab: "",
+                        fromDate: "",
+                        endDate: "",
+                        totalHouseRentAmount: "",
+                        houseloanintersetAmount: "",
+                        otherSourceIncome: self.otherIncomeSource(),
+                        medicalreimburAmount: self.mediclaimlimit(),
+                        Status: $("#hdstatus").val(),
+
+                        other_invest_record: self.otherInvestmentList().map(function (item) {
+                            return {
+                                otherinvstmentlist: {
+                                    othInvetmentListID: ko.utils.unwrapObservable(item.othInvetmentListID),
+                                    taxLimitAmount: ko.utils.unwrapObservable(item.taxLimitAmount),
+                                    taxdeclarationamount: ko.utils.unwrapObservable(item.taxdeclarationamount),
+                                    approvamount: ko.utils.unwrapObservable(item.approvamount),
+                                    othinvfileData: ko.utils.unwrapObservable(item.othinvfileData),
+                                    othattchmentFileName: ko.utils.unwrapObservable(item.othattchmentFileName)
+                                }
+                            };
+                        }),
+
+                        invetment_records: self.InvestmentList().map(function (item) {
+                            return {
+                                taxinvstmentlist: {
+                                    invetmentListID: ko.utils.unwrapObservable(item.investmentID),
+                                    taxivestmentAmount: ko.utils.unwrapObservable(item.decamount),
+                                    appecamount: ko.utils.unwrapObservable(item.appecamount),
+                                    invfileData: ko.utils.unwrapObservable(item.invfileData),
+                                    invattchmentFileName: ko.utils.unwrapObservable(item.invattchmentFileName)
+                                }
+                            };
+                        }),
+
+                        fileData: $("#fileData").val()
+                    };
+
+
+                    self.LoadViaAjax(data, function (result) {
+
+                        try {
+                            //  alert("result", JSON.stringify(result));
+                            if (result && result.success === true) {
+
+                                if (result.data && result.data.success && result.data.success.length > 0) {
+
+                                    toastr.success(result.data.success[0].message);
+
+                                    if (result.data.success[0].recordId) {
+                                        $("#hdvalue").val(result.data.success[0].recordId);
+                                    }
+
+                                } else {
+
+                                    toastr.success("Employee IT Declaration saved successfully.");
+
+                                }
+
+                                self.cancelForm();
+
+                            } else {
+
+                                if (result && result.data && result.data.failed && result.data.failed.length > 0) {
+
+                                    toastr.error(result.data.failed[0].message);
+
+                                } else {
+
+                                    toastr.error("Failed to save Employee IT Declaration.");
+
+                                }
+
+                            }
+
+                        } catch (e) {
+
+                            console.error(e);
+                            toastr.error("Unexpected error occurred.");
+
+                        }
+
+                        self.AjaxLoading(false);
+
+                    });
+
+                };
+                self.confirmDeletion = function () {
+
+                    if (self.deleteRecordToDelete) {
+
+                        var id = self.deleteRecordToDelete.id || self.deleteRecordToDelete.ID;
+
+                        self.AjaxLoading(true);
+
+                        self.LoadViaAjax({
+                            command: 'DeleteItDeclaration',
+                            id: id,
+                            record: {}
+                        }, function (result) {
+
+                            self.AjaxLoading(false);
+
+                            if (result && result.success) {
+
+                                toastr.success('Deleted successfully');
+
+                                self.LoadItDclarationList();
+
+                            } else {
+
+                                var msg = 'Deletion failed';
+
+                                if (result && result.data && result.data.failed && result.data.failed.length) {
+                                    msg = result.data.failed[0].message;
+                                }
+
+                                toastr.error(msg);
+                            }
+
+                        });
+
+                        self.deleteRecordToDelete = null;
+                        $('#deleteConfirmModal').addClass('hidden');
+                    }
+                };
+                $(document).on('click', '#confirmDeleteBtn', function () {
+                    self.confirmDeletion();
+                });
+
+                self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                                if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl);
+                                    self.profilesetting(result.data.menuList[j].title);
+                                } else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }
+                            }
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+
+                            self.usercompanyname(result.data.companyname);
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+                            self.Error(result.data.error);
+                            self.LoadItDclarationList();
+                            self.AjaxLoading(false);
+                        });
+                };
+
+
+
+
+
+
+
+            }
+
+
+        </script>
+
+        <script>
+            // Helper functions
+            function _logValidation(value) {
+                return value != null && value !== '' && value !== undefined && value !== 'NaN';
+            }
+
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+        </script>
+
+
+
+
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+
+
+
+
+
+
+</body>
+
+
+</html>

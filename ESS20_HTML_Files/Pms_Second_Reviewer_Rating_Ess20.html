@@ -1,0 +1,1511 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | 2nd Reviewer Rating</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        .clshide {
+            display: none !important;
+        }
+
+        .autoWithChild {
+            width: auto;
+        }
+
+        .textareaclss {
+            max-width: 100%;
+        }
+
+        .DateWidth {
+            width: 100px !important;
+        }
+
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        td {
+
+            word-wrap: break-word;
+        }
+
+
+        table {
+            text-align: left;
+            position: relative;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 0.25rem;
+        }
+
+        tr.red th {
+            background: red;
+            color: white;
+        }
+
+        td {
+
+            word-wrap: break-word;
+        }
+
+        th {
+            background: white;
+            position: sticky;
+            top: 0;
+            /* Don't forget this, required for the stickiness */
+            box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+        }
+
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        .tddisable {
+            display: none;
+        }
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        .display_error {
+            display: none;
+            color: #a94442;
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            font-size: 85%;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+
+        @media (max-width: 768px) {
+            .second_reviewrating_mob_view {
+                display: block;
+                white-space: nowrap;
+                position: relative;
+            }
+
+            .second_reviewrating_mob_view th:nth-child(2),
+            .second_reviewrating_mob_view td:nth-child(2) {
+                position: sticky;
+                left: 0px;
+                z-index: 2;
+            }
+
+            .second_reviewrating_mob_view th:nth-child(3),
+            .second_reviewrating_mob_view td:nth-child(3) {
+                position: sticky;
+                left: 120px;
+                z-index: 3;
+            }
+
+            .second_reviewrating_mob_view thead th {
+                position: sticky;
+                top: 0;
+                background: #fff;
+            }
+
+            .second_reviewrating_mob_view th,
+            .second_reviewrating_mob_view td {
+                padding: 4px 2px;
+                background: #fff;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+    </script>
+
+    <script>
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.joiningDate = ko.observable();
+            self.menuList = ko.observableArray();
+            self.lmr_emp_name = ko.observable();
+            self.lmr_Jobtitle = ko.observable();
+            self.Jobtitle = ko.observable();
+            self.userName = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.employee = ko.observable();
+            self.companyname = ko.observable();
+            self.companyid = ko.observable();
+            self.tblloadSelfRating = ko.observable();
+            self.tblloadCompetencyAssessment = ko.observable();
+            self.tblloadDevelopment = ko.observable();
+            self.tblloadReviewerRatingList = ko.observable();
+            self.Rid = ko.observable();
+            self.ListTrainingType = ko.observable();
+            self.ListTrainingNeeds = ko.observable();
+            self.ListModeofTraining = ko.observable();
+            self.ListSelfRating = ko.observable();
+            self.total_amt = ko.observable();
+            self.rating_total_amt = ko.observable();
+            self.total_MANAGER_rat = ko.observable();
+            self.KRA_total_amt = ko.observable();
+            self.AppraisalName = ko.observable();
+            self.reviewer_total = ko.observable();
+            self.total_REVIEWER_rat = ko.observable();
+            self.rever_check = ko.observable();
+            self.box = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.Empstatuslist = ko.observable();
+            self.typeofappcyclename = ko.observable();
+            self.flagreadonly = ko.observable();
+            self.empstatusid = ko.observable();
+            self.selfremarks = ko.observable();
+            self.firstreviwerremark = ko.observable();
+            self.secondreviwerremark = ko.observable();
+            self.approver = ko.observable();
+            self.secondapprover = ko.observable();
+            self.thirdapprover = ko.observable();
+            self.clientlist = ko.observable();
+            self.goalslist = ko.observable();
+            self.finalrating = ko.observable();
+            self.firstempstatus = ko.observable();
+            self.secondempstatus = ko.observable();
+            self.thirdempstatus = ko.observable();
+            self.band = ko.observable();
+            self.instructionreviewer = ko.observable();
+            self.answerid = ko.observable();
+            self.QuestionList = ko.observable();
+            self.selfband = ko.observable();
+            self.firstrevwband = ko.observable();
+            self.firstreviewerquesion = ko.observable();
+            self.check = function () {
+                flag = document.getElementById("ChkReviewer").checked;
+                if (flag == true) {
+                    rever_check = 'T';
+                    self.box(flag);
+                } else {
+                    rever_check = 'F';
+                    self.box(flag);
+                }
+            }
+
+            self.loadReviewerRatingList = function () {
+                $(".idSubList").hide();
+                $(".idFooter").hide();
+                $(".idHeaderList").show();
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'load_second_ReviewerRatingList',
+                    record: {}
+                },
+                    function (result) {
+                        //self.tblloadReviewerRatingList(result.data.loadReviewerRatingList);            
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"example1\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th style=\"text-align:center;\">ID</th>";
+                        tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+                        tablecontents += "<th class=\"text-center\">Appraisal&nbsp;Cycle</th>";
+                        // tablecontents +=
+                        //     "<th class=\"text-center\">Type&nbsp;of&nbsp;Appraisal&nbsp;Cycle</th>";
+                        tablecontents += "<th class=\"text-center\">Start&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">End&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        // tablecontents += "<th class=\"text-center\">Self&nbsp;Rating</th>";
+                        // tablecontents += "<th class=\"text-center\">1st&nbsp;Reviewer&nbsp;Rating</th>";
+                        // tablecontents += "<th class=\"text-center\">2nd&nbsp;Reviewer&nbsp;Rating</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">View</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadReviewerRatingList.length; i++) {
+                            var approvalstatusColor = result.data.loadReviewerRatingList[i]["statusID"] ==
+                                'F' ? "label label-primary" :
+                                result.data.loadReviewerRatingList[i]["statusID"] ==
+                                    'T' ? "label label-success" : "label label-warning"
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.loadReviewerRatingList[
+                                i]["Appid"] + "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["EmployeeName"] +
+                                "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["AppraisalCycle"] +
+                                "</td>";
+                            // tablecontents += "<td>" + result.data.loadReviewerRatingList[i][
+                            //         "Apprisalcycletype"
+                            //     ] +
+                            //     "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["appstartdate"] +
+                                "</td>";
+                            tablecontents += "<td>" + result.data.loadReviewerRatingList[i]["appenddate"] +
+                                "</td>";
+                            tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                approvalstatusColor +
+                                "\">" + result.data.loadReviewerRatingList[i]["status"] + "</span></td>";
+                            // tablecontents += "<td class=\"text-center\">" + result.data.loadReviewerRatingList[
+                            //     i]["SelfRating"] + "</td>";
+                            // tablecontents += "<td class=\"text-center\">" + result.data.loadReviewerRatingList[
+                            //     i]["ManagerRating"] + "</td>";
+                            // tablecontents += "<td class=\"text-center\">" + result.data.loadReviewerRatingList[
+                            //     i]["ReviewerRating"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" +
+                                "<button name='FetchID' data-btn-id=" + result.data.loadReviewerRatingList[i][
+                                "Rid"
+                                ] +
+                                "  class=\"btn btn-primary btnCli\"  text=\"Apply\" title=\"Reviewer Rating\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\" style=\"text-align:center;\"></i></button></td>";
+
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("example11").innerHTML = tablecontents;
+                        $('#example1').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for: ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+                    });
+            }
+
+            //self.ApplyRevRat= function(obj){
+            self.ApplyRevRat = $(document).on("click", ".btnCli", function () {
+                var vls = $(this).data('btn-id');
+                DisplayLoadingDiv();
+                self.check();
+                self.LoadViaAjax({
+                    command: 'loadSecondReviewerRatingListbyID',
+                    Rid: vls,
+                    rever_check: rever_check,
+                    record: {}
+                },
+                    function (result) {
+                        $(".idSubList").show();
+                        $(".idFooter").show();
+                        $(".idHeaderList").hide();
+                        self.tblloadSelfRating(result.data.loadSelfRating);
+                        //	self.tblloadCompetencyAssessment(result.data.loadCompetancey);
+                        //   self.tblloadDevelopment(result.data.loadDevelopment);
+                        self.Empstatuslist(result.data.Empstatuslist);
+                        self.finalrating(result.data.finalrating);
+                        $("#avg_total_amt").text(result.data.totalaverage);
+                        self.rating_total_amt(result.data.rating_total_amt);
+                        self.KRA_total_amt(result.data.KRA_total_amt);
+                        self.total_amt(result.data.total_amt);
+                        self.rating_total_amt(result.data.rating_total_amt);
+                        self.total_MANAGER_rat(result.data.total_MANAGER_rat);
+                        self.lmr_emp_name(result.data.lmr_emp_name);
+                        self.lmr_Jobtitle(result.data.lmr_Jobtitle);
+                        self.AppraisalName(result.data.AppraisalName);
+                        self.reviewer_total(result.data.reviewer_total);
+                        self.total_REVIEWER_rat(result.data.total_REVIEWER_rat);
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.typeofappcyclename(result.data.typeofappcyclename);
+                        self.empstatusid(result.data.empstatusid);
+                        self.firstempstatus(result.data.firstempstatus);
+                        self.secondempstatus(result.data.secondempstatus);
+                        self.thirdempstatus(result.data.thirdempstatus);
+                        self.selfremarks(result.data.selfremarks);
+                        self.firstreviwerremark(result.data.firstreviwerremark);
+                        self.secondreviwerremark(result.data.secondreviwerremark);
+                        self.approver(result.data.approver);
+                        self.secondapprover(result.data.secondapprover);
+                        self.thirdapprover(result.data.thirdapprover);
+                        self.clientlist(result.data.clientlist);
+                        self.goalslist(result.data.goalslist);
+                        self.band(result.data.band);
+                        self.instructionreviewer(result.data.instructionreviewer);
+                        self.QuestionList(result.data.QuestionList)
+                        self.answerid(result.data.answerid);
+                        $("#FetchByRid").val(vls);
+                        $("#hdapprisaltype").val(result.data.typeofappcycle);
+                        $("#hdempid").val(result.data.emp_id);
+
+
+                        self.selfband(result.data.selfband);
+                        self.firstrevwband(result.data.firstrevwband);
+                        self.firstreviewerquesion(result.data.firstreviewerquesion)
+                        // if (result.data.typeofappcycle == '3' && !_logValidation(result.data
+                        //         .third_level_reviwer)) {
+                        //     $("#divempstatus").show();
+                        // } else {
+                        //     $("#divempstatus").hide();
+                        // }
+
+                        if (result.data.typeofappcycle == '3') {
+                            $("#divempstatus").show();
+                        } else {
+                            $("#divempstatus").hide();
+                        }
+                        if (result.data.typeofappcycle == '2') {
+                            $("#divquestion").show();
+                        } else {
+                            $("#divquestion").hide();
+                        }
+                        // if (result.data.reviweratingcompleted == "T") {
+                        //     $("#idSave").hide();
+                        //     $("#idSubmit").hide();
+                        //     $('#idsecondreviwerremark').attr('disabled', true);
+                        // } else {
+
+                        //     $("#idSave").show();
+                        //     $("#idSubmit").hide();
+                        //     $('#idsecondreviwerremark').removeAttr("disabled");
+                        // }
+
+                        // if (result.data.reviweratingcompleted == "F" && result.data.reviewer_total ==
+                        //     '0.00') {
+                        //     $('#idsecondreviwerremark').removeAttr("disabled");
+                        //     $("#idSave").show();
+                        //     $("#idSubmit").hide();
+                        // }
+                        // if (result.data.reviweratingcompleted == "F" && _logValidation(result.data
+                        //         .reviewer_total) && result.data.reviewer_total != '0.00') {
+                        //     $('#idsecondreviwerremark').removeAttr("disabled");
+                        //     $("#idSave").show();
+                        //     $("#idSubmit").show();
+                        // }
+
+                        if (!_logValidation(result.data.ratingcount)) {
+                            $("#idSave").show();
+                            $("#idSubmit").hide();
+                            $('#idsecondreviwerremark').removeAttr("disabled");
+
+                        }
+                        if (result.data.ratingcount == '0') {
+                            $("#idSave").show();
+                            $("#idSubmit").show();
+                            $('#idsecondreviwerremark').removeAttr("disabled");
+                        }
+                        if (result.data.ratingcount == '1') {
+                            $("#idSave").hide();
+                            $("#idSubmit").hide();
+                            $('#idsecondreviwerremark').attr('disabled', true);
+
+                        }
+
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            });
+
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            self.validationCancel = function (str) {
+                DisplayLoadingDiv();
+                $("#FetchByRid").val('');
+                viewModel.loadReviewerRatingList();
+                HideLoadingDiv();
+            }
+
+            self.validationSave = function (str) {
+
+                var cmdName = str;
+                var isvalid = true;
+                var apprisalcycletype = $("#hdapprisaltype").val();
+                var emp_status = $("#idemployeestatus option:selected").val();
+                var answerid = $("#idquestionlist option:selected").val();
+                var answername = $("#idquestionlist option:selected").text();
+
+                if (isvalid === false) {
+                    return false;
+                }
+                $("#loadSelfRating tbody tr").each(function () {
+
+                    var id_ReviewerAchievement = $(this).find("td").eq(4).find("select option:selected")
+                        .val();
+                    if (id_ReviewerAchievement === '') {
+                        alert('Please Select Ratings');
+                        $(this).find("td").eq(4).addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+
+                        return false;
+                    } else {
+                        $(this).find("td").eq(4).removeClass("has-error");
+                    }
+
+
+                });
+                if (str == 'Submit') {
+
+                    $("#loadSelfRating tbody tr").each(function () {
+
+                        var id_ReviewerAchievement = $(this).find("td").eq(4).find("select option:selected")
+                            .val();
+                        if (id_ReviewerAchievement === '') {
+                            alert('Please Select Ratings');
+                            $(this).find("td").eq(4).addClass("has-error");
+                            $(".display_error").show();
+                            isvalid = false;
+
+                            return false;
+                        } else {
+                            $(this).find("td").eq(4).removeClass("has-error");
+                        }
+
+
+                    });
+                    if (apprisalcycletype == '3') {
+                        if (emp_status == '') {
+                            alert('Please Select Employee Status');
+                            $("#idemployeestatus").addClass("has-error");
+                            $(".display_error").show();
+                            isvalid = false;
+                            return false;
+
+                        } else {
+                            $("#idemployeestatus").removeClass("has-error");
+                        }
+                    }
+
+
+                    var secondreviwerremark = $("#idsecondreviwerremark").val();
+                    if (secondreviwerremark === '') {
+                        alert('Please Enter Remarks');
+                        $("#idsecondreviwerremark").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idsecondreviwerremark").removeClass("has-error");
+                    }
+
+
+
+                    if (apprisalcycletype == '2') {
+                        if (answerid === '') {
+                            alert('Please Select Answer');
+                            $("#idquestionlist").addClass("has-error");
+                            $(".display_error").show();
+                            isvalid = false;
+                            return false;
+                        } else {
+                            $("#idquestionlist").removeClass("has-error");
+                        }
+                    }
+                }
+
+                if (isvalid === false) {
+                    return false;
+                }
+
+                if (isvalid === true) {
+                    DisplayLoadingDiv();
+                    var Rids = $("#FetchByRid").val();
+                    var secondreviwerremark = $("#idsecondreviwerremark").val();
+
+                    var apprisalcycletype = $("#hdapprisaltype").val();
+                    var empid = $("#hdempid").val();
+                    var empstatus = $("#idemployeestatus option:selected").val();
+                    var KRA_total_amt = $("#KRA_total_amt ").text();
+                    var total_MANAGER_rat = $("#total_MANAGER_rat").text();
+                    var rating_total_amt = $("#rating_total_amt").text();
+                    var total_amt = $("#reviewer_total").text(); //$("#total_amt").text();
+                    var total_REVIEWER_rat = $("#total_REVIEWER_rat").text();
+                    var totalaverage = $("#avg_total_amt").text();
+                    var records = [],
+                        records_CA = [],
+                        records_PD = [];
+                    var rowCount_loadSelfRating = $('#loadSelfRating >tbody >tr').length;
+                    var rowCount_tblCompetencyAssessment = $('#tblCompetencyAssessment >tbody >tr').length;
+
+                    $("#loadSelfRating tbody tr").each(function () {
+
+                        var id_ReviewerAchievement = $(this).find("td").eq(4).find(
+                            "select option:selected")
+                            .val();
+
+                        var id_ReviewerRemark = $(this).find("td").eq(5).find("#id_ReviewerRemark").val();
+
+                        var KeyPerformanceIndicators_id = $(this).find("td").eq(10).text();
+                        var KeyResultArea_id = $(this).find("td").eq(11).text();
+                        var weightage = $(this).find("td").eq(3).text();
+                        var record = {
+                            LineDetails: {
+                                KeyPerformanceIndicators_id: KeyPerformanceIndicators_id,
+                                id_ReviewerRemark: id_ReviewerRemark,
+                                id_ReviewerAchievement: id_ReviewerAchievement,
+                                KeyPerformanceIndicators_id: KeyPerformanceIndicators_id,
+                                KeyResultArea_id: KeyResultArea_id,
+                                weightage: weightage,
+                            }
+                        };
+                        records.push(record);
+                    })
+
+
+
+                    var data = {
+                        command: "Save_Second_ReviewerRating", //Save_Second_ReviewerRating
+                        Rids: Rids,
+                        record: records,
+                        //records_CA:records_CA,
+                        // records_PD:records_PD,
+                        empstatus: empstatus,
+                        empid: empid,
+                        apprisalcycletype: apprisalcycletype,
+                        cmdName: cmdName,
+                        KRA_total_amt: KRA_total_amt,
+                        total_MANAGER_rat: total_MANAGER_rat,
+                        rating_total_amt: rating_total_amt,
+                        total_amt: total_amt,
+                        totalaverage: totalaverage,
+                        total_REVIEWER_rat: total_REVIEWER_rat,
+                        secondreviwerremark: secondreviwerremark,
+                        answerid: answerid,
+                        answername: answername
+                    };
+
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+
+
+                        if (result.data.data.success[i].cmdName == 'save' || result.data.data.success[i]
+                            .cmdName == 'Save') {
+                            $("#idSubmit").show();
+                            $("#idSave").show();
+                            $("#idband").val(result.data.data.success[i].band);
+                            $("#idfinalrating").val(result.data.data.success[i].finalratingname);
+                        }
+                        if (result.data.data.success[i].cmdName == 'Submit' || result.data.data.success[i]
+                            .cmdName == 'submit') {
+                            viewModel.loadReviewerRatingList();
+                        }
+
+                        //$("#tblPerformanceDevelopment tbody tr").remove();
+
+                        HideLoadingDiv();
+                    });
+                }
+                return isvalid;
+            }
+        };
+    </script>
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+            <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+            <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" title="Collapse"
+                    data-toggle="tooltip" rel="tooltip" data-placement="bottom">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <input type="hidden" id="hdvalue" name="hdvalue">
+                    <input type="hidden" id="hdapprisaltype" name="hdapprisaltype">
+                    <input type="hidden" id="hdempid" name="hdempid">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">2nd Reviewer Rating</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">2nd Reviewer Rating List</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+
+                            <div class="box-body user-select: none; idHeaderList" id="idHeaderList">
+                                <div id="example11" class="table-responsive">
+                                </div>
+                            </div>
+
+                            <div class="box-body user-select: none; idSubList" id="HeaderList" style="display: none;">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-4 form-group">
+                                            <label>Employee&nbsp;Name&nbsp;: </label>
+                                            <input type="text" disabled class="form-control" id="lmr_emp_name"
+                                                data-bind="value: lmr_emp_name" />
+
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>Job Title&nbsp;:-</label>
+                                            <input type="text" disabled class="form-control" id="lmr_Jobtitle"
+                                                data-bind="value: lmr_Jobtitle" />
+
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>Appraisal&nbsp;Name&nbsp;: </label>
+                                            <input type="text" disabled class="form-control" id="AppraisalName"
+                                                data-bind="value: AppraisalName" />
+
+                                        </div>
+                                        <!-- <div class="col-md-3">
+                                            <label>Employee&nbsp;Name&nbsp;: </label> <span
+                                                data-bind="text : lmr_emp_name"></span>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label>Job Title&nbsp;:</label> <span
+                                                data-bind="text : lmr_Jobtitle"></span> </div>
+                                        <div class="col-md-4">
+                                            <label>Appraisal&nbsp;Name&nbsp;: </label> <span
+                                                data-bind="text : AppraisalName"></span>
+                                        </div> -->
+                                    </div>
+
+
+
+                                    <div class="row" id="divempstatus">
+                                        <!-- <div class="col-md-4" style="display: none;">
+                                            <label>Type&nbsp;of&nbsp;Appraisal&nbsp;Cycle&nbsp;:</label> <span
+                                                class="label label-warning" style="font-size: 85%;"
+                                                id="typeofappcyclename" data-bind="text : typeofappcyclename"> </span>
+                                        </div> -->
+                                        <div class="col-md-4 form-group">
+                                            <label>Employee Status:-</label>
+                                            <font color="red">*</font>
+                                            <select class="form-control" id="idemployeestatus"
+                                                data-bind="options: Empstatuslist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:empstatusid,attr:{disabled:flagreadonly}"></select>
+                                        </div>
+
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Employee&nbsp;Status&nbsp;by&nbsp;1st&nbsp;Reviewer:-</label>
+                                            <input type="text" disabled class="form-control" id="idfirstempstatus"
+                                                data-bind="value: firstempstatus" />
+
+                                        </div>
+                                        <!-- <div class="col-md-4 form-group">
+                                            <label>Employee&nbsp;Status&nbsp;by&nbsp;3rd&nbsp;Level&nbsp;Approver:-</label>
+                                            <input type="text" disabled class="form-control" id="idthirdempstatus"
+                                                data-bind="value: thirdempstatus" />
+
+                                        </div> -->
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4 form-group" id='divapprover'>
+                                            <label>1st Level Reviewer:-</label>
+                                            <input type="text" disabled class="form-control" id="idemployee"
+                                                data-bind="value: approver" />
+
+                                        </div>
+                                        <!-- <div class="col-md-4 form-group" id='div2ndapprover'>
+                                            <label>2nd Level Approver:-</label>
+                                            <input type="text" disabled class="form-control" id="idsecondemployee"
+                                                data-bind="value: secondapprover" />
+
+                                        </div>  -->
+                                        <div class="col-md-4 form-group" id='div3rdapprover'>
+                                            <label>3rd Level Reviewer:-</label>
+
+                                            <input type="text" disabled class="form-control" id="idthirdemployee"
+                                                data-bind="value: thirdapprover" />
+                                        </div>
+
+
+
+
+                                        <div class="col-md-4 form-group" style="display: none;">
+                                            <label>2nd Reviewer Rating:-</label>
+                                            <input type="text" disabled class="form-control" id="idfinalrating"
+                                                data-bind="value: finalrating" />
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-4 form-group">
+                                            <label>Band:-</label>
+                                            <input type="text" disabled class="form-control" id="idband"
+                                                data-bind="value: band" />
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>Self&nbsp;Rating&nbsp;Band:-</label>
+                                            <input type="text" disabled class="form-control" id="idselfband"
+                                                data-bind="value: selfband" />
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label>1st&nbsp;Reviewer&nbsp;Rating&nbsp;Band:-</label>
+                                            <input type="text" disabled class="form-control" id="idrevband"
+                                                data-bind="value: firstrevwband" />
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row" id='divquestion'>
+                                        <div class="col-md-4 form-group">
+                                            <label>Would&nbsp;you&nbsp;ask&nbsp;for&nbsp;this&nbsp;individual&nbsp;on&nbsp;other<br>&nbsp;engagement?(by&nbsp;1st&nbsp;Reviewer)</label>
+                                            <input type="text" disabled class="form-control" id="idrevquestion"
+                                                data-bind="value: firstreviewerquesion" />
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>Would&nbsp;you&nbsp;ask&nbsp;for&nbsp;this&nbsp;individual&nbsp;on&nbsp;other&nbsp;<br>engagement?
+                                                <font color="red">*</font>
+                                            </label>
+
+                                            <select class="form-control" id="idquestionlist"
+                                                data-bind="options: QuestionList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:answerid,attr:{disabled:flagreadonly}"></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-8 form-group">
+                                            <label>Instructions&nbsp;For&nbsp;Reviewer:-</label>
+                                            <textarea id="idinstrcutionremark" cols="80" rows="3" class="form-control"
+                                                data-bind="value : instructionreviewer" disabled></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-12 table-responsive"> <br>
+                                    <div class="">
+                                        <input type="hidden" id="FetchByRid" name="FetchByRid">
+
+                                        <div class="nav-tabs-custom">
+                                            <ul class="nav nav-pills">
+
+                                                <li style="font-weight: bold" id="likr" class="active"><a
+                                                        href="#KraRecord" data-toggle="tab"
+                                                        style="font-family: Source Sans Pro;">Kra Record</a></li>
+
+
+                                                <li style="font-weight: bold" id="kracollapse"><a href="#idDeclaration"
+                                                        data-toggle="tab"
+                                                        style="font-family: Source Sans Pro;">Client</a></li>
+                                                <li id="firstrevcollpase" style="font-weight: bold"><a
+                                                        style="font-family: Source Sans Pro;" href="#idInvDeclaration"
+                                                        data-toggle="tab">Goals</a>
+
+                                            </ul>
+
+                                            <div class="tab-content">
+                                                <div id="KraRecord" class="tab-pane fade in active">
+                                                    <div class="col-md-12 table-responsive"
+                                                        style="max-height: 500px;">
+                                                        <table
+                                                            class="second_reviewrating_mob_view table-responsive table table-bordered table-striped dataTable"
+                                                            id="loadSelfRating" style="width: 100%;">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th style="text-align:center;">#</th>
+                                                                    <th class="text-center">KRA
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        KPI
+                                                                    </th>
+                                                                    <th class="text-center" style="display: none;">
+                                                                        Weightage</th>
+                                                                    <th class="text-center">
+                                                                        2nd&nbsp;Reviewer&nbsp;Rating&nbsp;<font
+                                                                            color="red">*</font>
+                                                                    </th>
+                                                                    <th class="text-center">
+                                                                        2nd&nbsp;Reviewer&nbsp;Remarks</th>
+                                                                    <th class="text-center">
+                                                                        1st&nbsp;Reviewer&nbsp;Rating</th>
+                                                                    <th class="text-center">
+                                                                        1st&nbsp;Reviewer&nbsp;Remarks</th>
+                                                                    <!-- <th class="text-center">Action&nbsp;Plan</th> -->
+                                                                    <th class="text-center">
+                                                                        Self&nbsp;Achievement</th>
+                                                                    <th class="text-center">Self&nbsp;Remarks</th>
+                                                                    <th class="tddisable">Key Performance Indicators id
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach : tblloadSelfRating">
+                                                                <tr>
+                                                                    <td style="text-align:center;"
+                                                                        data-bind="text :id_kra" id="id_kra"></td>
+                                                                    <td id="KeyResultArea"
+                                                                        data-bind="text : KeyResultArea"> </td>
+                                                                    <td id="id_KeyPerformanceInd"
+                                                                        data-bind="text : KeyPerformanceIndicators">
+                                                                    </td>
+                                                                    <td style="display: none;" class="text-center"
+                                                                        id="id_Weightage" data-bind="text : Weightage">
+                                                                    </td>
+                                                                    <td><select class="form-control autoWithChild"
+                                                                            id="id_ReviewerAchievement"
+                                                                            data-bind="options : kraratinglist,  optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----' ,value : SelfAchievementID,attr:{disabled:flagreadonly}"></select>
+                                                                    </td>
+                                                                    <td><textarea id="id_ReviewerRemark" rows="2"
+                                                                            cols="30" class="form-control autoWithChild"
+                                                                            data-bind="value : ReviewerRemark,attr:{disabled:flagreadonly}"></textarea>
+                                                                    </td>
+                                                                    <!-- <td class="text-center" id="id_ActionPlan"
+                                                                        data-bind="text: ActionPlan"></td> -->
+                                                                    <td class="text-center" id="id_ManagerAchievement"
+                                                                        data-bind="text: ManagerAchievement"></td>
+                                                                    <td class="text-center" id="id_ManagerRemark"
+                                                                        data-bind="text: ManagerRemark"></td>
+                                                                    <td class="text-center" id="id_SelfAchievement"
+                                                                        data-bind="text: SelfAchievement"></td>
+                                                                    <td class="text-center" id="id_RemarkSelf"
+                                                                        data-bind="text : RemarkSelf"></td>
+                                                                    <td id="id_KeyPerformanceInd_id"
+                                                                        data-bind="text : KeyPerformanceIndicators_id"
+                                                                        class="tddisable"></td>
+                                                                    <td id="KeyResultArea_id"
+                                                                        data-bind="text : KeyResultArea_id"
+                                                                        class="tddisable"> </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+
+                                                <div class="tab-pane fade" id="idDeclaration">
+                                                    <div class="box-body" id="delarationList">
+
+
+                                                        <div class="col-md-12 table-responsive"
+                                                            style="overflow-x:scroll;">
+                                                            <table
+                                                                class="table table-bordered table-striped dataTable table-condensed"
+                                                                id="tblclient">
+
+                                                                <thead>
+                                                                    <tr>
+
+                                                                        <th class="text-center ">
+                                                                            Client&nbsp;Details
+                                                                        </th>
+                                                                        <th class="text-center ">
+                                                                            Work&nbsp;Performed/&nbsp;Responsibilities
+                                                                        </th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody data-bind="foreach : clientlist">
+                                                                    <tr>
+
+
+
+                                                                        <td class="col-md-4"><textarea
+                                                                                id="idclientdetails" rows="2" cols="3"
+                                                                                class="form-control"
+                                                                                style="width:400px ;" disabled
+                                                                                data-bind="value : clientdetails"></textarea>
+
+                                                                        <td class="col-md-4"><textarea
+                                                                                id="idworkperformance" rows="2" cols="3"
+                                                                                class="form-control"
+                                                                                style="width:400px ;" disabled
+                                                                                data-bind="value : responsibility"></textarea>
+
+
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="tab-pane fade" id="idInvDeclaration">
+                                                    <div class="box-body" id="delarationList">
+
+
+
+                                                        <div class="col-md-12 table-responsive"
+                                                            style="overflow-x:scroll;">
+                                                            <table
+                                                                class="table table-bordered table-striped dataTable table-condensed"
+                                                                id="tblgoals">
+
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th class="text-center">
+                                                                            Goals&nbsp;Setting
+                                                                        </th>
+                                                                        <th class="text-center">
+                                                                            Goals&nbsp;Achieved</th>
+
+                                                                        <th class="text-center ">
+                                                                            Development&nbsp;Action/&nbsp;Responsibilities
+                                                                        </th>
+
+
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody data-bind="foreach : goalslist">
+                                                                    <tr>
+
+                                                                        <td class="col-md-4"><textarea
+                                                                                id="idpreviousgoals" rows="2" cols="3"
+                                                                                class="form-control"
+                                                                                style="width:300px ;"
+                                                                                data-bind="value : previousgoals"
+                                                                                disabled></textarea></td>
+
+                                                                        <td class="col-md-4"><textarea
+                                                                                id="idachivedgoals" rows="2" cols="3"
+                                                                                class="form-control"
+                                                                                style="width:300px ;"
+                                                                                data-bind="value : achivedgoals"
+                                                                                disabled></textarea></td>
+
+                                                                        <td class="col-md-4"><textarea
+                                                                                id="iddevelopmentaction" rows="2"
+                                                                                cols="3" class="form-control"
+                                                                                style="width:300px ;"
+                                                                                data-bind="value : developmentaction"
+                                                                                disabled></textarea></td>
+
+
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-5 form-group">
+                                            <label>Self&nbsp;Remarks:-</label>
+                                            <textarea id="idselfremarks" cols="80" rows="3" class="form-control"
+                                                data-bind="value : selfremarks" disabled></textarea>
+                                        </div>
+                                        <div class="col-md-1 form-group"></div>
+                                        <div class="col-md-5 form-group">
+                                            <label>1st&nbsp;Reviewer&nbsp;Remarks:-</label>
+                                            <textarea id="idfirstreviwerremark" cols="80" rows="3" class="form-control"
+                                                data-bind="value : firstreviwerremark" disabled></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-5 form-group">
+                                            <label>2nd&nbsp;Reviewer&nbsp;Remarks:-</label>
+                                            <font color="red">*</font>
+                                            <textarea id="idsecondreviwerremark" cols="80" rows="3" class="form-control"
+                                                data-bind="value : secondreviwerremark"></textarea>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="box-footer idFooter" id="idFooter" style="display: none;">
+                                <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSave"
+                                    data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+                                        aria-hidden="true"></i> Save</button>
+                                <button type="button" class="btn btn-success col-md-1 btn-flat margin" id="idSubmit"
+                                    data-bind="click: validationSave.bind(this, 'Submit')">Submit</button>
+                                <button type="button" class="btn bg-orange col-md-1 btn-flat margin"
+                                    data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                        aria-hidden="true"></i> Cancel</button>
+                            </div>
+                            <div class="row" style="display: none;">
+                                <div class="col-md-3">
+                                    <label>Self Kra Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="KRA_total_amt" data-bind="text : KRA_total_amt">
+                                    </span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>1st Reviewer Kra Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="total_amt" data-bind="text : total_amt">
+                                    </span>
+                                </div>
+                                <div class="col-md-3" style="display: none;">
+                                    <label> Average Total&nbsp;: </label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="avg_total_amt">
+                                    </span>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>2nd Reviewer KRA Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="reviewer_total" data-bind="text : reviewer_total">
+                                    </span>
+                                </div>
+                                <div class="col-md-3" style="display: none;">
+                                    <label>Self Rating Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="rating_total_amt"
+                                        data-bind="text: rating_total_amt"> </span>
+                                </div>
+                                <div class="col-md-3" style="display: none;">
+                                    <label>1st Reviewer Rating Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="total_MANAGER_rat"
+                                        data-bind="text : total_MANAGER_rat"> </span>
+                                </div>
+                            </div>
+
+                            <div class="row" style="display: none;">
+                                <!-- <div class="col-md-3">
+                                    <label>2nd Reviewer KRA Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="reviewer_total"
+                                        data-bind="text : reviewer_total"> </span>
+                                </div> -->
+                                <div class="col-md-3" style="display: none;">
+                                    <label>2nd Reviewer Rating Total&nbsp;:</label> <span class="label label-warning"
+                                        style="font-size: 85%;" id="total_REVIEWER_rat"
+                                        data-bind="text : total_REVIEWER_rat"> </span>
+                                </div>
+                                <div class="col-md-3" style="display: none;">
+                                    <input type="checkbox" name="ChkReviewer" id="ChkReviewer" /> Reviewer
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+    <script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+    <script>
+        $(document).ready(function () {
+            //  $("#tblPerformanceDevelopment").on("click", "input, select", function() {
+            $("#tblPerformanceDevelopment").on("blur", "input, select", function () {
+                var $selects = $(this).closest('tr').find('td select');
+                var $cells = $(this).closest("tr").find("td input");
+
+                $cells.removeClass("has-error");
+                $selects.removeClass("has-error");
+                $cells.each(function () {
+                    if ($(this).val().trim() === '') {
+                        $(this).addClass("has-error");
+                        $(".display_error").show();
+                    } else {
+                        $cells.removeClass("has-error");
+                    }
+                });
+
+                $selects.each(function () {
+                    if ($(this).val() == '') {
+                        $(this).addClass("has-error");
+                        $(".display_error").show();
+                    } else {
+                        $(this).removeClass("has-error");
+                    }
+                });
+            });
+        });
+
+        $(document).ready(function () {
+            $('#addMore').on('click', function () {
+                var flag = true;
+
+                $("#tblPerformanceDevelopment tbody tr").each(function () {
+                    var sr = $(this).find("td").eq(0).text();
+                    var tt = $(this).find("td").eq(1).find("select option:selected").text();
+                    var tn = $(this).find("td").eq(2).find("select option:selected").text();
+                    var mot = $(this).find("td").eq(3).find("select option:selected").text();
+                    var dtl = $(this).find("td").eq(4).find(":text").val();
+
+                    if ((tt == "---Select---") || (tn == "---Select---") || (mot ==
+                        "---Select---") || (dtl == "")) {
+                        alert("Please fill the valid value");
+                        flag = false;
+                        return false;
+                    } else { }
+                })
+
+                if (flag == true) {
+                    $('#tblPerformanceDevelopment tbody').append($(
+                        '#tblPerformanceDevelopment tbody tr:last').clone());
+                    $('#tblPerformanceDevelopment tr').each(function (i) {
+                        if (i === 0) return;
+                        var selectinput = $(this).find('label');
+                        selectinput.eq(0).attr('id', 'srno' + i).html(i);
+                    });
+                }
+            });
+
+            $(document).on('click', '.remove', function () {
+                var trIndex = $(this).closest("tr").index();
+                if (trIndex > 0) {
+                    $(this).closest("tr").remove();
+                } else {
+                    var rowCount = $('#tblPerformanceDevelopment  >tbody >tr').length;
+                    if (rowCount === 1) {
+                        $('#tblPerformanceDevelopment tbody').append($(
+                            '#tblPerformanceDevelopment tbody tr:last').clone());
+                    }
+                    $(this).closest("tr").remove();
+                    $('#tblPerformanceDevelopment tr').each(function (i) {
+                        var selectinput = $(this).find('label');
+                        selectinput.eq(0).attr('id', 'srno' + i).html(i);
+                    });
+                }
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+
+                    var isActive = "none";
+                    if (menu[j].title == "Reviewer Rating") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+
+                        var isHeaderActive = "none";
+                        if (menu[i].title == "PMS") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadReviewerRatingList();
+            $('[rel="tooltip"]').tooltip();
+
+        });
+        // CR 07-03-2025 new added
+        $(document).ready(function () {
+            $(document).on("click", ".btnCli", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // CR 07-03-2025 end
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1257 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Self Rating</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="stylesheet" type="text/css"
+		href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+	<link rel="stylesheet" type="text/css"
+		href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+	<link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+	<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                // window.location.href = viewModel.LoginUrl();
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        .clshide {
+            display: none !important;
+        }
+
+        .autoWithChild {
+            width: auto;
+        }
+
+        .DateWidth {
+            width: 100px !important;
+        }
+
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        td {
+
+            word-wrap: break-word;
+        }
+
+
+        table {
+            text-align: left;
+            position: relative;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 0.25rem;
+        }
+
+        tr.red th {
+            background: red;
+            color: white;
+        }
+
+        td {
+
+            word-wrap: break-word;
+        }
+
+        th {
+            background: white;
+            position: sticky;
+            top: 0;
+            /* Don't forget this, required for the stickiness */
+            box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        .tddisable {
+            display: none;
+        }
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        .display_error {
+            display: none;
+            color: #a94442;
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            font-size: 85%;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+        @media (max-width: 768px) {
+            .self_reviewrating_mob_view {
+                display: block;
+                white-space: nowrap;
+                position: relative;
+            }
+            .self_reviewrating_mob_view th:nth-child(2),
+            .self_reviewrating_mob_view td:nth-child(2) {
+                position: sticky;
+                left: 0px;
+                z-index: 2;
+            }
+            .self_reviewrating_mob_view th:nth-child(3),
+            .self_reviewrating_mob_view td:nth-child(3) {
+                position: sticky;
+                left: 120px;
+                z-index: 3;
+            }
+            .self_reviewrating_mob_view thead th {
+                position: sticky;
+                top: 0;
+                background: #fff;
+            }
+            .self_reviewrating_mob_view th,
+            .self_reviewrating_mob_view td {
+                padding: 4px 2px;
+                background: #fff;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+    </script>
+
+    <script>
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.menuList = ko.observableArray();
+            self.joiningDate = ko.observable();
+            self.Jobtitle = ko.observable();
+            self.userName = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.employee = ko.observable();
+            self.companyname = ko.observable();
+            self.companyid = ko.observable();
+            self.tblloadSelfRating = ko.observable();
+            self.tblloadCompetencyAssessment = ko.observable();
+            self.tblloadDevelopment = ko.observable();
+            self.Rid = ko.observable();
+            self.ListTrainingType = ko.observable();
+            self.ListTrainingNeeds = ko.observable();
+            self.ListModeofTraining = ko.observable();
+            self.ListSelfRating = ko.observable();
+            self.total_amt = ko.observable();
+            self.rating_total_amt = ko.observable();
+            self.AppraisalName = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.kraratinglist = ko.observable();
+            self.apprisallist = ko.observableArray();
+            self.approverlist = ko.observableArray();
+            self.approver = ko.observable();
+            self.secondapprover = ko.observable();
+            self.thirdapprover = ko.observable();
+            self.empremark = ko.observable();
+            self.instructionremark = ko.observable();
+            self.descriptionremark = ko.observable();
+            self.setgoalcompleted = ko.observable();
+            self.finalrating = ko.observable();
+            self.band = ko.observable();
+            self.loadselfratinglist = function () {
+                DisplayLoadingDiv();
+                $("#Formlist").show();
+                $("#SubList").hide();
+                self.LoadViaAjax({
+                    command: 'loadselfratinglist',
+                    record: {}
+                },
+                    function (result) {
+
+                        self.userName(result.data.username);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblselfratingentry\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\" >ID</th>";
+                        tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+                        // tablecontents += "<th class=\"text-center\">Department</th>";
+                        tablecontents += "<th class=\"text-center\">Appraisal &nbsp;Cycle</th>";
+                        tablecontents += "<th class=\"text-center\">Start&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">End&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadempapprisallist.length; i++) {
+                            // var approvalstatusColor = result.data.loadempapprisallist[i]["StatusID"] ==
+                            //     4 ? "label label-primary" :
+                            var approvalstatusColor = result.data.loadempapprisallist[i]["StatusID"] ==
+                                0 ? "label label-primary" :
+                                result.data.loadempapprisallist[i]["StatusID"] ==
+                                    1 ? "label label-success" :
+                                    tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\" >" + result.data
+                                .loadempapprisallist[i][
+                                "internalid"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempapprisallist[i][
+                                "empname"
+                            ] + "</td>";
+                            // tablecontents += "<td class=\"text-center\">" + result.data
+                            //     .loadempapprisallist[i][
+                            //         "department"
+                            //     ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempapprisallist[i][
+                                "apprisialtype"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempapprisallist[i][
+                                "startdate"
+                            ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempapprisallist[i][
+                                "endate"
+                            ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                approvalstatusColor +
+                                "\">" + result.data.loadempapprisallist[i]["Status"] + "</span></td>";
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .loadempapprisallist[i]["parentinternalid"] +
+                                " class=\"btnview btn btn-info form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></li>";
+                            if (result.data.loadempapprisallist[i]["btnFlag"] != false) {
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.loadempapprisallist[i]["parentinternalid"] +
+                                    " class=\"btnedit btn btn-primary form-control\"><i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"></i> Edit</button> </li>";
+
+                            }
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListBind").innerHTML = tablecontents;
+                        var ListBind = document.getElementById("ListBind");
+                        if (result.data.loadempapprisallist.length == 1) {
+                            ListBind.classList.remove("table-responsive");
+
+                        } else {
+                            ListBind.classList.add("table-responsive");
+                        }
+                        // $('#tblselfratingentry').DataTable({
+                        //     columnDefs: [{
+                        //         orderable: false,
+                        //         targets: "no-sort"
+                        //     }]
+                        // });
+                        $('#tblselfratingentry').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.vieweditselfkralist = $(document).on("click", ".btnview", function () {
+
+                $("#Formlist").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+                $("#tableloadSelfRating").find("input,button,textarea,select").attr("disabled",
+                    "disabled");
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'vieweditselfkralist',
+                    record: {},
+                    Rid: vls,
+                    mode: 1
+                },
+                    function (result) {
+
+                        self.tblloadSelfRating(result.data.loadSelfRating);
+                        self.AppraisalName(result.data.AppraisalName)
+                        self.approverlist(result.data.approverlist);
+                        self.approver(result.data.approver);
+                        self.secondapprover(result.data.secondapprover);
+                        self.thirdapprover(result.data.thirdapprover);
+                        self.instructionremark(result.data.instructionremark);
+                        self.descriptionremark(result.data.descriptionremark);
+                        self.empremark(result.data.empremark);
+                        self.finalrating(result.data.finalrating);
+                        self.band(result.data.band);
+                        $("#avg_total_amt").text(result.data.selfaverage);
+                        $('#idemployee').attr('disabled', true);
+                        $('#idsecondemployee').attr('disabled', true);
+                        $('#idthirdemployee').attr('disabled', true);
+                        $('#idempremark').attr('disabled', true);
+
+                        $("#idSave").hide();
+                        $("#idSubmit").hide();
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+
+                    });
+            });
+
+
+            self.vieweditselfkralist = $(document).on("click", ".btnedit", function () {
+
+                $("#Formlist").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                //alert("vls"+vls);
+                $("#hdvalue").val(vls);
+
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'vieweditselfkralist',
+                    record: {},
+                    Rid: vls,
+                    mode: 2
+                },
+                    function (result) {
+
+                        self.tblloadSelfRating(result.data.loadSelfRating);
+                        self.AppraisalName(result.data.AppraisalName)
+                        self.approverlist(result.data.approverlist);
+                        self.instructionremark(result.data.instructionremark);
+                        self.descriptionremark(result.data.descriptionremark);
+                        self.approver(result.data.approver);
+                        self.secondapprover(result.data.secondapprover);
+                        self.thirdapprover(result.data.thirdapprover);
+                        self.empremark(result.data.empremark);
+                        self.finalrating(result.data.finalrating);
+                        self.band(result.data.band);
+                        $("#hdgoalselected").val(result.data.setgoalcompleted);
+                        $("#avg_total_amt").text(result.data.selfaverage);
+                        $('#idempremark').removeAttr("disabled");
+                        $("#hdcycletype").val(result.data.apprisalcyletype);
+
+                        if (result.data.apprisalcyletype == '2') {
+                            $("#idemployee").removeAttr("disabled");
+                            $('#idsecondemployee').removeAttr("disabled");
+                            $('#idthirdemployee').removeAttr("disabled");
+                        } else {
+                            $('#idemployee').attr('disabled', true);
+                            $('#idsecondemployee').attr('disabled', true);
+                            $('#idthirdemployee').attr('disabled', true);
+                        }
+
+                        // if (result.data.KRA_Complete == "T" && result.data.rating_checkbox_Submit == "F") {
+                        //     $("#idSave").show();
+                        //     $("#idSubmit").show();
+                        //     $('#idempremark').removeAttr("disabled");
+                        // } else if (result.data.KRA_Complete == "T" && result.data.rating_checkbox_Submit ==
+                        //     "T") {
+                        //     $("#idSave").hide();
+                        //     $("#idSubmit").hide();
+                        //     $('#idemployee').attr('disabled', true);
+                        //     $('#idsecondemployee').attr('disabled', true);
+                        //     $('#idthirdemployee').attr('disabled', true);
+                        //     $('#idempremark').attr('disabled', true);
+                        // } else if (result.data.KRA_Complete == "F" && result.data.rating_checkbox_Submit ==
+                        //     "F") {
+                        //     $("#idSave").show();
+                        //     $("#idSubmit").hide();
+                        //     $('#idempremark').removeAttr("disabled");
+                        // }
+
+                        if (!_logValidation(result.data.selfratingcount)) {
+                            $("#idSave").show();
+                            $("#idSubmit").hide();
+                            $('#idempremark').removeAttr("disabled");
+                        }
+                        if (result.data.selfratingcount == '0') {
+                            $("#idSave").show();
+                            $("#idSubmit").show();
+                            $('#idempremark').removeAttr("disabled");
+                        }
+                        if (result.data.selfratingcount == '1') {
+                            $("#idSave").hide();
+                            $("#idSubmit").hide();
+                            $('#idempremark').attr('disabled', true);
+                            $('#idemployee').attr('disabled', true);
+                            $('#idsecondemployee').attr('disabled', true);
+                            $('#idthirdemployee').attr('disabled', true);
+                        }
+
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+
+                    });
+            });
+
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+            self.validationCancel = function (str) {
+                $("#Formlist").show();
+                $("#SubList").hide();
+                $("#hdvalue").val('')
+                viewModel.loadselfratinglist();
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true;
+                var cycletype = $("#hdcycletype").val();
+
+                var golcomplete = $("#hdgoalselected").val();
+                var empremark = $("#idempremark").val();
+                var approver = $("#idemployee option:selected").val();
+                if (isvalid === false) {
+                    return false;
+                }
+                if (isvalid === false) {
+                    return false;
+                }
+
+                // if (golcomplete == 'F') {
+                // 		alert('Please Submit Goals');
+                // 		isvalid = false;
+                // 		return false;
+                // 	}
+
+
+                $("#tableloadSelfRating tbody tr").each(function () {
+
+                    var achivment = $(this).find("td").eq(5).find("select option:selected")
+                        .val();
+                    if (achivment === '') {
+                        alert('Please Select Achievements');
+                        $(this).find("td").eq(5).addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+
+                        return false;
+                    } else {
+                        $(this).find("td").eq(5).removeClass("has-error");
+                    }
+
+
+                });
+                if (str == 'Submit') {
+                    $("#tableloadSelfRating tbody tr").each(function () {
+
+                        var achivment = $(this).find("td").eq(5).find("select option:selected")
+                            .val();
+                        if (achivment === '') {
+                            alert('Please Select Achievements');
+                            $(this).find("td").eq(5).addClass("has-error");
+                            $(".display_error").show();
+                            isvalid = false;
+
+                            return false;
+                        } else {
+                            $(this).find("td").eq(5).removeClass("has-error");
+                        }
+
+
+                    });
+
+
+
+                    if (empremark === '') {
+                        alert('Please Enter Remarks');
+                        $("#idempremark").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idempremark").removeClass("has-error");
+                    }
+
+                }
+
+                if (cycletype == '2') {
+                    if (approver == '') {
+                        alert('Please Select 1st Reviewer');
+                        $("#idemployee").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    } else {
+                        $("#idemployee").removeClass("has-error");
+                    }
+                }
+
+
+                if (isvalid === true) {
+                    DisplayLoadingDiv();
+                    ///   var Rids = $("#Rid").val();
+                    var Rids = $("#hdvalue").val();
+                    var approver = $("#idemployee option:selected").val();
+                    var secondapprover = $("#idsecondemployee option:selected").val();
+                    var thirdapprover = $("#idthirdemployee option:selected").val();
+                    
+                    var rating_total_amt = $("#rating_total_amt").text();
+                    var selftotalvaerage = $("#avg_total_amt").text();
+
+                    var records = [],
+                        records_CA = [],
+                        records_PD = [];
+                    var rowCount_loadSelfRating = $('#tableloadSelfRating >tbody >tr').length;
+                    var rowCount_tblCompetencyAssessment = $('#tblCompetencyAssessment >tbody >tr').length;
+
+
+                    $("#tableloadSelfRating tbody tr").each(function () {
+                        var id_SelfAchievement = $(this).find("td").eq(5).find("option:selected").val();
+                        var id_RemarkSelf = $(this).find("td").eq(6).find("#id_RemarkSelf").val();
+                        var KeyPerformanceIndicators_id = $(this).find("td").eq(7).text();
+                        //alert("KeyPerformanceIndicators_id"+KeyPerformanceIndicators_id);
+                        var KeyResultArea_id = $(this).find("td").eq(8).text();
+                        var weightage = $(this).find("td").eq(3).text();
+
+                        var record = {
+                            LineDetails: {
+                                KeyPerformanceIndicators_id: KeyPerformanceIndicators_id,
+                                KeyResultArea_id: KeyResultArea_id,
+                                id_RemarkSelf: id_RemarkSelf,
+                                id_SelfAchievement: id_SelfAchievement,
+                                weightage: weightage
+                            }
+                        };
+                        records.push(record);
+                    })
+
+
+                    var data = {
+                        command: "SaveSelf_Rating",
+                        Rids: Rids,
+                        approver: approver,
+                        secondapprover: secondapprover,
+                        thirdapprover: thirdapprover,
+                        empremark: empremark,
+                        record: records,
+                        cmdName: cmdName,
+                        selftotalvaerage: selftotalvaerage,
+                        rating_total_amt: rating_total_amt
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+
+                        if (result.data.data.success[i].cmdName == 'save' || result.data.data.success[i]
+                            .cmdName == 'Save') {
+                            $("#idSubmit").show();
+                            $("#idSave").show();
+                            $("#idband").val(result.data.data.success[i].band);
+                            $("#idfinalrating").val(result.data.data.success[i].finalratingname);
+                        }
+                        if (result.data.data.success[i].cmdName == 'Submit' || result.data.data.success[i]
+                            .cmdName == 'submit') {
+                            viewModel.loadselfratinglist();
+                        }
+
+                        // $("#tblPerformanceDevelopment tbody tr").remove();
+
+                        HideLoadingDiv();
+                    });
+                }
+                return isvalid;
+            }
+        };
+    </script>
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+            <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+            <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <input type="hidden" id="hdvalue" name="hdvalue">
+                    <input type="hidden" id="hdcycletype" name="hdcycletype">
+                    <input type="hidden" id="hdgoalselected" name="hdgoalselected">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">SELF RATING</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /></p>
+            </section>
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="box box-primary" id="Formlist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Self Rating List</h3>
+
+                            </div>
+                            <div class="box-body">
+                                <div id="ListBind" class="table-responsive">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="box box-primary" id="SubList" style="display:none;">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Self Rating Form</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <div class="col-md-12">
+                                    <!-- <div class="box-body user-select: none;" id="HeaderList">  -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <label>Appraisal Name&nbsp;: </label>
+
+                                                <input type="text" class="form-control" id="apprisalname"
+                                                    name="apprisalname" data-bind="value :AppraisalName" disabled />
+                                                <!-- <span
+                                                    data-bind="text : AppraisalName"></span> -->
+                                            </div>
+                                            <!-- <div class="col-md-3" style="display: none;">
+                                                <label>Self Kra Total&nbsp;: </label> <span class="label label-warning"
+                                                    style="font-size: 85%;" id="total_amt">
+                                                </span>
+                                            </div>
+                                            <div class="col-md-3" style="display: none;">
+                                                <label>Self Kra Average Total&nbsp;: </label> <span
+                                                    class="label label-warning" style="font-size: 85%;"
+                                                    id="avg_total_amt">
+                                                </span>
+                                            </div>
+                                            <div class="col-md-3" style="display: none;">
+                                                <label>Self Rating Total&nbsp;: </label> <span
+                                                    class="label label-warning" style="font-size: 85%;"
+                                                    id="rating_total_amt" data-bind="text : rating_total_amt">
+                                                </span>
+                                            </div> -->
+                                            <div class="col-md-3" style="display: none;">
+                                                <label>Self Kra Average Total&nbsp;: </label> <span
+                                                    class="label label-warning" style="font-size: 85%;"
+                                                    id="avg_total_amt">
+                                                </span>
+                                            </div>
+                                            <div class="col-md-3" id='divapprover'>
+                                                <label>1st Level Reviewer:- <font color="red">*</font></label>
+                                                <select class="form-control select2" id="idemployee"
+                                                    style="width: 100%;"
+                                                    data-bind="options: approverlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value : approver"></select>
+                                            </div>
+                                            <div class="col-md-3 form-group" id='div2ndapprover'>
+                                                <label>2nd Level Reviewer:-</label>
+                                                <select class="form-control select2" id="idsecondemployee"
+                                                    style="width: 100%;"
+                                                    data-bind="options: approverlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value : secondapprover"></select>
+                                            </div>
+                                            <div class="col-md-3 form-group" id='div3rdapprover'>
+                                                <label>3rd Level Reviewer:-</label>
+                                                <select class="form-control select2" id="idthirdemployee"
+                                                    style="width: 100%;"
+                                                    data-bind="options: approverlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value : thirdapprover"></select>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-5 form-group">
+                                                <label>Instruction&nbsp;For&nbsp;Appraisee:-</label>
+                                                <textarea id="idinstrcutionremark" cols="80" rows="3"
+                                                    class="form-control" data-bind="value : instructionremark"
+                                                    disabled></textarea>
+                                            </div>
+                                            <div class="col-md-1 form-group"></div>
+                                            <div class="col-md-5 form-group">
+                                                <label>Description&nbsp;of&nbsp;Role&nbsp;(Appraisee):-</label>
+                                                <textarea id="uddescriptionremark" cols="80" rows="3"
+                                                    class="form-control" data-bind="value : descriptionremark"
+                                                    disabled></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+
+                                            <div class="col-md-4 form-group">
+                                                <label>Band:-</label>
+                                                <input type="text" disabled class="form-control" id="idband"
+                                                    data-bind="value: band" />
+                                            </div>
+                                            <div class="col-md-4 form-group" style="display: none;">
+                                                <label>Self Rating:-</label>
+                                                <input type="text" disabled class="form-control" id="idfinalrating"
+                                                    data-bind="value: finalrating" />
+                                            </div>
+                                        </div>
+                                        <!-- <div class="row">
+                                            <div class="col-md-3 form-group">
+                                                <label>Remarks:-</label>
+                                                <textarea id="idempremark" cols="80" rows="3" class="form-control"
+                                                    style="width:500px ;" data-bind="value : empremark"></textarea>
+                                            </div>
+                                        </div> -->
+                                    </div>
+                                    <input type="hidden" id="Rid" name="Rid" data-bind="value: Rid">
+                                    <div class="row">
+                                        <div class="col-md-12 table-responsive"
+                                            style="overflow-x:scroll;overflow-y:scroll;max-height: 500px;">
+                                            <table class="self_reviewrating_mob_view table-responsive table table-bordered table-striped dataTable"
+                                                id="tableloadSelfRating">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="text-center" style="width: 1%;">#</th>
+                                                        <th class="text-center ">KRA</th>
+                                                        <th class="text-center">
+                                                            KPI</th>
+                                                        <th class="text-center" style="display:none;">Weightage
+                                                        </th>
+                                                        <th class="text-center" style="display: none;">
+                                                            Action&nbsp;Plan</th>
+                                                        <th class="text-center">Self&nbsp;Achievement <font color="red">
+                                                                *</font>
+                                                        </th>
+                                                        <th class="text-center">Self&nbsp;Remarks</th>
+
+                                                        <th class="tddisable">
+                                                            Key&nbsp;Performance&nbsp;Indicators&nbsp;id
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach : tblloadSelfRating">
+                                                    <tr>
+                                                        <td style="text-align:center;" data-bind="text :id_kra"
+                                                            id="id_kra">
+                                                        </td>
+                                                        <td id="KeyResultArea" data-bind="text : KeyResultArea"> </td>
+                                                        <td id="id_KeyPerformanceInd"
+                                                            data-bind="text : KeyPerformanceIndicators"></td>
+                                                        <td class="text-center" id="id_Weightage" style="display:none;"
+                                                            data-bind="text : Weightage"></td>
+                                                        <td class="text-center" id="id_ActionPlan"
+                                                            style="display: none;" data-bind="text: ActionPlan"></td>
+                                                        <td class="col-md-3"><select class="form-control autoWithChild"
+                                                                id="id_SelfAchievement"
+                                                                data-bind="options : kraratinglist,  optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----' ,value : SelfAchievementID,attr:{disabled:flagreadonly}"></select>
+                                                        </td>
+                                                        <td class="col-md-3"><textarea id="id_RemarkSelf" rows="2"
+                                                                cols="40" class="form-control autoWithChild"
+                                                                data-bind="value : RemarkSelf,attr:{disabled:flagreadonly}"></textarea>
+                                                        </td>
+
+                                                        <td id="id_KeyPerformanceInd_id"
+                                                            data-bind="text : KeyPerformanceIndicators_id"
+                                                            class="tddisable"></td>
+                                                        <td id="KeyResultArea_id" data-bind="text : KeyResultArea_id"
+                                                            class="tddisable"> </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label>Appraisee Remarks:-</label>
+                                            <font color="red">*</font>
+                                            <textarea id="idempremark" cols="80" rows="3" class="form-control"
+                                                data-bind="value : empremark"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box-footer">
+                                <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSave"
+                                    data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+                                        aria-hidden="true"></i>
+                                    Save</button>
+
+                                <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSubmit"
+                                    data-bind="click: validationSave.bind(this, 'Submit')"><i class="fa fa-floppy-o"
+                                        aria-hidden="true"></i>
+                                    Submit</button>
+
+
+                                <button class="btn bg-orange col-md-1 btn-flat margin"
+                                    data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                        aria-hidden="true"></i>
+                                    Cancel</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+	<script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+	<script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+	<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+	<script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+	<script type='text/javascript'
+		src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+	<script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+	<script type='text/javascript'
+		src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+	<script type='text/javascript'
+		src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+	<script type='text/javascript'
+		src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+    <!-- <script>
+        $table.on('post-body.bs.table', function () {
+          $('.drpItem').select2()
+        })
+      </script> -->
+    <script>
+        // $(function () {
+        //     $('.select2').select2()
+        // })
+    </script>
+    <!-- <script>
+
+        jQuery(document).ready(function () {
+            /* this makes the select/option element be customizable. using select2 */
+            jQuery(".experience-jquerySelect2-tag").select2({ tags: true });
+        });        
+    </script> -->
+    <script>
+        $(document).ready(function () {
+            //  $("#tblPerformanceDevelopment").on("click", "input, select", function() {
+            $("#tblPerformanceDevelopment").on("blur", "input, select", function () {
+                var $selects = $(this).closest('tr').find('td select');
+                var $cells = $(this).closest("tr").find("td input");
+
+                $cells.removeClass("has-error");
+                $selects.removeClass("has-error");
+                $cells.each(function () {
+                    if ($(this).val().trim() === '') {
+                        $(this).addClass("has-error");
+                        $(".display_error").show();
+                    } else {
+                        $cells.removeClass("has-error");
+                    }
+                });
+
+                $selects.each(function () {
+                    if ($(this).val() == '') {
+                        $(this).addClass("has-error");
+                        $(".display_error").show();
+                    } else {
+                        $(this).removeClass("has-error");
+                    }
+                });
+            });
+        });
+
+        $(document).ready(function () {
+            $('#addMore').on('click', function () {
+                var flag = true;
+
+                $("#tblPerformanceDevelopment tbody tr").each(function () {
+                    var sr = $(this).find("td").eq(0).text();
+                    var tt = $(this).find("td").eq(1).find("select option:selected").text();
+                    var tn = $(this).find("td").eq(2).find("select option:selected").text();
+                    var mot = $(this).find("td").eq(3).find("select option:selected").text();
+                    var dtl = $(this).find("td").eq(4).find(":text").val();
+
+                    if ((tt == "---Select---") || (tn == "---Select---") || (mot ==
+                        "---Select---") || (dtl == "")) {
+                        alert("Please fill the valid value");
+                        flag = false;
+                        return false;
+                    } else { }
+                })
+
+                if (flag == true) {
+                    $('#tblPerformanceDevelopment tbody').append($(
+                        '#tblPerformanceDevelopment tbody tr:last').clone());
+                    $('#tblPerformanceDevelopment tr').each(function (i) {
+                        if (i === 0) return;
+                        var selectinput = $(this).find('label');
+                        selectinput.eq(0).attr('id', 'srno' + i).html(i);
+                    });
+                }
+            });
+
+            $(document).on('click', '.remove', function () {
+                var trIndex = $(this).closest("tr").index();
+                if (trIndex > 0) {
+                    $(this).closest("tr").remove();
+                } else {
+                    var rowCount = $('#tblPerformanceDevelopment  >tbody >tr').length;
+                    if (rowCount === 1) {
+                        $('#tblPerformanceDevelopment tbody').append($(
+                            '#tblPerformanceDevelopment tbody tr:last').clone());
+                    }
+                    $(this).closest("tr").remove();
+                    $('#tblPerformanceDevelopment tr').each(function (i) {
+                        var selectinput = $(this).find('label');
+                        selectinput.eq(0).attr('id', 'srno' + i).html(i);
+                    });
+                }
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+
+                    var isActive = "none";
+                    if (menu[j].title == "Self Rating") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+
+                        var isHeaderActive = "none";
+                        if (menu[i].title == "PMS") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadselfratinglist();
+            $('[rel="tooltip"]').tooltip();
+
+        });
+        // CR 04-03-2025 new added
+        $(document).ready(function () {
+            $(document).on("click", ".btnview", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+		 $(document).ready(function () {
+            $(document).on("click", ".btnedit", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // CR 04-03-2025 end
+    </script>
+
+</body>
+
+</html>

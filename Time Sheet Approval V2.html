@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NuSmart Apply TimeSheet</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <link
+        href="https://11644962.app.netsuite.com/core/media/media.nl?id=37385&c=11644962&h=iooibOgoxcVVX8BC8-8GcDOMTe3n2pCIAyEW_wbeq369HstV&_xt=.css"
+        rel="stylesheet" />
+
+    <style>
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        /* ---------------------------
+           Mobile responsiveness fixes
+           --------------------------- */
+        .modal-panel {
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .modal-panel {
+                width: calc(100% - 2rem);
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+        }
+
+        /* Responsive table columns (priority-based hiding) */
+        .col-view-toggle {
+            display: none;
+        }
+
+        .hidden-fields-row {
+            display: none;
+        }
+
+        /* Mobile: <576px */
+        @media (max-width: 575.98px) {
+            .hide-mobile {
+                display: none !important;
+            }
+
+            .col-view-toggle {
+                display: table-cell;
+            }
+        }
+
+        /* Tablet: 576px–768px */
+        @media (min-width: 576px) and (max-width: 767.98px) {
+            .hide-tablet {
+                display: none !important;
+            }
+
+            .col-view-toggle {
+                display: table-cell;
+            }
+        }
+
+        /* Small Laptop: 768px–1024px (show all columns; no View toggle) */
+        @media (min-width: 768px) and (max-width: 1023.98px) {
+            .hide-small-laptop {
+                display: none !important;
+            }
+        }
+
+        /* Make expand button touch-friendly */
+        .row-expand-btn {
+            min-width: 36px;
+            min-height: 36px;
+        }
+
+        #timesheetModal {
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        #timesheetModal>div {
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        .\@2xl\:col-span-2.bg-white.p-8.rounded-xl.shadow-lg.border.border-gray-100.enhanced-card {
+            border: 1px solid #3c8dbc;
+        }
+
+        .overflow-x-auto.rounded-lg.border.border-gray-200 {
+            border: 1px solid #3c8dbc;
+        }
+
+        .bg-white.rounded-lg.shadow-2xl.max-w-2xl.w-full.mx-4.max-h-\[90vh\].overflow-hidden.flex.flex-col {
+            border: 1px solid #3c8dbc;
+
+        }
+
+        div#profile-dropdown {
+            border: 1px solid #3c8dbc;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+
+    <main class="flex-1 ml-0 md:ml-[calc(var(--sidebar-width)+0px)] min-h-screen">
+        <div class="p-6">
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">Review Timesheet</h1>
+                </div>
+
+
+                <div class="flex items-center gap-6">
+                    <div class="relative w-96 mb-hidden">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href: empprofilecheck }">
+
+                                <span class="material-icons-outlined mr-3">
+                                    person_outline
+                                </span>
+
+                                <span data-bind="text: profilesetting"></span>
+                            </a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </header>
+            <div class="relative w-100 desk-hidden">
+                <input id="search-input-new"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                    placeholder="Search for Payslip, Leave Request..." type="text" />
+                <span
+                    class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                <div id="search-suggestions-new"
+                    class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-6" id="summarySection">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 flex flex-col items-center justify-center text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-1">Total</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="text: totalCount">0</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center ml-4">
+                            <span class="material-icons text-blue-600 text-2xl">event</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 flex flex-col items-center justify-center text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-1">Pending</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="text: pendingCount">0</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-yellow-100 flex items-center justify-center ml-4">
+                            <span class="material-icons text-yellow-600 text-2xl">schedule</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 flex flex-col items-center justify-center text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-1">Approved</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="text: approvedCount">0</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center ml-4">
+                            <span class="material-icons text-green-600 text-2xl">check_circle</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 flex flex-col items-center justify-center text-center">
+                            <p class="text-sm font-medium text-gray-600 mb-1">Rejected</p>
+                            <p class="text-3xl font-bold text-gray-900" data-bind="text: rejectedCount">0</p>
+                        </div>
+                        <div class="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center ml-4">
+                            <span class="material-icons text-red-600 text-2xl">cancel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 @2xl:grid-cols-3 gap-8">
+                <div class="@2xl:col-span-2 bg-white p-8 rounded-xl shadow-lg border border-gray-100 enhanced-card">
+                    <div class="flex flex-wrap items-center mb-4 gap-6">
+                        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-4 flex-grow w-full md:w-auto">
+                            <div class="relative w-full md:w-auto md:min-w-[200px]">
+                                <span
+                                    class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                                <input
+                                    class="w-full pl-10 pr-8 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Search by Employee Name" type="text"
+                                    data-bind="value: employeeNameFilter, valueUpdate: 'input'" />
+                                <button
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 p-1 rounded-full"
+                                    data-bind="visible: employeeNameFilter(), click: function() { employeeNameFilter(''); }">
+                                    <span class="material-icons text-sm">clear</span>
+                                </button>
+                            </div>
+                            <div class="flex flex-row items-center gap-2 w-full md:w-auto">
+                                <div class="flex flex-row items-center gap-2 flex-1">
+                                    <div class="relative flex-1">
+                                        <input id="fromDateFilter"
+                                            class="w-full pl-3 pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-500"
+                                            placeholder="From" type="date"
+                                            data-bind="value: fromDateFilter, event: { change: filterTimesheetsByDate }" />
+                                    </div>
+                                    <span class="text-gray-500">-</span>
+                                    <div class="relative flex-1">
+                                        <input id="toDateFilter"
+                                            class="w-full pl-3 pr-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-500"
+                                            placeholder="To" type="date"
+                                            data-bind="value: toDateFilter, event: { change: filterTimesheetsByDate }" />
+                                    </div>
+                                </div>
+                                <button class="text-gray-500 hover:text-gray-700 p-2 rounded-full flex-shrink-0"
+                                    data-bind="click: clearDateFilter">
+                                    <span class="material-icons">clear</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- <div class="flex items-center space-x-2">
+                                <div class="relative">
+                                    <input
+                                        class="w-full pl-3 pr-10 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-500"
+                                        placeholder="From" type="date" />
+                                </div>
+                                <span class="text-gray-500">-</span>
+                                <div class="relative">
+                                    <input
+                                        class="w-full pl-3 pr-10 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-500"
+                                        placeholder="To" type="date" />
+                                </div>
+                                <button class="text-gray-500 hover:text-gray-700 p-2 rounded-full">
+                                    <span class="material-icons">clear</span>
+                                </button>
+                            </div> -->
+                        <div class="flex flex-wrap items-center gap-3 ml-auto"
+                            data-bind="visible: activeTab() === 'pending' && selectedCount() > 0">
+                            <!-- <span data-bind="visible: selectedCount() > 0"
+                                    class="text-sm text-gray-600 bg-blue-100 px-3 py-1 rounded-full">
+                                    <span data-bind="text: selectedCount"></span> selected
+                                </span> -->
+
+                            <button data-bind="click: bulkRejectTimesheets"
+                                class="bg-red-500 text-white px-6 py-3 rounded-lg flex items-center hover:bg-red-600 whitespace-nowrap font-medium shadow-md hover:shadow-lg transition-all duration-200">
+                                <span class="material-icons mr-2">cancel</span>
+                                Bulk Reject
+                            </button>
+
+                            <button data-bind="click: bulkApproveTimesheets"
+                                class="bg-green-500 text-white px-6 py-3 rounded-lg flex items-center hover:bg-green-600 whitespace-nowrap font-medium shadow-md hover:shadow-lg transition-all duration-200">
+                                <span class="material-icons mr-2">check_circle_outline</span>
+                                Bulk Approve
+                            </button>
+                        </div>
+                    </div>
+                    <div class="">
+                        <nav aria-label="Tabs" class="-mb-px flex flex-wrap gap-3">
+                            <button data-bind="click: switchToPendingTab"
+                                class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-yellow-300 hover:bg-yellow-200 active:bg-yellow-300 active:text-yellow-900">
+                                Pending
+                                <!-- <span
+                                    data-bind="css: { 'bg-yellow-100 text-yellow-800': activeTab() === 'pending', 'bg-yellow-100 text-yellow-800': activeTab() !== 'pending' }"
+                                    class="ml-2 py-0.5 px-2.5 rounded-full text-xs font-medium"></span> -->
+                            </button>
+                            <button data-bind="click: switchToApprovedTab"
+                                class="px-4 py-2 bg-green-100 text-green-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-green-300 hover:bg-green-200 active:bg-green-300 active:text-green-900">
+                                Approved
+                                <!-- <span
+                                    data-bind="css: { 'bg-green-200 text-green-900': activeTab() === 'approved', 'bg-green-100 text-green-800': activeTab() !== 'approved' }"
+                                    class="ml-2 py-0.5 px-2.5 rounded-full text-xs font-medium"></span> -->
+                            </button>
+                            <button data-bind="click: switchToRejectedTab"
+                                class="px-4 py-2 bg-red-100 text-red-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 border border-red-300 hover:bg-red-200 active:bg-red-300 active:text-red-900">
+                                Rejected
+                                <!-- <span
+                                    data-bind="css: { 'bg-red-200 text-red-900': activeTab() === 'rejected', 'bg-red-100 text-red-800': activeTab() !== 'rejected' }"
+                                    class="ml-2 py-0.5 px-2.5 rounded-full text-xs font-medium"></span> -->
+                            </button>
+                        </nav>
+                    </div>
+                    <div class="py-8" data-bind="visible: activeTab() === 'pending'">
+                        <div class="overflow-x-auto rounded-lg border border-gray-200">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="text-sm font-semibold text-gray-600 border-b bg-gray-50">
+                                        <th class="p-4 w-12"><input type="checkbox"
+                                                data-bind="checked: selectAll, event: { change: toggleSelectAll }" />
+                                        </th>
+                                        <th class="p-4 col-view-toggle"></th>
+                                        <th class="p-4 hide-mobile hide-tablet">EMPLOYEE</th>
+                                        <th class="p-4 hide-mobile hide-tablet">DOCUMENT NO.</th>
+                                        <th class="p-4">DATE</th>
+                                        <th class="p-4 text-right hide-mobile hide-tablet">HOURS</th>
+                                        <th class="p-4 text-center">STATUS</th>
+                                        <!-- <th class="p-4 text-center">ACTIONS</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody data-bind="foreach: paginatedPendingList">
+                                    <tr data-bind="click: function() { $parent.selectedDocument($data.DocumentNo); }, 
+                                    css: { 'document-active': $parent.selectedDocument() === DocumentNo }"
+                                        class="border-b hover:bg-blue-50 cursor-pointer transition-colors duration-200">
+                                        <td class="p-4"
+                                            data-bind="click: function(data, event) { event.stopPropagation(); }">
+                                            <input type="checkbox"
+                                                data-bind="checked: $parent.selectedTimesheets().indexOf($data.DocumentNo) !== -1, click: function(data, event) { $parent.toggleTimesheetSelection($data, event); return true; }" />
+                                        </td>
+                                        <td class="p-2 text-center col-view-toggle"
+                                            data-bind="visible: $root.anyColumnsHidden(), click: function(data, event) { event.stopPropagation(); $root.toggleRowExpand($data); }">
+                                            <button type="button"
+                                                class="row-expand-btn inline-flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
+                                                data-bind="attr: { 'aria-expanded': $root.isRowExpanded($data) }">
+                                                <span class="text-lg font-bold leading-none"
+                                                    data-bind="text: $root.isRowExpanded($data) ? '-' : '+'"></span>
+                                            </button>
+                                        </td>
+                                        <td class="p-4 hide-mobile hide-tablet">
+                                            <div class="flex items-center">
+                                                <img alt="Employee avatar" class="rounded-full w-10 h-10 mr-3"
+                                                    data-bind="attr: { src: $parent.userimageUrl() || '' }" />
+                                                <div>
+                                                    <div class="font-semibold" data-bind="text: EmpName"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: EmpID"></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 hide-mobile hide-tablet">
+                                            <span class="text-gray-700 font-medium" data-bind="text: DocumentNo"></span>
+                                        </td>
+                                        <td class="p-4 text-blue-600 font-semibold hover:underline"
+                                            data-bind="text: ReqDate, click: function(data, event) { event.stopPropagation(); $parent.openTimesheetModal($data); }">
+                                        </td>
+                                        <td class="p-4 text-gray-700 font-medium text-right hide-mobile hide-tablet"
+                                            data-bind="text: duration">
+                                        </td>
+                                        <td class="p-4 text-center">
+                                            <span
+                                                class="bg-yellow-100 text-yellow-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full"
+                                                data-bind="text: statusSting || 'Pending'"></span>
+                                        </td>
+                                        <!-- <td class="p-4 text-center">
+                                            <button
+                                                data-bind="click: function() { $parent.singleapproveTimesheet($data); }"
+                                                class="text-green-600 hover:text-green-800 px-3 py-2 rounded-lg text-sm mr-2 bg-green-50 hover:bg-green-100 transition-colors duration-200">
+                                                <span class="material-icons align-middle text-lg">check_circle</span>
+                                            </button>
+                                            <button
+                                                data-bind="click: function() { $parent.singlerejectTimesheet($data); }"
+                                                class="text-red-600 hover:text-red-800 px-3 py-2 rounded-lg text-sm bg-red-50 hover:bg-red-100 transition-colors duration-200">
+                                                <span class="material-icons align-middle text-lg">cancel</span>
+                                            </button>
+                                        </td> -->
+                                    </tr>
+                                    <tr class="bg-gray-50"
+                                        data-bind="visible: $root.anyColumnsHidden() && $root.isRowExpanded($data)">
+                                        <td class="p-4" colspan="12">
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                                                data-bind="foreach: $root.hiddenFieldsFor($data)">
+                                                <div class="flex justify-between gap-4 border border-gray-200 rounded-md px-3 py-2 bg-white">
+                                                    <span class="text-sm text-gray-500" data-bind="text: label"></span>
+                                                    <span class="text-sm font-semibold text-gray-800 text-right break-words"
+                                                        data-bind="text: value"></span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="py-8" data-bind="visible: activeTab() === 'approved'">
+                        <div class="overflow-x-auto rounded-lg border border-gray-200">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="text-sm font-semibold text-gray-600 border-b bg-gray-50">
+                                        <th class="p-4 col-view-toggle"></th>
+                                        <th class="p-4 hide-mobile hide-tablet">EMPLOYEE</th>
+                                        <th class="p-4 hide-mobile hide-tablet">DOCUMENT NO.</th>
+                                        <th class="p-4">DATE</th>
+                                        <th class="p-4 text-right hide-mobile hide-tablet">HOURS</th>
+                                        <th class="p-4 text-center">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-bind="foreach: paginatedApprovedList">
+                                    <tr data-bind="click: function() { $parent.selectedDocument($data.DocumentNo); }, 
+                                    css: { 'document-active': $parent.selectedDocument() === DocumentNo }"
+                                        class="border-b hover:bg-blue-50 cursor-pointer transition-colors duration-200">
+                                        <td class="p-2 text-center col-view-toggle"
+                                            data-bind="visible: $root.anyColumnsHidden(), click: function(data, event) { event.stopPropagation(); $root.toggleRowExpand($data); }">
+                                            <button type="button"
+                                                class="row-expand-btn inline-flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
+                                                data-bind="attr: { 'aria-expanded': $root.isRowExpanded($data) }">
+                                                <span class="text-lg font-bold leading-none"
+                                                    data-bind="text: $root.isRowExpanded($data) ? '-' : '+'"></span>
+                                            </button>
+                                        </td>
+                                        <td class="p-4 hide-mobile hide-tablet">
+                                            <div class="flex items-center">
+                                                <img alt="Employee avatar" class="rounded-full w-10 h-10 mr-3"
+                                                    data-bind="attr: { src: $parent.userimageUrl() || '' }" />
+                                                <div>
+                                                    <div class="font-semibold" data-bind="text: EmpName"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: EmpID"></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 hide-mobile hide-tablet">
+                                            <span class="text-gray-700 font-medium" data-bind="text: DocumentNo"></span>
+                                        </td>
+                                        <td class="p-4 text-blue-600 font-semibold hover:underline"
+                                            data-bind="text: ReqDate, click: function(data, event) { event.stopPropagation(); $parent.openTimesheetModal($data); }">
+                                        </td>
+                                        <td class="p-4 text-gray-700 font-medium text-right hide-mobile hide-tablet"
+                                            data-bind="text: duration">
+                                        </td>
+                                        <td class="p-4 text-center">
+                                            <span
+                                                class="bg-green-100 text-green-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full"
+                                                data-bind="text: statusSting || 'Approved'"></span>
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-gray-50"
+                                        data-bind="visible: $root.anyColumnsHidden() && $root.isRowExpanded($data)">
+                                        <td class="p-4" colspan="12">
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                                                data-bind="foreach: $root.hiddenFieldsFor($data)">
+                                                <div class="flex justify-between gap-4 border border-gray-200 rounded-md px-3 py-2 bg-white">
+                                                    <span class="text-sm text-gray-500" data-bind="text: label"></span>
+                                                    <span class="text-sm font-semibold text-gray-800 text-right break-words"
+                                                        data-bind="text: value"></span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="py-8" data-bind="visible: activeTab() === 'rejected'">
+                        <div class="overflow-x-auto rounded-lg border border-gray-200">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="text-sm font-semibold text-gray-600 border-b bg-gray-50">
+                                        <th class="p-4 col-view-toggle"></th>
+                                        <th class="p-4 hide-mobile hide-tablet">EMPLOYEE</th>
+                                        <th class="p-4 hide-mobile hide-tablet">DOCUMENT NO.</th>
+                                        <th class="p-4">DATE</th>
+                                        <th class="p-4 text-right hide-mobile hide-tablet">HOURS</th>
+                                        <th class="p-4 text-center">STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-bind="foreach: paginatedRejectedList">
+                                    <tr data-bind="click: function() { $parent.selectedDocument($data.DocumentNo); }, 
+                                    css: { 'document-active': $parent.selectedDocument() === DocumentNo }"
+                                        class="border-b hover:bg-blue-50 cursor-pointer transition-colors duration-200">
+                                        <td class="p-2 text-center col-view-toggle"
+                                            data-bind="visible: $root.anyColumnsHidden(), click: function(data, event) { event.stopPropagation(); $root.toggleRowExpand($data); }">
+                                            <button type="button"
+                                                class="row-expand-btn inline-flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-700"
+                                                data-bind="attr: { 'aria-expanded': $root.isRowExpanded($data) }">
+                                                <span class="text-lg font-bold leading-none"
+                                                    data-bind="text: $root.isRowExpanded($data) ? '-' : '+'"></span>
+                                            </button>
+                                        </td>
+                                        <td class="p-4 hide-mobile hide-tablet">
+                                            <div class="flex items-center">
+                                                <img alt="Employee avatar" class="rounded-full w-10 h-10 mr-3"
+                                                    data-bind="attr: { src: $parent.userimageUrl() || '' }" />
+                                                <div>
+                                                    <div class="font-semibold" data-bind="text: EmpName"></div>
+                                                    <div class="text-sm text-gray-500" data-bind="text: EmpID"></div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4 hide-mobile hide-tablet">
+                                            <span class="text-gray-700 font-medium" data-bind="text: DocumentNo"></span>
+                                        </td>
+                                        <td class="p-4 text-blue-600 font-semibold hover:underline"
+                                            data-bind="text: ReqDate, click: function(data, event) { event.stopPropagation(); $parent.openTimesheetModal($data); }">
+                                        </td>
+                                        <td class="p-4 text-gray-700 font-medium text-right hide-mobile hide-tablet"
+                                            data-bind="text: duration">
+                                        </td>
+                                        <td class="p-4 text-center">
+                                            <span
+                                                class="bg-red-100 text-red-800 text-xs font-medium mr-2 px-2.5 py-0.5 rounded-full"
+                                                data-bind="text: statusSting || 'Rejected'"></span>
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-gray-50"
+                                        data-bind="visible: $root.anyColumnsHidden() && $root.isRowExpanded($data)">
+                                        <td class="p-4" colspan="12">
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3"
+                                                data-bind="foreach: $root.hiddenFieldsFor($data)">
+                                                <div class="flex justify-between gap-4 border border-gray-200 rounded-md px-3 py-2 bg-white">
+                                                    <span class="text-sm text-gray-500" data-bind="text: label"></span>
+                                                    <span class="text-sm font-semibold text-gray-800 text-right break-words"
+                                                        data-bind="text: value"></span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6 mt-4"
+                        data-bind="visible: totalItems() > 0">
+                        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+                            <div>
+                                <p class="text-sm text-gray-700">
+                                    Showing
+                                    <span class="font-medium" data-bind="text: startItem"></span>
+                                    to
+                                    <span class="font-medium" data-bind="text: endItem"></span>
+                                    of
+                                    <span class="font-medium" data-bind="text: totalItems"></span>
+                                    results
+                                </p>
+                            </div>
+                            <div>
+                                <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
+                                    aria-label="Pagination">
+                                    <button
+                                        class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                        data-bind="click: previousPage, enable: showPrevious, css: { 'bg-gray-100 text-gray-400 cursor-not-allowed': !showPrevious(), 'hover:bg-gray-50': showPrevious() }">
+                                        <span class="sr-only">Previous</span>
+                                        <span aria-hidden="true" class="text-base leading-none">←</span>
+                                    </button>
+                                    <!-- ko foreach: paginationPages -->
+                                    <button
+                                        class="relative inline-flex items-center px-4 py-2 border text-sm font-medium"
+                                        data-bind="text: $data, click: function() { $parent.goToPage($data); }, css: { 'z-10 bg-blue-50 border-blue-500 text-blue-600': $parent.currentPage() === $data, 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50': $parent.currentPage() !== $data }">
+                                    </button>
+                                    <!-- /ko -->
+                                    <button
+                                        class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed"
+                                        data-bind="click: nextPage, enable: showNext, css: { 'bg-gray-100 text-gray-400 cursor-not-allowed': !showNext(), 'hover:bg-gray-50': showNext() }">
+                                        <span class="sr-only">Next</span>
+                                        <span aria-hidden="true" class="text-base leading-none">→</span>
+                                    </button>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 enhanced-card">
+                
+                    <div data-bind="if: !selectedDocument()">
+                        <div class="flex flex-col items-center justify-center text-center h-full py-16">
+                            <span class="material-icons text-gray-300 text-8xl mb-6">ballot</span>
+                            <h2 class="text-2xl font-semibold text-gray-700 mb-3">Select a document to view details</h2>
+                            <p class="text-gray-500 text-lg">Please select a time sheet from the list to see the full
+                                breakdown.</p>
+                        </div>
+                    </div>
+                   
+                    <div data-bind="if: selectedDocument()">
+                        <div
+                            data-bind="with: (activeTab() === 'pending' ? filteredPendingTimesheetList() : activeTab() === 'approved' ? filteredApprovedTimesheetList() : filteredRejectedTimesheetList()).find(function(item) { return item.DocumentNo === selectedDocument(); })">
+                            <h2 class="text-3xl font-bold text-gray-800 mb-6" data-bind="text: DocumentNo"></h2>
+                            <div class="flex items-center mb-8 p-4 bg-gray-50 rounded-lg">
+                                <img data-bind="attr: { src: $parent.userimageUrl() || '' }" alt="Employee avatar"
+                                    class="rounded-full w-20 h-20 mr-6" />
+                                <div>
+                                    <div class="font-bold text-xl text-gray-800" data-bind="text: EmpName"></div>
+                                    <div class="text-sm text-gray-600 font-medium" data-bind="text: EmpID"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-500">Date</span>
+                                    <span class="font-semibold text-gray-800" data-bind="text: ReqDate"></span>
+                                </div>
+                                <div class="space-y-4">
+                                    
+                                    <div class="border rounded-md p-4">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-gray-500">Project</span>
+                                            <span class="font-semibold text-gray-800"
+                                                data-bind="text: projectName || 'N/A'"></span>
+                                        </div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-gray-500">Task</span>
+                                            <span class="font-semibold text-gray-800"
+                                                data-bind="text: taskName || 'N/A'"></span>
+                                        </div>
+                                        <div class="flex justify-between items-start mb-2">
+                                            <span class="text-gray-500">Memo</span>
+                                            <span class="font-semibold text-gray-800" data-bind="text: 'N/A'"></span>
+                                        </div>
+                                        <div class="flex justify-between font-semibold">
+                                            <span class="text-gray-500">Hours</span>
+                                            <span class="text-gray-800" data-bind="text: duration + ' hrs'"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between font-bold text-lg border-t pt-4 mt-4">
+                                    <span class="text-gray-800">Total Working Hours</span>
+                                    <span data-bind="text: duration + ' hrs'"></span>
+                                </div>
+                                <div class="mt-8 flex justify-between items-center">
+                                    <span class="text-sm font-semibold text-gray-500">Status: <span class="text-red-600"
+                                            data-bind="text: statusSting || 'Pending'"></span></span>
+                                </div>
+
+                            </div>
+                            
+                            <div class="mt-8 flex flex-wrap justify-end gap-3"
+                                data-bind="visible: $parent.activeTab() === 'pending'">
+                                <button data-bind="click: function() { $parent.singlerejectTimesheet($data); }"
+                                    class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 font-medium shadow-md hover:shadow-lg transition-all duration-200">
+                                    Reject
+                                </button>
+                                <button data-bind="click: function() { $parent.singleapproveTimesheet($data); }"
+                                    class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 font-medium shadow-md hover:shadow-lg transition-all duration-200">
+                                    Approve
+                                </button>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+                    if (menu[i].ChkHeader === true && !["My Space", "Organizational Chart", "Emp Changes Request Form V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Time Sheet Entry V2") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timesheet Details Modal -->
+        <div id="timesheetModal"
+            class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center"
+            data-bind="click: function(data, event) { if (event.target === event.currentTarget) closeTimesheetModal(); }">
+            <div
+                class="modal-panel bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+                <!-- Blue Header -->
+                <div class="bg-blue-600 px-6 py-4 flex justify-between items-center">
+                    <h2 class="text-2xl font-bold text-white">Timesheet Details</h2>
+                    <button id="closeTimesheetModal" class="text-white hover:text-gray-200 text-2xl font-bold"
+                        data-bind="click: closeTimesheetModal">&times;</button>
+                </div>
+
+                <!-- White Content Area -->
+                <div class="flex-1 overflow-y-auto p-6" data-bind="if: selectedDocument()">
+                    <div
+                        data-bind="with: (activeTab() === 'pending' ? filteredPendingTimesheetList() : activeTab() === 'approved' ? filteredApprovedTimesheetList() : filteredRejectedTimesheetList()).find(function(item) { return item.DocumentNo === selectedDocument(); })">
+
+                        <!-- Key-Value Pairs with Separators -->
+                        <div class="space-y-0">
+                            <!-- EMPLOYEE -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">EMPLOYEE</span>
+                                <span class="text-gray-800 font-semibold text-right" data-bind="text: EmpName"></span>
+                            </div>
+
+                            <!-- DOCUMENT NO -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">DOCUMENT NO</span>
+                                <span class="text-gray-800 font-semibold text-right"
+                                    data-bind="text: DocumentNo"></span>
+                            </div>
+
+                            <!-- DATE -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">DATE</span>
+                                <span class="text-gray-800 font-semibold text-right" data-bind="text: ReqDate"></span>
+                            </div>
+
+                            <!-- STATUS -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">STATUS</span>
+                                <span class="font-bold text-right"
+                                    data-bind="css: { 'text-yellow-600': $parent.activeTab() === 'pending', 'text-green-600': $parent.activeTab() === 'approved', 'text-red-600': $parent.activeTab() === 'rejected' },
+                                    text: statusSting || ($parent.activeTab() === 'pending' ? 'Pending' : $parent.activeTab() === 'approved' ? 'Approved' : 'Rejected')"></span>
+                            </div>
+
+                            <!-- HOURS -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">HOURS</span>
+                                <span class="text-gray-800 font-semibold text-right"
+                                    data-bind="text: duration + ' hrs'"></span>
+                            </div>
+
+                            <!-- PROJECT -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">PROJECT</span>
+                                <span class="text-green-600 font-semibold text-right"
+                                    data-bind="text: projectName || 'N/A'"></span>
+                            </div>
+
+                            <!-- TASK -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">TASK</span>
+                                <span class="text-green-600 font-semibold text-right"
+                                    data-bind="text: taskName || 'N/A'"></span>
+                            </div>
+
+                            <!-- MEMO -->
+                            <div class="flex justify-between items-start py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">MEMO</span>
+                                <span class="text-gray-800 font-semibold text-right"
+                                    data-bind="text:memo || 'N/A'"></span>
+                            </div>
+
+                            <!-- EMPLOYEE ID -->
+                            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                                <span class="text-gray-600 font-medium">EMPLOYEE ID</span>
+                                <span class="text-gray-800 font-semibold text-right" data-bind="text: EmpID"></span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-6 flex flex-wrap justify-end gap-3 items-center">
+                            <!-- Update/Save button - First position -->
+                            <button
+                                data-bind="visible: $parent.activeTab && $parent.activeTab() === 'pending', click: function() { $parent.handleUpdateClick($data); }, text: $parent.updateButtonText"
+                                class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 font-medium transition-all duration-200">
+                            </button>
+
+                            <!-- OT Cancel Checkbox - Hidden initially, appears after Update click -->
+                            <div class="flex items-center" data-bind="visible: $root.showOTCancel">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox"
+                                        data-bind="checked: $root.otCancelChecked, click: function() { return true; }">
+                                    <span class="ml-2 text-sm font-medium text-gray-900">OT Cancel</span>
+                                </label>
+                            </div>
+
+                            <!-- Approve and Reject buttons - only show in Pending tab -->
+                            <button
+                                data-bind="visible: $parent.activeTab && $parent.activeTab() === 'pending', click: function() { $parent.singlerejectTimesheet($data); $parent.closeTimesheetModal(); }"
+                                class="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600 font-medium transition-all duration-200">
+                                Reject
+                            </button>
+                            <button
+                                data-bind="visible: $parent.activeTab && $parent.activeTab() === 'pending', click: function() { $parent.singleapproveTimesheet($data); $parent.closeTimesheetModal(); }"
+                                class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 font-medium transition-all duration-200">
+                                Approve
+                            </button>
+
+                            <!-- Cancel button - always visible -->
+                            <button data-bind="click: function() { $parent.closeTimesheetModal(); }"
+                                class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-600 font-medium transition-all duration-200">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Light Gray Footer -->
+                <!-- <div class="bg-gray-100 px-6 py-4 flex justify-end border-t border-gray-200">
+                    <button data-bind="click: closeTimesheetModal"
+                        class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300 font-medium transition-all duration-200">
+                        Close
+                    </button>
+                </div> -->
+            </div>
+        </div>
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+        </script>
+        <script type="text/javascript">
+            var viewModel;
+            function ViewModel() {
+                var self = this;
+                self.userName = ko.observable('');
+                self.menulistforsearch = ko.observableArray();
+                self.empprofilecheck = ko.observable('');
+                self.profilesetting = ko.observable('');
+
+                self.userimageUrl = ko.observable('');
+                self.usersupervisor = ko.observable('');
+                self.userdepartment = ko.observable('');
+                self.userjoiningDate = ko.observable('');
+                self.userExpenseor = ko.observable('');
+                self.userinternalId = ko.observable('');
+                self.usercompanyname = ko.observable('');
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('JCV')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('JCV & Associate') === 0) {
+                            return 'JCV & Associates';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+
+                self.pendingtimesheetlist = ko.observableArray();
+                self.approvetimesheetlist = ko.observableArray();
+                self.rejectedtimesheetlist = ko.observableArray();
+                self.ReqDate = ko.observable();
+                self.selectedDocument = ko.observable();
+                self.selectAll = ko.observable(false);
+                self.selectedTimesheets = ko.observableArray([]);
+                self.activeTab = ko.observable('pending');
+                self.fromDateFilter = ko.observable('');
+                self.toDateFilter = ko.observable('');
+                self.employeeNameFilter = ko.observable('');
+                self.filterTimesheetsByDateRange = function (timesheetList) {
+                    var fromDate = self.fromDateFilter();
+                    var toDate = self.toDateFilter();
+
+                    //  console.log('Date filter - From:', fromDate, 'To:', toDate);
+
+                    if (!fromDate && !toDate) {
+                        return timesheetList;
+                    }
+                    return timesheetList.filter(function (timesheet) {
+                        var timesheetDate = self.parseTimesheetDate(timesheet.ReqDate);
+                        if (!timesheetDate) return false;
+
+                        // Normalize all dates to YYYY-MM-DD format for comparison
+                        var timesheetDateStr = timesheetDate.getFullYear() + '-' +
+                            String(timesheetDate.getMonth() + 1).padStart(2, '0') + '-' +
+                            String(timesheetDate.getDate()).padStart(2, '0');
+
+                        var isAfterFromDate = !fromDate || timesheetDateStr >= fromDate;
+                        var isBeforeToDate = !toDate || timesheetDateStr <= toDate;
+
+                        //  console.log('Timesheet date:', timesheet.ReqDate, 'Parsed:', timesheetDateStr, 'From check:', isAfterFromDate, 'To check:', isBeforeToDate);
+
+                        return isAfterFromDate && isBeforeToDate;
+                    });
+                };
+                self.parseTimesheetDate = function (dateString) {
+                    if (!dateString) return null;
+
+                    // Handle different date formats that might come from the backend
+                    // Format: "24/09/2025" or "2025-09-24" or "09/24/2025"
+                    var date;
+                    if (dateString.includes('/')) {
+                        var parts = dateString.split('/');
+                        if (parts.length === 3) {
+                            // Check if it's DD/MM/YYYY or MM/DD/YYYY format
+                            if (parts[0].length === 2 && parts[1].length === 2) {
+                                // DD/MM/YYYY format
+                                date = new Date(parts[2], parts[1] - 1, parts[0]);
+                            } else {
+                                // Try MM/DD/YYYY format
+                                date = new Date(parts[2], parts[0] - 1, parts[1]);
+                            }
+                        }
+                    } else if (dateString.includes('-')) {
+                        // YYYY-MM-DD format
+                        date = new Date(dateString);
+                    } else {
+                        // Try parsing as is
+                        date = new Date(dateString);
+                    }
+                    return isNaN(date.getTime()) ? null : date;
+                };
+                self.filterTimesheetsByDate = function () {
+                    // This function is called when date inputs change
+                    // The computed observables will automatically update the filtered lists
+                };
+
+                self.clearDateFilter = function () {
+                    self.fromDateFilter('');
+                    self.toDateFilter('');
+                };
+
+                // Function to filter timesheets by employee name
+                self.filterTimesheetsByEmployeeName = function (timesheetList) {
+                    var employeeFilter = self.employeeNameFilter();
+                    if (!employeeFilter || employeeFilter.trim() === '') {
+                        return timesheetList;
+                    }
+                    var searchTerm = employeeFilter.toLowerCase().trim();
+                    return timesheetList.filter(function (timesheet) {
+                        var empName = (timesheet.EmpName || '').toLowerCase();
+                        var empID = (timesheet.EmpID || '').toLowerCase();
+                        return empName.includes(searchTerm) || empID.includes(searchTerm);
+                    });
+                };
+
+                // Computed observables for filtered timesheet lists
+                self.filteredPendingTimesheetList = ko.computed(function () {
+                    var filteredByDate = self.filterTimesheetsByDateRange(self.pendingtimesheetlist());
+                    return self.filterTimesheetsByEmployeeName(filteredByDate);
+                });
+
+                self.filteredApprovedTimesheetList = ko.computed(function () {
+                    var filteredByDate = self.filterTimesheetsByDateRange(self.approvetimesheetlist());
+                    return self.filterTimesheetsByEmployeeName(filteredByDate);
+                });
+
+                self.filteredRejectedTimesheetList = ko.computed(function () {
+                    var filteredByDate = self.filterTimesheetsByDateRange(self.rejectedtimesheetlist());
+                    return self.filterTimesheetsByEmployeeName(filteredByDate);
+                });
+
+                /* Summary counts */
+                self.pendingCount = ko.computed(function () {
+                    return self.filteredPendingTimesheetList().length;
+                });
+                self.approvedCount = ko.computed(function () {
+                    return self.filteredApprovedTimesheetList().length;
+                });
+                self.rejectedCount = ko.computed(function () {
+                    return self.filteredRejectedTimesheetList().length;
+                });
+                self.totalCount = ko.computed(function () {
+                    return self.pendingCount() + self.approvedCount() + self.rejectedCount();
+                });
+
+                /* Responsive table behavior (column hiding + row expand for hidden values) */
+                self.viewportWidth = ko.observable(window.innerWidth || 1024);
+
+                self.anyColumnsHidden = ko.computed(function () {
+                    var w = self.viewportWidth();
+                    return w < 768; // View toggle only when columns are hidden (mobile/tablet)
+                });
+
+                self._expandedDocumentNos = ko.observableArray([]);
+                self.isRowExpanded = function (row) {
+                    if (!row || !row.DocumentNo) return false;
+                    return self._expandedDocumentNos.indexOf(row.DocumentNo) !== -1;
+                };
+                self.toggleRowExpand = function (row) {
+                    if (!row || !row.DocumentNo) return;
+                    var docNo = row.DocumentNo;
+                    var expanded = self._expandedDocumentNos();
+                    var idx = expanded.indexOf(docNo);
+                    if (idx === -1) {
+                        self._expandedDocumentNos.push(docNo);
+                    } else {
+                        self._expandedDocumentNos.splice(idx, 1);
+                    }
+                };
+
+                self._statusLabelForRow = function (row) {
+                    if (row && row.statusSting) return row.statusSting;
+                    if (self.activeTab() === 'approved') return 'Approved';
+                    if (self.activeTab() === 'rejected') return 'Rejected';
+                    return 'Pending';
+                };
+
+                self.hiddenFieldsFor = function (row) {
+                    var w = self.viewportWidth();
+                    var hidden = [];
+
+                    if (w < 768) {
+                        hidden.push({ label: 'Employee', value: (row && row.EmpName) ? row.EmpName : '' });
+                        hidden.push({ label: 'Employee ID', value: (row && row.EmpID) ? row.EmpID : '' });
+                        hidden.push({ label: 'Document No.', value: (row && row.DocumentNo) ? row.DocumentNo : '' });
+                        hidden.push({ label: 'Hours', value: (row && row.duration != null) ? row.duration : '' });
+                    }
+
+                    return hidden;
+                };
+
+                // Keep viewport width in sync (touch-friendly, no layout thrash)
+                (function () {
+                    var resizeTimer = null;
+                    window.addEventListener('resize', function () {
+                        if (resizeTimer) clearTimeout(resizeTimer);
+                        resizeTimer = setTimeout(function () {
+                            self.viewportWidth(window.innerWidth || 1024);
+                        }, 100);
+                    });
+                })();
+
+                // Pagination Logic
+                self.currentPage = ko.observable(1);
+                self.itemsPerPage = 10;
+                self.totalItems = ko.observable(0);
+                self.totalPages = ko.observable(0);
+                self.paginationPages = ko.observableArray([]);
+
+                self.currentFullList = ko.computed(function () {
+                    if (self.activeTab() === 'pending') {
+                        return self.filteredPendingTimesheetList();
+                    } else if (self.activeTab() === 'approved') {
+                        return self.filteredApprovedTimesheetList();
+                    } else if (self.activeTab() === 'rejected') {
+                        return self.filteredRejectedTimesheetList();
+                    }
+                    return [];
+                });
+
+                self.updatePagination = function () {
+                    var list = self.currentFullList();
+                    var total = list.length;
+                    self.totalItems(total);
+
+                    var totalPages = Math.ceil(total / self.itemsPerPage) || 1;
+                    self.totalPages(totalPages);
+
+                    if (self.currentPage() > totalPages) {
+                        self.currentPage(1);
+                    }
+
+                    var pages = [];
+                    var current = self.currentPage();
+                    var startPage = Math.max(1, current - 2);
+                    var endPage = Math.min(totalPages, current + 2);
+
+                    for (var i = startPage; i <= endPage; i++) {
+                        pages.push(i);
+                    }
+                    self.paginationPages(pages);
+                };
+
+                // Watch for list changes to update pagination
+                self.currentFullList.subscribe(function () {
+                    self.updatePagination();
+                });
+
+                // Also watch active tab to reset page
+                self.activeTab.subscribe(function () {
+                    self.currentPage(1);
+                    self.updatePagination();
+                });
+
+                self.goToPage = function (page) {
+                    if (page >= 1 && page <= self.totalPages()) {
+                        self.currentPage(page);
+                        self.updatePagination();
+                    }
+                };
+
+                self.nextPage = function () {
+                    if (self.currentPage() < self.totalPages()) {
+                        self.goToPage(self.currentPage() + 1);
+                    }
+                };
+
+                self.previousPage = function () {
+                    if (self.currentPage() > 1) {
+                        self.goToPage(self.currentPage() - 1);
+                    }
+                };
+
+                self.startItem = ko.computed(function () {
+                    if (self.totalItems() === 0) return 0;
+                    return ((self.currentPage() - 1) * self.itemsPerPage) + 1;
+                });
+
+                self.endItem = ko.computed(function () {
+                    var end = self.currentPage() * self.itemsPerPage;
+                    return Math.min(end, self.totalItems());
+                });
+
+                self.showPrevious = ko.computed(function () {
+                    return self.currentPage() > 1;
+                });
+
+                self.showNext = ko.computed(function () {
+                    return self.currentPage() < self.totalPages();
+                });
+
+                // Paginated Lists
+                self.paginatedPendingList = ko.computed(function () {
+                    var list = self.filteredPendingTimesheetList();
+                    var startIndex = (self.currentPage() - 1) * self.itemsPerPage;
+                    var endIndex = startIndex + self.itemsPerPage;
+                    return list.slice(startIndex, endIndex);
+                });
+
+                self.paginatedApprovedList = ko.computed(function () {
+                    var list = self.filteredApprovedTimesheetList();
+                    var startIndex = (self.currentPage() - 1) * self.itemsPerPage;
+                    var endIndex = startIndex + self.itemsPerPage;
+                    return list.slice(startIndex, endIndex);
+                });
+
+                self.paginatedRejectedList = ko.computed(function () {
+                    var list = self.filteredRejectedTimesheetList();
+                    var startIndex = (self.currentPage() - 1) * self.itemsPerPage;
+                    var endIndex = startIndex + self.itemsPerPage;
+                    return list.slice(startIndex, endIndex);
+                });
+
+                // Function to open timesheet modal
+                self.openTimesheetModal = function (timesheet) {
+                    if (timesheet && timesheet.DocumentNo) {
+                        self.selectedDocument(timesheet.DocumentNo);
+
+                        // Reset OT Cancel state
+                        self.showOTCancel(false);
+                        self.otCancelChecked(false);
+                        self.updateButtonText('Cancel OT');
+
+                        var modal = document.getElementById('timesheetModal');
+                        if (modal) {
+                            modal.classList.remove('hidden');
+                        }
+                    }
+                };
+
+                // Function to close timesheet modal
+                self.closeTimesheetModal = function () {
+                    var modal = document.getElementById('timesheetModal');
+                    if (modal) {
+                        modal.classList.add('hidden');
+                    }
+                };
+
+                // Computed observable to track selection count
+                self.selectedCount = ko.computed(function () {
+                    return self.selectedTimesheets().length;
+                });
+
+                // Computed observable for selection state that forces reactivity
+                self.selectionState = ko.computed(function () {
+                    var selections = self.selectedTimesheets();
+
+                    return selections;
+                });
+
+                // Subscribe to selectedTimesheets changes to update selectAll state
+                self.selectedTimesheets.subscribe(function (newValue) {
+                    //console.log('selectedTimesheets changed:', newValue);
+                    // console.log('Current pendingtimesheetlist:', self.pendingtimesheetlist());
+                    self.updateSelectAllState();
+                });
+
+                // Function to check if a specific timesheet is selected (for binding)
+                self.isTimesheetSelectedForBinding = function (timesheet) {
+                    if (!timesheet || !timesheet.DocumentNo) {
+                        return false;
+                    }
+                    // Force dependency on selectedTimesheets observable
+                    var selections = self.selectedTimesheets();
+                    var result = selections.indexOf(timesheet.DocumentNo) !== -1;
+                    //('isTimesheetSelectedForBinding:', timesheet.DocumentNo, 'Result:', result, 'Selections:', selections);
+                    return result;
+                };
+
+                // Create a computed observable for selection state
+                self.selectionState = ko.computed(function () {
+                    var selections = self.selectedTimesheets();
+                    //('Selection state computed - current selections:', selections);
+                    return selections;
+                });
+
+                // Create a computed observable for each timesheet's selection state
+                self.createTimesheetSelectionComputed = function (timesheet) {
+                    return ko.computed(function () {
+                        if (!timesheet || !timesheet.DocumentNo) {
+                            return false;
+                        }
+                        var selections = self.selectedTimesheets();
+                        var result = selections.indexOf(timesheet.DocumentNo) !== -1;
+                        // console.log('Computed for', timesheet.DocumentNo, ':', result);
+                        return result;
+                    });
+                };
+
+
+
+                self.AjaxLoading = ko.observable(false);
+
+                // Message and Error functions
+                self.Message = function (message) {
+                    if (message && message.trim() !== '') {
+                        //console.log('Success message:', message);
+                        // Try toastr first, fallback to alert
+                        if (typeof toastr !== 'undefined') {
+                            toastr.success(message);
+                        } else {
+                            alert('Success: ' + message);
+                        }
+                    }
+                };
+
+                self.Error = function (error) {
+                    if (error && error.trim() !== '') {
+                        // console.log('Error message:', error);
+                        // Try toastr first, fallback to alert
+                        if (typeof toastr !== 'undefined') {
+                            toastr.error(error);
+                        } else {
+                            alert('Error: ' + error);
+                        }
+                    }
+                };
+
+                // Functions for timesheet approval actions
+                self.singleapproveTimesheet = function (timesheet) {
+                    if (confirm('Are you sure you want to approve this timesheet?')) {
+                        self.AjaxLoading(true);
+                        self.LoadViaAjax({
+                            command: 'singleapproveTimeBill_V2',
+                            record: {
+                                empId: timesheet.EmpID,
+                                documentNo: timesheet.DocumentNo,
+                                action: 'approve'
+                            }
+                        }, function (result) {
+
+                            var successMessages = null;
+                            var failedMessages = null;
+
+                            if (result.success && result.data) {
+
+                                if (result.data.data && result.data.data.success) {
+
+                                    successMessages = result.data.data.success;
+                                    failedMessages = result.data.data.failed;
+                                } else if (result.data.success) {
+
+                                    successMessages = result.data.success;
+                                    failedMessages = result.data.failed;
+                                }
+
+                                // Handle success messages
+                                if (successMessages && Array.isArray(successMessages)) {
+
+                                    for (var i = 0; i < successMessages.length; i++) {
+
+                                        self.Message(successMessages[i].message);
+                                    }
+                                }
+
+                                // Handle error messages
+                                if (failedMessages && Array.isArray(failedMessages)) {
+
+                                    for (var i = 0; i < failedMessages.length; i++) {
+                                        self.Error(failedMessages[i].message);
+                                    }
+                                }
+
+                                // Refresh pending list to remove the approved item
+                                // LoadPendingTimesheetList manages its own loader state
+                                self.LoadPendingTimesheetList();
+                            } else {
+
+                                self.Error(result.data ? result.data.message : 'Failed to approve timesheet');
+                                self.AjaxLoading(false);
+                            }
+                        }, function (error) {
+                            self.Error('Failed to approve timesheet: ' + error.message);
+                            self.AjaxLoading(false);
+                        });
+                    }
+                };
+
+                // Function to handle individual checkbox selection
+                self.toggleTimesheetSelection = function (timesheet, event) {
+
+                    if (event) {
+                        event.stopPropagation();
+                        event.preventDefault();
+                    }
+
+                    if (!timesheet || !timesheet.DocumentNo) {
+                        // console.log('Invalid timesheet data:', timesheet);
+                        return false;
+                    }
+
+                    // Get current selections
+                    var currentSelections = self.selectedTimesheets();
+                    var isCurrentlySelected = currentSelections.indexOf(timesheet.DocumentNo) !== -1;
+
+                    // console.log('Current selections:', currentSelections);
+                    // console.log('Is currently selected:', isCurrentlySelected);
+
+                    if (isCurrentlySelected) {
+                        // Remove from selection
+                        var newSelections = currentSelections.filter(function (docNo) {
+                            return docNo !== timesheet.DocumentNo;
+                        });
+                        self.selectedTimesheets(newSelections);
+                        //  console.log('Removed from selection. New array:', newSelections);
+                    } else {
+                        // Add to selection
+                        var newSelections = currentSelections.slice(); // Create a copy
+                        newSelections.push(timesheet.DocumentNo);
+                        self.selectedTimesheets(newSelections);
+                        //  console.log('Added to selection. New array:', newSelections);
+                    }
+
+                    // Update select all state
+                    self.updateSelectAllState();
+
+                    // Force UI refresh to ensure checkboxes update
+                    // Use valueHasMutated() to trigger observable updates
+                    self.selectedTimesheets.valueHasMutated();
+
+                    // Additional manual refresh using setTimeout
+                    setTimeout(function () {
+                        self.selectedTimesheets.valueHasMutated();
+                    }, 10);
+
+                    //  console.log('Final selection array:', self.selectedTimesheets());
+                    return false;
+                };
+
+                // Function to check if a timesheet is selected
+                self.isTimesheetSelected = function (timesheet) {
+                    if (!timesheet || !timesheet.DocumentNo) {
+                        return false;
+                    }
+                    // Force dependency on selectedTimesheets observable
+                    var selectedArray = self.selectedTimesheets();
+                    var isSelected = selectedArray.indexOf(timesheet.DocumentNo) !== -1;
+                    // console.log('isTimesheetSelected: Checking', timesheet.DocumentNo, 'Result:', isSelected);
+                    return isSelected;
+                };
+
+                // Function to update selectAll state based on individual selections
+                self.updateSelectAllState = function () {
+                    var totalItems = self.filteredPendingTimesheetList().length;
+                    var selectedItems = self.selectedTimesheets().length;
+                    var shouldBeSelected = totalItems > 0 && selectedItems === totalItems;
+
+                    // Only update if the state actually changed to prevent infinite loops
+                    if (self.selectAll() !== shouldBeSelected) {
+                        self.selectAll(shouldBeSelected);
+                        //  console.log('SelectAll state updated to:', shouldBeSelected);
+                    }
+                };
+
+                // Function to handle selectAll checkbox
+                self.toggleSelectAll = function (data, event) {
+                    if (event) {
+                        event.stopPropagation();
+                    }
+                    var isChecked = self.selectAll();
+                    //  console.log('Select All clicked, current state:', isChecked);
+                    if (isChecked) {
+                        // Select all items
+                        var allDocumentNos = self.filteredPendingTimesheetList().map(function (item) {
+                            return item.DocumentNo;
+                        });
+                        //  console.log('Selecting all items:', allDocumentNos);
+                        self.selectedTimesheets(allDocumentNos);
+                    } else {
+                        // Deselect all items
+                        //console.log('Deselecting all items');
+                        self.selectedTimesheets([]);
+                    }
+
+                    // console.log('Final selections:', self.selectedTimesheets());
+                };
+                // Function to get selected timesheets
+                self.getSelectedTimesheets = function () {
+                    var selectedDocNos = self.selectedTimesheets();
+                    return self.filteredPendingTimesheetList().filter(function (timesheet) {
+                        return selectedDocNos.indexOf(timesheet.DocumentNo) !== -1;
+                    });
+                };
+                // Function to reset all checkbox states
+                self.resetCheckboxStates = function () {
+                    self.selectedTimesheets([]);
+                    self.selectAll(false);
+                    // console.log('All checkbox states reset');
+                };
+
+                // Function to select all items
+                self.selectAllItems = function () {
+                    // console.log('Selecting all items');
+                    var allDocumentNos = self.filteredPendingTimesheetList().map(function (item) {
+                        return item.DocumentNo;
+                    });
+                    self.selectedTimesheets(allDocumentNos);
+                    self.selectAll(true);
+                    // console.log('All items selected:', allDocumentNos);
+                };
+
+                // Function to bulk approve selected timesheets
+                self.bulkApproveTimesheets = function () {
+                    var selectedTimesheets = self.getSelectedTimesheets();
+                    if (selectedTimesheets.length === 0) {
+                        self.Error('Please select at least one timesheet to approve.');
+                        return;
+                    }
+
+                    if (confirm('Are you sure you want to approve ' + selectedTimesheets.length + ' selected timesheet(s)?')) {
+                        self.AjaxLoading(true);
+
+                        // Create array of all selected timesheets with empId and documentNo
+                        var timesheetData = selectedTimesheets.map(function (timesheet) {
+                            return {
+                                empId: timesheet.EmpID,
+                                documentNo: timesheet.DocumentNo,
+                                empName: timesheet.EmpName || '' // Include employee name if available
+                            };
+                        });
+
+                        // Make single API call with all timesheet data
+                        self.LoadViaAjax({
+                            command: 'bulkapproveTimeBill_V2',
+                            record: {
+                                timesheets: timesheetData,
+                                action: 'approve'
+                            }
+                        }, function (result) {
+                            // Handle success/error messages from backend
+                            if (result.success && result.data) {
+                                if (result.data.success && Array.isArray(result.data.success)) {
+                                    for (var i = 0; i < result.data.success.length; i++) {
+                                        self.Message(result.data.success[i].message);
+                                    }
+                                }
+                                if (result.data.failed && Array.isArray(result.data.failed)) {
+                                    for (var i = 0; i < result.data.failed.length; i++) {
+                                        self.Error(result.data.failed[i].message);
+                                    }
+                                }
+                            }
+
+                            self.resetCheckboxStates();
+                            self.LoadPendingTimesheetList();
+                            self.AjaxLoading(false);
+                        }, function (error) {
+                            self.Error('Failed to approve timesheets. Please try again.');
+                            self.resetCheckboxStates();
+                            self.LoadPendingTimesheetList();
+                            self.AjaxLoading(false);
+                        });
+                    }
+                };
+                self.bulkRejectTimesheets = function () {
+                    var selectedTimesheets = self.getSelectedTimesheets();
+                    if (selectedTimesheets.length === 0) {
+                        self.Error('Please select at least one timesheet to reject.');
+                        return;
+                    }
+
+                    if (confirm('Are you sure you want to reject ' + selectedTimesheets.length + ' selected timesheet(s)?')) {
+                        self.AjaxLoading(true);
+
+                        // Create array of all selected timesheets with empId and documentNo
+                        var timesheetData = selectedTimesheets.map(function (timesheet) {
+                            return {
+                                empId: timesheet.EmpID,
+                                documentNo: timesheet.DocumentNo,
+                                empName: timesheet.EmpName || '' // Include employee name if available
+                            };
+                        });
+
+                        // Make single API call with all timesheet data
+                        self.LoadViaAjax({
+                            command: 'bulkRejectTimeBill_V2',
+                            record: {
+                                timesheets: timesheetData,
+                                action: 'reject'
+                            }
+                        }, function (result) {
+
+                            if (result.success && result.data) {
+                                if (result.data.success && Array.isArray(result.data.success)) {
+                                    for (var i = 0; i < result.data.success.length; i++) {
+                                        self.Message(result.data.success[i].message);
+                                    }
+                                }
+                                if (result.data.failed && Array.isArray(result.data.failed)) {
+                                    for (var i = 0; i < result.data.failed.length; i++) {
+                                        self.Error(result.data.failed[i].message);
+                                    }
+                                }
+                            }
+
+                            self.resetCheckboxStates();
+                            self.LoadPendingTimesheetList();
+                            self.AjaxLoading(false);
+                        }, function (error) {
+                            self.Error('Failed to reject timesheets. Please try again.');
+                            self.resetCheckboxStates();
+                            self.LoadPendingTimesheetList();
+                            self.AjaxLoading(false);
+                        });
+                    }
+                };
+
+                // Function to switch to pending tab
+                self.switchToPendingTab = function () {
+                    self.activeTab('pending');
+                    self.selectedDocument(null);
+                    self.resetCheckboxStates();
+                    self.LoadPendingTimesheetList();
+                };
+
+                // Function to switch to approved tab
+                self.switchToApprovedTab = function () {
+                    self.activeTab('approved');
+                    self.selectedDocument(null);
+                    self.loadApprovedTimesheets();
+                };
+
+                // Function to switch to rejected tab
+                self.switchToRejectedTab = function () {
+                    self.activeTab('rejected');
+                    self.selectedDocument(null);
+                    self.loadRejectedTimesheets();
+                };
+
+                // Function to load approved timesheets
+                self.loadApprovedTimesheets = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadApproveTimesheetList_V2',
+                        record: {}
+                    }, function (result) {
+                        if (result.data.approvetimesheetlist && Array.isArray(result.data.approvetimesheetlist)) {
+                            self.approvetimesheetlist(result.data.approvetimesheetlist);
+                        } else {
+                            self.approvetimesheetlist([]);
+                        }
+                        self.AjaxLoading(false);
+                    }, function (error) {
+                        self.Error('Failed to load approved timesheets: ' + error.message);
+                        self.AjaxLoading(false);
+                    });
+                };
+
+                // Function to load rejected timesheets
+                self.loadRejectedTimesheets = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadRejectTimesheetList_V2',
+                        record: {}
+                    }, function (result) {
+                        if (result.data.rejectedtimesheetlist && Array.isArray(result.data.rejectedtimesheetlist)) {
+                            self.rejectedtimesheetlist(result.data.rejectedtimesheetlist);
+                        } else {
+                            self.rejectedtimesheetlist([]);
+                        }
+                        self.AjaxLoading(false);
+                    }, function (error) {
+                        self.Error('Failed to load rejected timesheets: ' + error.message);
+                        self.AjaxLoading(false);
+                    });
+                };
+                self.singlerejectTimesheet = function (timesheet) {
+                    if (confirm('Are you sure you want to Reject this timesheet?')) {
+                        self.AjaxLoading(true);
+                        self.LoadViaAjax({
+                            command: 'singlerejectTimeBill_V2',
+                            record: {
+                                empId: timesheet.EmpID,
+                                documentNo: timesheet.DocumentNo,
+                                action: 'reject'
+                            }
+                        }, function (result) {
+                            var successMessages = null;
+                            var failedMessages = null;
+
+                            if (result.success && result.data) {
+                                // Handle success messages from backend
+                                // if (result.data.success && Array.isArray(result.data.success)) {
+                                //     for (var i = 0; i < result.data.success.length; i++) {
+                                //         self.Message(result.data.success[i].message);
+                                //     }
+                                // }
+                                if (result.data.data && result.data.data.success) {
+
+                                    successMessages = result.data.data.success;
+                                    failedMessages = result.data.data.failed;
+                                } else if (result.data.success) {
+
+                                    successMessages = result.data.success;
+                                    failedMessages = result.data.failed;
+                                }
+
+                                // Handle success messages
+                                if (successMessages && Array.isArray(successMessages)) {
+
+                                    for (var i = 0; i < successMessages.length; i++) {
+
+                                        self.Message(successMessages[i].message);
+                                    }
+                                }
+                                // Handle error messages
+                                if (failedMessages && Array.isArray(failedMessages)) {
+
+                                    for (var i = 0; i < failedMessages.length; i++) {
+                                        self.Error(failedMessages[i].message);
+                                    }
+
+                                }
+                                // Refresh pending list to remove the rejected item
+                                // LoadPendingTimesheetList manages its own loader state
+                                self.LoadPendingTimesheetList();
+                            } else {
+                                self.Error(result.data.message || 'Failed to reject timesheet');
+                                self.AjaxLoading(false);
+                            }
+                        }, function (error) {
+                            self.Error('Failed to reject timesheet: ' + error.message);
+                            self.AjaxLoading(false);
+                        });
+                    }
+                };
+
+                // OT Cancel and Update/Save Logic
+                self.showOTCancel = ko.observable(false);
+                self.otCancelChecked = ko.observable(false);
+                self.updateButtonText = ko.observable('Cancel OT');
+
+                self.handleUpdateClick = function (timesheet) {
+                    if (self.updateButtonText() === 'Cancel OT') {
+                        // Switch to "Save" mode
+                        self.showOTCancel(true);
+                        self.otCancelChecked(true); // Default enable OT Cancel
+                        self.updateButtonText('Save');
+                    } else {
+                        // "Save" mode - Process the update
+                        self.processUpdate(timesheet);
+                    }
+                };
+
+                self.processUpdate = function (timesheet) {
+                    if (confirm('Are you sure you want to Cancel OT this timesheet?')) {
+                        self.AjaxLoading(true);
+                        // Mimicking singlerejectTimesheet structure but with update specific logic
+                        // Only sending minimal required data + otCancel status
+                        var record = {
+                            empId: timesheet.EmpID,
+                            documentNo: timesheet.DocumentNo,
+                            action: 'update', // Assuming 'update' action or similar is handled by backend
+                            otCancel: self.otCancelChecked()
+                        };
+
+                        self.LoadViaAjax({
+
+                            command: 'singleupdatecancelot',
+                            record: record
+                        }, function (result) {
+                            var successMessages = null;
+                            var failedMessages = null;
+
+                            if (result.success && result.data) {
+                                if (result.data.data && result.data.data.success) {
+                                    successMessages = result.data.data.success;
+                                    failedMessages = result.data.data.failed;
+                                } else if (result.data.success) {
+                                    successMessages = result.data.success;
+                                    failedMessages = result.data.failed;
+                                }
+
+                                if (successMessages && Array.isArray(successMessages)) {
+                                    for (var i = 0; i < successMessages.length; i++) {
+                                        self.Message(successMessages[i].message);
+                                    }
+                                }
+
+                                if (failedMessages && Array.isArray(failedMessages)) {
+                                    for (var i = 0; i < failedMessages.length; i++) {
+                                        self.Error(failedMessages[i].message);
+                                    }
+                                }
+
+                                self.closeTimesheetModal();
+                                self.LoadPendingTimesheetList();
+                            } else {
+                                self.Error(result.data ? result.data.message : 'Failed to update timesheet');
+                                self.AjaxLoading(false);
+                            }
+                        }, function (error) {
+                            self.Error('Failed to update timesheet: ' + error.message);
+                            self.AjaxLoading(false);
+                        });
+                    }
+                };
+
+                self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                                if (result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl);
+                                    self.profilesetting(result.data.menuList[j].title);
+                                }
+                            }
+
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+
+                            self.usercompanyname(result.data.companyname);
+
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                };
+                self.LoadPendingTimesheetList = function () {
+                    $("#Entrypage").hide();
+                    $("#entitlerecid").hide();
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadPendingTimesheetList',//LoadPendingTimesheetList_V2
+                        record: {}
+                    },
+                        function (result) {
+                            // Set the pending timesheet list directly from backend
+                            if (result.data.pendingtimesheetlist && Array.isArray(result.data.pendingtimesheetlist)) {
+                                self.pendingtimesheetlist(result.data.pendingtimesheetlist);
+                                // Reset checkbox states when new data loads
+                                self.resetCheckboxStates();
+                            } else {
+                                self.pendingtimesheetlist([]);
+                                self.resetCheckboxStates();
+                            }
+
+
+
+                            // Handle errors
+                            if (result.data.error) {
+                                self.Error(result.data.error);
+                            } else {
+                                self.Error('');
+                            }
+
+                            self.AjaxLoading(false);
+                        },
+                        function (error) {
+                            self.Error('Failed to load pending timesheets: ' + error.message);
+                            self.AjaxLoading(false);
+                        });
+                }
+
+
+
+            }
+
+        </script>
+        <script>
+            $(window).on("load", function () {
+                if (sessionStorage.getItem('key') == null) {
+                    $('#customModal').show();
+                    $('#modalOkButton').on('click', function () {
+                        $('#customModal').hide();
+                        window.location.href = sessionStorage.getItem('LoginUrl') || 'https://3579395-sb1.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1782&deploy=1&compid=3579395_SB1&ns-at=AAEJ7tMQX58d6TWpO_wCrSLz5YPzHTkjdZBd8VMW5G309PrOARo';
+                    });
+                }
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                setTimeout(function () {
+                    if (viewModel.usercompanyname()) {
+                        viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                    }
+                }, 300);
+                viewModel.AjaxLoading(false);
+                viewModel.loadMenues();
+                viewModel.LoadPendingTimesheetList();
+
+                // Make viewModel globally accessible for debugging
+                window.viewModel = viewModel;
+
+                // Add keyboard event listener for ESC key to close modal
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        var modal = document.getElementById('timesheetModal');
+                        if (modal && !modal.classList.contains('hidden')) {
+                            viewModel.closeTimesheetModal();
+                        }
+                    }
+                });
+
+
+
+            });
+
+
+
+            function _logValidation(value) {
+                if (value != null && value != '' && value != undefined && value != 'NaN') {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+
+
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+
+
+            // Toggle profile dropdown
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            const searchInputNew = document.getElementById('search-input-new');
+            const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            searchInputNew.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestionsNew.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestionsNew.appendChild(suggestionItem);
+                        });
+                        searchSuggestionsNew.classList.remove('hidden');
+                    } else {
+                        searchSuggestionsNew.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestionsNew.classList.remove('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestionsNew.classList.add('hidden');
+                }, 150);
+            });
+        </script>
+
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+
+</body>
+
+</html>

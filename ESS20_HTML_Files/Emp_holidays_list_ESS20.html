@@ -1,0 +1,483 @@
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>NuSmart | Public Holiday </title>
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+  <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+  <link rel="stylesheet" type="text/css"
+    href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+  <!-- <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" /> -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+  <link rel="stylesheet" type="text/css"
+      href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.css" />
+  <script>
+    if (sessionStorage.getItem('key') == null) {
+      if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = sessionStorage.getItem('LoginUrl');
+      }
+    }
+  </script>
+  <style type="text/css">
+    .content-header h4 {
+      line-height: 45px;
+      margin: 0;
+      margin-bottom: 10px;
+    }
+
+    .content-header h4 span {
+      margin-left: 0px;
+    }
+
+    .skin-blue .sidebar-menu>li.active>a {
+      border-left-color: #ecf0f3;
+    }
+
+    td {
+
+      word-wrap: break-word;
+    }
+
+
+    table {
+      text-align: left;
+      position: relative;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 0.25rem;
+    }
+
+    tr.red th {
+      background: red;
+      color: white;
+    }
+
+    td {
+
+      word-wrap: break-word;
+    }
+
+    th {
+      background: white;
+      position: sticky;
+      top: 0;
+      /* Don't forget this, required for the stickiness */
+      box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+    }
+
+    .modals {
+      position: fixed;
+      z-index: 999;
+      height: 100%;
+      width: 100%;
+      top: 0;
+      background-color: Black;
+      filter: alpha(opacity=60);
+      opacity: 0.6;
+      -moz-opacity: 0.8;
+    }
+
+    .center {
+      z-index: 1000;
+      margin: 300px auto;
+      padding: 10px;
+      width: 10%;
+      border-radius: 10px;
+      filter: alpha(opacity=100);
+      opacity: 1;
+      -moz-opacity: 1;
+    }
+
+    /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+    #toast-container>.toast-success {
+      opacity: 5;
+    }
+
+    #toast-container>.toast-error {
+      opacity: 5;
+    }
+
+    .skin-blue .sidebar-menu>li:hover>a,
+    .skin-blue .sidebar-menu>li.active>a,
+    .skin-blue .sidebar-menu>li.menu-open>a {
+      color: #fff;
+      background: #017cfb;
+    }
+
+    .tddisable {
+      display: none;
+    }
+
+    @keyframes spinner {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner:before {
+      content: '';
+      box-sizing: border-box;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50px;
+      height: 50px;
+      margin-top: -10px;
+      margin-left: -10px;
+      border-radius: 50%;
+      border: 3px solid #f6f;
+      border-top-color: #0e0;
+      border-right-color: #0dd;
+      border-bottom-color: #f90;
+      animation: spinner .6s linear infinite;
+    }
+  </style>
+  <script type="text/javascript">
+    function DisplayLoadingDiv() {
+      var loading = $(".loading");
+      loading.show();
+    }
+    function HideLoadingDiv() {
+      var loading = $(".loading");
+      loading.hide();
+    }
+  </script>
+
+  <script type="text/javascript">
+    var viewModel;
+    var loginUrl = "";
+    function ViewModel() {
+      var self = this;
+      self.joiningDate = ko.observable();
+      self.Jobtitle = ko.observable();
+      self.HolidayList = ko.observableArray();
+      self.menuList = ko.observableArray();
+      self.holidayList = ko.observableArray();
+      self.userName = ko.observable();
+      self.imageUrl = ko.observable();
+      self.empName = ko.observable();
+      self.joiningDate = ko.observable();
+      self.imageURL = ko.observable();
+      self.empCode = ko.observable();
+      self.department = ko.observable();
+      self.supervisor = ko.observable();
+      self.companyname = ko.observable();
+      self.LoginUrl = ko.observable();
+      self.LogoUrl = ko.observable();
+      self.internalId = ko.observable();
+
+      self.loadHolidayList = function () {
+        DisplayLoadingDiv();
+        self.LoadViaAjax({ command: 'LoadHolidayList', record: {} },
+          function (result) {
+            //self.HolidayList(result.data.HolidayList);
+            var tablecontents = "";
+            tablecontents += "<table id=\"example1\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+            tablecontents += "<thead>";
+            tablecontents += "<tr>";
+            tablecontents += "<th style=\"width: 10px\" class=\"text-center\">#</th>";
+            tablecontents += "<th class=\"text-center\">Date</th>";
+            tablecontents += "<th class=\"text-center\">Day</th>";
+            tablecontents += "<th class=\"text-center\">Description</th>";
+            tablecontents += "</tr>";
+            tablecontents += "</thead>";
+            tablecontents += "<tbody>";
+
+            for (var i = 0; i < result.data.HolidayList.length; i++) {
+              tablecontents += "<tr>";
+              tablecontents += "<td class=\"text-center\">" + result.data.HolidayList[i]["cnt"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.HolidayList[i]["date"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.HolidayList[i]["day"] + "</td>";
+              tablecontents += "<td class=\"text-center\">" + result.data.HolidayList[i]["description"] + "</td>";
+              tablecontents += "</tr>";
+            }
+
+            tablecontents += "</tbody>";
+            tablecontents += "<table>";
+            document.getElementById("example11").innerHTML = tablecontents;
+            $('#example1').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll()
+                                }
+                            },
+                            columnDefs: [{ orderable: false, targets: "no-sort" }]
+                        });
+            self.Error(result.data.error);
+            HideLoadingDiv();
+          });
+      }
+
+      self.loadMenues = function () {
+        self.LoadViaAjax({ command: 'LoadMenues', record: {} },
+          function (result) {
+            self.userName(result.data.username);
+            self.internalId(result.data.internalid);
+            self.imageURL(sessionStorage.getItem('imageURL'));
+            self.LoginUrl(result.data.LoginUrl);
+            loginUrl = result.data.LoginUrl;
+            self.department(result.data.department);
+            self.supervisor(result.data.supervisor);
+            self.empCode(result.data.empCode);
+            self.companyname(result.data.companyname);
+            self.LogoUrl(result.data.LogoUrl);
+            $("#Loginurl").val(result.data.LoginUrl);
+            self.Jobtitle(result.data.Jobtitle);
+            self.joiningDate(result.data.joiningDate);
+            self.menuList(result.data.menuList);
+            parseMenu(result.data.menuList);
+            self.Error(result.data.error);
+          });
+      }
+
+      self.ExitUrl = ko.computed(function () {
+        var url = $('#Loginurl').val();
+        return url;
+      });
+    };
+
+  </script>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+  <div class="modals loading" id="MyDivId">
+    <div class="center">
+      <span class="spinner"></span>
+      <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+      <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <header class="main-header">
+      <a href="" class="logo">
+        <span class="logo-mini"><b></b></span>
+        <span class="logo-lg">
+          <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+        </span>
+      </a>
+      <nav class="navbar navbar-static-top">
+        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip" rel="tooltip"
+          data-placement="bottom" title="Collapse">
+          <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </a>
+
+        <div class="navbar-custom-menu">
+          <ul class="nav navbar-nav">
+            <li class="dropdown user user-menu">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                <span class="hidden-xs" data-bind="text : userName"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="user-header">
+                  <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                  <p>
+                    <span data-bind="text :Jobtitle"></span>
+                    <small> Member since <span data-bind="text : joiningDate"></span></small>
+                  </p>
+                </li>
+                <li class="user-footer">
+                  <div class="pull-left">
+                  </div>
+                  <div class="pull-right">
+                    <a id="logoutButton" class="btn btn-default btn-flat"><i class="fa fa-power-off m-r-5 m-l-5"
+                        aria-hidden="true"></i> Sign out</a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+    <aside class="main-sidebar">
+      <section class="sidebar">
+
+        <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+          <li class="header">MAIN NAVIGATION</li>
+
+        </ul>
+      </section>
+    </aside>
+
+    <div class="content-wrapper">
+      <section class="content-header">
+        <h4>
+          <span class="small label label-primary margin">Emp Code : <span data-bind="text : empCode"></span></span>
+          <span class="small label label-primary margin">Department : <span data-bind="text : department"></span></span>
+          <span class="small label label-primary margin">Supervisor : <span data-bind="text : supervisor"></span></span>
+        </h4>
+        <ol class="breadcrumb">
+          <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+          <li class="active">Public Holidays</li>
+        </ol>
+        <p><input type="hidden" id="Loginurl" /></p>
+      </section>
+
+      <section class="content">
+        <div class="row">
+          <div class="col-sm-12">
+
+            <div class="box box-primary">
+              <div class="box-header with-border">
+                <h3 class="box-title">Public Holidays List</h3>
+                <div class="box-tools pull-right">
+                </div>
+              </div>
+              <div class="box-body user-select: none;" id="HeaderList">
+                <div id="example11" class="table-responsive">
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="main-footer">
+      <div class="pull-right hidden-xs">
+        <b></b>
+      </div>
+      <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+    </footer>
+
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+  <script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+  <script type='text/javascript' src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+  <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+  <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+  <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+  <script type='text/javascript'
+    src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+
+  <script type='text/javascript'
+    src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+  <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+  <script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.js"></script>
+  <script src="https://cdn.datatables.net/responsive/3.0.4/js/responsive.dataTables.js"></script>
+  <script type="text/javascript">
+
+    var head = document.getElementsByTagName('head')[0];
+    var JsUrl = document.createElement('script');
+    JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+    head.append(JsUrl);
+
+    var DataExchange = document.createElement('script');
+    DataExchange.src = sessionStorage.getItem('Url');
+    head.append(DataExchange);
+
+    var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    link.type = 'image/x-icon';
+    link.rel = 'shortcut icon';
+    link.href = sessionStorage.getItem('LogoUrl');
+    document.getElementsByTagName('head')[0].appendChild(link);
+
+    function parseMenu(menu) {
+      var ul = document.getElementById('sidebarmenu');
+      var DashVariant = 0;
+      for (var i = 0; i < menu.length; i++) {
+
+        if (!_logValidation(menu[i].fileId)) {
+          menu[i].viewUrl = "";
+        }
+        var Subli = "";
+
+        for (var j = 0; j < menu.length; j++) {
+          if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+            Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+          }
+        }
+
+        var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+
+        if (menu[i].ChkHeader === true) {
+          if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+            var isActive = "";
+            if (menu[i].title == "Public Holidays") {
+              isActive = "active";
+            }
+            var li = $(ul).append('<li class="' + isActive + '"><a href="' + menu[i].viewUrl + '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+
+          }
+          else {
+            var li = $(ul).append('<li class="treeview"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title + '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' + Sublistr + '</li>');
+          }
+        }
+        DashVariant = DashVariant + 1;
+      }
+      $(document).trigger("resize");
+
+    }
+
+    var menu = $('#menu');
+    parseMenu(menu, JSON.menu);
+
+    function _logValidation(value) {
+      if (value != null && value != '' && value != undefined && value != 'NaN') {
+        return true;
+      }
+      else { return false; }
+    }
+
+    $(window).load(function () {
+      ViewModel.prototype = new BaseViewModel();
+      viewModel = new ViewModel();
+      ko.applyBindings(viewModel);
+      viewModel.AjaxLoading(false);
+      viewModel.loadMenues();
+      viewModel.loadHolidayList();
+      $('[rel="tooltip"]').tooltip();
+
+    });
+
+  </script>
+
+</body>
+
+</html>

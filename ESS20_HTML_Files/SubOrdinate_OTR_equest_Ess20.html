@@ -1,0 +1,1187 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Subordinate OT Request</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.css" />
+    <script>   if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+                // document.location.href =
+                // "https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=32&deploy=1&compid=TSTDRV2067005&ns-at=AAEJ7tMQc2wjptUWj5J4a-yrsG__mqRwOxq8HRa3jCRl0ZylN48"
+            }
+
+        }
+    </script>
+    <style type="text/css">
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .table-condensed {
+            font-size: 14px;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+
+
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observable();
+            self.CompOffApplList = ko.observableArray();
+            self.userName = ko.observable();
+            self.internalId = ko.observable();
+            self.date = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.joiningDate = ko.observable();
+            self.recordId = ko.observable();
+            self.leaveBal = ko.observable();
+            self.intitlementId = ko.observable();
+            self.reason = ko.observable();
+            self.fromHalfDate = ko.observable();
+            self.imageURL = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.menuList = ko.observableArray();
+            self.id = ko.observable();
+            self.otdate = ko.observable();
+            self.actIn = ko.observable();
+            self.actOut = ko.observable();
+            self.amended = ko.observable();
+            self.acthours = ko.observable();
+            self.scheIn = ko.observable();
+            self.scheout = ko.observable();
+            self.status = ko.observable();
+            self.statusID = ko.observable();
+            self.otreason = ko.observable();
+            self.otreasonbysuper = ko.observable();
+            self.totalworkinHourse = ko.observable();//Cr 23-10-2023
+            self.checkpay = ko.observable();
+            self.leaveApplicationRecord = ko.observable();
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.finalapproved = ko.observable();
+            self.rejectedby = ko.observable();
+            self.nextapprover = ko.observable();
+            self.employeelist = ko.observable();
+            self.employeeList = ko.observableArray();
+            self.empUserId = ko.observable();
+            self.loadOTSubOrdinateList = function () {
+
+                DisplayLoadingDiv();
+                $("#compofflist").show();
+                $("#SubList").hide();
+                self.LoadViaAjax({
+                    command: 'loadOTSubOrdinateList',
+                    record: {}
+                },
+                    function (result) {
+                        self.employeelist(result.data.employeelist);
+                        self.nextapprover(result.data.nextapprover);
+
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblCompOffApplList\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th style=\"text-align:center;\">#</th>";
+                        tablecontents += "<th>Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Actual&nbsp;OT&nbsp;Hours</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.CompOffApplList.length; i++) {
+                            var kk = result.data.CompOffApplList[i]["cnt"] + 1;
+                            var approvalstatusColor = result.data.CompOffApplList[i]["statusid"] == 4 ?
+                                "label label-warning" :// success
+                                result.data.CompOffApplList[i]["statusid"] == 1 ? "label label-warning" :
+                                    result.data.CompOffApplList[i]["statusid"] == 2 ? "label label-success" :
+                                        result.data.CompOffApplList[i]["statusid"] == 3 ? "label label-danger" :
+                                            result.data.CompOffApplList[i]["statusid"] == 5 ? "label label-warning" :
+                                                "label label-danger";
+
+
+                            var btnhideshow = "display:block";
+                            if (result.data.CompOffApplList[i]["status"] == "Approved") {
+                                btnhideshow = "display:none"
+                            }
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + kk + "</td>";
+                            tablecontents += "<td>" + result.data.CompOffApplList[i]["EmpName"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.CompOffApplList[i][
+                                "Compoffdate"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.CompOffApplList[i]["othours"] + "</td>";
+                            tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                approvalstatusColor + "\">" + result.data.CompOffApplList[i]["status"] +
+                                "</span></td>";
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .CompOffApplList[i]["id"] +
+                                " class=\"btnview btn btn-info form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></li>";
+                            if (result.data.CompOffApplList[i]["btnFlag"] != false) {
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.CompOffApplList[i]["id"] +
+                                    " class=\"btnedit btn btn-primary form-control\"><i class=\"fa fa-pencil-square-o\" aria-hidden=\"true\"></i> Edit</button> </li>";
+                                tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result
+                                    .data.CompOffApplList[i]["id"] +
+                                    " class=\"btndelete btn btn-danger form-control\" name=\"itemDel0\"><i class=\"fa fa-trash fa-1x\" aria-hidden=\"true\"></i> Delete</button></li>";
+                            }
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListBind").innerHTML = tablecontents;
+                        var ListBind = document.getElementById("ListBind");
+                        if (result.data.CompOffApplList.length == 1) {
+                            ListBind.classList.remove("table-responsive");
+
+                        } else {
+                            ListBind.classList.add("table-responsive");
+
+                        }
+                        // $('#tblCompOffApplList').DataTable({
+                        //     columnDefs: [{
+                        //         orderable: false,
+                        //         targets: "no-sort"
+                        //     }]
+                        // });
+                        $('#tblCompOffApplList').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll()
+                                }
+                            },
+                            columnDefs: [{ orderable: false, targets: "no-sort" }]
+                        });
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+
+                    });
+            }
+            // onchange date 
+
+
+            $('#idotdate').on('change', function () {
+                //    alert("TT")
+                var Otreqdate = $("#idotdate").val();
+                var empId = $("#employees").val();
+                // alert("empId" + empId);
+                if (Otreqdate && empId) {
+                    self.LoadViaAjax({
+                        command: 'subordinateFetchattendancedata',
+                        Otreqdate: Otreqdate,
+                        empId: empId,
+                        record: {}
+                    },
+                        function (result) {
+
+
+                            $('#idotacin').val(result.data.actIN);
+                            $('#idotacout').val(result.data.actOut);
+                            $('#idschotin').val(result.data.SchIn);
+                            $('#idschotout').val(result.data.SchOut);
+                            $('#idothours').val(result.data.Ottime);
+
+                            $('#idotstatus').val("Pending Supervisor Approval");
+                            $('#idtotalhourse').val(result.data.totalworkinHourse);
+
+                            self.Error(result.data.error);
+                            HideLoadingDiv();
+                        });
+                } else {
+                    //  alert("else")
+                    HideLoadingDiv();
+                }
+
+
+            });
+            // CR 22-08-2024 start
+            $('#employees').on('change', function () {
+                //    alert("TT")
+                var Otreqdate = $("#idotdate").val("");
+
+                var empId = $("#employees").val();
+                //alert("empId" + empId);
+
+            });
+            // CR 22-08-2024 end
+            self.ViewOtRequest = $(document).on("click", ".btnview", function () {
+
+                $("#compofflist").hide();
+                $("#SubList").show();
+                $("#divsuperotreason").hide();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+                $('#idamendad').prop("disabled", true);
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'ViewOtRequest',
+                    record: {},
+                    recordId: vls,
+                    mode: 1
+                },
+                    function (result) {
+
+                        self.otdate(result.data.OTRecord.otdate);
+                        self.id(result.data.OTRecord.id);
+                        self.actIn(result.data.OTRecord.actIn);
+                        self.actOut(result.data.OTRecord.actOut);
+                        self.acthours(result.data.OTRecord.actualhours);
+                        self.amended(result.data.OTRecord.amended);
+                        self.empUserId(result.data.OTRecord.empUserId);
+                        self.scheIn(result.data.OTRecord.scheIn);
+                        self.scheout(result.data.OTRecord.scheout);
+                        self.status(result.data.OTRecord.status);
+                        self.statusID(result.data.OTRecord.statusID);
+                        self.otreason(result.data.OTRecord.otreason);
+                        self.checkpay(result.data.OTRecord.checkpay);
+                        self.otreasonbysuper(result.data.OTRecord.otreasonbysuper);
+                        self.totalworkinHourse(result.data.OTRecord.totalworkinHourse);//Cr 23-10-2023
+                        //alert('totalHors:'+result.data.OTRecord.totalworkinHourse);
+
+                        if (_logValidation(result.data.OTRecord.otreasonbysuper)) {
+                            $("#divsuperotreason").show();
+                        }
+                        self.Error(result.data.error);
+                        $("#idotdate").prop("disabled", "disabled");
+                        // $("#idothours").prop("disabled","disabled");
+                        $("#otreason").prop("disabled", "disabled");
+
+                        HideLoadingDiv();
+                        $("#idSave").hide();
+
+
+                    });
+            });
+
+            self.ViewOtRequest = $(document).on("click", ".btnedit", function () {
+                $("#divsuperotreason").hide();
+                $("#compofflist").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+                $('#idamendad').prop("disabled", false);
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'ViewOtRequest',
+                    record: {},
+                    recordId: vls,
+                    mode: 2
+                },
+                    function (result) {
+                        self.otdate(result.data.OTRecord.otdate);
+                        self.id(result.data.OTRecord.id);
+                        self.actIn(result.data.OTRecord.actIn);
+                        self.actOut(result.data.OTRecord.actOut);
+                        self.acthours(result.data.OTRecord.actualhours);
+                        // alert(result.data.OTRecord.amended);
+                        self.amended(result.data.OTRecord.amended);
+                        self.scheIn(result.data.OTRecord.scheIn);
+                        self.empUserId(result.data.OTRecord.empUserId);
+                        self.scheout(result.data.OTRecord.scheout);
+                        self.status(result.data.OTRecord.status);
+                        self.statusID(result.data.OTRecord.statusID);
+                        self.otreason(result.data.OTRecord.otreason);
+                        self.checkpay(result.data.OTRecord.checkpay);
+                        self.otreasonbysuper(result.data.OTRecord.otreasonbysuper);
+                        self.totalworkinHourse(result.data.OTRecord.totalworkinHourse);//Cr 23-10-2023
+                        if (_logValidation(result.data.OTRecord.otreasonbysuper)) {
+                            $("#divsuperotreason").show();
+                        }
+                        self.Error(result.data.error);
+
+                        $("#idotdate").removeAttr("disabled");
+                        //  $("#idothours").removeAttr("disabled");
+                        $("#otreason").removeAttr("disabled");
+
+                        HideLoadingDiv();
+                        $("#idSave").show();
+                        $("#idSave").text('Update');
+
+                    });
+            });
+
+
+            self.DeleteOTrequest = $(document).on("click", ".btndelete", function () {
+                var res = confirm("Are you sure you want to delete this record?");
+                if ((res == true)) {
+                    DisplayLoadingDiv();
+                    var vls = $(this).data('btn-id');
+                    self.LoadViaAjax({
+                        command: 'DeleteOTrequest',
+                        id: vls,
+                        record: {}
+                    }, //obj.id
+                        function (result) {
+                            for (var i in result.data.data.success) {
+                                self.Message(result.data.data.success[i].message);
+                            }
+                            for (var i in result.data.data.failed) {
+                                self.Error(result.data.data.failed[i].message);
+                            }
+                            viewModel.loadOTSubOrdinateList();
+                            HideLoadingDiv();
+                        });
+                } else {
+                    return false;
+                }
+            });
+
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+
+                        self.menuList(result.data.menuList);
+
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageURL(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        //  parseMenu(result.data.menuList);
+
+                        var jDate = result.data.joiningDate;
+                        var from = jDate.split("/");
+                        var f = new Date(from[2], from[1] - 1, from[0]);
+                        var dt = f.getDate() + "/" + (f.getMonth() + 1) + "/" + f.getFullYear();
+
+                        $('#idotdate').datepicker({
+                            startDate: dt,
+                            endDate: "today",
+                            format: "dd/mm/yyyy",
+                            autoclose: true,
+                            todayHighlight: true
+                        });
+
+                        $('#idotdate').datepicker({
+                            startDate: dt,
+                            endDate: "today",
+                            format: "dd/mm/yyyy",
+                            autoclose: true,
+                            todayHighlight: true
+                        });
+                        // parseMenu(result.data.menuList);
+                        var root = createTreeView(result.data.menuList);
+                        CreateUlTreeView(root.sort(function (a, b) {
+                            return a.sequense - b.sequense
+                        }), document.getElementById("sidebarmenu"));
+
+                        var url = window.location;
+                        $('ul.sidebar-menu a').filter(function () {
+                            return this.href != url;
+                        }).parent().removeClass('active');
+
+                        $('ul.sidebar-menu a').filter(function () {
+                            return this.href == url;
+                        }).parent().addClass('active');
+
+                        $('ul.treeview-menu a').filter(function () {
+                            return this.href == url;
+                        }).parentsUntil(".sidebar-menu > .treeview-menu").addClass('active menu-open');
+                        $(document).trigger("resize");
+
+                        self.Error(result.data.error);
+                    });
+            }
+            // CR 22-08-2024 start emp
+            self.loadEmployeeList = function () {
+                // self.showLeaveApplList();
+                self.LoadViaAjax({
+                    command: 'LoadEmployeeList',//8
+                    EmplistLeave: 'EmplistLeave',
+                    record: {}
+                },
+                    function (result) {
+                        self.employeeList(result.data.employeeList);
+
+                        self.Error(result.data.error);
+                    });
+            }
+            // Cr 22-08-2024 end emp
+            function createTreeView(location) {
+                var tree = [],
+                    object = {},
+                    parent,
+                    child;
+
+                for (var i = 0; i < location.length; i++) {
+                    parent = location[i];
+
+                    object[parent.id] = parent;
+                    object[parent.id]["children"] = [];
+                }
+
+                for (var id in object) {
+                    if (object.hasOwnProperty(id)) {
+                        child = object[id];
+                        // i made some changes here incase some element is missing so you dont get error and just append th tree insetad 
+                        if (child.HeaderId && object[child["HeaderId"]]) {
+                            object[child["HeaderId"]]["children"].push(child);
+                        } else {
+                            tree.push(child);
+                        }
+                    }
+                }
+                return tree;
+            }
+
+
+            // here is how you build your UL treeview recursively
+            function CreateUlTreeView(items, parent) {
+                debugger;
+                var ul = document.createElement("ul");
+                ul.setAttribute("class", "treeview-menu");
+                if (parent)
+
+
+                    items.forEach(function (x) {
+                        if (x.ChkHeader === true) {
+                            if (x.children.length != 0) {
+                                var li = document.createElement("li");
+                                li.setAttribute("class", "treeview")
+                                li.setAttribute("id", x.id)
+                                li.innerHTML = '<a href="#" ><i class="fa fa-list-ul"></i><span> ' + x.title +
+                                    '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>'
+                            } else {
+                                var li = document.createElement("li");
+                                li.setAttribute("id", x.id)
+                                li.innerHTML = '<a href="' + x.viewUrl +
+                                    '" ><i class="fa fa-dashboard"></i><span> ' + x.title +
+                                    '</span></a>';
+                            }
+                        } else {
+                            var li = document.createElement("li");
+                            li.setAttribute("id", x.id)
+
+                            if (!_logValidation(x.fileId)) {
+                                li.setAttribute("class", "treeview");
+                                li.innerHTML = '<a href="#" ><i class="fa fa-circle-o"></i> ' + x.title +
+                                    '  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span></a>';
+                            } else {
+                                li.innerHTML = '<a href="' + x.viewUrl + '" ><i class="fa fa-edit"></i> ' + x
+                                    .title + '</a>';
+                            }
+                        }
+
+                        if (x.children && x.children.length > 0) {
+                            CreateUlTreeView(x.children, li);
+                        }
+
+                        if (x.ChkHeader === true) {
+                            parent.append(li);
+                        } else {
+                            parent.appendChild(ul);
+                            ul.append(li);
+                        }
+
+                    });
+
+                return ul;
+            }
+            self.validationNew = function (str) {
+                $("#compofflist").hide();
+                $("#SubList").show();
+                $("#hdvalue").val('');
+                $("#idSave").show();
+                $('#idotacin').val('');
+                $('#idotacout').val('');
+                $('#idschotin').val('');
+                $('#idschotout').val('');
+                $('#idtotalhourse').val('');
+                $('#amendeddiv').show();
+                $('#amendeddiv').val('');
+                $('#idamendad').prop('disabled', false);
+                $("#employees").val('').trigger('change');
+                $("#employees").val('');
+                $("#idamendad").val('');
+                $("#idotdate").val('');
+
+                $("#divsuperotreason").hide();
+                $('#idotstatus').val("Pending Supervisor Approval");
+                $("#idothours").val('');
+                $("#superotreason").val('');
+                $("#otreason").val('');
+                $("#idotdate").removeAttr("disabled");
+                // $("#idothours").removeAttr("disabled");
+                $("#otreason").removeAttr("disabled");
+                $("#idSave").text('Save');
+            }
+
+            self.validationCancel = function (str) {
+                $("#compofflist").show();
+                $("#SubList").hide();
+                $("#hdvalue").val('')
+                viewModel.loadOTSubOrdinateList();
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+
+
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true;
+                var id = $("#hdvalue").val();
+                // alert(id)
+                var OTdate = $("#idotdate").val();
+                var empId = $("#employees").val();
+                var ActtimeIn = $("#idotacin").val();
+                var ActtimeOut = $("#idotacout").val();
+                var ScheIn = $("#idschotin").val();
+                var ScheOut = $("#idschotout").val();
+
+                var totalWorkingHrs = $('#idtotalhourse').val();
+                //alert("totalWorkingHrs"+totalWorkingHrs);
+                var empotreason = $("#otreason").val();
+                var reqots = $("#idamendad").val();
+
+                var Otsuperremark = $("#superotreason").val();
+                var Othoursreq = $("#idothours").val();
+                //Cr 26-10-2023 start
+
+                var totalWorkingHrs1 = totalWorkingHrs.split('.'); // Split the time into hours and minutes
+                var TotalWrkngHours = parseInt(totalWorkingHrs1[0]); // Get the hours part
+                // alert('TotalWrkngHours'+TotalWrkngHours);
+                var minutes = parseInt(totalWorkingHrs[1]) || 0;
+                // if(TotalWrkngHours >=8){
+                //     //alert("add");
+                //    // isvalid = false;
+                //     //return false;
+                // }else{
+                //     alert("Please select OT Hours have greater than 8hrs.");
+                //     isvalid = false;
+                //     return false;
+                // }
+                //Cr 26-10-2023 end
+                if (OTdate === '') {
+                    $("#idotdate").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#idotdate").removeClass("has-error");
+                }
+                if (ActtimeIn === '') {
+                    $("#idotacin").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#idotacin").removeClass("has-error");
+                }
+
+                if (ActtimeOut === '') {
+                    $("#idotacout").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#idotacout").removeClass("has-error");
+                }
+
+                if (Othoursreq === '') {
+                    $("#idothours").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#idothours").removeClass("has-error");
+                }
+                if (reqots === '') {
+                    $("#idamendad").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    if (reqots > Othoursreq) {
+                        alert("Request hours should not be greater than actual overtime hours.")
+                        $("#idamendad").addClass("has-error");
+                        $(".display_error").show();
+                        isvalid = false;
+                        return false;
+                    }
+                    $("#idamendad").removeClass("has-error");
+                }
+                if (empotreason === '') {
+                    $("#otreason").addClass("has-error");
+                    $(".display_error").show();
+                    isvalid = false;
+                    return false;
+                } else {
+                    $("#otreason").removeClass("has-error");
+                }
+
+                if (isvalid === true) {
+                    DisplayLoadingDiv();
+                    var records = [];
+                    var recordData = {
+                        id: id,
+                        OTdate: OTdate,
+                        ActtimeIn: ActtimeIn,
+                        ActtimeOut: ActtimeOut,
+                        ScheIn: ScheIn,
+                        ScheOut: ScheOut,
+                        empotreason: empotreason,
+                        reqots: reqots,
+                        Otsuperremark: Otsuperremark,
+                        Othoursreq: Othoursreq,
+                        totalWorkingHrs: totalWorkingHrs,
+                        empId: empId,
+                    };
+                    var data = {};
+                    var data = {
+                        command: "SaveSubOrdinateOTRequest",
+                        record: recordData,
+                        id: id
+                    };
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+
+                        viewModel.loadOTSubOrdinateList();
+                        HideLoadingDiv();
+                    });
+
+                }
+                return isvalid;
+            }
+
+        };
+    </script>
+
+
+
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+
+                    <input type="hidden" id="hdvalue" name="hdvalue"><input type="hidden" id="hdTF" />
+                    <input type="hidden" id="hdstatus" name="hdstatus">
+                    <input type="hidden" id="hdbuttonaction" name="hdbuttonaction">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Subordinate OT Request</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /> <input type="hidden" id="hdRequisitionid" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" id="compofflist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">SubOrdinate OT Request Form</h3>
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-success" id="idNew"
+                                        data-bind="click: validationNew.bind(this, 'New')"><i class="fa fa-plus"></i>
+                                        Add New</button>
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div id="ListBind" class="table-responsive">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="box box-primary" id="SubList" style="display:none;">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">OT&nbsp;Request Form</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <div class="col-md-12">
+
+                                    <div class="row">
+
+                                        <!-- CR 22-08-2024 new added -->
+                                        <div class="col-md-4 form-group">
+                                            <label>Employee</label>
+                                            <select id="employees" class="form-control select2"
+                                                data-bind="options : employeeList, optionsValue : 'id', optionsText : 'name',  optionsCaption : '----Select----',value:empUserId"></select>
+
+                                        </div>
+
+
+                                        <!-- Cr 22-08-2024 new added end -->
+                                        <div class="col-md-4 form-group">
+                                            <label>OT&nbsp;Date&nbsp;: <font color="red"> *</font></label>
+                                            <div class="input-group">
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                                <input type="text" class="form-control" placeholder="DD/MM/YYYY"
+                                                    id="idotdate" name="otdate" data-bind="value:otdate" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>Scheduled&nbsp;IN</label>
+                                            <input type="text" disabled class="form-control" id="idschotin"
+                                                data-bind="value:scheIn" />
+                                        </div>
+
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Scheduled&nbsp;Out</label>
+                                            <input type="text" disabled class="form-control" id="idschotout"
+                                                data-bind="value:scheout" />
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Status</label>
+                                            <input type="text" disabled class="form-control" id="idotstatus"
+                                                data-bind="value:status" />
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label>Actual&nbsp;IN <font color="red"> *</font></label>
+                                            <input type="text" disabled class="form-control" id="idotacin"
+                                                data-bind="value:actIn" />
+                                        </div>
+                                        <div class="col-md-4 form-group">
+                                            <label>Actual&nbsp;Out <font color="red"> *</font></label>
+                                            <input type="text" disabled class="form-control" id="idotacout"
+                                                data-bind="value:actOut" />
+                                        </div>
+
+
+
+
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+
+                                    <div class="row">
+
+                                        <div class="col-md-2 form-group">
+                                            <label>Actual&nbsp;OT-Hours</label>
+                                            <input type="text" class="form-control" id="idothours" disabled
+                                                data-bind="value:acthours" />
+                                        </div>
+
+
+                                        <div class="col-md-3 form-group" id="amendeddiv">
+                                            <label>Request&nbsp;OT-Hours&nbsp;<font color="red">*</font>
+                                            </label>
+                                            <input type="text" class="form-control" id="idamendad"
+                                                data-bind="value:amended" disabled />
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Employee&nbsp;Reason&nbsp;For&nbsp;OT: <font color="red"> *</font>
+                                            </label>
+
+                                            <textarea id="otreason" name="otreason" rows="5" cols="100"
+                                                class="form-control" placeholder="OT Reason"
+                                                data-bind="value:otreason"></textarea>
+
+                                        </div>
+                                        <div class="col-md-3 form-group" id="divsuperotreason">
+                                            <label>Supervisor&nbsp;Remark&nbsp;For&nbsp;OT:
+                                                <!--<font color="red"> *</font> //Cr 09-11-2023-->
+                                            </label>
+
+                                            <textarea id="superotreason" disabled name="superotreason" rows="5"
+                                                cols="100" class="form-control" placeholder="OT Remark"
+                                                data-bind="value:otreasonbysuper"></textarea>
+
+                                        </div>
+                                    </div>
+                                    <!-- Cr 23-10-2023 Start -->
+                                    <div class="row">
+
+                                        <div class="col-md-3 form-group">
+                                            <!-- <label>Total Working Hours</label> -->
+                                            <input type="hidden" class="form-control" id="idtotalhourse"
+                                                data-bind="value:totalworkinHourse" />
+                                        </div>
+
+                                    </div>
+                                    <!-- Cr 23-10-2023 End -->
+                                </div>
+                            </div>
+                            <div class="box-footer">
+                                <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSave"
+                                    data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+                                        aria-hidden="true"></i>
+                                    Save</button>
+
+                                <button class="btn bg-orange col-md-1 btn-flat margin"
+                                    data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                        aria-hidden="true"></i>
+                                    Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+        </script>
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.4/js/responsive.dataTables.js"></script>
+    <script type="text/javascript">
+        // document.onkeydown = function (e) {
+
+        //     if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+        //         return false;
+        //     }
+        // }
+
+
+        // document.addEventListener('contextmenu', function (e) {
+        //     e.preventDefault();
+        // });
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+
+
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                value = 0;
+                return false;
+            }
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadOTSubOrdinateList();
+            viewModel.loadEmployeeList();
+
+        });
+
+
+        $(document).ready(function () {
+            var menu = $('#menu');
+
+
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            today = dd + '/' + mm + '/' + yyyy;
+
+            $('[rel="tooltip"]').tooltip();
+        });
+
+
+
+        $(document).ready(function () {
+            $('#idothours').on('change', function () {
+                var inputValue = $(this).val();
+                var validTimePattern = /^(?:1[0-2](?:\.\d{1,2})?|\d{1,2}(?:\.\d{1,2})?)$/;
+
+                if (!validTimePattern.test(inputValue)) {
+                    $(this).val('');
+                } else {
+                    var parts = inputValue.split('.');
+                    var hours = parseInt(parts[0]);
+                    //  alert(hours)
+                    var minutes = parts[1] ? parseInt(parts[1]) : "00";
+
+                    if (minutes >= 60) {
+                        minutes = 59; // To prevent exceeding 60 minutes
+                    }
+                    if (hours >= 12) {
+                        hours = 12; // Limit hours to 12
+                        minutes = "00";
+                    }
+                    $(this).val(hours + '.' + minutes);
+                }
+            });
+        });
+
+
+        $(document).ready(function () {
+            $(document).on("click", ".btnview", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnedit", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btndelete", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+    </script>
+
+</body>
+
+</html>

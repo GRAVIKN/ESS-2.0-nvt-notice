@@ -1,0 +1,956 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Update Duty Roster</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+<script>
+if (sessionStorage.getItem('key') == null) {
+    if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = sessionStorage.getItem('LoginUrl');
+    }
+}
+</script>
+    <style type="text/css">
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        tr:nth-child(even) {
+            background-color: #D6EEEE;
+
+        }
+
+
+        .table-condensed {
+            font-size: 14px;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+      /* CR 09-05-2025 start */
+        .sidebar-scroll::-webkit-scrollbar,
+        #sidebarmenu::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb,
+        #sidebarmenu::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .sidebar-scroll::-webkit-scrollbar-thumb:hover,
+        #sidebarmenu::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .main-sidebar {
+            width: 250px;
+            height: 100vh;
+            /* overflow-y: scroll !important;
+            overflow-x: hidden !important; */
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: #222d32;
+            z-index: 810;
+        }
+
+        .sidebar {
+            height: 100vh;
+         
+            overflow-x: hidden;
+        }
+
+        #sidebarmenu {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        html, body {
+            overflow-x: hidden;
+        }
+
+        .wrapper, .content-wrapper {
+            width: auto;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .content-wrapper {
+            margin-left: 250px;
+            overflow-x: hidden;
+            margin-top: 50px;
+        }
+          .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+        }
+          /* CR 13-05-2025 end */
+    </style>
+    <script type="text/javascript">
+        /*function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+*/
+
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observableArray();
+            self.menuList = ko.observableArray();
+            self.userName = ko.observable();
+            self.internalId = ko.observable();
+            self.JoiningDate = ko.observable();
+            self.recordId = ko.observable();
+            self.imageUrl = ko.observable(sessionStorage.getItem('imageURL'));
+            self.imageURL = ko.observable();
+            self.empCode = ko.observable();
+            self.userId = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.employeeList = ko.observableArray();
+            self.shiftList = ko.observableArray();
+            self.employeeApprovalList = ko.observableArray();
+
+            self.supervisorForApprovalList = ko.observableArray();
+            self.subsidiaryList = ko.observableArray();
+            self.countryList = ko.observableArray();
+            self.locationList = ko.observableArray();
+            self.empSubsidiaryId = ko.observable();
+            self.projectList = ko.observable();
+            self.taskList = ko.observable();
+            self.deptList = ko.observable();
+            self.loadvieweTimeDetails = ko.observable();
+            self.ReqDate = ko.observable();
+            self.pendingtimesheetlist = ko.observableArray();
+            self.dutyrosterdatafforupdate = ko.observableArray();
+            self.dutyrosterdatafforupdate = ko.observable();
+
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable(sessionStorage.getItem('LogoUrl'));
+
+            self.vieweditentrylist = ko.observable();
+            self.visaType = ko.observable();
+            self.timesheetlist = ko.observableArray();
+            self.EmpName = ko.observable();
+            self.subsidiaryName = ko.observable();
+            self.departmentName = ko.observable();
+            self.locName = ko.observable();
+
+            self.VoucherType = ko.observable();
+
+            self.Purpose = ko.observable();
+            self.Status = ko.observable();
+            self.Status = ko.observable();
+            self.firstname = ko.observable();
+            self.EmpID = ko.observable();
+            self.flagreadonly = ko.observable();
+
+
+            self.Employeeslistloadfordutyroster = function () {
+                $("#tblcomponant").show();
+                $("#Formlist").show();
+
+                self.LoadViaAjax({
+                    command: 'Employeeslistloadfordutyroster',
+                    record: {}
+                },
+                    function (result) {
+
+
+                        self.employeeApprovalList(result.data.employeeApprovalList);
+                        self.subsidiaryList(result.data.subsidiaryList);
+                        self.countryList(result.data.countryList);
+                        self.locationList(result.data.locationList);
+                        self.shiftList(result.data.shiftList);
+                        $("#selEmployee").val(result.data.userId);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            // duty roster filter start here
+            self.filterData = function (str) {
+                var empId = $("#rosterEmployeeslist").val();
+                // Cr 07-12-2023 start
+                var withoutshift = '0';
+                var withoutshiftallemployees = '0';
+                SetdateTable();
+                var shiftid = $("#rosterEmployeesshiftlist").val();
+                var supervisorId = "";	//$("#selSupervosorForApproval").val();
+                var fromDate = $("#fromDate").val();
+                var todate = $("#todate").val();
+                if (empId == "" && fromDate == "" && shiftid == "" && todate == "") {
+                    alert("please select Employee,Shift,From Date and To Date ")
+                    return;
+                }
+                if (fromDate == "" && todate == "") {
+                    alert("please select From Date and To Date ")
+                    return;
+                }
+                if (shiftid == "" && fromDate == "" && todate == "") {
+                    alert("please select Shift,From Date and To Date ")
+                    return;
+                }
+                if (shiftid == "") {
+                    alert("please select the Shift ")
+                    return;
+                }
+                if (fromDate == "") {
+                    alert("please select the From date ")
+                    return;
+                }
+                if (todate == "") {
+                    alert("please select the To date ")
+                    return;
+                }
+                // Cr 07-12-2023 start
+                if (shiftid == "") {
+                    withoutshift = 1;
+                }
+                if (empId == "") {
+                    withoutshiftallemployees = 1;
+                }
+                // CR 07-12-2023 end
+                self.LoadViaAjax({
+                    command: 'getdutyrosterfilterdataforupdate',
+                    empId: empId,
+                    shiftid: shiftid,
+                    supervisorId: supervisorId,
+                    fromDate: fromDate,
+                    todate: todate,
+                    withoutshift: withoutshift,//Cr 07-12-2023
+                    withoutshiftallemployees: withoutshiftallemployees,//Cr 07-12-2023
+                    record: {}
+                }, function (result) {
+                    SetdateTable();
+                    self.dutyrosterdatafforupdate(result.data.dutyrosterdatafforupdate);
+                    //    alert("dutyrosterdatafforupdate" + JSON.stringify(result.data.dutyrosterdatafforupdate));
+                    if (result.data.dutyrosterdatafforupdate == "") {
+                        alert("Data" + " " + "Not" + " " + "Available" + " " + "Between" + " " + fromDate + " " + "and" + " " + todate);
+                        $("#btnApprove").hide();
+                    }
+                    if (result.data.dutyrosterdatafforupdate != "") {
+
+                        $("#btnApprove").show();
+                    }
+                });
+            }
+            // duty roster filter end here
+            // dutyroster approve
+            self.UpdateRoster = function (str) {
+                var check = false;
+                var shiftid = $("#rosterEmployeesshiftlist").val();
+                var Schedulddate = $("#fromDate").val();
+                var rosterdatalistupdate = [];
+                var tblLength = $("#tblcomponant tr").length;
+                // alert("tblLength" + tblLength);
+                if (tblLength > 0) {
+                    $("#tblcomponant tbody tr").each(function () {
+                        var checkdt = $(this).find('td:eq(0) input').is(':checked');
+                        if (checkdt === true) {
+                            var employeeslst = $(this).find("td").eq(1).find("select option:selected").val();
+                            var shiftlst = $(this).find("td").eq(2).find("select option:selected").val();
+                            var date = $(this).find("td").eq(3).find(":text").val();
+                            var scheduledrosterid = $(this).find("td").eq(4).find(":text").val();
+                            var mainrosterid = $(this).find("td").eq(5).find(":text").val();
+                            // Cr 07-12-2023 start
+                            var Shifttype = $(this).find("td").eq(6).find("select option:selected").val();
+                            var shiftcats = $(this).find("td").eq(7).find("select option:selected").val();
+                            // Cr 07-12-2023
+                            var record = {
+                                dutylines: {
+                                    employeeslst: employeeslst,
+                                    shiftlst: shiftlst,
+                                    date: date,
+                                    scheduledrosterid: scheduledrosterid,
+                                    mainrosterid: mainrosterid,
+                                    Shifttype:Shifttype,//Cr 07-12-2023
+                                    shiftcats:shiftcats //Cr 07-12-2023
+                                }
+                            };
+                            rosterdatalistupdate.push(record);
+                            check = true;
+                        }
+                    });
+                    var dutyrostdatalistsupdate = rosterdatalistupdate;
+                }
+                if (check == true) {
+                    var data = {
+                        command: "UpdateRoster",
+                        record: dutyrostdatalistsupdate,
+                        shiftid: shiftid,
+                        Schedulddate: Schedulddate,
+                    };
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                            $("#btnFilter").click();
+                        }
+                        for (var i in result.data.data.failed) {
+
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                    });
+                }
+                else {
+                    alert("Please Select Atleast One Record...");
+                    return false;
+                }
+            }
+
+            self.Deletescheduledrosterrecfromupdateform = $(document).on('click', '.remove', function () {
+                var trIndex = $(this).closest("tr").index();
+                var schrecid = $(this).closest('tr').find("td").eq(4).find(":text").val();  // find line record internal id
+                if (schrecid > 0) {
+                    var res = confirm("Are you sure you want to delete this record?");
+                    if ((res == true)) {
+                        self.LoadViaAjax({
+                            command: 'Deletescheduledrosterrecfromupdateform',
+                            recordId: schrecid,
+                            record: {}
+                        }, //obj.id
+                            function (result) {
+                                for (var i in result.data.data.success) {
+                                    self.Message(result.data.data.success[i].message);
+                                    $("#btnFilter").click();
+                                }
+                                for (var i in result.data.data.failed) {
+                                    self.Error(result.data.data.failed[i].message);
+                                }
+                            });
+                    } else {
+                        return false;
+                    }
+                }
+            });
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        //alert(JSON.stringify(result))
+                        self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        //alert(JSON.stringify(result.data.username))
+                        self.internalId(result.data.internalid);
+                       self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.JoiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+            self.validationCancel = function (str) {
+                // $("#Formlist").show();
+                // $("#SubList").hide();
+                $("#tblcomponant").hide();
+                $("#rosterEmployeeslist").val('')
+                $("#rosterEmployeesshiftlist").val('')
+                $("#fromDate").val('')
+                window.location = "https://tstdrv2067005.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=2178&deploy=1&compid=TSTDRV2067005&ns-at=AAEJ7tMQcoltFUa7dL7eZq4cyrb1xPl0DX8rkGjI84w0amfx97M&file=169599";
+                viewModel.Employeeslistloadfordutyroster();
+            }
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+        };
+        function validateDate(id) {
+            var frmDate = $('#fromDate').val();
+            var tooDate = $('#todate').val();
+            if (frmDate != "" && tooDate != "") {
+                var frmDate = moment(frmDate, "DD/MM/YYYY");
+                var tooDate = moment(tooDate, "DD/MM/YYYY");
+                if (frmDate <= tooDate) {
+                } else {
+                    alert("To Date Should be greater than from date");
+                    $('#todate').val("");
+                }
+            }
+        }
+    </script>
+</head>
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : JoiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat" ><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+        <div class="content-wrapper">
+            <section class="content-header">
+                <p><input type="hidden" id="Loginurl" /> <input type="hidden" id="hdRequisitionid" /></p>
+            </section>
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="box box-info" id="Formlist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">View/Update Duty Roster Form</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <label>Employee</label>
+                                        <select class="form-control" id="rosterEmployeeslist"
+                                            data-bind="options: employeeApprovalList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---All---', attr:{disabled:flagreadonly}"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>Shift</label>
+                                        <select class="form-control" id="rosterEmployeesshiftlist"
+                                            data-bind="options: shiftList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---select---', attr:{disabled:flagreadonly}"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>From Date</label>
+                                        <div class="input-group">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" class="autoWithChild DateWidth form-control fromDate"
+                                                placeholder="DD/MM/YYYY" id="fromDate"
+                                                data-bind="attr:{disabled:flagreadonly}" style="background: white;" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>To Date</label>
+                                        <div class="input-group">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" class="autoWithChild DateWidth form-control todate"
+                                                placeholder="DD/MM/YYYY" id="todate" onchange="validateDate(this.id);"
+                                                data-bind="attr:{disabled:flagreadonly}" style="background: white;" />
+                                        </div>
+                                    </div>
+                                    <div style="padding-top: 25px;padding-left: 10px;">
+                                        <label>&nbsp;</label>
+                                        <button type="button" class="btn btn-info" id="btnFilter"
+                                            data-bind="click: filterData.bind(this, 'New')"><i class="fa fa-filter"></i>
+                                            View Duty Roster &nbsp;&nbsp;</button>
+                                        <label>&nbsp;</label>
+                                        <button type="button" class="btn btn-success" id="btnApprove"
+                                            data-bind="click: UpdateRoster.bind(this, 'New')"><i
+                                                class="fa fa-thumbs-up"></i>
+                                            Update Duty Roster</button><br>
+                                    </div>
+                                    <div style="padding-top: 10px;padding-left: 10px;">
+                                        <label>&nbsp;</label>
+                                        <button class="btn bg-orange" id="cancelbtn"
+                                            data-bind="click: validationCancel.bind(this, 'Cancel')"><i
+                                                class="fa fa-ban" aria-hidden="true"></i>
+                                            Cancel</button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">&nbsp;</div>
+                                </div>
+                                <!-- table start -->
+                                <div class="row" style="overflow-x:auto;" id='#SubList'>
+                                    <div class="col-md-12 table-responsive" style="overflow-y:scroll;height:500px;">
+                                        <table
+                                            class="table table-bordered table-striped dataTable table-condensed table-responsive"
+                                            id="tblcomponant" style="width: 100%; border: 1px;">
+
+                                            <thead>
+                                                <tr style="background:darkgray;">
+
+                                                    <th class="text-center col-md-1 chk_new sorting_disabled">
+                                                        <input type="checkbox" id="chk_new" title="Select ALL">
+                                                    </th>
+
+
+                                                    <th class="text-center col-md-3">
+                                                        Employee</th>
+
+                                                    <th class="text-center  col-md-3">
+                                                        Shift</th>
+                                                    <th class="text-center  col-md-3">
+                                                        Date</th>
+                                                    <th style="display: none;" class="text-center  col-md-3">
+                                                        id1</th>
+                                                    <th style="display: none;" class="text-center  col-md-3">
+                                                        id2</th>
+                                                    <!-- Cr 07-12-2023  start-->
+                                                    <th class="text-center  col-md-3">
+                                                        Shift&nbsp;Type</th>
+                                                    <th class="text-center  col-md-3">
+                                                        Shift&nbsp;Category</th>
+                                                    <!-- Cr 07-12-2023 end -->
+                                                    <th class="text-center  col-md-3">
+                                                        Delete</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            <!-- dutyrosterdataf -->
+                                            <tbody id="tblbody" data-bind="foreach : dutyrosterdatafforupdate">
+                                                <tr style="height: 4px;">
+                                                    <td>
+                                                        <input type="checkbox" id="empselction"
+                                                            class="checkbox autoWithChild" name="empselction" ">
+                                                    </td>
+                                                    <td><select id=" iddempslist" name="iddempslist" disabled
+                                                            data-bind="options : employeeApprovalList2, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:empid"
+                                                            class="form-control"></select>
+                                                    </td>
+                                                    <td><select id="idempshfts" name="idempshfts"
+                                                            data-bind="options : shiftList2, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:dutyshift"
+                                                            class="form-control"></select></td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <div class="input-group-addon">
+                                                                <i class="fa fa-calendar"></i>
+                                                            </div>
+                                                            <input type="text"
+                                                                class="autoWithChild DateWidth form-control iddutDate"
+                                                                id="iddutDate" placeholder="Date"
+                                                                data-bind="value : dutydate">
+                                                        </div>
+                                                    </td>
+                                                    <td style="display: none;"><input type="text"
+                                                            class="autoWithChild form-control idscheintid"
+                                                            id="idscheintid" data-bind="value : scheduledrecinternalid">
+                                                    </td>
+                                                    <td style="display: none;"><input type="text"
+                                                            class="autoWithChild form-control idrosterintid"
+                                                            id="idrosterintid" data-bind="value : rosterrefinternal">
+                                                    </td>
+                                                    <!-- Cr 07-12-2023 start -->
+                                                    <td><select id="idempshftstype" name="idempshftstype" 
+                                                            data-bind="options : shifttypes, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:dutyshifttype"
+                                                            class="form-control idempshftstype"></select></td>
+                                                    <td>
+
+                                                        <select id="idempshftcats" name="idempshftcats" 
+                                                            data-bind="options : shiftCatList, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---',value:dutyshiftcats"
+                                                            class="form-control idempshftcats"></select>
+                                                    </td>
+                                                    <!-- Cr 07-12-2023 end -->
+                                                    <td style="padding-top: 13px;" class="disabledcss"><a
+                                                            href='javascript:void(0);' id='remove' class='remove'
+                                                            title="Delete " style="color: #f10505;"><span
+                                                                class='glyphicon glyphicon-remove'></span></a>
+                                                    </td>
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                                <!-- table end -->
+
+                            </div>
+
+                        </div>
+            </section>
+
+        </div>
+    </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="pull-right hidden-xs">
+            <b></b>
+        </div>
+        <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+    </footer>
+
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+        </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "";
+                    if (menu[j].title == "Update Duty Roster") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "";
+                        if (menu[i].title == "Employee Duty Roster") {
+                            isHeaderActive = "active menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '" style="height: auto;"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[
+                                    i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.Employeeslistloadfordutyroster();
+        });
+        function childTimePicker() {
+            $('.date').datetimepicker({
+                format: 'LT'
+            });
+        }
+        $(document).ready(function () {
+            // var menu = $('#menu');
+            // parseMenu(menu, JSON.menu);
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            today = dd + '/' + mm + '/' + yyyy;
+            $('#idrequestdate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            }).attr('readonly', 'readonly');
+            $('#fromDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('#todate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('#iddutDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('#idpeStartDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $(function () {
+                $('#datetimepicker3').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker4').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker1').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker2').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $('[rel="tooltip"]').tooltip();
+        });
+
+        function SetdateTable() {
+            $('.fromDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.todate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.iddutDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+        }
+        /*function calTime() {
+        var startTime1 = document.getElementById("txtStartTime").value;
+        var endTime1 = document.getElementById("txtEndTime").value;
+        var startTime=moment(startTime1, "HH:mm a");
+        var endTime=moment(endTime1, "HH:mm a");
+        var duration = moment.duration(endTime.diff(startTime));
+        var hours = parseInt(duration.asHours());
+        var minutes = parseInt(duration.asMinutes())-hours*60;
+        document.getElementById("txtHours").value = hours+":"+minutes;
+        }*/
+    </script>
+    <script type="text/javascript">
+        // for check box
+        jQuery(function ($) {
+            $('body').on('click', '#chk_new', function () {
+                $('.checkbox').prop('checked', this.checked);
+            });
+
+            $('body').on('click', '.checkbox', function () {
+                if ($(".checkbox").length == $(".checkbox:checked").length) {
+                    $("#chk_new").prop("checked", "checked");
+                } else {
+                    $("#chk_new").removeAttr("checked");
+                }
+                SetdateTable();
+            });
+        });
+        // for remove lines
+        // $(this).find("td").eq(4).find(":text").val(); scheduledrecinternalid
+    </script>
+     <!-- Cr 14-12-2023 new added -->
+
+</body>
+
+</html>

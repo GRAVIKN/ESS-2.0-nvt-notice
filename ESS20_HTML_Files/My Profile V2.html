@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NuSmart Employ Profile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <link href="https://11644962.app.netsuite.com/core/media/media.nl?id=37385&c=11644962&h=iooibOgoxcVVX8BC8-8GcDOMTe3n2pCIAyEW_wbeq369HstV&_xt=.css" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+        }
+
+
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .neumorphism-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 6px 6px 12px #e0e0e0, -6px -6px 12px #ffffff;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #e5e7eb;
+        }
+
+        .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Removed @apply directives and replaced with equivalent styles */
+        .calendar-day {
+            width: 2.5rem;
+            /* w-10 */
+            height: 2.5rem;
+            /* h-10 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            /* rounded-full */
+            font-size: 0.875rem;
+            /* text-sm */
+            position: relative;
+        }
+
+        .calendar-day .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            width: 8rem;
+            /* w-32 */
+            padding: 0.5rem;
+            /* p-2 */
+            margin-top: -4rem;
+            /* -mt-16 */
+            font-size: 0.75rem;
+            /* text-xs */
+            color: #fff;
+            background-color: #2d3748;
+            /* bg-gray-800 */
+            border-radius: 0.375rem;
+            /* rounded-md */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .calendar-day:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .public-holiday {
+            position: relative;
+        }
+
+        .public-holiday::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            /* bottom-1 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            /* w-1.5 */
+            height: 0.375rem;
+            /* h-1.5 */
+            background-color: #ef4444;
+            /* bg-red-500 */
+            border-radius: 9999px;
+            /* rounded-full */
+        }
+
+        .approved-leave {
+            position: relative;
+        }
+
+        .approved-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #22c55e;
+            /* bg-green-500 */
+            border-radius: 9999px;
+        }
+
+        .pending-leave {
+            position: relative;
+        }
+
+        .pending-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #fbbf24;
+            /* bg-yellow-400 */
+            border-radius: 9999px;
+        }
+
+        .today {
+            background-color: #3b82f6;
+            /* bg-blue-500 */
+            color: white;
+            font-size: 0.75rem;
+            /* text-xs */
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 w-100">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-white h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-200 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width); display:none;">
+        <div class="text-2xl font-bold text-blue-600 mb-10 dark:text-blue-400" data-bind="text: usercompanyname"></div>
+        <div class="text-2xl font-bold text-gold-600 mb-10 dark:text-blue-100">Main Hub</div>
+
+        <section class="sidebar flex-grow overflow-auto">
+
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+        <div class="mt-auto">
+            <a class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                href="#">
+                <span class="material-icons-outlined mr-4">support_agent</span>Support
+            </a>
+            <button
+                class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+                id="dark-mode-toggle">
+                <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"><span class="material-icons-outlined mr-4">edit</span>' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<ul class="treeview-menu pl-6" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul>';
+
+                    if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<ul class="treeview-menu pl-6" id="' + DashVariant + '" style="display:none;"></ul>') {
+                            var isActive = "";
+                            if (menu[i].title == "My Profile V2") {
+                                isActive = "bg-blue-500 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700') + '"><span class="material-icons-outlined mr-4">dashboard</span><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 toggle-child-menu"><span class="material-icons-outlined mr-4">list</span><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <div class="">
+         
+        </div>
+        <header class="flex justify-between items-center mb-4">
+            <div class="flex gap-10" style="align-items: anchor-center;">
+                <h1 class="text-3xl font-bold text-gray-800">My Space </h1>
+                <a href="https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1497&deploy=1&compid=11644962&ns-at=AAEJ7tMQTh0QmNlEOSj0Rt9S5m0N_LjvMhD8WaUDzhua3iU7Zws&file=30986">  <button class="flex items-center focus:outline-none transition-colors duration-200 
+                    text-gray-600 hover:text-blue-600 active:text-blue-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="38" height="28" fill="none" stroke="#1e40af" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="64" y="64" width="160" height="160" rx="40" ry="40"/>
+                        <rect x="288" y="64" width="160" height="160" rx="80" ry="80" transform="rotate(45 368 144)"/>
+                        <rect x="64" y="288" width="160" height="160" rx="40" ry="40"/>
+                        <rect x="288" y="288" width="160" height="160" rx="40" ry="40"/>
+                      </svg>
+                      
+        </button>
+        </a>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative w-96 mb-hidden">
+                    <input id="search-input"
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                        placeholder="Search for Payslip, Leave Request..." type="text" />
+                    <span
+                        class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                    <div id="search-suggestions"
+                        class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <button class="flex items-center focus:outline-none">
+                        <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                    </button>
+                    <div
+                        class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden group-hover:block neumorphism-card p-4">
+                        <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                            <img data-bind="attr : { src : imageUrl}" alt="User avatar" class="w-16 h-16 rounded-full">
+                            <div>
+                                <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                <p class="text-sm text-gray-500">Since</p>
+                                <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                            </div>
+                        </div>
+                      <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                                data-bind="attr: { href:empprofilecheck}">
+                                <span class="material-icons-outlined mr-3">person_outline</span>Profile Settings
+                            </a>
+                        <div class="border-t mt-2 pt-2">
+                            <a id="logoutButton" class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50"
+                                href="#">
+                                <span class="material-icons-outlined mr-3">logout</span>Logout
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="relative w-100 desk-hidden">
+            <input id="search-input-new"
+                class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                placeholder="Search for Payslip, Leave Request..." type="text" />
+            <span
+                class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+            <div id="search-suggestions-new" class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto"></div>
+        </div>
+        <div class="neumorphism-card p-5 mb-4" hidden>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <p class="text-sm text-gray-500">Employee Name</p>
+                    <p class="font-semibold text-gray-800" data-bind="text: userName"></p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Supervisor</p>
+                    <p class="font-semibold text-blue-800" data-bind="text: usersupervisor"></p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Department</p>
+                    <p class="font-semibold text-pink-800" data-bind="text: userdepartment"></p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Expense Approver</p>
+                    <p class="font-semibold text-pink-800" data-bind="text: userExpenseor"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="mb-4">
+                        <img alt="User profile picture" class="w-32 h-32 rounded-full mx-auto bg-gray-200 object-cover"
+                            data-bind="attr : { src : imageUrl}" />
+                    </div>
+                    <h2 class="text-xl font-semibold text-gray-900" data-bind="text : firstname"></h2>
+                    <p class="text-gray-900 font-medium" data-bind="text : title"></p>
+                    <div class="mt-6 text-left space-y-3">
+                        <div class="bg-blue-50 p-3 rounded-lg flex items-center">
+                            <span class="material-icons text-blue-500 mr-3">badge</span>
+                            <div>
+                                <p class="text-xs text-gray-500">Emp Code</p>
+                                <p class="font-medium text-gray-800" data-bind="text : empCode"></p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg flex items-center">
+                            <span class="material-icons text-blue-500 mr-3">business</span>
+                            <div>
+                                <p class="text-xs text-gray-500">Department</p>
+                                <p class="font-medium text-gray-800" data-bind="text : department"></p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg flex items-center">
+                            <span class="material-icons text-blue-500 mr-3">supervisor_account</span>
+                            <div>
+                                <p class="text-xs text-gray-500">Supervisor</p>
+                                <p class="font-medium text-gray-800" data-bind="text : usersupervisor"></p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg flex items-center">
+                            <span class="material-icons text-blue-500 mr-3">corporate_fare</span>
+                            <div>
+                                <p class="text-xs text-gray-500">Subsidiary</p>
+                                <p class="font-medium text-gray-800" data-bind="text : subsidiary"></p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg flex items-center">
+                            <span class="material-icons text-blue-500 mr-3">location_on</span>
+                            <div>
+                                <p class="text-xs text-gray-500">Location</p>
+                                <p class="font-medium text-gray-800" data-bind="text : location"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <div class="flex items-center space-x-6 border-b border-gray-200 -mb-px tabs_mb_aligned" id="tabs">
+                            <button
+                                class="tab-btn py-3 px-1 border-b-2 border-blue-500 text-blue-500 font-bold text-sm focus:outline-none"
+                                data-tab="basic-info">Basic Info</button>
+                            <button
+                                class="tab-btn py-3 px-1 border-b-2 border-transparent text-gray-500 font-bold  hover:text-gray-700 hover:border-gray-300 text-sm focus:outline-none"
+                                data-tab="address">Address</button>
+                            <button
+                                class="tab-btn py-3 px-1 border-b-2 border-transparent text-gray-500 font-bold  hover:text-gray-700 hover:border-gray-300 text-sm focus:outline-none"
+                                data-tab="job">Job</button>
+                            <button
+                                class="tab-btn py-3 px-1 border-b-2 border-transparent text-gray-500 font-bold  hover:text-gray-700 hover:border-gray-300 text-sm focus:outline-none"
+                                data-tab="bank">Bank</button>
+                            <button
+                                class="tab-btn py-3 px-1 border-b-2 border-transparent text-gray-500 font-bold  hover:text-gray-700 hover:border-gray-300 text-sm focus:outline-none"
+                                data-tab="education">Education</button>
+                            <button
+                                class="tab-btn py-3 px-1 border-b-2 border-transparent text-gray-500 font-bold  hover:text-gray-700 hover:border-gray-300 text-sm focus:outline-none"
+                                data-tab="dependent">Dependent Details</button>
+                           <!-- <button
+                                class="py-3 px-1 border-b-2 border-transparent text-gray-500 font-bold  hover:text-gray-700 hover:border-gray-300 text-sm focus:outline-none flex items-center">
+                                More <span class="material-icons text-base ml-1">expand_more</span>
+                            </button>-->
+                        </div>
+                        <div id="edit-buttons" class="hidden">
+                            <button
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm"
+                                id="edit-button">
+                                <span class="material-icons mr-2 text-base">edit</span>
+                                Edit
+                            </button>
+                            <div class="hidden" id="edit-actions">
+                                <button
+                                    class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm"
+                                    id="cancel-button">
+                                    Cancel
+                                </button>
+                                <button
+                                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm ml-2"
+                                    id="save-button">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="tab-content active" id="basic-info">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">E-mail</label>
+                                    <p class="text-gray-900 font-medium" data-bind="text:Emailid"></p>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Expense
+                                        Approver</label>
+                                    <p class="text-gray-900 font-medium" data-bind="text:expapprovalid"></p>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Mobile</label>
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-2">phone</span>
+                                        <input
+                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                            type="text" data-bind="value:mobilephone" />
+                                    </div>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">1st Level
+                                        Approver</label>
+                                    <p class="text-gray-900 font-medium" data-bind="text:firstapprover"></p>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Home</label>
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-2">home</span>
+                                        <input
+                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                            placeholder="Home Contact" type="text" data-bind="value:homephone" />
+                                    </div>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">2nd Level
+                                        Approver</label>
+                                    <p class="text-gray-900 font-medium" data-bind="text:secondapprover"></p>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Gender</label>
+                                    <select
+                                        class="select2 block w-[250px] rounded-md border border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        data-bind="options: genderlist, optionsText: 'name', optionsValue: 'id', value: gender, optionsCaption: 'Select Gender'">
+                                    </select>
+
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">3rd Level
+                                        Approver</label>
+                                    <p class="text-gray-900 font-medium" data-bind="text:thirdapprover"></p>
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Marital
+                                        Status</label>
+                                    <select
+                                        class="select2 block w-[250px] rounded-md border border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        data-bind="options: margstatuslist, optionsText: 'name', optionsValue: 'id', value: mrstatus, optionsCaption: '--Select--'">
+                                    </select>
+                                </div>
+                                <div class="col-span-1"></div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Birth Date</label>
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-2">calendar_today</span>
+                                        <input id="birthdate"
+                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                            type="date" data-bind="value:birthdate" />
+                                    </div>
+                                </div>
+                                <div class="col-span-1"></div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Passport
+                                        Number</label>
+                                    <input
+                                        class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        placeholder="Passport Number" type="text" data-bind="value:passportnum" />
+                                </div>
+                                <div class="col-span-1"></div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Passport
+                                        Expiry</label>
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-2">calendar_today</span>
+                                        <input
+                                            class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                            placeholder="DD/MM/YYYY" type="date" data-bind="value:passportexpdate" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="address">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="address-line-1">Address
+                                        Line 1</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="address-line-1" type="text" data-bind="value:add1" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="address-line-2">Address
+                                        Line 2</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="address-line-2" type="text" data-bind="value:add2" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="city">City</label>
+                                    <input 
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="city" type="text" data-bind="value:city" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700"
+                                        for="state">State/Province</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="state" type="text" data-bind="value:state" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="zip-code">Zip/Postal
+                                        Code</label>
+                                    <input 
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="zip-code" type="text" data-bind="value:zipcode" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="country">Country</label>
+                                    <select 
+                                        class="select2 block w-[250px] rounded-md border border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        data-bind="options: countryList, optionsText: 'name', optionsValue: 'id', value: country, optionsCaption: '--Select--'">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="job">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="job-title">Job
+                                        Title</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="job-title" type="text" data-bind="value:jobtitle" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700"
+                                        for="job-department">Department</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="job-department" readonly="" type="text" data-bind="value:empdept" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="hire-date">Hire
+                                        Date</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="hire-date" type="date" data-bind="value:hiredate" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700"
+                                        for="employment-type">Employment Type</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="emp-type" readonly="" type="text" data-bind="value:employeetype" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="bank">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="bank-name">Bank
+                                        Name</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="bank-name" type="text" data-bind="value:bankname" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="account-number">Account
+                                        Number</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="account-number" type="text" data-bind="value:bankaccount" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="account-holder">Account
+                                        Holder Name</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="account-holder" type="text" data-bind="value:benifname" />
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="block text-sm font-medium text-gray-700" for="ifsc-code">IFSC/SWIFT
+                                        Code</label>
+                                    <input
+                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                        id="ifsc-code" type="text" data-bind="value:ifsccode" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="education">
+                            <div class="flex justify-end mb-4">
+                                <button
+                                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm"
+                                    id="add-education">
+                                    <span class="material-icons mr-2 text-base">add</span>
+                                    Add New
+                                </button>
+                            </div>
+                            <div id="education-entries">
+                                <div class="border-b pb-6 mb-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700"
+                                                for="institution-1">Institution</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="institution-1" type="text"
+                                                value="National University of Singapore" />
+                                        </div>
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700"
+                                                for="degree-1">Degree</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="degree-1" type="text" value="Master of Business Administration" />
+                                        </div>
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700"
+                                                for="start-date-1">Start Date</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="start-date-1" type="date" value="2008-08-01" />
+                                        </div>
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700" for="end-date-1">End
+                                                Date</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="end-date-1" type="date" value="2010-06-01" />
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end mt-4">
+                                        <button
+                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm remove-education" style="display: none;">
+                                            <span class="material-icons mr-2 text-base">remove</span>
+                                            Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content" id="dependent">
+                            <div class="flex justify-end mb-4">
+                                <button
+                                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm"
+                                    id="add-dependent">
+                                    <span class="material-icons mr-2 text-base">add</span>
+                                    Add New
+                                </button>
+                            </div>
+                            <div id="dependent-entries">
+                                <div class="border-b pb-6 mb-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700"
+                                                for="dep-name-1">Dependent Name</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="dep-name-1" type="text" value="Rohan Tondle" />
+                                        </div>
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700"
+                                                for="dep-relationship-1">Relationship</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="dep-relationship-1" type="text" value="Spouse" />
+                                        </div>
+                                        <div class="col-span-1">
+                                            <label class="block text-sm font-medium text-gray-700" for="dep-dob-1">Date
+                                                of Birth</label>
+                                            <input
+                                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                                                id="dep-dob-1" type="date" value="1980-05-20" />
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end mt-4">
+                                        <button
+                                            class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm remove-dependent" style="display: none;">
+                                            <span class="material-icons mr-2 text-base">remove</span>
+                                            Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div data-bind="visible: AjaxLoading" id="rk-spinner"
+        style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+
+        <span class="material-icons-outlined"
+            style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+    </div>
+
+
+    <style>
+        /* RK letter spinner styles */
+        #rk-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            font-size: 3rem;
+            color: #3b82f6;
+            /* blue-500 */
+            height: 100px;
+            user-select: none;
+            letter-spacing: 0.5rem;
+            animation: rk-spin 1.5s linear infinite;
+        }
+
+        @keyframes rk-spin {
+            0% {
+                transform: rotate(0deg);
+                color: #3b82f6;
+            }
+
+            50% {
+                transform: rotate(180deg);
+                color: #2563eb;
+                /* blue-600 */
+            }
+
+            100% {
+                transform: rotate(360deg);
+                color: #3b82f6;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url') + '?v=' + Date.now();
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl') + '?v=' + Date.now();
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+    </script>
+    <script type="text/javascript">
+        var viewModel;
+        function ViewModel() {
+
+            var self = this;
+            self.userName = ko.observable('');
+             self.empprofilecheck = ko.observable('');
+                self.menulistforsearch = ko.observableArray();
+            self.userimageUrl = ko.observable('');
+            self.usersupervisor = ko.observable('');
+            self.subsidiary = ko.observable('');
+            self.userdepartment = ko.observable('');
+            self.userjoiningDate = ko.observable('');
+            self.userExpenseor = ko.observable('');
+            self.userinternalId = ko.observable('');
+            self.usercompanyname = ko.observable('');
+            self.menuList = ko.observableArray();
+            self.firstname = ko.observable();
+            self.location = ko.observable();
+            self.Emailid = ko.observable();
+            self.mobilephone = ko.observable();
+            self.officephone = ko.observable();
+            self.expapprovalid = ko.observable('');
+            self.homephone = ko.observable();
+            self.defaultaddress = ko.observable();
+            self.title = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.date = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.resourcedepartment = ko.observable();
+            self.departmentHead = ko.observable();
+
+            self.supervisor = ko.observable();
+            self.joiningDate = ko.observable();
+            self.employee = ko.observable();
+            self.location = ko.observable();
+            self.companyname = ko.observable();
+            self.companyid = ko.observable();
+            self.styleurl = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            // self.EnvironmentType = ko.observable();
+            // self.EnvironmentTypeClass = ko.observable();
+
+            self.firstapprover = ko.observable();
+            self.secondapprover = ko.observable();
+            //Employee Profile Basic Info
+            self.gender = ko.observable();
+            self.birthdate = ko.observable();
+            self.mrstatus = ko.observable();
+            self.passportnum = ko.observable();
+            self.passportexpdate = ko.observable();
+            self.approver = ko.observable();
+            self.custentity_pls_empwillingnesstorelocat = ko.observable();
+            self.custentity_pls_emppreferredcountry = ko.observable();
+            self.custentity_pls_emp_critical_business = ko.observable();
+            self.custentity_pls_emp_ecansitf = ko.observable();
+            self.custentity_pls_emp_industrainfund = ko.observable();
+            self.custentity_pls_emppensionfundauth = ko.observable();
+            self.custentity_pls_emp_rsapinno = ko.observable();
+            self.custentity_pls_emp_nhfpartno = ko.observable();
+            self.custentity_pls_employee_nextinkin = ko.observable();
+
+            //Employee Profile list objects
+            self.genderlist = ko.observable();
+            self.margstatuslist = ko.observable();
+            self.countryList = ko.observable();
+
+            self.approverlist = ko.observable();
+            self.custentity_pls_empwillingnesstorelocatlist = ko.observable();
+            self.custentity_pls_emppreferredcountrylist = ko.observable();
+            self.custentity_pls_emp_critical_businesslist = ko.observable();
+            self.custentity_pls_emp_ecansitflist = ko.observable();
+            self.custentity_pls_emp_industrainfundlist = ko.observable();
+            self.custentity_pls_emppensionfundauthlist = ko.observable();
+
+            //Default Address fields
+            self.add1 = ko.observable();
+            self.add2 = ko.observable();
+            self.city = ko.observable();
+            self.state = ko.observable();
+            self.zipcode = ko.observable();
+            self.country = ko.observable();
+
+            //Employee Profile Job Info None editable fields
+            self.hiredate = ko.observable();
+            self.employeetype = ko.observable();
+            self.empdept = ko.observable();
+            self.jobtitle = ko.observable();
+
+
+            self.employeetypelist = ko.observable();
+            self.employeestatuslist = ko.observable();
+            self.custentity_pls_employement_typelist = ko.observable();
+            self.custentity_pls_emp_workcalenderlist = ko.observable();
+            self.custentity_pls_emp_hierachygroupidlist = ko.observable();
+            // Employee Bonus Details rrk1B
+            self.bonusdate = ko.observable();
+            self.bamount = ko.observable();
+            self.remarkb = ko.observable();
+
+            // emp referral record
+
+            self.refname = ko.observable();
+            self.refcontact = ko.observable();
+            self.refrelshp = ko.observable();
+
+
+
+
+            //Employee Profile Bank Info 
+            self.bankname = ko.observable();
+            self.bankaccount = ko.observable();
+            self.benifname = ko.observable();
+            self.ifsccode = ko.observable();
+
+
+            //Employee Profile education
+            self.Educationlist = ko.observable();
+            self.childlist = ko.observable();
+            self.courselist = ko.observable();
+            self.emergencycontactlist = ko.observable();
+            self.empbonusdata = ko.observable();
+            self.emplrefsdata = ko.observable();
+            self.educationlevel = ko.observable();
+            self.degreedesc = ko.observable();
+            self.dateconferred = ko.observable();
+
+            self.educationlevellist = ko.observable();
+            self.qualdisplinelist = ko.observable();
+            self.profmembershiplist = ko.observable();
+            //Employee Profile child detail
+            self.dependentname = ko.observable();
+            self.childgender = ko.observable();
+            self.dob = ko.observable();
+            self.relation = ko.observable();
+            self.residentialstatus = ko.observable();
+            self.nationality = ko.observable();
+            self.nric = ko.observable();
+            self.attachment = ko.observable();
+            self.attachment = ko.observableArray();
+            self.dependentgenderlist = ko.observable();
+            self.relationlist = ko.observable();
+            self.residentialstatuslist = ko.observable();
+            self.nationalitylist = ko.observable();
+            //self.attachmentlist = ko.observable();
+
+            //  self.loadidempjobguarantorlist  = ko.observableArray();
+            self.empjobguarantorlist = ko.observable();
+            //Employee Profile Course 
+            self.coursetype = ko.observable();
+            self.startdate = ko.observable();
+            self.enddate = ko.observable();
+            self.courseamount = ko.observable();
+            self.sponsoredamount = ko.observable();
+            self.statutorygrant = ko.observable(false);
+            self.thirdapprover = ko.observable();
+            self.coursetypelist = ko.observable();
+
+            //Employee Profile Emergency Contact
+            self.emergencyname = ko.observable();
+            self.relationship = ko.observable();
+            self.emergencyaddress = ko.observable();
+            self.emergencyphone = ko.observable();
+
+            self.PermitPassStartDate = ko.observable();
+            self.PermitPassEndDate = ko.observable();
+            self.WorkPassNo = ko.observable();
+            self.LinkedinProfile = ko.observable();
+            self.JobLevelList = ko.observableArray();
+            self.JobLevelValue = ko.observableArray();
+
+            // Previous Experience
+            self.pePreviousEmployer = ko.observable();
+            self.pePreviousJob = ko.observable();
+            self.peReasonofLeaving = ko.observable();
+            self.peStartDate = ko.observable();
+            self.peLastDate = ko.observable();
+            self.PreviousExperiencelist = ko.observableArray();
+
+            // Language Knows
+            self.emplangknow = ko.observable();
+            self.emplangprolevel = ko.observable();
+            self.emplangugaelist = ko.observableArray();
+            self.LanguageKnowslist = ko.observableArray();
+
+            // Disciplinary Watch
+            self.DisciplinaryWatchList = ko.observableArray();
+            self.dwIsWatch = ko.observable();
+            self.dwStartDate = ko.observable();
+            self.dwReviewDate = ko.observable();
+            self.dwLastDate = ko.observable();
+            self.dwMemo = ko.observable();
+            self.dwDisciplinaryDocument = ko.observable();
+            self.dwReason = ko.observable();
+            self.dwOutcome = ko.observable();
+            self.doclist = ko.observable();
+            self.doclistmedi = ko.observable(); //my rk medical history 
+            self.empcoursedata = ko.observable(); // myrc emp course 
+            self.doclist2 = ko.observable();
+            self.doclisttrai = ko.observable();// field thos  
+            self.docid = ko.observable();
+            self.Error = ko.observable('');
+            self.AjaxLoading = ko.observable(false);
+
+            self.loadMenues = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        parseMenu(result.data.menuList);
+                          self.menulistforsearch(result.data.menuList);
+                        searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                        for (var j = 0; j < result.data.menuList.length; j++) {
+                            if (result.data.menuList[j].title == "My Profile V2") {
+                                self.empprofilecheck(result.data.menuList[j].viewUrl)
+                            }
+                        }
+                        self.userName(result.data.username);
+                        self.usersupervisor(result.data.supervisor);
+                        self.subsidiary(result.data.subsidiary);
+                        self.location(result.data.location);
+                        self.userdepartment(result.data.department);
+                        self.userjoiningDate(result.data.joiningDate);
+                        self.userinternalId(result.data.internalId);
+                        self.usercompanyname(result.data.companyname);
+                        self.userExpenseor(result.data.Expenseor);
+                        self.empCode(result.data.empCode);
+                        self.department(result.data.department);
+                        self.imageUrl(sessionStorage.getItem('imageURL'));
+
+
+                        self.Error(result.data.error);
+                        self.AjaxLoading(false);
+                    });
+            };
+
+            self.loadEmployeeProfile = function () {
+                self.AjaxLoading(true);
+                self.LoadViaAjax({
+                    command: 'loadEmployeeProfile',
+                    record: {}
+                },
+                    function (result) {
+
+                        // Basic info tab
+                        self.Emailid(result.data.Email);
+                        self.mobilephone(result.data.empphone);
+                        self.homephone(result.data.homephone);
+                        self.genderlist(result.data.genderlist);
+                        self.gender(result.data.gender);
+                        self.margstatuslist(result.data.margstatuslist);
+                        self.mrstatus(result.data.mrstatus);
+                        self.birthdate(result.data.empdob);
+                        self.firstapprover(result.data.fstapprl);
+                        self.secondapprover(result.data.secapprl);
+                        self.thirdapprover(result.data.thrdapprl);
+                        self.expapprovalid(result.data.expappr);
+                        self.passportnum(result.data.passnum);
+                        self.passportexpdate(result.data.passportexp);
+                        // address info tab
+
+                        self.countryList(result.data.countryList);
+                        self.add1(result.data.address1);
+
+                        self.add2(result.data.address2);
+                        self.city(result.data.city);
+                        self.state(result.data.state);
+                        self.zipcode(result.data.zipcode);
+                        self.country(result.data.country);
+                        // job info
+                        self.hiredate(result.data.hirdate);
+                        self.employeetype(result.data.emptyp);
+                        self.empdept(result.data.dept);
+                        self.jobtitle(result.data.jobtp);
+                        // bank info
+
+                        self.bankname(result.data.Banknm);
+                        self.bankaccount(result.data.bnkaccid);
+                        self.benifname(result.data.beniname);
+                        self.ifsccode(result.data.ifsccode);
+
+                      
+
+
+                        self.AjaxLoading(false);
+                        SetdateTable();
+                    });
+            };
+
+            self.updateBasicInfo = function () {
+                var res = confirm("Are you sure you want to update your Basic Information?");
+                if (res === true) {
+                    self.AjaxLoading(true);
+
+                    var recordDatabasic = {
+                        mobilephone: self.mobilephone(),
+                        homephone: self.homephone(),
+                        gender: self.gender(),
+                        mrstatus: self.mrstatus(),
+                        passportnum: self.passportnum(),
+                        passportexpdate: self.passportexpdate(),
+                        birthdate: self.birthdate()
+                    };
+
+                    var data = {
+                        command: "updateBasicInfo",
+                        recorddata: recordDatabasic
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            for (var i in result.data.data.success) {
+                                self.Message(result.data.data.success[i].message);
+                                viewModel.loadMenues();
+                                viewModel.loadEmployeeProfile();
+                            }
+                            for (var i in result.data.data.failed) {
+                                alself.Error(result.data.data.failed[i].message);
+                            }
+                        } else {
+                            self.Error("✗ Error: Invalid response format received for Basic Information update.");
+                        }
+
+                        self.AjaxLoading(false);
+                    });
+                } else {
+                    return false;
+                }
+            };
+
+            self.updateAddress = function () {
+                var res = confirm("Are you sure you want to update your Address Information?");
+                if (res === true) {
+                    self.AjaxLoading(true);
+
+                    var recordDataAddress = {
+                        add1: self.add1(),
+                        add2: self.add2()
+                        // city: self.city(),
+                        // state: self.state(),
+                        // zipcode: self.zipcode(),
+                        // country: self.country()
+                    };
+                    alert("recordDataAddress: " + JSON.stringify(recordDataAddress))
+
+                    var data = {
+                        command: "updateAddress",
+                        recorddata: recordDataAddress
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            for (var i in result.data.data.success) {
+                          self.Message(result.data.data.success[i].message);
+                                viewModel.loadMenues();
+                                viewModel.loadEmployeeProfile();
+                            }
+                            for (var i in result.data.data.failed) {
+                                self.Error(result.data.data.failed[i].message);
+                            }
+                        } else {
+                            self.Error("✗ Error: Invalid response format received for Address update.");
+                        }
+
+                        self.AjaxLoading(false);
+                    });
+                } else {
+                    return false;
+                }
+            };
+
+            self.updateBank = function () {
+                var res = confirm("Are you sure you want to update your Bank Information?");
+                if (res === true) {
+                    self.AjaxLoading(true);
+
+                    var recordDataBank = {
+                        bankname: self.bankname(),
+                        bankaccount: self.bankaccount(),
+                        benifname: self.benifname(),
+                        ifsccode: self.ifsccode()
+                    };
+
+                    var data = {
+                        command: "updateBank",
+                        recorddata: recordDataBank
+                    };
+
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data && result.data.data) {
+                            for (var i in result.data.data.success) {
+                                alert("✓ Bank Information Updated Successfully!\n\n" + result.data.data.success[i].message);
+                                viewModel.loadMenues();
+                                viewModel.loadEmployeeProfile();
+                            }
+                            for (var i in result.data.data.failed) {
+                                alert("✗ Bank Information Update Failed!\n\n" + result.data.data.failed[i].message);
+                            }
+                        } else {
+                            alert("✗ Error: Invalid response format received for Bank Information update.");
+                        }
+
+                        self.AjaxLoading(false);
+                    });
+                } else {
+                    return false;
+                }
+            };
+
+
+        }
+
+
+    </script>
+    <script>
+
+        $(window).on("load", function () {
+            if (sessionStorage.getItem('key') == null) {
+                $('#customModal').show();
+                $('#modalOkButton').on('click', function () {
+                    $('#customModal').hide();
+                    window.location.href = sessionStorage.getItem('LoginUrl') || 'https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1495&deploy=1&compid=11644962&ns-at=AAEJ7tMQbj2l5DX9kI3uKC1fGXtyfkq0U9KEsHyA7P4ab3gVSSM';
+                });
+            }
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadEmployeeProfile();
+
+            const toggle = document.getElementById('dark-mode-toggle');
+            if (toggle) {
+                toggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-mode');
+                });
+            }
+
+
+            // Removed erroneous cancelButton event listener that referenced non-existent password elements
+
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const editButton = document.getElementById('edit-button');
+            const editActions = document.getElementById('edit-actions');
+            const cancelButton = document.getElementById('cancel-button');
+            let allInputs = {};
+            function updateInputs() {
+                tabContents.forEach(tc => {
+                    allInputs[tc.id] = tc.querySelectorAll('input, select');
+                });
+            }
+            updateInputs();
+            let initialValues = {};
+            function disableEditing(tabId) {
+                if (allInputs[tabId]) {
+                    allInputs[tabId].forEach(input => {
+                        input.setAttribute('disabled', true);
+                        input.classList.add('bg-gray-100', 'text-gray-500');
+                        input.classList.remove('text-gray-900', 'font-medium');
+                    });
+                }
+                if (tabId === 'education' || tabId === 'dependent') {
+                    const addButton = document.getElementById('add-' + tabId);
+                    if (addButton) addButton.style.display = 'none';
+                }
+                if (tabId === 'basic-info') {
+                    const pElements = document.querySelectorAll(`#${tabId} p`);
+                    pElements.forEach(p => p.classList.remove('hidden'));
+                    const inputElements = document.querySelectorAll(`#${tabId} input, #${tabId} select`);
+                    inputElements.forEach(i => i.classList.add('hidden'));
+                }
+                editButton.classList.remove('hidden');
+                editActions.classList.add('hidden');
+            }
+            function enableEditing(tabId) {
+                initialValues[tabId] = {};
+                if (allInputs[tabId]) {
+                    allInputs[tabId].forEach(input => {
+                        initialValues[tabId][input.id || input.name] = input.value;
+                        input.removeAttribute('disabled');
+                        input.classList.remove('bg-gray-100', 'text-gray-500');
+                        input.classList.add('text-gray-900', 'font-medium');
+                    });
+                }
+                if (tabId === 'education' || tabId === 'dependent') {
+                    const addButton = document.getElementById('add-' + tabId);
+                    if (addButton) addButton.style.display = 'inline-flex';
+                }
+                if (tabId === 'basic-info') {
+                    const pElements = document.querySelectorAll(`#${tabId} p`);
+                    pElements.forEach(p => p.classList.add('hidden'));
+                    const inputElements = document.querySelectorAll(`#${tabId} input, #${tabId} select`);
+                    inputElements.forEach(i => i.classList.remove('hidden'));
+                }
+                editButton.classList.add('hidden');
+                editActions.classList.remove('hidden');
+            }
+            function resetForm(tabId) {
+                if (initialValues[tabId] && allInputs[tabId]) {
+                    allInputs[tabId].forEach(input => {
+                        input.value = initialValues[tabId][input.id || input.name] || '';
+                    });
+                }
+                disableEditing(tabId);
+            }
+            function getActiveTabId() {
+                return document.querySelector('.tab-btn.border-blue-500').getAttribute('data-tab');
+            }
+            tabs.forEach(tab => {
+                const tabId = tab.getAttribute('data-tab');
+                disableEditing(tabId);
+            });
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const currentActiveTab = getActiveTabId();
+                    resetForm(currentActiveTab);
+                    const target = tab.getAttribute('data-tab');
+                    tabs.forEach(t => {
+                        t.classList.remove('border-blue-500', 'text-blue-500', 'font-semibold');
+                        t.classList.add('border-transparent', 'text-gray-500');
+                    });
+                    tab.classList.add('border-blue-500', 'text-blue-500', 'font-semibold');
+                    tab.classList.remove('border-transparent', 'text-gray-500');
+                    tabContents.forEach(content => {
+                        if (content.id === target) {
+                            content.classList.add('active');
+                        } else {
+                            content.classList.remove('active');
+                        }
+                    });
+                    // Hide edit button for job, address, and bank tabs, show for others
+                    if (target === 'job' || target === 'address' || target === 'bank') {
+                        editButton.style.display = 'none';
+                        editActions.classList.add('hidden');
+                    } else {
+                        editButton.style.display = 'inline-flex';
+                    }
+                });
+            });
+            editButton.addEventListener('click', () => {
+                const activeTabId = getActiveTabId();
+                enableEditing(activeTabId);
+            });
+            cancelButton.addEventListener('click', () => {
+                window.location.reload();
+            });
+
+            // Save button handler - calls appropriate update function based on active tab
+            const saveButton = document.getElementById('save-button');
+            saveButton.addEventListener('click', () => {
+                const activeTabId = getActiveTabId();
+                
+                switch(activeTabId) {
+                    case 'basic-info':
+                        viewModel.updateBasicInfo();
+                        break;
+                    case 'address':
+                        viewModel.updateAddress();
+                        break;
+                    case 'bank':
+                        viewModel.updateBank();
+                        break;
+                    default:
+                        alert('⚠ Update functionality not available for this tab.');
+                }
+            });
+            let educationCount = 1;
+            document.getElementById('add-education').addEventListener('click', () => {
+                educationCount++;
+                const newEntry = `
+                <div class="border-b pb-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="institution-${educationCount}">Institution</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="institution-${educationCount}" type="text"></div>
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="degree-${educationCount}">Degree</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="degree-${educationCount}" type="text"></div>
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="start-date-${educationCount}">Start Date</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="start-date-${educationCount}" type="date"></div>
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="end-date-${educationCount}">End Date</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="end-date-${educationCount}" type="date"></div>
+                    </div>
+                    <div class="flex justify-end mt-4">
+                        <button class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm remove-education">
+                            <span class="material-icons mr-2 text-base">remove</span>
+                            Remove
+                        </button>
+                    </div>
+                </div>`;
+                document.getElementById('education-entries').insertAdjacentHTML('beforeend', newEntry);
+                updateInputs();
+                enableEditing('education');
+                const educationEntries = document.querySelectorAll('#education-entries .border-b');
+                if (educationEntries.length > 1) {
+                    document.querySelectorAll('.remove-education').forEach(btn => btn.style.display = 'inline-flex');
+                }
+            });
+            let dependentCount = 1;
+            document.getElementById('add-dependent').addEventListener('click', () => {
+                dependentCount++;
+                const newEntry = `
+                <div class="border-b pb-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="dep-name-${dependentCount}">Dependent Name</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="dep-name-${dependentCount}" type="text"></div>
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="dep-relationship-${dependentCount}">Relationship</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="dep-relationship-${dependentCount}" type="text"></div>
+                        <div class="col-span-1"><label class="block text-sm font-medium text-gray-700" for="dep-dob-${dependentCount}">Date of Birth</label><input class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" id="dep-dob-${dependentCount}" type="date"></div>
+                    </div>
+                    <div class="flex justify-end mt-4">
+                        <button class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg inline-flex items-center text-sm remove-dependent">
+                            <span class="material-icons mr-2 text-base">remove</span>
+                            Remove
+                        </button>
+                    </div>
+                </div>`;
+                document.getElementById('dependent-entries').insertAdjacentHTML('beforeend', newEntry);
+                updateInputs();
+                enableEditing('dependent');
+                const dependentEntries = document.querySelectorAll('#dependent-entries .border-b');
+                if (dependentEntries.length > 1) {
+                    document.querySelectorAll('.remove-dependent').forEach(btn => btn.style.display = 'inline-flex');
+                }
+            });
+
+            // Event delegation for remove buttons
+            document.getElementById('education-entries').addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-education')) {
+                    e.target.closest('.border-b').remove();
+                    updateInputs();
+                    const educationEntries = document.querySelectorAll('#education-entries .border-b');
+                    if (educationEntries.length <= 1) {
+                        document.querySelectorAll('.remove-education').forEach(btn => btn.style.display = 'none');
+                    }
+                }
+            });
+
+            document.getElementById('dependent-entries').addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-dependent')) {
+                    e.target.closest('.border-b').remove();
+                    updateInputs();
+                    const dependentEntries = document.querySelectorAll('#dependent-entries .border-b');
+                    if (dependentEntries.length <= 1) {
+                        document.querySelectorAll('.remove-dependent').forEach(btn => btn.style.display = 'none');
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+    <script>
+        
+
+
+
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+        function _logValidation(value) {
+            return value != null && value !== '' && value !== undefined && value !== 'NaN';
+        }
+          // Toggle profile dropdown
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+           
+            // Search functionality
+   const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            const searchInputNew = document.getElementById('search-input-new');
+            const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function() {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function() {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function() {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            searchInputNew.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                searchSuggestionsNew.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function() {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestionsNew.appendChild(suggestionItem);
+                        });
+                        searchSuggestionsNew.classList.remove('hidden');
+                    } else {
+                        searchSuggestionsNew.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('focus', function() {
+                if (this.value) {
+                    searchSuggestionsNew.classList.remove('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('blur', function() {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestionsNew.classList.add('hidden');
+                }, 150);
+            });
+
+
+        function SetdateTable() {
+            $('.idpeStartDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.idbonuspaydate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.iddateofdiagmedi').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.idempcoursestdate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.idempcourseeddate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+            $('.idrecdatemedi').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.iddatev').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.idpeLastDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                endDate: "today",
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.PermitPassStartDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.PermitPassEndDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+
+            $('.iddateconferred').datepicker({
+                format: "dd/mm/yyyy",
+                endDate: "today",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.idstartdate').datepicker({
+                format: "dd/mm/yyyy",
+                endDate: "today",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.idenddate').datepicker({
+                format: "dd/mm/yyyy",
+                endDate: "today",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('.iddob').datepicker({
+                format: "dd/mm/yyyy",
+                endDate: "today",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

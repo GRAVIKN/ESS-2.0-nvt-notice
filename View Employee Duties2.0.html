@@ -1,0 +1,930 @@
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | View Employee Duty Roster</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" />
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/2.3.1/fullcalendar.min.css" rel="stylesheet" />  -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.print.min.css" rel="stylesheet"
+        media="print" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+
+   <script>
+if (sessionStorage.getItem('key') == null) {
+    if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = sessionStorage.getItem('LoginUrl');
+    }
+}
+</script>
+    <style type="text/css">
+        .skin-blue .sidebar-menu>li.active>a {
+            border-left-color: #ecf0f3;
+        }
+
+        .fc-button {
+            background: #ffffff;
+            background-image: none;
+            color: #0ca9f5;
+            border-color: #0ca9f5;
+            border-bottom-color: #0ca9f5;
+        }
+
+        .fc-button:hover,
+        .fc-button:active,
+        .fc-button.hover {
+            background-color: #e9e9e9;
+        }
+
+        .fc-time {
+            display: none;
+        }
+
+
+        .modalss {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .centers {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+      height: 100%;
+      width: 100%;
+    } */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        .tddisable {
+            display: none;
+        }
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        .display_error {
+            display: none;
+            color: #a94442;
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            font-size: 85%;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+   /* CR 09-05-2025 start */
+        .sidebar-scroll::-webkit-scrollbar,
+        #sidebarmenu::-webkit-scrollbar {
+            width: 10px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb,
+        #sidebarmenu::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb:hover,
+        #sidebarmenu::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .main-sidebar {
+            width: 250px;
+            height: 100vh;
+            /* overflow-y: scroll !important;
+            overflow-x: hidden !important; */
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: #222d32;
+            z-index: 810;
+        }
+        .sidebar {
+            height: 100vh;
+         
+            overflow-x: hidden;
+        }
+        #sidebarmenu {
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        html, body {
+            overflow-x: hidden;
+        }
+
+        .wrapper, .content-wrapper {
+            width: auto;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .content-wrapper {
+            margin-left: 250px;
+            overflow-x: hidden;
+            margin-top: 50px;
+        }
+          .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001;
+        }
+          /* CR 13-05-2025 end */
+    </style>
+    <!-- <script type="text/javascript">
+var head = document.getElementsByTagName('head')[0]; 
+var myStringArray = ["AdminTemplate/bower_components/bootstrap/dist/css/bootstrap.min.css",
+"AdminTemplate/bower_components/Ionicons/css/ionicons.min.css",
+"AdminTemplate/bower_components/fullcalendar/dist/fullcalendar.min.css",
+"AdminTemplate/bower_components/fullcalendar/dist/fullcalendar.print.min.css",
+"AdminTemplate/dist/css/AdminLTE.min.css",
+"AdminTemplate/dist/css/skins/_all-skins.min.css"];
+
+var arrayLength = myStringArray.length;
+for (var i = 0; i < arrayLength; i++) {
+   var stylecss = document.createElement('link');
+   stylecss.href =sessionStorage.getItem('NewURl')+myStringArray[i]; 
+
+    if(i==3){
+       stylecss.media="print";
+       stylecss.rel = 'stylesheet';
+       head.append(stylecss);  
+   }
+   else{   
+       stylecss.rel = 'stylesheet';
+       head.append(stylecss);    
+   }
+
+   if(i==0){
+    var stylecss = document.createElement('link');
+   stylecss.href ="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"; 
+   stylecss.rel = 'stylesheet';
+   head.append(stylecss);  
+   }
+}           
+
+var stylecss = document.createElement('link');
+   stylecss.href ="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic"; 
+  stylecss.rel = 'stylesheet';
+   head.append(stylecss);  
+  </script>
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.0/css/ionicons.min.css" /> -->
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modalss loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+            <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+            <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="text-center; label"
+                        data-bind="text : EnvironmentType,css: EnvironmentTypeClass"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :empCode"> </span> - <span data-bind="text :title"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        <!-- <a href="#" class="btn btn-default btn-flat">Profile</a> -->
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default"
+                                            style="background-color: #f32809;border-color: #f32809;color: #fff;"
+                                            ><i class="fa fa-power-off m-r-5 m-l-5"
+                                                aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <div class="text-left">
+                    <a class="btn bg-light-blue" style="margin-bottom: 2px;">Emp Code : <span
+                            data-bind="text : empCode"></a>
+                    <a class="btn bg-light-blue" style="margin-bottom: 2px;">Department : <span
+                            data-bind="text : department"></span></a>
+                    <a class="btn bg-light-blue" style="margin-bottom: 2px;">Supervisor : <span
+                            data-bind="text : supervisor"></span></a>
+
+                </div>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">View Employee Duty Roster</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-md-4" id='divemployees'>
+                        <label>Employee</label>
+                        <select id="idemployees" name="idemployees"
+                            data-bind="options : loadempsuperList, optionsText : 'name', optionsValue : 'id', optionsCaption: 'My Duties' , event : { change : loadEmployeewise } "
+                            class="form-control"></select>
+                        <!-- <button type="button" class="btn btn-primary " id="idclosechart" onclick=" Showcalendar();">
+                            Back to A Duty View</button> -->
+                    </div>
+
+
+                    <div class="col-md-12">
+                        <!-- Add a button for downloading the calendar as an image -->
+                        <button id="downloadCalendarButton">Download Duty Roster</button>
+                        OR
+                        <button id="shareviawhatsapp">Share Duty Roster</button>
+
+                        <!-- Assuming there's a container for the calendar -->
+                        <div id="deptcalendar"></div>
+
+                        <div class="box box-info">
+                            <div class="box-body no-padding" id='divmaincal'>
+
+                                <div id="calendar"></div>
+                            </div>
+
+                            <div class="box-body no-padding" id='divdeptmaincal'>
+
+                                <div id="deptcalendar"></div>
+                            </div>
+
+                            <!-- <div class="box-footer">
+                    <div class="row">
+                        <div class="col-sm-2 col-xs-4">
+                            <div class="description-block border-right">
+                                <span class=""><i class=""></i> </span>         
+                            </div>
+                        </div>
+                        <div class="col-sm-2 col-xs-4">
+                            <div class="description-block border-right">
+                                <span class="description-percentage"><i class="fa fa-circle-o text-red"></i> Public Holidays</span>         
+                            </div>
+                        </div>
+                        <div class="col-sm-2 col-xs-4">
+                            <div class="description-block border-right">
+                                 <span class="description-percentage"><i class="fa fa-circle-o text-green"></i> Approved</span>         
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-xs-8">
+                            <div class="description-block border-right">
+                                <span class="description-percentage"><i class="fa fa-circle-o text-yellow"></i> Approval Pending from Supervisor</span>         
+                            </div>
+                        </div>     
+                    </div>
+                </div> -->
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs"><b></b></div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.0.1/fullcalendar.js"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" /> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+        //download
+        function downloadCalendarImage() {
+            const calendarElement = document.getElementById('deptcalendar');
+
+            // Using html2canvas library to convert calendar to image
+            html2canvas(calendarElement).then(function (canvas) {
+                // Create a new canvas to add a white background
+                const newCanvas = document.createElement('canvas');
+                const context = newCanvas.getContext('2d');
+
+                // Set canvas dimensions to match the calendar's size
+                newCanvas.width = canvas.width;
+                newCanvas.height = canvas.height;
+
+                // Fill the new canvas with white background
+                context.fillStyle = '#FFFFFF'; // White color
+                context.fillRect(0, 0, newCanvas.width, newCanvas.height);
+
+                // Draw the calendar image on the white background
+                context.drawImage(canvas, 0, 0);
+
+                // Convert canvas to data URL
+                const image = newCanvas.toDataURL('image/png');
+
+                // Create a link element to trigger download
+                const link = document.createElement('a');
+                link.href = image;
+                link.download = 'Dutyroster.png';
+                link.click();
+            });
+        }
+
+        // share image
+        function shareCalendarImageOnWhatsApp() {
+            const calendarElement = document.getElementById('deptcalendar');
+            html2canvas(calendarElement).then(function (canvas) {
+                const newCanvas = document.createElement('canvas');
+                const context = newCanvas.getContext('2d');
+                newCanvas.width = canvas.width;
+                newCanvas.height = canvas.height;
+                context.fillStyle = '#FFFFFF'; // White color
+                context.fillRect(0, 0, newCanvas.width, newCanvas.height);
+                context.drawImage(canvas, 0, 0);
+                const image = newCanvas.toDataURL('image/png');
+                const defaultMessage = 'Check out this dutyroster image!';
+                if (navigator.share) {
+                    navigator
+                        .share({
+                            title: 'Share dutyroster Image',
+                            text: defaultMessage,
+                            files: [new File([dataURItoBlob(image)], 'dutyroster.png', { type: 'image/png' })],
+                        })
+                        .then(() => {
+                            console.log('Shared successfully');
+                        })
+                        .catch((error) => {
+                            console.log('Error sharing:', error);
+                        });
+                } else {
+                   
+                    alert('Your device/browser does not support sharing.');
+                }
+            });
+        }
+
+      
+        function dataURItoBlob(dataURI) {
+            const byteString = atob(dataURI.split(',')[1]);
+            const mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+            const ab = new ArrayBuffer(byteString.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteString.length; i++) {
+                ia[i] = byteString.charCodeAt(i);
+            }
+            return new Blob([ab], { type: mimeString });
+        }
+
+
+        // Event listener for the download button
+        $('#downloadCalendarButton').on('click', function () {
+            downloadCalendarImage();
+        });
+
+        $('#shareviawhatsapp').on('click', function () {
+            shareCalendarImageOnWhatsApp();
+        });
+
+       
+    </script>
+
+    <script type="text/javascript">
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.imageURL = ko.observable();
+            self.empCode = ko.observable();
+            self.userName = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.companyname = ko.observable();
+            self.joiningDate = ko.observable();
+            self.loadCalenderList = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.title = ko.observable();
+            self.FilterByText = ko.observable('Subordinate');
+            self.DepartmentHead = ko.observable();
+            self.EnvironmentType = ko.observable();
+            self.EnvironmentTypeClass = ko.observable();
+            self.loadempsuperList = ko.observable();
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.DepartmentHead(result.data.DepartmentHead);
+                        self.userName(result.data.username);
+                      self.imageURL(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.EnvironmentType(result.data.EnvironmentType);
+                        self.EnvironmentTypeClass(result.data.EnvironmentTypeClass)
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.title(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.loadCalenderListduty = function () {//ok
+                DisplayLoadingDiv();
+                $("#divemployees").hide();
+                $("#divmaincal").show();
+                $("#divdeptmaincal").hide();
+                self.LoadViaAjax({
+                    command: 'loadCalenderListduty',
+                    record: {}
+                },
+                    function (result) {
+                        self.loadempsuperList(result.data.loadempsuperList);
+                        self.Error(result.data.error);
+                        var curSource = new Array();
+                        curSource[0] = result.data.loadCalenderList_dept;
+                        curSource[1] = result.data.loadCalenderList;
+                        $("#divemployees").hide();
+                        $("#idclosechart").hide();
+
+                        if (result.data.loadempsuperList.length > 0) {
+
+                            $("#divemployees").show();
+                        }
+
+                       
+                        jQuery('#calendar').fullCalendar({
+                            eventSources: [curSource[0]],
+
+                            customButtons: {
+                                add_event: {
+                                    text: '',
+                                    click: function () {
+                                        // alert("Own One");
+                                        $(this).text('')
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar('refetchEvents'); //refetchEvents                 
+                                    }
+                                },
+
+                                details: {
+                                    text: '',
+                                    click: function () {
+                                        //  alert("Subordinate One");
+                                        $(this).text('');
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('refetchEvents');
+                                    }
+
+                                },
+
+                            },
+                            eventLimit: true, // allow "more" link when too many events
+                            eventLimitText: "More", //sets the text for more events
+
+                            header: {
+                                left: 'prev,next',
+                                center: 'title'//,
+                                // right: 'month'
+                                // right: 'month,agendaWeek,agendaDay add_event,details'
+                            },
+
+                            buttonText: {
+                                //   today: 'today',
+                                //   month: 'month'//,
+                                //   week: 'week',
+                                //   day: 'day'
+                            },
+
+                            //  events    : result.data.loadCalenderList,
+                            editable: false,
+                            droppable: false,
+                            displayEventTime: false,
+                            contentHeight: "400",
+                            contentwidth: "400",
+
+
+                        });
+                        HideLoadingDiv();
+                    });
+
+            }
+
+            // while loading calender 
+
+            self.loadEmployeewise = function (obj) {//ok
+
+                $("#divmaincal").hide();
+                $("#divdeptmaincal").show();
+                $('#deptcalendar').fullCalendar('destroy');
+                DisplayLoadingDiv();
+                var empsid = $("#idemployees").val();
+                //    alert("empsid-------------->" + empsid);
+                self.LoadViaAjax({
+                    command: 'loadCalenderListduty',
+                    empsid: empsid,
+                    record: {}
+                },
+                    function (result) {
+
+                        self.loadempsuperList(result.data.loadempsuperList);
+                        self.Error(result.data.error);
+                        var curSource = new Array();
+                        curSource[0] = result.data.loadCalenderList_dept;
+                        curSource[1] = result.data.loadCalenderList;
+                        curSource[2] = result.data.loadCalenderList_dept_wise;
+                        //  alert("curSource[2]-------------->" + JSON.stringify(curSource[2]));
+                        //  alert("curSource[0]-------------->" + JSON.stringify(curSource[0]));
+                        //  alert("curSource[1]-------------->" + JSON.stringify(curSource[1]));
+                        $('#deptcalendar').fullCalendar('destroy');
+                        // 'use strict';
+                        //   self.calendar = document.getElementById('calendar').fullCalendar({       
+                        //  self.calendar = $('#calendar').fullCalendar({  
+                        if (_logValidation(empsid)) {
+                            $("#idclosechart").show();
+                            jQuery('#deptcalendar').fullCalendar('refresh');
+                            jQuery('#deptcalendar').fullCalendar({
+                                eventSources: [curSource[2]],
+
+                                customButtons: {
+                                    details1: {
+                                        text: '',
+                                        click: function () {
+                                            $(this).text('');
+                                            //  alert("Employee wise 1");
+                                            $('#deptcalendar').fullCalendar('removeEvents');
+                                            $('#deptcalendar').fullCalendar('removeEventSource', curSource[0]);
+                                            $('#deptcalendar').fullCalendar('removeEventSource', curSource[1]);
+                                            $('#deptcalendar').fullCalendar('removeEventSource', curSource[2]);
+                                            $('#deptcalendar').fullCalendar('addEventSource', curSource[2]);
+                                            $('#deptcalendar').fullCalendar('rerenderEvents')
+                                            $('#deptcalendar').fullCalendar('refetchEvents');
+
+                                        }
+
+                                    }
+
+                                },
+                                eventLimit: true, // allow "more" link when too many events
+                                eventLimitText: "More", //sets the text for more events
+
+                                header: {
+                                    left: 'prev,next',
+                                    center: 'title'//,
+                                    //  right: 'month'
+                                },
+
+                                buttonText: {
+                                    //  today: 'today',
+                                    //  month: 'month'//,
+                                    //  week: 'week',
+                                    //   day: 'day'
+                                },
+
+                                //  events    : result.data.loadCalenderList,
+                                editable: false,
+                                droppable: false,
+                                displayEventTime: false,
+                                contentHeight: "400",
+                                contentwidth: "400",
+
+
+                            });
+                            HideLoadingDiv();
+                        } else {
+
+                            $("#divmaincal").show();
+                            $("#divdeptmaincal").hide();
+                            jQuery('#calendar').fullCalendar({
+                                eventSources: [curSource[0]],
+
+                                customButtons: {
+                                    add_event: {
+                                        text: '',
+                                        click: function () {
+                                            //  alert("Own Two");
+                                            $(this).text('')
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                            $('#calendar').fullCalendar('addEventSource', curSource[0]);
+                                            $('#calendar').fullCalendar('refetchEvents'); //refetchEvents                 
+                                        }
+                                    },
+
+                                    details: {
+                                        text: '',
+                                        click: function () {
+                                            //  alert("Subordinate Two");
+                                            $(this).text('');
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[1]);
+                                            $('#calendar').fullCalendar('removeEventSource', curSource[0]);
+                                            $('#calendar').fullCalendar('addEventSource', curSource[1]);
+                                            $('#calendar').fullCalendar('refetchEvents');
+                                        }
+
+                                    },
+
+                                },
+                                eventLimit: true, // allow "more" link when too many events
+                                eventLimitText: "More", //sets the text for more events
+
+                                header: {
+                                    left: 'prev,next',
+                                    center: 'title'//,
+                                    //  right: 'month'
+                                },
+
+                                buttonText: {
+                                    // today: 'today',
+                                    //    month: 'month'//,
+                                    //  week: 'week',
+                                    //   day: 'day'
+                                },
+
+                                //  events    : result.data.loadCalenderList,
+                                editable: false,
+                                droppable: false,
+                                displayEventTime: false,
+                                contentHeight: "400",
+                                contentwidth: "400",
+
+
+                            });
+                            HideLoadingDiv();
+                        }
+                    });
+
+
+            }
+
+
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+        };
+    </script>
+
+    <script>
+     
+ function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "";
+                    if (menu[j].title == "View Employee Duty Roster") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "";
+                        if (menu[i].title == "Employee Duty Roster") {
+                            isHeaderActive = "active menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '" style="height: auto;"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[
+                                    i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+      
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+
+        function Showcalendar() {
+            $("#divdeptmaincal").hide();
+            $('#divmaincal').show();
+            $("#idemployees").val('');
+            //  $("#divdepartment").hide();
+
+        }
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script> -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script> -->
+    <!-- <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script> -->
+
+    <script>
+        $(window).on("load", function (event) {
+            event.preventDefault();
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadCalenderListduty();
+            moment.suppressDeprecationWarnings = true;
+            $('[rel="tooltip"]').tooltip();
+
+        });
+    </script>
+ <!-- Cr 14-12-2023 new added -->
+
+</body>
+
+</html>

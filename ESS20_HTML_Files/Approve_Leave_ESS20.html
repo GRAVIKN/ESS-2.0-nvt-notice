@@ -1,0 +1,1710 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Approve Leave</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.3/css/responsive.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/rowreorder/1.5.0/css/rowReorder.dataTables.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.css" />
+
+
+
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+                // window.location.href = viewModel.LoginUrl();
+            }
+        }
+    </script>
+    <style type="text/css">
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+      height: 100%;
+      width: 100%;
+    } */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .box {
+                margin: 5px;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .content-header h4 {
+                font-size: 14px;
+                padding-top: 10px;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observableArray();
+            self.menuList = ko.observableArray();
+            self.pendingLeaveApplList = ko.observableArray();
+            self.approvedLeaveApplList = ko.observableArray();
+            self.rejectedLeaveApplList = ko.observableArray(); //Added By Swapnil for RejectedLeave
+            self.leaveTypeList = ko.observableArray();
+            self.employeeList = ko.observableArray();
+            self.userName = ko.observable();
+            self.employeeName = ko.observable();
+            self.internalId = ko.observable();
+            self.employeeId = ko.observable();
+            self.date = ko.observable();
+            self.defaultBlank = ko.observable();
+            self.imageUrl = ko.observable();
+            self.empName = ko.observable();
+            self.joiningDate = ko.observable();
+            self.employee = ko.observable();
+            self.recordId = ko.observable();
+            self.fromDate = ko.observable();
+            self.fromHalfDate = ko.observable();
+            self.toDate = ko.observable();
+            self.toHalfDate = ko.observable();
+            self.leaveBal = ko.observable();
+            self.intitlementId = ko.observable();
+            self.days = ko.observable();
+            self.reason = ko.observable();
+            self.remark = ko.observable();
+            self.regremark = ko.observable();
+            self.leaveType = ko.observable();
+            self.status = ko.observable();
+            self.leaveTypeId = ko.observable();
+            self.imageUrl = ko.observable();
+            self.imageURL = ko.observable();
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.shouldShowLeaveApplList = ko.observable(false);
+            self.isHalfDayAppli = ko.observable();
+            self.shouldShowViewLeave = ko.observable(false);
+            self.leaveApplicationRecord = ko.observable();
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.isHalfDayAppli = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.ContactDetailsAndAddress = ko.observable();
+            self.cancelLeaveApplList = ko.observable();
+            self.pendingcancelLeaveApplList = ko.observable();
+            self.fileUrl = ko.observable();
+            self.fileName = ko.observable();
+
+            self.fromampm = ko.observable();
+            self.toampm = ko.observable();
+            self.loadPendingLeaveApplList = function () {
+                DisplayLoadingDiv();
+                self.showLeaveApplList();
+                self.LoadViaAjax({
+                    command: 'LoadPendingLeaveApplList',
+                    record: {}
+                },
+                    function (result) {
+                        //  self.pendingLeaveApplList(result.data.pendingLeaveApplList);
+
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblLeaveList\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">#</th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th>Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Leave&nbsp;Type</th>";
+                        tablecontents += "<th class=\"text-center\">From&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">To&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">Remarks</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.pendingLeaveApplList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.pendingLeaveApplList[i][
+                                "cnt"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.pendingLeaveApplList[i][
+                                "docNo"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.pendingLeaveApplList[i][
+                                "date"
+                            ] + "</td>";
+                            tablecontents += "<td>" + result.data.pendingLeaveApplList[i]["empName"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.pendingLeaveApplList[i][
+                                "leaveType"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.pendingLeaveApplList[i][
+                                "fromDate"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.pendingLeaveApplList[i][
+                                "toDate"
+                            ] + "</td>";
+                            tablecontents += "<td><input type=\"text\" class=\"form-control\" id=" + "remarkln" +
+                                result.data.pendingLeaveApplList[i]["id"] + "  /></td>";
+
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .pendingLeaveApplList[i]["id"] +
+                                " class=\"btnviewPendingLeaveApplication btn btn-info form-control\"> View</button> </li>";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .pendingLeaveApplList[i]["id"] +
+                                " class=\"btnapproveLeave btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Approve</button> </li>";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .pendingLeaveApplList[i]["id"] +
+                                " class=\"btnrejectLeave btn btn-danger form-control\"><i class=\"fa fa-minus-circle\" aria-hidden=\"true\"></i> Reject</button></li>";
+
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListPending").innerHTML = tablecontents;
+                        if ($.fn.DataTable.isDataTable('#tblLeaveList')) {
+                            $('#tblLeaveList').DataTable().destroy(); // Destroy existing instance
+                            $('#tblLeaveList').empty(); // Clear table contents (optional)
+                        }
+                        $('#tblLeaveList').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+                        // CR 14-02-2025 new added
+                        $(document).ready(function () {
+                            function mobileResponsive() {
+                                if (!$('#tblLeaveList').length) {
+                                    console.warn("Table not found!");
+                                    return;
+                                }
+                                if ($.fn.DataTable.isDataTable('#tblLeaveList')) {
+                                    $('#tblLeaveList').DataTable().destroy();
+                                }
+                                setTimeout(function () {
+                                    if ($.fn.DataTable.isDataTable('#tblLeaveList')) {
+                                    $('#tblLeaveList').DataTable().destroy();
+                                }
+                                    if (window.matchMedia("(max-width: 768px)").matches) {
+                                        new DataTable('#tblLeaveList', {
+                                            responsive: {
+                                                details: {
+                                                    display: DataTable.Responsive.display.modal({
+                                                        header: function (row) {
+                                                            var data = row.data();
+                                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                                        }
+                                                    }),
+                                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                                        tableClass: 'table'
+                                                    })
+                                                }
+                                            }
+                                        });
+                                    } else {
+                                        $('#tblLeaveList').DataTable({
+                                            responsive: {
+                                                details: {
+                                                    display: DataTable.Responsive.display.modal({
+                                                        header: function (row) {
+                                                            var data = row.data();
+                                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                                        }
+                                                    }),
+                                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                                        tableClass: 'table'
+                                                    })
+                                                }
+                                            }
+                                        });
+                                    }
+                                }, 200);
+                            }
+
+                            $(document).on('click', '#pending_Leave', function () {
+                                mobileResponsive();
+                            });
+                        });
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            }
+
+            self.loadPendingCancelLeaves = function () {
+                DisplayLoadingDiv();
+                self.showLeaveApplList();
+                self.LoadViaAjax({
+                    command: 'loadPendingCancelLeaves',
+                    record: {}
+                },
+                    function (result) {
+                        //self.pendingcancelLeaveApplList(result.data.pendingcancelLeaveApplList);
+
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblpendingcancelLeaveList\" class=\"user-select: none; table-responsive table table-bordered table-hover\"width=\"100%\" >";
+
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">#</th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th>Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Leave&nbsp;Type</th>";
+                        tablecontents += "<th class=\"text-center\">From&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">To&nbsp;Date</th>";
+                        //  tablecontents += "<th class=\"text-center\">Remarks</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.pendingcancelLeaveApplList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .pendingcancelLeaveApplList[i][
+                                "cnt"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .pendingcancelLeaveApplList[i][
+                                "docNo"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .pendingcancelLeaveApplList[i][
+                                "date"
+                            ] + "</td>";
+                            tablecontents += "<td>" + result.data.pendingcancelLeaveApplList[i]["empName"] +
+                                "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .pendingcancelLeaveApplList[i][
+                                "leaveType"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .pendingcancelLeaveApplList[i][
+                                "fromDate"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .pendingcancelLeaveApplList[i][
+                                "toDate"
+                            ] + "</td>";
+                            // tablecontents += "<td><input type=\"text\" class=\"form-control\" id=" + "remark" +
+                            //     result.data.pendingcancelLeaveApplList[i]["id"] + "  /></td>";
+
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .pendingcancelLeaveApplList[i]["id"] +
+                                " class=\"btnviewPendingLeaveApplication btn btn-info form-control\"> View</button> </li>";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .pendingcancelLeaveApplList[i]["id"] +
+                                " class=\"btnapproveLeave btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Approve</button> </li>";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .pendingcancelLeaveApplList[i]["id"] +
+                                " class=\"btnrejectLeave btn btn-danger form-control\"><i class=\"fa fa-minus-circle\" aria-hidden=\"true\"></i> Reject</button></li>";
+
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListCancelPending").innerHTML = tablecontents;
+                        // CR 14-02-2025 new added
+                        $(document).ready(function () {
+                            function mobileResponsive() {
+                                if (!$('#tblpendingcancelLeaveList').length) {
+                                    console.warn("Table not found!");
+                                    return;
+                                }
+
+                                if ($.fn.DataTable.isDataTable('#tblpendingcancelLeaveList')) {
+                                    $('#tblpendingcancelLeaveList').DataTable().destroy();
+                                }
+                                setTimeout(function () {
+                                    if ($.fn.DataTable.isDataTable('#tblpendingcancelLeaveList')) {
+                                    $('#tblpendingcancelLeaveList').DataTable().destroy();
+                                }
+                                    if (window.matchMedia("(max-width: 768px)").matches) {
+                                        new DataTable('#tblpendingcancelLeaveList', {
+                                            responsive: {
+                                                details: {
+                                                    display: DataTable.Responsive.display.modal({
+                                                        header: function (row) {
+                                                            var data = row.data();
+                                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                                        }
+                                                    }),
+                                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                                        tableClass: 'table'
+                                                    })
+                                                }
+                                            }
+                                        });
+                                    } else {
+                                        $('#tblpendingcancelLeaveList').DataTable({
+                                            responsive: {
+                                                details: {
+                                                    display: DataTable.Responsive.display.modal({
+                                                        header: function (row) {
+                                                            var data = row.data();
+                                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                                        }
+                                                    }),
+                                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                                        tableClass: 'table'
+                                                    })
+                                                }
+                                            }
+                                        });
+                                    }
+                                }, 200);
+                            }
+
+                            $(document).on('click', '#approved_cancel', function () {
+                                mobileResponsive();
+                            });
+                        });
+                        // CR 14-02-2025 new added end
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            }
+
+
+            self.loadApprovedLeaveApplList = function () {
+                DisplayLoadingDiv();
+                self.showLeaveApplList();
+
+                self.LoadViaAjax(
+                    {
+                        command: 'LoadApprovedLeaveApplList',
+                        record: {}
+                    },
+                    function (result) {
+                        var tablecontents = "";
+                        tablecontents += "<table id=\"tblMRList\" class=\"table-responsive table table-bordered table-hover\" width=\"100%\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">#</th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th>Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Leave&nbsp;Type</th>";
+                        tablecontents += "<th class=\"text-center\">From&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">To&nbsp;Date</th>";
+                        //tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+
+                        for (var i = 0; i < result.data.approvedLeaveApplList.length; i++) {
+                            var item = result.data.approvedLeaveApplList[i];
+
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + item["cnt"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["docNo"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["date"] + "</td>";
+                            tablecontents += "<td>" + item["empName"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["leaveType"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["fromDate"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + item["toDate"] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"text-center; label label-success\">" +
+                                item["status"] + "</span></td>";
+                            tablecontents += "<td class=\"text-center\">" +
+                                "<button name='btnviewLeaveApplication' data-btn-id=" + item["id"] +
+                                " class=\"btn btn-primary btnviewLeaveApplication\" title=\"View\">" +
+                                "<i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i></button></td>";
+                            tablecontents += "</tr>";
+                        }
+
+                        tablecontents += "</tbody>";
+                        tablecontents += "</table>";
+                        document.getElementById("ListapprovedLeaveApplList").innerHTML = tablecontents;
+
+                        function mobileResponsive() {
+                            if (!$('#tblMRList').length) {
+                                console.warn("Table not found!");
+                                return;
+                            }
+
+                            if ($.fn.DataTable.isDataTable('#tblMRList')) {
+                                $('#tblMRList').DataTable().destroy();
+                            }
+                            setTimeout(function () {
+                                if ($.fn.DataTable.isDataTable('#tblMRList')) {
+                                $('#tblMRList').DataTable().destroy();
+                            }
+                                if (window.matchMedia("(max-width: 768px)").matches) {
+                                    new DataTable('#tblMRList', {
+                                        responsive: {
+                                            details: {
+                                                display: DataTable.Responsive.display.modal({
+                                                    header: function (row) {
+                                                        var data = row.data();
+                                                        return 'Details for ' + data[0] + ' ' + data[1];
+                                                    }
+                                                }),
+                                                renderer: DataTable.Responsive.renderer.tableAll({
+                                                    tableClass: 'table'
+                                                })
+                                            }
+                                        }
+                                    });
+                                } else {
+                                    $('#tblMRList').DataTable({
+                                        responsive: {
+                                            details: {
+                                                display: DataTable.Responsive.display.modal({
+                                                    header: function (row) {
+                                                        var data = row.data();
+                                                        return 'Details for ' + data[0] + ' ' + data[1];
+                                                    }
+                                                }),
+                                                renderer: DataTable.Responsive.renderer.tableAll({
+                                                    tableClass: 'table'
+                                                })
+                                            }
+                                        }
+                                    });
+                                }
+                            }, 200);
+                        }
+
+                        $(document).ready(function () {
+
+                            $(document).on('click', '#approved_Leave', function () {
+                                mobileResponsive();
+                            });
+
+
+                            mobileResponsive();
+                        });
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    }
+                );
+            };
+
+            self.loadRejectedLeaveApplList = function () {
+                DisplayLoadingDiv();
+                self.showLeaveApplList();
+                self.LoadViaAjax({
+                    command: 'loadRejectedLeaveApplList',
+                    record: {}
+                },
+                    function (result) {
+                        //   self.rejectedLeaveApplList(result.data.rejectedLeaveApplList);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblRejectLeaveList\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">#</th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th>Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Leave&nbsp;Type</th>";
+                        tablecontents += "<th class=\"text-center\">From&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">To&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.rejectedLeaveApplList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.rejectedLeaveApplList[i]
+                            ["cnt"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.rejectedLeaveApplList[i]
+                            ["docNo"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.rejectedLeaveApplList[i]
+                            ["date"] + "</td>";
+                            tablecontents += "<td>" + result.data.rejectedLeaveApplList[i]["empName"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.rejectedLeaveApplList[i]
+                            ["leaveType"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.rejectedLeaveApplList[i]
+                            ["fromDate"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.rejectedLeaveApplList[i]
+                            ["toDate"] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"text-center; label label-danger\">" +
+                                result.data.rejectedLeaveApplList[i]["status"] + "</span></td>";
+
+                            tablecontents += "<td class=\"text-center\">" +
+                                "<button name='btnviewLeaveApplication' data-btn-id=" + result.data
+                                    .rejectedLeaveApplList[i][
+                                "id"
+                                ] +
+                                "  class=\"btn btn-primary btnviewLeaveApplication\"  text=\"Apply\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\" style=\"text-align:center;\"></i></button></td>";
+
+                            // tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            // tablecontents +=
+                            //     "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            // tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            // tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                            //     .rejectedLeaveApplList[i]["id"] +
+                            //     " class=\"btnviewLeaveApplication btn btn-info form-control\"> View</button> </li>";
+
+                            // tablecontents += "</ul>";
+                            // tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListrejectedLeaveApplList").innerHTML = tablecontents;
+                        // CR 14-02-2025 new added
+                        $(document).ready(function () {
+                            function mobileResponsive() {
+                                if (!$('#tblRejectLeaveList').length) {
+
+                                    return;
+                                }
+
+                                if ($.fn.DataTable.isDataTable('#tblRejectLeaveList')) {
+                                    $('#tblRejectLeaveList').DataTable().destroy();
+                                }
+                                setTimeout(function () {
+                                    if ($.fn.DataTable.isDataTable('#tblRejectLeaveList')) {
+                                    $('#tblRejectLeaveList').DataTable().destroy();
+                                }
+                                    if (window.matchMedia("(max-width: 768px)").matches) {
+                                        new DataTable('#tblRejectLeaveList', {
+                                            responsive: {
+                                                details: {
+                                                    display: DataTable.Responsive.display.modal({
+                                                        header: function (row) {
+                                                            var data = row.data();
+                                                            return 'Details for: ' + data[0] + ' ' + data[1];
+                                                        }
+                                                    }),
+                                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                                        tableClass: 'table'
+                                                    })
+                                                }
+                                            }
+                                        });
+                                    } else {
+                                        $('#tblRejectLeaveList').DataTable({
+                                            responsive: {
+                                                details: {
+                                                    display: DataTable.Responsive.display.modal({
+                                                        header: function (row) {
+                                                            var data = row.data();
+                                                            return 'Details for: ' + data[0] + ' ' + data[1];
+                                                        }
+                                                    }),
+                                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                                        tableClass: 'table'
+                                                    })
+                                                }
+                                            }
+                                        });
+                                    }
+                                }, 200);
+                            }
+
+                            $(document).on('click', '#approved_Reject', function () {
+                                mobileResponsive();
+                            });
+                        });
+                        // CR 14-02-2025 new added end
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            }
+
+
+            self.loadCanceledLeaveApplList = function () {
+                DisplayLoadingDiv();
+                self.showLeaveApplList();
+                self.LoadViaAjax({
+                    command: 'loadCanceledLeaveApplList',
+                    record: {}
+                },
+                    function (result) {
+                        //  self.cancelLeaveApplList(result.data.cancelLeaveApplList);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblcancelLeaveList\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center\">#</th>";
+                        tablecontents += "<th class=\"text-center\">Document&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th>Employee</th>";
+                        tablecontents += "<th class=\"text-center\">Leave&nbsp;Type</th>";
+                        tablecontents += "<th class=\"text-center\">From&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">To&nbsp;Date</th>";
+                        tablecontents += "<th class=\"text-center\">status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.cancelLeaveApplList.length; i++) {
+                            tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.cancelLeaveApplList[i]
+                            ["cnt"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.cancelLeaveApplList[i]
+                            ["docNo"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.cancelLeaveApplList[i]
+                            ["date"] + "</td>";
+                            tablecontents += "<td>" + result.data.cancelLeaveApplList[i]["empName"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.cancelLeaveApplList[i]
+                            ["leaveType"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.cancelLeaveApplList[i]
+                            ["fromDate"] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data.cancelLeaveApplList[i]
+                            ["toDate"] + "</td>";
+                            tablecontents +=
+                                "<td class=\"text-center\"><span class=\"text-center; label label-danger\">" +
+                                result.data.cancelLeaveApplList[i]["status"] + "</span></td>";
+
+                            tablecontents += "<td class=\"text-center\">" +
+                                "<button name='btnviewLeaveApplication' data-btn-id=" + result.data
+                                    .cancelLeaveApplList[i][
+                                "id"
+                                ] +
+                                "  class=\"btn btn-primary btnviewLeaveApplication\"  text=\"Apply\" title=\"View\" ><i class=\"fa fa-file-text-o\" aria-hidden=\"true\" style=\"text-align:center;\"></i></button></td>";
+
+
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListcancelLeaveApplList").innerHTML = tablecontents;
+
+
+                        $('#tblcancelLeaveList').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll({
+                                        tableClass: 'table'
+                                    })
+                                }
+                            }
+                        });
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            }
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageURL(sessionStorage.getItem('imageURL'))
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.loadEmployeeList = function () {
+                self.showLeaveApplList();
+                self.LoadViaAjax({
+                    command: 'LoadEmployeeList',
+                    EmplistLeave: 'EmplistLeave',
+                    record: {}
+                },
+                    function (result) {
+                        self.employeeList(result.data.employeeList);
+                       // alert("result.data.employeeList"+JSON.stringify(result.data.employeeList));
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.showViewLeave = function () {
+                self.shouldShowLeaveApplList(false);
+                self.shouldShowViewLeave(true);
+            }
+
+            self.showLeaveApplList = function () {
+                self.shouldShowLeaveApplList(true);
+                self.shouldShowViewLeave(false);
+            }
+
+
+            //self.viewPendingLeaveApplication = function(obj){
+            self.viewPendingLeaveApplication = $(document).on("click", ".btnviewPendingLeaveApplication", function () {
+
+                DisplayLoadingDiv();
+                $("#footerBtnReject").show();
+                $("#footerBtnApprove").show();
+                $("#divremark").show();
+                $("#divregremark").show();
+                $("#spanremark").hide();
+                $("#txtremark").val('');
+                $("#txtregremark").val('');
+                $("#txtregremark").removeAttr("disabled");
+                $("#txtremark").removeAttr("disabled");
+                var recordId = $(this).data('btn-id'); //obj.id;
+                self.showViewLeave();
+                self.LoadViaAjax({
+                    command: 'ViewPendingLeaveApplication',
+                    recordId: recordId,
+                    record: {}
+                },
+                    function (result) {
+                        //var recordId = obj.id;
+                        // $("#txtremark").removeAttr("disabled");
+                        $("#recordId").val(recordId);
+
+                        self.employeeName(result.data.leaveAppl.empName);
+                        self.date(result.data.leaveAppl.date);
+                        self.leaveType(result.data.leaveAppl.leaveType);
+                        self.leaveBal(result.data.leaveAppl.leaveBal);
+                        self.reason(result.data.leaveAppl.reason);
+                        self.fromDate(result.data.leaveAppl.fromDate);
+                        self.fromHalfDate(result.data.leaveAppl.fromHalfDate);
+                        self.toDate(result.data.leaveAppl.toDate);
+                        self.toHalfDate(result.data.leaveAppl.toHalfDate);
+                        self.days(result.data.leaveAppl.days);
+                        self.remark(result.data.leaveAppl.remark);
+
+                        self.regremark(result.data.leaveAppl.regremark);
+                        self.status(result.data.leaveAppl.status);
+                        self.fromampm(result.data.leaveAppl.fromampm);
+                        self.toampm(result.data.leaveAppl.toampm);
+                        self.recordId(result.data.leaveAppl.id);
+                        self.ContactDetailsAndAddress("");
+                        self.ContactDetailsAndAddress(result.data.leaveAppl.ContactDetailsAndAddress);
+                        self.fileName(result.data.leaveAppl.fileName);
+                        $("#lnkprview").text(result.data.leaveAppl.fileName);
+                        self.fileUrl(result.data.leaveAppl.fileUrl);
+                        self.isHalfDayAppli(result.data.leaveAppl.ishalfdayreq);
+                        //   self.isHalfDayAppli(result.data.leaveAppl.isHalfDay);
+                        if (_logValidation(result.data.leaveAppl.fileName)) {
+                            $('#divdocument').show();
+                        } else {
+                            $('#divdocument').hide();
+                        }
+                        self.Error(result.data.error);
+
+                        HideLoadingDiv();
+                    });
+            });
+            //}
+
+            //self.viewLeaveApplication = function(obj){
+            self.viewLeaveApplication = $(document).on("click", ".btnviewLeaveApplication", function () {
+                DisplayLoadingDiv();
+                self.showViewLeave();
+                $("#footerBtnReject").hide();
+                $("#footerBtnApprove").hide();
+                $("#divremark").show();
+                $("#divregremark").show();
+                $("#spanremark").show();
+                $("#txtremark").val('');
+                $("#txtregremark").val('');
+                var recordId = $(this).data('btn-id'); //obj.id;
+                self.LoadViaAjax({
+                    command: 'ViewPendingLeaveApplication',
+                    recordId: recordId,
+                    record: {}
+                },
+                    function (result) {
+                        //var recordId = obj.id;
+                        $("#recordId").val(recordId);
+
+                        self.employeeName(result.data.leaveAppl.empName);
+                        self.date(result.data.leaveAppl.date);
+                        self.leaveType(result.data.leaveAppl.leaveType);
+                        self.leaveBal(result.data.leaveAppl.leaveBal);
+                        self.reason(result.data.leaveAppl.reason);
+                        self.fromDate(result.data.leaveAppl.fromDate);
+                        self.fromHalfDate(result.data.leaveAppl.fromHalfDate);
+                        self.toDate(result.data.leaveAppl.toDate);
+                        self.toHalfDate(result.data.leaveAppl.toHalfDate);
+                        self.days(result.data.leaveAppl.days);
+                        self.remark(result.data.leaveAppl.remark);
+                        self.regremark(result.data.leaveAppl.regremark);
+                        self.status(result.data.leaveAppl.status);
+                        self.recordId(result.data.leaveAppl.id);
+                        self.fromampm(result.data.leaveAppl.fromampm);
+                        self.toampm(result.data.leaveAppl.toampm);
+                        self.ContactDetailsAndAddress("");
+                        self.ContactDetailsAndAddress(result.data.leaveAppl.ContactDetailsAndAddress);
+                        self.fileName(result.data.leaveAppl.fileName);
+                        self.fileUrl(result.data.leaveAppl.fileUrl);
+                        self.fileName(result.data.leaveAppl.fileName);
+                        $("#lnkprview").text(result.data.leaveAppl.fileName);
+                        $('#txtremark').attr('disabled', true);
+                        $('#txtregremark').attr('disabled', true);
+                        self.isHalfDayAppli(result.data.leaveAppl.ishalfdayreq);
+                        // self.isHalfDayAppli(result.data.leaveAppl.isHalfDay);
+                        if (_logValidation(result.data.leaveAppl.fileName)) {
+                            $('#divdocument').show();
+                        } else {
+                            $('#divdocument').hide();
+                        }
+
+                        if (_logValidation(result.data.leaveAppl.regremark)) {
+                            $('#divregremark').show();
+                            $('#divremark').hide();
+                        }
+                        if (_logValidation(result.data.leaveAppl.remark)) {
+                            $('#divregremark').hide();
+                            $('#divremark').show();
+                        }
+
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                    });
+            });
+            //}
+
+
+            //self.approveLeave = function(obj){     
+            self.approveLeave = $(document).on("click", ".btnapproveLeave", function () {
+                DisplayLoadingDiv();
+                var recordId = $(this).data('btn-id'); //obj.id;
+                var remarkln = $("#remarkln" + recordId).val();
+                self.LoadViaAjax({
+                    command: 'ApproveLeave',
+                    recordId: recordId,
+                    remarkln: remarkln,
+                    record: {}
+                },
+                    function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        HideLoadingDiv();
+                        viewModel.loadPendingLeaveApplList();
+                        viewModel.loadPendingCancelLeaves();
+                        viewModel.loadApprovedLeaveApplList();
+                        viewModel.loadRejectedLeaveApplList();
+
+                        viewModel.loadCanceledLeaveApplList();
+                    });
+            });
+            //}
+
+            self.UpdateSingleLeaveApprove = function () {
+                DisplayLoadingDiv();
+                var LeaveRecordId = [];
+                var record = "";
+                var remark = $("#txtremark").val();
+                var recId = $("#recordId").val();
+                record = {
+                    recordId: recId
+                };
+                LeaveRecordId.push(record);
+                var data = {
+                    command: "UpdateSingleLeaveApprove",
+                    record: LeaveRecordId,
+                    remark: remark
+
+                };
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        self.Message(result.data.data.success[i].message);
+                    }
+                    for (var i in result.data.data.failed) {
+                        self.Error(result.data.data.failed[i].message);
+                    }
+                    HideLoadingDiv();
+                    viewModel.loadPendingLeaveApplList();
+                    viewModel.loadPendingCancelLeaves();
+                    viewModel.loadApprovedLeaveApplList();
+                    viewModel.loadRejectedLeaveApplList();
+                    // viewModel.loadCanceledLeaveApplList();
+                });
+            }
+
+            self.UpdateSingleLeaveReject = function () {
+                DisplayLoadingDiv();
+                var LeaveRecordId = [];
+                var record = "";
+                // var remark = $("#txtremark").val();
+                var regremark = $("#txtregremark").val();
+                var recId = $("#recordId").val();
+                record = {
+                    recordId: recId
+                };
+                LeaveRecordId.push(record);
+                var data = {
+                    command: "UpdateSingleLeaveReject",
+                    record: LeaveRecordId,
+                    //  remark: remark,
+                    regremark: regremark
+                };
+                self.LoadViaAjax(data, function (result) {
+                    for (var i in result.data.data.success) {
+                        self.Message(result.data.data.success[i].message);
+                    }
+                    for (var i in result.data.data.failed) {
+                        self.Error(result.data.data.failed[i].message);
+                    }
+                    HideLoadingDiv();
+                    viewModel.loadPendingLeaveApplList();
+                    viewModel.loadPendingCancelLeaves();
+                    viewModel.loadApprovedLeaveApplList();
+                    viewModel.loadRejectedLeaveApplList();
+                    //viewModel.loadCanceledLeaveApplList();
+                });
+            }
+
+            //self.rejectLeave = function(obj){
+            self.rejectLeave = $(document).on("click", ".btnrejectLeave", function () {
+                DisplayLoadingDiv();
+                var recordId = $(this).data('btn-id'); //obj.id;
+                var remarkln = $("#remarkln" + recordId).val();
+                self.LoadViaAjax({
+                    command: 'RejectLeave',
+                    recordId: recordId,
+                    remarkln: remarkln,
+                    record: {}
+                },
+                    function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        HideLoadingDiv();
+                        viewModel.loadPendingLeaveApplList();
+                        viewModel.loadPendingCancelLeaves();
+                        viewModel.loadApprovedLeaveApplList();
+                        viewModel.loadRejectedLeaveApplList();
+                        //viewModel.loadCanceledLeaveApplList();
+                    });
+            });
+            //}
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+        };
+    </script>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+            <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+            <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+                <div class="col-md-4 form-group">
+                    <div id="google_translate_element"></div>
+
+                    <script type="text/javascript">
+                        function googleTranslateElementInit() {
+                            new google.translate.TranslateElement({
+                                pageLanguage: 'en',
+                                includedLanguages: 'zh-CN,en', // Include Arabic ('ar') and Simplified Chinese ('zh-CN')
+                                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                                defaultLanguage: 'zh-CN' // Set Simplified Chinese ('zh-CN') as the default language
+                            }, 'google_translate_element');
+                        }
+                    </script>
+
+                    <script type="text/javascript"
+                        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+                </div>
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <input type="hidden" id="hdvalue" name="hdvalue">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Approve Leave</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /><input type="hidden" id="ExpSuper" /> </p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" data-bind="visible : shouldShowLeaveApplList">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Leave Applications</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <ul class="nav nav-pills">
+                                    <li class="active"><a href="#pending" data-toggle="tab" id="pending_Leave">Pending
+                                            To Approve</a></li>
+                                    <li><a href="#approved" data-toggle="tab" id="approved_Leave">Approved</a></li>
+                                    <li><a href="#rejected" data-toggle="tab" id="approved_Reject">Rejected</a></li>
+                                    <li><a href="#cancellvs" data-toggle="tab" id="approved_cancel">Pending To
+                                            Cancelled</a></li>
+                                    <!-- <li><a href="#cancellvs" data-toggle="tab">Cancelled</a></li> -->
+                                </ul><br>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade in active" id="pending">
+                                        <div class="row">
+                                            <div class="col-md-1"><label>Employee:</label></div>
+                                            <div class="col-md-2"><select id="employees" class="form-control select2"
+                                                    data-bind="options : employeeList, optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----'"></select>
+                                            </div>
+                                        </div>
+                                        <hr> <input type="hidden" id="recordId" />
+                                        <div id="ListPending" class="table-responsive"></div>
+                                    </div>
+
+
+                                    <div class="tab-pane fade" id="pendingtocancel">
+                                        <div class="row">
+                                            <div class="col-md-1"><label>Employee:</label></div>
+                                            <div class="col-md-2"><select id="employees" class="form-control"
+                                                    data-bind="options : employeeList, optionsText : 'name', optionsValue : 'id', optionsCaption : '----Select----'"></select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="tab-pane fade" id="approved">
+                                        <div id="ListapprovedLeaveApplList" class="table-responsive"></div>
+                                    </div>
+                                    <div class="tab-pane fade" id="rejected">
+                                        <div id="ListrejectedLeaveApplList" class="table-responsive"></div>
+                                    </div>
+                                    <div class="tab-pane fade" id="cancellvs">
+                                        <div id="ListCancelPending" class="table-responsive"></div>
+                                    </div>
+                                    <!-- <div class="tab-pane fade" id="cancled">
+                                        <div id="ListcancelLeaveApplList" class="table-responsive"></div>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="box box-primary" data-bind="visible : shouldShowViewLeave">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">View Leave Application</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <!-- <div class="col-md-2">
+                                            <label>Employee&nbsp;Name&nbsp;: </label>
+                                        </div> -->
+                                        <div class="col-md-3 form-group">
+                                            <label>Employee&nbsp;Name&nbsp;: </label>
+                                            <!-- <span data-bind="text : employeeName"></span> -->
+                                            <input type="text" disabled class="form-control" id="idempname"
+                                                data-bind="value: employeeName" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label for="iddate">Date&nbsp;: </label>
+                                            <!-- <span data-bind="text : employeeName"></span> -->
+                                            <input type="text" disabled class="form-control" id="iddate"
+                                                data-bind="value: date" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label for="idstatus">Status&nbsp;: </label>
+                                            <!-- <span data-bind="text : employeeName"></span> -->
+                                            <input type="text" disabled class="form-control" id="idstatus"
+                                                data-bind="value: status" />
+                                        </div>
+
+
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-md-3 form-group">
+                                            <label for="idleavetype">Leave&nbsp;Type&nbsp;:</label>
+                                            <!-- <span data-bind="text : employeeName"></span> -->
+                                            <input type="text" disabled class="form-control" id="idleavetype"
+                                                data-bind="value: leaveType" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label for="idleavebalacne">Leave&nbsp;Balance&nbsp;:</label>
+                                            <!-- <span data-bind="text : employeeName"></span> -->
+                                            <input type="text" disabled class="form-control" id="idleavebalacne"
+                                                data-bind="value: leaveBal" />
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label for="iddays">Days&nbsp;:</label>
+
+                                            <input type="text" disabled class="form-control" id="iddays"
+                                                data-bind="value: days" />
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label for="idfromdate">From&nbsp;Date&nbsp;:</label>
+
+                                            <input type="text" disabled class="form-control" id="idfromdate"
+                                                data-bind="value: fromDate" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label for="idfromampm">From&nbsp;AM/PM:</label>
+
+                                            <input type="text" disabled class="form-control" id="idfromampm"
+                                                data-bind="value: fromampm" />
+                                        </div>
+                                        <!-- <div class="col-md-3 form-group" data-bind="visible: isHalfDayAppli"
+                                            style="padding-top: 25px;">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="firstHalfDay"
+                                                name="firstHalfDay" disabled 
+                                                data-bind="checked: fromHalfDate" />
+
+
+                                        </div> -->
+                                        <div class="col-md-3 form-group">
+                                            <label for="idtodate">To&nbsp;Date&nbsp;:</label>
+
+                                            <input type="text" disabled class="form-control" id="idtodate"
+                                                data-bind="value: toDate" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label for="idtomampm">To&nbsp;AM/PM:</label>
+
+                                            <input type="text" disabled class="form-control" id="idtomampm"
+                                                data-bind="value: toampm" />
+                                        </div>
+
+                                        <!-- <div class="col-md-3 form-group" data-bind="visible: isHalfDayAppli"
+                                            style="padding-top: 25px;">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="lastHalfDay" id="lastHalfDay"
+                                               disabled
+                                                data-bind="checked: toHalfDate" />
+
+                                        </div> -->
+
+                                    </div>
+
+                                    <div class="row" id="divhalfday" data-bind="visible: isHalfDayAppli">
+                                        <div class="col-md-3">
+                                            <label>From:-</label>
+                                        </div>
+                                        <div class="col-md-3 form-group" data-bind="visible: isHalfDayAppli">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="firstHalfDay"
+                                                name="firstHalfDay" disabled data-bind="checked: fromHalfDate" />
+
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>To:-</label>
+                                        </div>
+                                        <div class="col-md-3 form-group" data-bind="visible: isHalfDayAppli">
+                                            <label> Half Day</label>
+                                            <input type="checkbox" autocomplete="off" id="lastHalfDay" id="lastHalfDay"
+                                                disabled data-bind="checked: toHalfDate" />
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-5">
+                                            <label>Leave&nbsp;Reason&nbsp;:</label>
+                                            <textarea id="txtleavereason" rows="3" cols="10" class="form-control"
+                                                disabled data-bind="value:reason"></textarea>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label>Contact&nbsp;Details&nbsp;&&nbsp;Address&nbsp;:</label>
+                                            <textarea id="txtcontactdetails" rows="3" cols="10" class="form-control"
+                                                disabled data-bind="value:ContactDetailsAndAddress"></textarea>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="row">
+
+                                        <div class="col-md-5" id="divremark">
+                                            <label>Approver&nbsp;Remark&nbsp;:</label>
+                                            <textarea id="txtremark" rows="3" cols="10" class="form-control"
+                                                data-bind="value:remark" maxlength="300"></textarea>
+                                        </div>
+                                        <div class="col-md-5" id="divregremark">
+                                            <label>Rejected&nbsp;Remark&nbsp;:</label>
+                                            <textarea id="txtregremark" rows="3" cols="10" class="form-control"
+                                                data-bind="value:regremark" maxlength="300"></textarea>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row" id='divdocument'>
+
+                                        <div class="col-md-6 form-group" id='divpreview'>
+                                            <label>Preview Document&nbsp;:</label>
+                                            <a data-bind="attr: { href : fileUrl}" id="lnkprview" target="_blank"></a>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="box-footer">
+                                <button id="footerBtnApprove" class="btn btn-primary col-md-1 btn-flat margin"
+                                    data-bind="click:UpdateSingleLeaveApprove"><i class="fa fa-check"></i>
+                                    Approve</button>
+                                <button id="footerBtnReject" class="btn btn-danger col-md-1 btn-flat margin"
+                                    data-bind="click:UpdateSingleLeaveReject"><i class="fa fa-minus-circle"></i>
+                                    Reject</button>
+                                <button class="btn bg-orange col-md-1 btn-flat margin"
+                                    data-bind="click : showLeaveApplList"><i class="fa fa-ban" aria-hidden="true"></i>
+                                    Exit</button> <!-- Cancel //Cr06-12-2023 -->
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+    <script type='text/javascript' src='https://cdn.datatables.net/2.1.8/js/dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js'></script>
+    <script type='text/javascript'
+        src='https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'></script>
+    <!-- <script>
+        $(function () {
+            $('.select2').select2()
+        })
+    </script> -->
+    <script type="text/javascript">
+        document.onkeydown = function (e) {
+
+            if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+                return false;
+            }
+        }
+
+
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "";
+                    if (menu[j].title == "Approve Leave") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "";
+                        if (menu[i].title == "Leave") {
+                            isHeaderActive = "active menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '" style="height: auto;"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[
+                                    i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadPendingLeaveApplList();
+            viewModel.loadPendingCancelLeaves();
+            viewModel.loadApprovedLeaveApplList();
+            viewModel.loadRejectedLeaveApplList();
+            //  viewModel.loadCanceledLeaveApplList();
+            viewModel.loadEmployeeList();
+            $('[rel="tooltip"]').tooltip();
+
+        });
+
+        $(document).ready(function () {
+            $('#employees').change(function (e) {
+                _this = this;
+                var className = $("#employees option:selected").text();
+                if (className == "----Select----") {
+                    className = "";
+                }
+                $.each($("#tblLeaveList tbody"), function () {
+                    if ($(this).text().toLowerCase().indexOf(className.toLowerCase()) === -1)
+                        $(this).hide();
+                    else
+                        $(this).show();
+                });
+            });
+        });
+        // Cr 14-02-2025 new added
+        // pending to Approve 
+        $(document).ready(function () {
+            $(document).on("click", ".btnviewPendingLeaveApplication", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnapproveLeave", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnrejectLeave", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // pending to cancel 
+        $(document).ready(function () {
+            $(document).on("click", ".btnviewPendingLeaveApplication", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnapproveLeave", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnrejectLeave", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        $(document).ready(function () {
+            $(document).on("click", ".btnviewLeaveApplication", function () {
+                $(".dtr-modal").remove();
+            });
+        });
+        // $(document).ready(function () {
+        //     $(document).on("click", ".btnviewLeaveApplication", function () {
+        //         $(".dtr-modal").remove();
+        //     });
+        // });
+        // CCr 14-02-2025 end
+    </script>
+
+</body>
+
+</html>

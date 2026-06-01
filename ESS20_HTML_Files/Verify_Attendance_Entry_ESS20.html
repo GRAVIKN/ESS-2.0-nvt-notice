@@ -1,0 +1,1222 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Verify Attendance </title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" /> -->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.dataTables.css" />
+    <!-- <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/3.0.4/css/responsive.bootstrap.css" /> -->
+
+
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                window.location.href = sessionStorage.getItem('LoginUrl');
+            }
+        }
+    </script>
+    <style type="text/css">
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .table-condensed {
+            font-size: 14px;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+
+        @media (max-width: 768px) {
+
+            .bg-orange {
+                margin-left: 15px;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+
+
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            // self.loadDepartmentList = ko.observable();
+            self.employeeApprovalList = ko.observable();
+
+            self.loadAttendanceEntriesListforApprove = ko.observableArray();
+            self.getattendanceentrisforupdateforApprove = ko.observableArray();
+            self.employeeApprovalList = ko.observableArray();
+            self.Jobtitle = ko.observableArray();
+            self.menuList = ko.observableArray();
+            self.userName = ko.observable();
+            self.internalId = ko.observable();
+            self.JoiningDate = ko.observable();
+            self.recordId = ko.observable();
+            self.imageUrl = ko.observable(sessionStorage.getItem('imageURL'));
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.SupervisorID = ko.observable();
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable(sessionStorage.getItem('LogoUrl'));
+
+            self.vieweditentrylist = ko.observable();
+            self.visaType = ko.observable();
+            self.loadempmissentrielsList = ko.observableArray();
+            self.EmpName = ko.observable();
+            self.subsidiaryName = ko.observable();
+            self.departmentName = ko.observable();
+            self.locName = ko.observable();
+            self.InTime = ko.observable();
+            self.OutTime = ko.observable();
+            self.Remark = ko.observable();
+            self.Reason = ko.observable();
+            self.Status = ko.observable();
+            self.approvalRemark = ko.observable();
+            self.StatusID = ko.observable();
+            self.firstname = ko.observable();
+            self.EmpID = ko.observable();
+            self.flagreadonly = ko.observable();
+            self.InDate = ko.observable();
+            self.OutDate = ko.observable();
+            self.loadAttendanceEntriesListforApprove = function () {
+                DisplayLoadingDiv();
+                $("#Formlist").show();
+                $("#SubList").hide();
+                self.LoadViaAjax({
+                    command: 'loadAttendanceEntriesListforApprove',
+                    record: {}
+                },
+                    function (result) {
+                        //  self.loadDepartmentList(result.data.loadDepartmentList) 
+                        self.employeeApprovalList(result.data.employeeApprovalList);
+                        // self.loadempmissentrielsList(result.data.loadempmissentrielsList);  bulk1
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table width='100%' id=\"tblempmisspunch\"  class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center chk_new sorting_disabled\"><label for=\"chk_new\">Verify All</label><br><input type=\"checkbox\" id=\"chk_new\" title=\"Select ALL\"></th>";
+                        // tablecontents += "<th class=\"text-center\" hidden>ID</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+                        //tablecontents += "<th class=\"text-center\">Employee&nbsp;Code</th>";
+                        tablecontents += "<th class=\"text-center\">Shift&nbsp;Name</th>";
+                        tablecontents += "<th class=\"text-center\">Schedule&nbsp;In</th>";
+                        tablecontents += "<th class=\"text-center\">Schedule&nbsp;Out</th>";
+                        tablecontents += "<th class=\"text-center\">Actual&nbsp;In</th>";
+                        tablecontents += "<th class=\"text-center\">Actual&nbsp;Out</th>";
+                        tablecontents += "<th class=\"text-center\">Worked&nbsp;Hours</th>";
+                        // tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "<th class=\"text-center\">Remarks</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadempmissentrielsList.length; i++) {
+                            // var approvalstatusColor = result.data.loadempmissentrielsList[i]["StatusID"] == 1 ? "label label-info":
+                            tablecontents += "<td class=\"text-center\"><label for=\"checkbox\">Verify</label><br><input type=\"checkbox\" class=\"checkbox\" id=chkBox" + result.data.loadempmissentrielsList[i]["cnt"] + " ids=" + result.data.loadempmissentrielsList[i]["id"] + " /></td>";
+                            // tablecontents += "<td type=\"text\" class=\"text-center\" hidden>" + result.data
+                            //     .loadempmissentrielsList[i][
+                            //     "id"
+                            // ] + "</td>"; //2
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "InDate"
+                            ] + "</td>"; //3
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "EmpName"
+                            ] + "</td>"; //4
+                            // tablecontents += "<td class=\"text-center\">" + result.data
+                            //     .loadempmissentrielsList[i][
+                            //     "EmpName2"
+                            // ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "Shift"
+                            ] + "</td>"; //5
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "Schin"
+                            ] + "</td>"; //6
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "Schout"
+                            ] + "</td>"; //7
+
+                            tablecontents += "<td id=\"upintime\" class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "InTime"
+                            ] + "</td>";
+                            //contenteditable='true'
+                            tablecontents += "<td id=\"upouttime\" class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "OutTime"
+                            ] + "</td>";
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "WorkHours"
+                            ] + "</td>"; //10
+                            tablecontents += "<td><input type=\"text\" class=\"form-control remarkln\" id=" + "remarkln" +
+                                result.data.loadempmissentrielsList[i]["id"] + "  /></td>";
+                            // tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">"; //9
+                            // tablecontents +=
+                            //     "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            // tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            // tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                            //     .loadempmissentrielsList[i]["id"] +
+                            //     " class=\"btnapproveLeave btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Update</button> </li>";
+                            // tablecontents += "</ul>";
+                            // tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListBind").innerHTML = tablecontents;
+                        var isMobile = window.innerWidth < 767;
+                        var table;
+
+                        if (isMobile) {
+                            table = $('#tblempmisspunch').DataTable({
+                                responsive: {
+                                    details: {
+                                        display: DataTable.Responsive.display.modal({
+                                            header: function (row) {
+                                                var data = row.data();
+                                                return 'Details for ' + data[0] + ' ' + data[1];
+                                            }
+                                        }),
+                                        renderer: DataTable.Responsive.renderer.tableAll()
+                                    }
+                                }
+                            });
+                        } else {
+                            table = $('#tblempmisspunch').DataTable({
+                                columnDefs: [{
+                                    orderable: false,
+                                    targets: "no-sort"
+                                }]
+                            });
+                        }
+                        var currentMode = isMobile ? 'mobile' : 'desktop';
+                        $(window).off('resize.dtresponsive').on('resize.dtresponsive', function () {
+                            var newMode = (window.innerWidth < 767) ? 'mobile' : 'desktop';
+                            if (newMode !== currentMode) {
+                                currentMode = newMode;
+                                table.destroy();
+                                if (newMode === 'mobile') {
+                                    table = $('#tblempmisspunch').DataTable({
+                                        responsive: {
+                                            details: {
+                                                display: DataTable.Responsive.display.modal({
+                                                    header: function (row) {
+                                                        var data = row.data();
+                                                        return 'Details for ' + data[0] + ' ' + data[1];
+                                                    }
+                                                }),
+                                                renderer: DataTable.Responsive.renderer.tableAll()
+                                            }
+                                        }
+                                    });
+                                } else {
+                                    table = $('#tblempmisspunch').DataTable({
+                                        columnDefs: [{
+                                            orderable: false,
+                                            targets: "no-sort"
+                                        }]
+                                    });
+                                }
+                            } else if (table.responsive) {
+                                table.responsive.recalc();
+                            }
+                        });
+
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+
+                    });
+            }
+            // update data
+            self.approveLeave = $(document).on("click", ".btnapproveLeave", function () {
+
+                // var intime22 = document.getElementById("upintime").textContent;
+                //  var outime22 = document.getElementById("upouttime").textContent;
+                var recordId = $(this).data('btn-id'); //obj.id;
+                var remark = $("#upouttime" + recordId).val();
+                if (remark == '') {
+                    alert("Please Enter The Actual Out");
+                    return;
+                }
+                var remark2 = $("#upintime" + recordId).val();
+                if (remark2 == '') {
+                    alert("Please Enter The Actual In");
+                    return;
+                }
+                var depId = $("#selEmployeeForApproval").val();
+                var fromDate = $("#fromDate").val();
+                var toDate = $("#toDate").val();
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'Updateattendenceinout',
+                    recordId: recordId,
+                    remark: remark,
+                    remark2: remark2,
+                    record: {}
+                },
+                    function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+                        HideLoadingDiv();
+                        if (depId == '' && fromDate == '' && toDate == '') {
+                            viewModel.loadAttendanceEntriesListforApprove();
+                        } else {
+                            jQuery('#btnFilter').click(); // button click event
+                        }
+
+                        //  viewModel.getattendanceentrisforupdate();
+
+
+                    });
+            });
+
+            // filtered list
+            self.filterData = function (str) {
+                var depId = $("#selEmployeeForApproval").val();
+                var fromDate = $("#fromDate").val();
+                var toDate = $("#toDate").val();
+                if (depId == "" && fromDate == "" && toDate == "") {
+                    viewModel.loadAttendanceEntriesListforApprove();
+                    return;
+                }
+                if (depId == "" && fromDate != "" && toDate == "") {
+                    alert("please select the todate ")
+                    return;
+                }
+                if (depId == "" && fromDate == "" && toDate != "") {
+                    alert("please select the fromdate ")
+                    return;
+                }
+
+
+
+                self.LoadViaAjax({
+                    command: 'getattendanceentrisforupdateforApprove',
+                    fromDate: fromDate,
+                    toDate: toDate,
+                    depId: depId,
+                    record: {}
+                },
+                    function (result) {
+                        //  self.loadDepartmentList(result.data.loadDepartmentList)
+
+                        self.employeeApprovalList(result.data.employeeApprovalList)
+                        // self.loadempmissentrielsList(result.data.loadempmissentrielsList);  bulk1
+
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table width='100%' id=\"tblempmisspunch\"  class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+                        tablecontents += "<th class=\"text-center chk_new sorting_disabled\"><label for=\"chk_new\">Verify All</label><br><input type=\"checkbox\"  id=\"chk_new\" title=\"Select ALL\"></th>";
+                        //tablecontents += "<th class=\"text-center\" hidden>ID</th>";
+                        tablecontents += "<th class=\"text-center\">Date</th>";
+                        tablecontents += "<th class=\"text-center\">Employee&nbsp;Code</th>";
+                        tablecontents += "<th class=\"text-center\">Employee&nbsp;Name</th>";
+                        tablecontents += "<th class=\"text-center\">Shift&nbsp;Name</th>";
+                        tablecontents += "<th class=\"text-center\">Schedule&nbsp;In</th>";
+                        tablecontents += "<th class=\"text-center\">Schedule&nbsp;Out</th>";
+                        tablecontents += "<th class=\"text-center\">Actual&nbsp;In</th>";
+                        tablecontents += "<th class=\"text-center\">Actual&nbsp;Out</th>";
+                        tablecontents += "<th class=\"text-center\">Worked&nbsp;Hours</th>";
+                        // tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "<th class=\"text-center\">Remarks</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadempmissentrielsList.length; i++) {
+
+                            // var approvalstatusColor = result.data.loadempmissentrielsList[i]["StatusID"] == 1 ? "label label-info":
+                            tablecontents += "<td class=\"text-center\"><label for=\"checkbox\">Verify</label><br><input type=\"checkbox\" class=\"checkbox\" id=chkBox" + result.data.loadempmissentrielsList[i]["cnt"] + " ids=" + result.data.loadempmissentrielsList[i]["id"] + " /></td>";
+
+                            // tablecontents += "<td type=\"text\" class=\"text-center\" hidden>" + result.data
+                            //     .loadempmissentrielsList[i][
+                            //     "id"
+                            // ] + "</td>"; //2
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "InDate"
+                            ] + "</td>"; //3
+
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "EmpName"
+                            ] + "</td>"; //4
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "EmpName2"
+                            ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "Shift"
+                            ] + "</td>"; //5
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "Schin"
+                            ] + "</td>"; //6
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "Schout"
+                            ] + "</td>"; //7
+
+
+
+                            tablecontents += "<td id=\"upintime\" class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "InTime"
+                            ] + "</td>";
+
+
+                            //contenteditable='true'
+
+
+                            tablecontents += "<td id=\"upouttime\" class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "OutTime"
+                            ] + "</td>";
+
+
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempmissentrielsList[i][
+                                "WorkHours"
+                            ] + "</td>"; //10
+                            tablecontents += "<td><input type=\"text\" class=\"form-control remarkln\" id=" + "remarkln" +
+                                result.data.loadempmissentrielsList[i]["id"] + "  /></td>";
+
+
+
+                            // tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">"; //9
+                            // tablecontents +=
+                            //     "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            // tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            // tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                            //     .loadempmissentrielsList[i]["id"] +
+                            //     " class=\"btnapproveLeave btn btn-primary form-control\"><i class=\"fa fa-check\" aria-hidden=\"true\"></i> Update</button> </li>";
+                            // tablecontents += "</ul>";
+                            // tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListBind").innerHTML = tablecontents;
+                        // $('#tblempmisspunch').DataTable({
+                        //     columnDefs: [{
+                        //         orderable: false,
+                        //         targets: "no-sort"
+                        //     }]
+                        // });
+                        $('#tblempmisspunch').DataTable({
+                            responsive: {
+                                details: {
+                                    display: DataTable.Responsive.display.modal({
+                                        header: function (row) {
+                                            var data = row.data();
+                                            return 'Details for ' + data[0] + ' ' + data[1];
+                                        }
+                                    }),
+                                    renderer: DataTable.Responsive.renderer.tableAll()
+                                }
+                            }
+                        });
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+
+                    });
+
+            }
+
+            self.approveBulkattendanceVerify = function (str) {
+                var check = false;
+
+                var rosterdatalist = [];
+                var tblLength = $("#tblempmisspunch tr").length;
+                // alert("tblLength" + tblLength);
+                if (tblLength > 0) {
+                    $("#tblempmisspunch tbody  tr").each(function () {
+                        var checkdt = $(this).find('td:eq(0) input').is(':checked');
+                        // alert("checkdt" + checkdt);
+                        if (checkdt === true) {
+                            var recordId = $(this).find('td:eq(0) input').attr('ids');
+                            // var AttRemark =$(this).find("td").eq(8).find(":text").val();
+
+                            var AttRemark = $("#remarkln" + recordId).val();
+
+
+                            //   alert("AttRemark"+AttRemark);
+
+
+
+
+                            // if (_logValidation(recordId) && !_logValidation(upintime) && !_logValidation(upouttime)) {
+                            //     alert("Please enter the valid Data");
+                            //     return false;
+                            // }
+                            var record = {
+                                dutylines: {
+                                    recordId: recordId,
+                                    AttRemark: AttRemark || '',
+
+
+                                }
+                            };
+
+
+                            rosterdatalist.push(record);
+
+                            check = true;
+
+
+                        }
+
+
+                    });
+                    var dutyrostdatalists = rosterdatalist;
+
+                    //  alert("dutyrostdatalists"+JSON.stringify(dutyrostdatalists));
+                }
+
+                if (check === true) {
+
+                    var data = {
+                        command: "approveBulkattendanceVerify",
+                        record: dutyrostdatalists,
+
+                    };
+                    DisplayLoadingDiv();
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+
+                            self.Message(result.data.data.success[i].message);
+
+                            jQuery('#btnFilter').click();
+                        }
+
+                        for (var i in result.data.data.failed) {
+
+                            self.Error(result.data.data.failed[i].message);
+                            jQuery('#btnFilter').click();
+                        }
+                    });
+                }
+                else {
+                    alert("Please Select Atleast One Record...");
+
+                    return false;
+                }
+            }
+
+
+
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        //self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                        self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.JoiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            self.getEmployeeList = function (obj) {
+                var supId = $("#selSupervosorForApproval").val();
+                //if(supId){
+                self.LoadViaAjax({ command: 'getSupWiseEmployeeListForApproval', supId: supId, record: {} },
+                    function (result) {
+                        self.employeeApprovalList(result.data.employeeList);
+                        //childTimePicker();						            
+                        self.Error(result.data.error);
+                    });
+                //}	
+                //else{
+
+                // }
+            }
+
+
+
+
+        };
+    </script>
+
+    </script>
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : JoiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+
+                    <input type="hidden" id="hdvalue" name="hdvalue"><input type="hidden" id="hdTF" />
+                    <input type="hidden" id="hdstatus" name="hdstatus">
+                    <input type="hidden" id="hdbuttonaction" name="hdbuttonaction">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Verify Attendance Entries</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /> <input type="hidden" id="hdRequisitionid" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" id="Formlist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Verify Employee Attendance Entry List</h3>
+                            </div>
+                            <!-- rk123 filters -->
+
+                            <div class="box-body">
+                                <div class="row">
+                                    <!-- <div class="col-md-3" id='divdepartment'>
+                                        <label>Department</label>
+                                        <select class="form-control" id="iddepartment" name="iddepartment"
+                                            data-bind="options : loadDepartmentList, optionsText : 'name', optionsValue : 'id', optionsCaption: '---Select---'"></select>
+
+                                    </div> -->
+                                    <div class="col-md-2">
+                                        <label>Employee</label>
+                                        <select class="form-control" id="selEmployeeForApproval"
+                                            data-bind="options: employeeApprovalList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---', attr:{disabled:flagreadonly}"></select>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <label>From Date</label>
+                                        <div class="input-group">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" class="form-control" placeholder="DD/MM/YYYY"
+                                                id="fromDate" data-bind="attr:{disabled:flagreadonly}"
+                                                style="background: white;" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>To Date</label>
+                                        <div class="input-group">
+                                            <div class="input-group-addon">
+                                                <i class="fa fa-calendar"></i>
+                                            </div>
+                                            <input type="text" class="form-control" placeholder="DD/MM/YYYY" id="toDate"
+                                                data-bind="attr:{disabled:flagreadonly}" style="background: white;" />
+                                        </div>
+                                    </div><br>
+
+                                    <div class="input-group">
+
+                                        <button type="button" class="btn bg-orange" id="btnFilter"
+                                            data-bind="click: filterData.bind(this, 'filter')"><i class="fa fa-filter"
+                                                aria-hidden="true"></i> search </button>
+                                        <label>&nbsp;</label>
+                                        <button type="button" class="btn btn-success" id="btnApprove"
+                                            data-bind="click: approveBulkattendanceVerify.bind(this, 'New')"><i
+                                                class="fa fa-thumbs-up"></i>
+                                            Verify Selected </button>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">&nbsp;</div>
+                                </div>
+                                <div id="ListBind" class="table-responsive">
+                                </div>
+                            </div>
+
+                            <!-- filter end -->
+
+                            <ul>
+                                <li><a href="#pending" data-toggle="tab"></a></li>
+
+                            </ul><br>
+
+                            <div class="tab-content">
+
+
+                                <div class="tab-pane fade in active" id="pending">
+                                    <div id="ListBind" class="table-responsive">
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+
+
+                        </div>
+
+
+                        <div class="box box-primary" id="SubList" style="display:none;">
+
+                            <div class="box-header with-border">
+                                <h3 class="box-title"> Verify Attendance In/Out Entry</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+
+                            </div>
+
+                            <div class="box-body" id="SubList">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>Employee&nbsp;Name:-</label>
+                                            <input type="text" disabled class="form-control" id="idempname"
+                                                data-bind="value: EmpName" />
+
+
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Subsidiary:-</label>
+                                            <input type="text" disabled class="form-control" id="idempsubsidiary"
+                                                data-bind="value: subsidiaryName" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Department:-</label>
+                                            <input type="text" disabled class="form-control" id="idempdept"
+                                                data-bind="value: departmentName" />
+
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Location:-</label>
+                                            <input type="text" disabled class="form-control" id="idlocation"
+                                                data-bind="value: locName" />
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>In&nbsp;Date</label>
+                                            <input type="text" disabled class="form-control" readonly id="idInDate"
+                                                name="idInDate" data-bind="value: InDate" />
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>In Time:-</label>
+                                            <input type='text' id="idintime" disabled class="form-control"
+                                                data-bind="value: InTime" />
+
+                                        </div>
+
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Out&nbsp;Date</label>
+                                            <input type="text" disabled class="form-control" readonly id="idOutDate"
+                                                name="idOutDate" data-bind="value: OutDate" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Out&nbsp;Time:-</label>
+                                            <input type='text' id="idouttime" disabled class="form-control"
+                                                data-bind="value: OutTime" />
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Entry Type:-</label>
+                                            <input type="text" disabled class="form-control" id="idvisatype"
+                                                data-bind="value: visaType" />
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Status:-</label>
+                                            <input type="text" disabled class="form-control" id="idStatus"
+                                                data-bind="value: Status" />
+
+                                        </div>
+
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 form-group">
+                                            <label>Reason</label>
+                                            <textarea name="Reason" id="Reason" cols="80" rows="2" disabled
+                                                class="form-control" data-bind="value: Reason"></textarea>
+
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <label>Remark</label>
+                                            <textarea name="Remark" id="Remark" cols="80" rows="2" disabled
+                                                class="form-control" data-bind="value: Remark"></textarea>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-6 form-group">
+                                            <label>Approval Remark</label>
+                                            <textarea name="ApprovalRemark" id="ApprovalRemark" cols="80" rows="2"
+                                                disabled class="form-control"></textarea>
+
+                                        </div>
+
+
+                                    </div>
+
+                                    <!-- <div class="row">
+                                       
+                                    </div> -->
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+        </script>
+    <!-- <script src="https://code.jquery.com/jquery-3.7.1.js"></script> -->
+    <script src="https://cdn.datatables.net/2.2.2/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.4/js/dataTables.responsive.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.4/js/responsive.dataTables.js"></script>
+    <!-- <script src="https://cdn.datatables.net/responsive/3.0.4/js/responsive.bootstrap.js"></script> -->
+
+    <script type="text/javascript">
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+
+        // document.onkeydown = function (e) {
+        //     if (event.keyCode == 123) {
+        //         return false;
+        //     }
+        //     if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
+        //         return false;
+        //     }
+        //     if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
+        //         return false;
+        //     }
+        //     if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+        //         return false;
+        //     }
+        //     if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+        //         return false;
+        //     }
+        // }
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "none";
+                    if (menu[j].title == "Update In/Out Attendance") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "none";
+                        if (menu[i].title == "Attendance Entry") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+        var menu = $('#menu');
+        parseMenu(menu, JSON.menu);
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        function isNumberKeyDecimal(evt, obj) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            var value = obj.value;
+            var dotcontains = value.indexOf(".") != -1;
+            if (dotcontains)
+                if (charCode == 46) return false;
+            if (charCode == 46) return true;
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadAttendanceEntriesListforApprove();
+
+
+
+        });
+
+
+        $(document).ready(function () {
+            var menu = $('#menu');
+            parseMenu(menu, JSON.menu);
+
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            today = dd + '/' + mm + '/' + yyyy;
+
+
+            $(function () {
+                $('#datetimepicker3').datetimepicker({
+                    format: 'LT'
+                });
+            });
+
+            $(function () {
+                $('#datetimepicker4').datetimepicker({
+                    format: 'LT'
+                });
+            });
+            $('#fromDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('#toDate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            });
+
+            $('[rel="tooltip"]').tooltip();
+        });
+    </script>
+    <script type="text/javascript">
+        jQuery(function ($) {
+            $('body').on('click', '#chk_new', function () {
+                $('.checkbox').prop('checked', this.checked);
+            });
+
+            $('body').on('click', '.checkbox', function () {
+                if ($(".checkbox").length == $(".checkbox:checked").length) {
+                    $("#chk_new").prop("checked", "checked");
+                } else {
+                    $("#chk_new").removeAttr("checked");
+                }
+            });
+        });
+    </script>
+    <!-- Cr 14-12-2023 new added -->
+
+</body>
+
+</html>

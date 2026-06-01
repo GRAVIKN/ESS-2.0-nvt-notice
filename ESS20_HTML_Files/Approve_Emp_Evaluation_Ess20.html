@@ -1,0 +1,1404 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Approve Employee Evaluation </title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+<script>
+if (sessionStorage.getItem('key') == null) {
+    if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = sessionStorage.getItem('LoginUrl');
+
+    }
+}
+</script>
+    <style type="text/css">
+
+.autoWithChild {
+    width: auto;
+}
+
+.DateWidth {
+    width: 100px !important;
+}
+
+.content-header h4{
+    line-height: 45px;
+    margin: 0;
+    margin-bottom:10px;
+}
+
+.content-header h4 span{
+   margin-left:0px;
+}
+        .modals {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .table-condensed {
+            font-size: 14px;
+        }
+
+        .center {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+  height: 100%;
+  width: 100%;
+} */
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+    </style>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+
+
+        var viewModel;
+
+        function ViewModel() {
+            var self = this;
+            self.Jobtitle = ko.observableArray();
+            self.menuList = ko.observableArray();
+            self.userName = ko.observable();
+            self.internalId = ko.observable();
+            self.JoiningDate = ko.observable();
+            self.recordId = ko.observable();
+            self.imageUrl = ko.observable(sessionStorage.getItem('imageURL'));
+            self.empCode = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.loadempevallist = ko.observableArray();
+            self.trainingQuestionList = ko.observableArray();
+            self.companyname = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable(sessionStorage.getItem('LogoUrl'));
+            self.vieweditentrylist = ko.observable();
+            self.visaType = ko.observable();
+            self.loadTrainingReqList = ko.observableArray();
+            self.EmpName = ko.observable();
+            self.subsidiaryName = ko.observable();
+            self.departmentName = ko.observable();
+            self.locName = ko.observable();
+            self.Status = ko.observable();
+            self.trainerID = ko.observable();
+            self.EmpID = ko.observable();
+            self.flagreadonly = ko.observable();
+            self.resultstatus = ko.observable();
+            self.loadempevallist = ko.observableArray();
+            self.TrainerList = ko.observableArray();
+            self.evaltypelist = ko.observableArray();
+            self.Viewloadempevlauationlist = ko.observableArray();
+            self.TrainingTitle = ko.observable();
+            self.TrainingType = ko.observable();
+            self.TrainingTopic = ko.observable();
+            self.TrainingSubject = ko.observable();
+            self.TotalWightage = ko.observable();
+            self.Totalpercentage = ko.observable();
+            self.evaluationid = ko.observable();
+            self.feedbacklist = ko.observableArray();
+            self.traineeview = ko.observable();
+            self.trainerremark = ko.observable();
+            self.pretestlist = ko.observableArray();
+            self.loadpendingtrainingevaluation = function () {
+                DisplayLoadingDiv();
+                $("#Formlist").show();
+                $("#SubList").hide();
+                self.LoadViaAjax({
+                        command: 'loadpendingtrainingevaluation',
+                        record: {}
+                    },
+                    function (result) {
+
+                        self.loadempevallist(result.data.loadempevallist);
+
+                        self.EmpName(result.data.EmpName);
+
+                        self.subsidiaryName(result.data.subsidiaryName);
+                        self.departmentName(result.data.departmentName);
+                        self.locName(result.data.locName);
+                        self.flagreadonly(result.data.flagreadonly);
+
+                        self.TrainerList(result.data.TrainerList);
+                        self.evaltypelist(result.data.evaltypelist);
+
+                        self.userName(result.data.EmpName);
+                        var tablecontents = "";
+                        tablecontents +=
+                            "<table id=\"tblempeval\" class=\"user-select: none; table-responsive table table-bordered table-hover\">";
+                        tablecontents += "<thead>";
+                        tablecontents += "<tr>";
+
+                        tablecontents += "<th class=\"text-center\" hidden>ID</th>";
+
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;Alocation&nbsp;No</th>";
+                        tablecontents += "<th class=\"text-center\">Employee</th>";
+
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;Title</th>";
+                        tablecontents += "<th class=\"text-center\">Training&nbsp;Subject</th>";
+                        tablecontents += "<th class=\"text-center\">Status</th>";
+                        tablecontents += "<th class=\"text-center no-sort\">Actions</th>";
+                        tablecontents += "</tr>";
+                        tablecontents += "</thead>";
+                        tablecontents += "<tbody>";
+                        for (var i = 0; i < result.data.loadempevallist.length; i++) {
+
+
+                            var approvalstatusColor = result.data.loadempevallist[i]["StatusID"] ==
+                                3 ? "label label-primary" :
+
+
+
+                                tablecontents += "<tr>";
+                            tablecontents += "<td class=\"text-center\" hidden>" + result.data
+                                .loadempevallist[i][
+                                    "id"
+                                ] + "</td>";
+
+
+
+                            tablecontents += "<td class=\"text-center\" >" + result.data
+                                .loadempevallist[i][
+                                    "docno"
+                                ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempevallist[i][
+                                    "EmpName"
+                                ] + "</td>";
+
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempevallist[i][
+                                    "TrainingTitle"
+                                ] + "</td>";
+
+                            tablecontents += "<td class=\"text-center\">" + result.data
+                                .loadempevallist[i][
+                                    "TrainingSubject"
+                                ] + "</td>";
+
+
+
+                            tablecontents += "<td class=\"text-center\"><span class=\"text-center; " +
+                                approvalstatusColor +
+                                "\">" + result.data.loadempevallist[i]["Status"] + "</span></td>";
+                            tablecontents += "<td class=\"text-center\"> <div class=\"btn-group\">";
+                            tablecontents +=
+                                "<button data-toggle=\"dropdown\" class=\"btn btn-primary dropdown-toggle btn-xs\">Action <span class=\"caret\"></span></button>";
+                            tablecontents += "<ul class=\"dropdown-menu\" style=\"min-width:50px;\">";
+                            tablecontents += "<li style=\"align : center;\"><button data-btn-id=" + result.data
+                                .loadempevallist[i]["id"] +
+                                " class=\"btnview btn btn-info form-control\"><i class=\"fa fa-file-text-o\" aria-hidden=\"true\"></i> View</button></li>";
+
+                            tablecontents += "</ul>";
+                            tablecontents += "</div></td>";
+                            tablecontents += "</tr>";
+                        }
+                        tablecontents += "</tbody>";
+                        tablecontents += "<table>";
+                        document.getElementById("ListBind").innerHTML = tablecontents;
+                        var ListBind = document.getElementById("ListBind");
+                        if (result.data.loadempevallist.length == 1) {
+                            ListBind.classList.remove("table-responsive");
+
+                        } else {
+                            ListBind.classList.add("table-responsive");
+
+                        }
+                        $('#tblempeval').DataTable({
+                            columnDefs: [{
+                                orderable: false,
+                                targets: "no-sort"
+                            }]
+                        });
+                        HideLoadingDiv();
+                        self.Error(result.data.error);
+
+                    });
+            }
+
+            self.viewpendingempevaluation = $(document).on("click", ".btnview", function () {
+
+                $("#Formlist").hide();
+                $("#SubList").show();
+                var vls = $(this).data('btn-id');
+                $("#hdvalue").val(vls);
+                var evalid = $("#hdevalid").val();
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                        command: 'viewpendingempevaluation',
+                        record: {},
+                        id: vls,
+                        evaluationid: evalid,
+                        mode: 1
+                    },
+                    function (result) {
+
+                        self.EmpName(result.data.EmpName);
+
+                        self.subsidiaryName(result.data.subsidiaryName);
+                        self.departmentName(result.data.departmentName);
+                        self.locName(result.data.locName);
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.trainingQuestionList(result.data.trainingQuestionList);
+                        self.TotalWightage(result.data.TotalWightage);
+                        $("#hdtotalweightage").val(result.data.TotalWightage);
+                        $("#hdpresetweightage").val(result.data.PreTestTotalWightage);
+                        self.Totalpercentage(result.data.Viewloadempevlauationlist.Totalpercentage);
+                        self.pretestlist(result.data.pretestlist);
+                        self.feedbacklist(result.data.feedbacklist);
+                        self.TrainingTitle(result.data.Viewloadempevlauationlist.TrainingTitle);
+                        self.TrainingType(result.data.Viewloadempevlauationlist.TrainingType);
+                        self.TrainingTopic(result.data.Viewloadempevlauationlist.TrainingTopic);
+                        self.TrainingSubject(result.data.Viewloadempevlauationlist.TrainingSubject);
+                        self.trainerID(result.data.Viewloadempevlauationlist.trainerID);
+                        self.resultstatus(result.data.Viewloadempevlauationlist.resultstatus);
+                        self.traineeview(result.data.Viewloadempevlauationlist.traineeview);
+                        self.trainerremark(result.data.Viewloadempevlauationlist.trainerremark);
+                        self.TrainerList(result.data.TrainerList);
+                        self.evaltypelist(result.data.evaltypelist);
+                        self.Status(result.data.Viewloadempevlauationlist.Status);
+                        $("#hdstatus").val(result.data.Viewloadempevlauationlist.StatusID);
+                        $("#hdvalue").val(result.data.Viewloadempevlauationlist.id);
+                        self.flagreadonly(result.data.flagreadonly);
+                        self.Error(result.data.error);
+                        HideLoadingDiv();
+                        $("#idresultstatus").val('');
+                        $("#idSave").show();
+                        // $(".disabledcss").hide(); 
+
+                    });
+            });
+
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                    function (result) {
+                        //self.menuList(result.data.menuList);
+                        self.userName(result.data.username);
+                        self.internalId(result.data.internalid);
+                     self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.Jobtitle(result.data.Jobtitle);
+                        self.JoiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+
+            self.validationNew = function (str) {
+                $("#Formlist").hide();
+                $("#SubList").show();
+                //  $("#isresigndate").datepicker("setDate", new Date());
+                $("#hdvalue").val('');
+                $("#hdstatus").val('1');
+                $("#idSave").show();
+                $("#idstatus").val('Pending For Submit');
+
+                $("#idtrainingtype").val('');
+
+                $("#idsubject").val('');
+                $("#idtopic").val('');
+                $("#idev").val('');
+                $("#idtrainingtitle").val('');
+                $("#idtrainingmode").val('');
+                $("#idfrequencytraining").val('');
+                $("#idexternaltypecontent").val('');
+                $("#idexternalfaultyname").val('');
+                $("#idsupportservices").val('');
+                $("#iditrainingaids").val('');
+
+                $("#memo").val('');
+                $('#selectemp').prop('checked', false);
+
+                $("#idSave").text('Save');
+
+            }
+
+            self.validationCancel = function (str) {
+                $("#Formlist").show();
+                $("#SubList").hide();
+                $("#hdvalue").val('')
+                viewModel.loadpendingtrainingevaluation();
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+
+            function tblvalidation(returmTF) {
+                var isvalid = true;
+                $("#tblcomponant tbody tr").each(function () {
+                    var ischeck = $(this).find('input[type="checkbox"]').is(':checked');
+
+                    var empId = $(this).find("td").eq(1).find(":text").val();
+                    var departmentId = $(this).find("td").eq(3).find(":text").val();
+                    if ($('#tblcomponant').find('input[type=checkbox]:checked').length == 0) {
+                        alert('Please select atleast one Employee');
+                    }
+
+
+                });
+                return isvalid;
+            }
+
+
+
+
+
+            self.validationSave = function (str) {
+                var cmdName = str;
+                var isvalid = true;
+                var id = $("#hdvalue").val();
+                var evaluationpercentage = $("#idexamevaluation").val();
+                var pretestpercentage = $("#idpretestevaluation").val();
+                var internaltrainerid = $("#idtrainertype option:selected").val();
+                var id = $("#hdvalue").val();
+                var evaluationid = $("#hdevalid").val();
+                // var childid = $("#hdchildid").val();
+                var loadpretestrecord = [];
+                var trainerremark = $("#trainerremark").val();
+
+                if (isvalid === true) {
+                    DisplayLoadingDiv();
+                    var records = [];
+
+                    $("#tblcomponant tbody tr").each(function () {
+
+                        var refid = $(this).find("td").eq(0).find(":text").val();
+                        var childid = $(this).find("td").eq(1).find(":text").val();
+                        var srno = $(this).find("td").eq(2).find(":text").val();
+                        var question = $(this).find("td").eq(3).find(":text").val();
+                        var answer = $(this).find("td").eq(4).find(":text").val();
+                        var expectedanswer = $(this).find("td").eq(5).find(":text").val();
+                        var questionweight = $(this).find("td").eq(6).find(":text").val();
+                        var ratingearn = $(this).find("td").eq(7).find(":text").val();
+                        var record = {
+                            detailist: {
+                                refid: refid,
+                                childid: childid,
+                                srno: srno,
+                                question: question,
+                                answer: answer,
+                                questionweight: questionweight,
+                                ratingearn: ratingearn
+                            }
+                        };
+                        records.push(record);
+
+
+                    })
+
+                    $("#tblpretest tbody tr").each(function () {
+
+                        var pretestrefid = $(this).find("td").eq(0).find(":text").val();
+                        var pretestlineid = $(this).find("td").eq(1).find(":text").val();
+                        var pretestsrno = $(this).find("td").eq(2).find(":text").val();
+                        var pretestratingearn = $(this).find("td").eq(7).find(":text").val();
+
+                        var pretestdetails = {
+                            detailist: {
+                                pretestrefid: pretestrefid,
+                                pretestsrno: pretestsrno,
+                                pretestratingearn: pretestratingearn,
+                                pretestlineid:pretestlineid
+                            }
+                        };
+                        loadpretestrecord.push(pretestdetails);
+                    })
+
+
+                    var Status = $("#hdstatus").val();
+
+
+                    var data = {};
+                    var data = {
+                        command: "ApproveEmpEvaluation",
+                        internalid: id,
+                        evaluationpercentage: evaluationpercentage,
+                        pretestpercentage:pretestpercentage,
+                        trainerremark: trainerremark,
+                        record: records,
+                        preTestDetails: loadpretestrecord
+                    };
+
+
+                    self.LoadViaAjax(data, function (result) {
+                        for (var i in result.data.data.success) {
+                            self.Message(result.data.data.success[i].message);
+                        }
+                        for (var i in result.data.data.failed) {
+                            self.Error(result.data.data.failed[i].message);
+                        }
+
+                        viewModel.loadpendingtrainingevaluation();
+                        HideLoadingDiv();
+                    });
+
+                }
+                return isvalid;
+            }
+
+
+        };
+    </script>
+
+    </script>
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modals loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :Jobtitle"></span>
+                                        <small> Member since <span data-bind="text : JoiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat" ><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+
+                    <input type="hidden" id="hdvalue" name="hdvalue"><input type="hidden" id="hdTF" />
+                    <input type="hidden" id="hdstatus" name="hdstatus">
+                    <input type="hidden" id="hdchildid" name="hdchildid">
+                    <input type="hidden" id="hdtotalweightage" name="hdtotalweightage">
+                    <input type="hidden" id="hdpresetweightage" name="hdpresetweightage">
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Employee Training</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /> <input type="hidden" id="hdRequisitionid" /></p>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="box box-primary" id="Formlist">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Approve Employee wise Training Evaluation List</h3>
+                                <!-- <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-success" id="idNew"
+                                        data-bind="click: validationNew.bind(this, 'New')"><i class="fa fa-plus"></i>
+                                        Add New</button>
+                                </div> -->
+                            </div>
+                            <div class="box-body">
+                                <div id="ListBind" class="table-responsive">
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="box box-primary" id="SubList" style="display:none;">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Approve Employee wise Training Evaluation Form</h3>
+                                <div class="box-tools pull-right">
+                                </div>
+                            </div>
+                            <div class="box-body" id="SubList">
+                                <div class="col-md-12">
+
+
+                                    <div class="row">
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Employee:-</label>
+                                            <font color="red">*</font>
+                                            <input type="text" disabled class="form-control" id="idempname"
+                                                data-bind="value:EmpName" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Subsidiary:-</label>
+                                            <input type="text" disabled class="form-control" id="idsubsidiary"
+                                                data-bind="value:subsidiaryName" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Location:-</label>
+                                            <input type="text" disabled class="form-control" id="idlocation"
+                                                data-bind="value:locName" />
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Department:-</label>
+                                            <input type="text" disabled class="form-control" id="iddepartment"
+                                                data-bind="value:departmentName" />
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Training Type:-</label>
+                                            <input type="text" disabled class="form-control" id="idtrainingtype"
+                                                data-bind="value:TrainingType" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Training&nbspTitle:-</label>
+                                            <input type="text" disabled class="form-control" id="idtrainingtitle"
+                                                data-bind="value:TrainingTitle" />
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Subject:-</label>
+                                            <input type="text" disabled class="form-control" id="idsubject"
+                                                data-bind="value:TrainingSubject" />
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Topic:-</label>
+                                            <input type="text" disabled class="form-control" id="idtopic"
+                                                data-bind="value:TrainingTopic" />
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>Evaluation&nbsp;done&nbsp;by:-</label>
+                                            <select disabled class="form-control" id="idtrainertype"
+                                                data-bind="options: TrainerList, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---',value:trainerID "></select>
+                                        </div>
+                                        <div class="col-md-3 form-group">
+                                            <label>Exam&nbsp;Evaluation&nbsp;%:-</label>
+                                            <input type="text" disabled class="form-control" id="idexamevaluation"
+                                                data-bind="value:Totalpercentage" />
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Pre Test&nbsp;Evaluation&nbsp;%:-</label>
+                                            <input type="text" disabled class="form-control" id="idpretestevaluation" />
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Result&nbsp;Status:-</label>
+                                            <select disabled class="form-control" id="idresultstatus"
+                                                data-bind="options: evaltypelist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---' "></select>
+                                        </div>
+
+
+
+                                    </div>
+
+                                    <div class="col-md-3 form-group">
+                                        <label>Evaluation&nbsp;Status:-</label>
+                                        <input type="text" disabled class="form-control" id="idstatus"
+                                            data-bind="value:Status" />
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-3 form-group">
+                                            <label>Trainer Remark</label>
+                                            <textarea name="trainerremark" id="trainerremark" cols="35" rows="3"
+                                                data-bind="value:trainerremark"> ></textarea>
+
+                                        </div>
+
+                                        <div class="col-md-3 form-group">
+                                            <label>Trainee View Or Training Session</label>
+                                            <textarea disabled name="traineeview" id="traineeview" cols="35" rows="3"
+                                                data-bind="value:traineeview"> ></textarea>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="panel panel-info">
+                                        <div class="panel-body">
+                                            <ul class="nav nav-pills nav-tabs">
+                                                <li style="font-weight: bold" class="active"><a
+                                                        href="#idtrainingpretest" style=" font-style: normal" ;
+                                                        data-toggle="tab">Training&nbsp;PreTest
+                                                    </a>
+
+                                                </li>
+                                                <li style="font-weight: bold"><a href="#idtraainingevaluation"
+                                                        style=" font-style: normal" ;
+                                                        data-toggle="tab">Training&nbsp;Evaluation</a>
+                                                </li>
+
+                                            </ul>
+                                            <div class="tab-content" style="padding: 1;">
+                                                <div class="tab-content" style="padding: 1;">
+
+                                                    <div class="tab-pane fade in active" id="idtrainingpretest">
+                                                        <div class="box-body" id="testlist">
+                                                            <div class="col-md-12">
+                                                                <div class="row">
+                                                                    <div class="col-md-12 " style="overflow-x:scroll;">
+                                                                        <table
+                                                                            class="table table-bordered table-striped dataTable table-condensed"
+                                                                            id="tblpretest">
+
+                                                                            <thead>
+                                                                                <tr style="background:darkgray;">
+
+                                                                                    <th class="text-center col-md-1">
+                                                                                        Sr.No
+                                                                                    </th>
+                                                                                    <th class="text-center col-md-3">
+                                                                                        Question</th>
+
+                                                                                    <th class="text-center col-md-3">
+                                                                                        Answer</th>
+
+                                                                                    <th class="text-center col-md-1">
+                                                                                        Question&nbsp;Weighted</th>
+                                                                                    <th class="text-center col-md-1">
+                                                                                        Rating&nbsp;Earn </th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody data-bind="foreach : pretestlist ">
+                                                                                <tr>
+
+                                                                                    <td style="display:none;">
+                                                                                        <input disabled
+                                                                                            class="form-control"
+                                                                                            type="text"
+                                                                                            name="idpretestref"
+                                                                                            id="idpretestref"
+                                                                                            data-bind="value:pretestrefid" />
+                                                                                    </td>
+                                                                                    <td style="display:none;">
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="pretestlineid"
+                                                                                            id="pretestlineid"
+                                                                                            data-bind="value:pretestlineid" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idpretestsrno"
+                                                                                            id="idpretestsrno"
+                                                                                            data-bind="value:pretestsrNo" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idpretestquestion"
+                                                                                            id="idpretestquestion"
+                                                                                            data-bind="value:pretestquestion" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control pretestclass autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idpretestanswer"
+                                                                                            id="idpretestanswer"
+                                                                                            data-bind="value:pretestanswer" />
+                                                                                    </td>
+                                                                                    <td style="display: none;">
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idpretestexpanswer"
+                                                                                            id="idpretestexpanswer"
+                                                                                            data-bind="value:pretestexpanswer" />
+                                                                                    </td>
+
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idpretestquestionweighted"
+                                                                                            id="idpretestquestionweighted"
+                                                                                            data-bind="value:pretestweightage" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input
+                                                                                            class="form-control preset-calc autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idpretestratingearn"
+                                                                                            id="idpretestratingearn"
+                                                                                            data-bind="value:pretestrateearn" />
+                                                                                    </td>
+
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="tab-pane fade in " id="idtraainingevaluation">
+                                                        <div class="box-body" id="delarationList">
+                                                            <div class="col-md-12">
+                                                                <div class="row">
+                                                                    <div class="col-md-12 " style="overflow-x:scroll;">
+                                                                        <table
+                                                                            class="table table-bordered table-striped dataTable table-condensed"
+                                                                            id="tblcomponant">
+
+                                                                            <thead>
+                                                                                <tr style="background:darkgray;">
+
+                                                                                    <th class="text-center col-md-1">
+                                                                                        Sr.No
+                                                                                    </th>
+                                                                                    <th class="text-center col-md-3">
+                                                                                        Question</th>
+
+                                                                                    <th class="text-center col-md-3">
+                                                                                        Answer</th>
+                                                                                    <th class="text-center col-md-3">
+                                                                                        Expected&nbsp;Answer</th>
+
+                                                                                    <th class="text-center col-md-1">
+                                                                                        Question&nbsp;Weighted</th>
+                                                                                    <th class="text-center col-md-1">
+                                                                                        Rating&nbsp;Earn </th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody
+                                                                                data-bind="foreach : trainingQuestionList ">
+                                                                                <tr>
+
+                                                                                    <td style="display:none;">
+                                                                                        <input disabled
+                                                                                            class="form-control"
+                                                                                            type="text" name="idrefid"
+                                                                                            id="idref"
+                                                                                            data-bind="value:refid" />
+                                                                                    </td>
+
+                                                                                    <td style="display:none;">
+                                                                                        <input disabled
+                                                                                            class="form-control"
+                                                                                            type="text" name="idrefid"
+                                                                                            id="idref"
+                                                                                            data-bind="value:internallineid" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text" name="idsrno"
+                                                                                            id="idsrno"
+                                                                                            data-bind="value:srNo" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idquestion"
+                                                                                            id="idquestion"
+                                                                                            data-bind="value:question" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text" name="idanswer"
+                                                                                            id="idanswer"
+                                                                                            data-bind="value:answer" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idexpanswer"
+                                                                                            id="idexpanswer"
+                                                                                            data-bind="value:expanswer" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input disabled
+                                                                                            class="form-control idquestionweighted autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idquestionweighted"
+                                                                                            id="idquestionweighted"
+                                                                                            data-bind="value:weightage" />
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <input
+                                                                                            class="form-control auto-calc rate-earn autoWithChild"
+                                                                                            type="text"
+                                                                                            name="idratingearn"
+                                                                                            id="idratingearn"
+                                                                                            onkeypress="return isNumberKeyDecimal(event,this)"
+                                                                                            data-bind="value:rateearn" />
+                                                                                    </td>
+
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+
+                                        <!-- <div class="row" style="overflow-x:auto;">
+
+                                        <div class="col-md-12 table-responsive" style="overflow-y:scroll;">
+                                            <table class="table table-bordered table-striped dataTable table-condensed"
+                                                id="tblcomponant">
+
+                                                <thead>
+                                                    <tr style="background:darkgray;">
+
+                                                        <th class="text-center col-md-1">
+                                                            Sr.No
+                                                        </th>
+                                                        <th class="text-center col-md-3">
+                                                            Question</th>
+
+                                                        <th class="text-center col-md-3">
+                                                            Answer</th>
+                                                        <th class="text-center col-md-3">
+                                                            Expected&nbsp;Answer</th>
+
+                                                        <th class="text-center col-md-1">
+                                                            Question&nbsp;Weighted</th>
+                                                        <th class="text-center col-md-1">
+                                                            Rating&nbsp;Earn </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach : trainingQuestionList ">
+                                                    <tr>
+
+                                                        <td style="display:none;">
+                                                            <input disabled class="form-control" type="text"
+                                                                name="idrefid" id="idref" data-bind="value:refid" />
+                                                        </td>
+
+                                                        <td style="display:none;">
+                                                            <input disabled class="form-control" type="text"
+                                                                name="idrefid" id="idref"
+                                                                data-bind="value:internallineid" />
+                                                        </td>
+                                                        <td>
+                                                            <input disabled class="form-control" type="text"
+                                                                name="idsrno" id="idsrno" data-bind="value:srNo" />
+                                                        </td>
+                                                        <td>
+                                                            <input disabled class="form-control" type="text"
+                                                                name="idquestion" id="idquestion"
+                                                                data-bind="value:question" />
+                                                        </td>
+                                                        <td>
+                                                            <input disabled class="form-control" type="text"
+                                                                name="idanswer" id="idanswer"
+                                                                data-bind="value:answer" />
+                                                        </td>
+                                                        <td>
+                                                            <input disabled class="form-control" type="text"
+                                                                name="idexpanswer" id="idexpanswer"
+                                                                data-bind="value:expanswer" />
+                                                        </td>
+                                                        <td>
+                                                            <input disabled class="form-control idquestionweighted"
+                                                                type="text" name="idquestionweighted"
+                                                                id="idquestionweighted" data-bind="value:weightage" />
+                                                        </td>
+                                                        <td>
+                                                            <input class="form-control auto-calc rate-earn" type="text"
+                                                                name="idratingearn" id="idratingearn"
+                                                                onkeypress="return isNumberKeyDecimal(event,this)"
+                                                                data-bind="value:rateearn" />
+                                                        </td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div> -->
+                                    </div>
+                                </div>
+                                <div class="box-footer">
+                                    <button type="button" class="btn btn-primary col-md-1 btn-flat margin" id="idSave"
+                                        data-bind="click: validationSave.bind(this, 'Save')"><i class="fa fa-floppy-o"
+                                            aria-hidden="true"></i>
+                                        Save</button>
+
+                                    <button class="btn bg-orange col-md-1 btn-flat margin"
+                                        data-bind="click: validationCancel.bind(this, 'Cancel')"><i class="fa fa-ban"
+                                            aria-hidden="true"></i>
+                                        Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
+    <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js" type="text/javascript"></script>
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+
+    <script type='text/javascript' src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js'></script>
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.17.1/moment-with-locales.min.js"></script>
+
+    <script type='text/javascript'
+        src='https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js'>
+    </script>
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('head')[0];
+        var JsUrl = document.createElement('script');
+        JsUrl.src = sessionStorage.getItem('NewURl') + "Nusmartweb_knockout.mapping.js";
+        head.append(JsUrl);
+
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+                var SubliLink = "";
+                var subListopen = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    var isActive = "none";
+                    if (menu[j].title == " Employee Training") {
+                        isActive = "active";
+                        subListopen = "display:block;";
+                    }
+
+                    if (menu[j].ChkChild == "T" && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                        SubliLink += '<li class="' + isActive + '"><a href="' + menu[j].viewUrl +
+                            '" ><i class="fa fa-edit"></i> ' + menu[j].title + '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+                var SublistrLink = '<ul class="treeview-menu" id="' + DashVariant + '" style=' + subListopen + '>' +
+                    SubliLink + '</ul>';
+
+                if (menu[i].ChkHeader == "T") {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var li = $(ul).append('<li><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+                    } else {
+                        var isHeaderActive = "none";
+                        if (menu[i].title == " Employee Training") {
+                            isHeaderActive = "menu-open";
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '" style="height: auto;"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[
+                                    i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                SublistrLink + '</li>');
+                        } else {
+                            var li = $(ul).append('<li class="treeview ' + isHeaderActive +
+                                '"><a href="#" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title +
+                                '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                                Sublistr + '</li>');
+                        }
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+        function isNumberKeyDecimal(evt, obj) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            var value = obj.value;
+            var dotcontains = value.indexOf(".") != -1;
+            if (dotcontains)
+                if (charCode == 46) return false;
+            if (charCode == 46) return true;
+            if (charCode > 31 && (charCode < 48 || charCode > 57))
+                return false;
+            return true;
+        }
+
+
+        $(window).load(function () {
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadpendingtrainingevaluation();
+
+
+        });
+
+
+        $(document).ready(function () {
+            var menu = $('#menu');
+            parseMenu(menu, JSON.menu);
+
+            var today = new Date();
+            var dd = String(today.getDate()).padStart(2, '0');
+            var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+            var yyyy = today.getFullYear();
+            today = dd + '/' + mm + '/' + yyyy;
+
+            $('#idtrainingdate').datepicker({
+                format: "dd/mm/yyyy",
+                autoclose: true,
+                todayHighlight: true,
+                showButtonPanel: true
+            }).attr('readonly', 'readonly');
+
+
+            $(document).on("on change", "td > input.preset-calc", function () {
+
+                var Weightage = $("#hdpresetweightage").val();
+
+                var RatingValue = 0;
+                if (_logValidation(Weightage)) {
+                    var TotalWeightage = 0;
+                    var tds = $("#tbl").find(".auto-calc");
+
+                    $("#tblpretest tbody tr").each(function () {
+
+                        var ratingEarn = $(this).find("td").eq(7).find(":text").val();
+                        var wightvaluetocompare = $(this).find("td").eq(6).find(":text").val();
+
+
+                        Weightage = parseFloat(Weightage);
+                        Weightage = (isNaN(Weightage) ? 0 : Weightage);
+                        ratingEarn = parseFloat(ratingEarn);
+                        ratingEarn = (isNaN(ratingEarn) ? 0 : ratingEarn);
+                        wightvaluetocompare = parseFloat(wightvaluetocompare);
+                        wightvaluetocompare = (isNaN(wightvaluetocompare) ? 0 :
+                            wightvaluetocompare);
+
+                        if (ratingEarn < wightvaluetocompare) {
+                            if (_logValidation(tds.length) && tds.length == 1) {
+
+                                if (_logValidation(Weightage) && _logValidation(ratingEarn)) {
+
+                                    TotalWeightage = parseFloat(ratingEarn) / parseFloat(
+                                            Weightage) *
+                                        100;
+                                    TotalWeightage = parseFloat(TotalWeightage).toFixed(2);
+
+                                    $("#idpretestevaluation").val(TotalWeightage);
+                                }
+
+
+                            } else {
+
+                                RatingValue += ratingEarn;
+                                TotalWeightage = parseFloat(RatingValue) / parseFloat(
+                                        Weightage) *
+                                    100;
+                                TotalWeightage = parseFloat(TotalWeightage).toFixed(2);
+                                $("#idpretestevaluation").val(TotalWeightage);
+
+
+                            }
+
+                        } else {
+                            alert(
+                                "Rating Should be Less than or equal to Question Weighted");
+                            $(this).find("td").eq(7).find(":text").val('');
+                            return;
+                        }
+
+
+                    })
+
+
+                } else {
+                    alert("For Calculate Exam Evaluation Percentage Question Weighted Required !!! ");
+                } //end
+
+            });
+
+
+            $(document).on("on change", "td > input.auto-calc", function () {
+
+                var Weightage = $("#hdtotalweightage").val();
+
+                var RatingValue = 0;
+                if (_logValidation(Weightage)) {
+                    var TotalWeightage = 0;
+                    var tds = $("#tblcomponant").find(".auto-calc");
+
+                    $("#tblcomponant tbody tr").each(function () {
+
+                        var ratingEarn = $(this).find("td").eq(7).find(":text").val();
+                        var wightvaluetocompare = $(this).find("td").eq(6).find(":text").val();
+
+
+                        Weightage = parseFloat(Weightage);
+                        Weightage = (isNaN(Weightage) ? 0 : Weightage);
+                        ratingEarn = parseFloat(ratingEarn);
+                        ratingEarn = (isNaN(ratingEarn) ? 0 : ratingEarn);
+                        wightvaluetocompare = parseFloat(wightvaluetocompare);
+                        wightvaluetocompare = (isNaN(wightvaluetocompare) ? 0 :
+                            wightvaluetocompare);
+
+                        if (ratingEarn < wightvaluetocompare) {
+                            if (_logValidation(tds.length) && tds.length == 1) {
+
+                                if (_logValidation(Weightage) && _logValidation(ratingEarn)) {
+
+                                    TotalWeightage = parseFloat(ratingEarn) / parseFloat(
+                                            Weightage) *
+                                        100;
+                                    TotalWeightage = parseFloat(TotalWeightage).toFixed(2);
+
+                                    $("#idexamevaluation").val(TotalWeightage);
+                                }
+
+
+                            } else {
+
+                                RatingValue += ratingEarn;
+                                TotalWeightage = parseFloat(RatingValue) / parseFloat(
+                                        Weightage) *
+                                    100;
+                                TotalWeightage = parseFloat(TotalWeightage).toFixed(2);
+                                $("#idexamevaluation").val(TotalWeightage);
+
+
+                            }
+
+                        } else {
+                            alert(
+                                "Rating Should be Less than or equal to Question Weighted");
+                            $(this).find("td").eq(7).find(":text").val('');
+                            return;
+                        }
+
+
+                    })
+
+
+                } else {
+                    alert("For Calculate Exam Evaluation Percentage Question Weighted Required !!! ");
+                } //end
+
+            });
+
+            $('[rel="tooltip"]').tooltip();
+        });
+    </script>
+ <!-- Cr 14-12-2023 new added -->
+
+</body>
+
+</html>

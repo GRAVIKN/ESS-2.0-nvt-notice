@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>NuSmart Submit Resignation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <link
+    href="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171511&c=TSTDRV2067005&h=mMrMv1lQPAj8zrsZUQbNYcGSiZLO4Z_-O7Dq81cs_fE7j0uI&_xt=.css"
+    rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .modal {
+            display: none;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+        .sidebar-menu .header {
+            color: #FFD700;
+            /* gold color */
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .section-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1d4ed8;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+            --red-500: #ef4444;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --blue-300: #93c5fd;
+            --orange-500: #f97316;
+            --orange-600: #ea580c;
+            --green-500: #22c55e;
+            --green-600: #16a34a;
+        }
+
+        .active-tab {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .inactive-tab:hover {
+            background-color: var(--gray-200);
+        }
+
+        .form-input {
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-blue);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-blue-dark);
+        }
+
+        .btn-cancel:hover {
+            background-color: #f1f5f9;
+        }
+
+        .drag-drop-zone {
+            border: 2px dashed var(--blue-300);
+            transition: all 0.3s ease;
+        }
+
+        .drag-drop-zone:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            border-color: var(--blue-400);
+        }
+
+        .drag-drop-zone.drag-over {
+            border-color: var(--green-500);
+            background-color: var(--green-50);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);
+        }
+
+        .cloud-upload-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .drag-drop-zone:hover .cloud-upload-icon {
+            transform: translateY(-2px);
+        }
+
+        .header-shadow {
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f8fc;
+        }
+
+        .neumorphism-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 6px 6px 12px #e0e0e0, -6px -6px 12px #ffffff;
+            transition: all 0.3s ease-in-out;
+            border: 1px solid #3c8dbc;
+        }
+
+        /*   border: 1px solid #3c8dbc; border color added and remove defult is border: 1px solid #e5e7eb; CR 20-11-2025 */
+
+        .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Removed @apply directives and replaced with equivalent styles */
+        .calendar-day {
+            width: 2.5rem;
+            /* w-10 */
+            height: 2.5rem;
+            /* h-10 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            /* rounded-full */
+            font-size: 0.875rem;
+            /* text-sm */
+            position: relative;
+        }
+
+        .calendar-day .tooltip {
+            visibility: hidden;
+            position: absolute;
+            z-index: 10;
+            width: 8rem;
+            /* w-32 */
+            padding: 0.5rem;
+            /* p-2 */
+            margin-top: -4rem;
+            /* -mt-16 */
+            font-size: 0.75rem;
+            /* text-xs */
+            color: #fff;
+            background-color: #2d3748;
+            /* bg-gray-800 */
+            border-radius: 0.375rem;
+            /* rounded-md */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .calendar-day:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .public-holiday {
+            position: relative;
+        }
+
+        .public-holiday::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            /* bottom-1 */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            /* w-1.5 */
+            height: 0.375rem;
+            /* h-1.5 */
+            background-color: #ef4444;
+            /* bg-red-500 */
+            border-radius: 9999px;
+            /* rounded-full */
+        }
+
+        .approved-leave {
+            position: relative;
+        }
+
+        .approved-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #22c55e;
+            /* bg-green-500 */
+            border-radius: 9999px;
+        }
+
+        .pending-leave {
+            position: relative;
+        }
+
+        .pending-leave::after {
+            content: '';
+            position: absolute;
+            bottom: 0.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.375rem;
+            height: 0.375rem;
+            background-color: #fbbf24;
+            /* bg-yellow-400 */
+            border-radius: 9999px;
+        }
+
+        .today {
+            background-color: #3b82f6;
+            /* bg-blue-500 */
+            color: white;
+            font-size: 0.75rem;
+            /* text-xs */
+        }
+
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .neumorphism-card {
+            background-color: #2d3748;
+            box-shadow: 6px 6px 12px #1a202c, -6px -6px 12px #4a5568;
+            border-color: #4a5568;
+        }
+
+        .dark-mode .neumorphism-card:hover {
+            box-shadow: 8px 8px 16px #171923, -8px -8px 16px #4a5568;
+        }
+
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .text-gray-600 {
+            color: #a0aec0;
+        }
+
+        .dark-mode .text-gray-500 {
+            color: #718096;
+        }
+
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+
+        .dark-mode .bg-gray-50 {
+            background-color: #1a202c;
+        }
+
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+
+        .dark-mode .hover\:bg-gray-100:hover {
+            background-color: #4a5568;
+        }
+
+
+        /* Hover dropdown styles */
+        .sidebar-menu .treeview {
+            position: relative;
+        }
+
+        .sidebar-menu .treeview:hover .treeview-menu {
+            display: block !important;
+        }
+
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .group:hover .group-hover\:scale-100 {
+            transform: scale(1);
+        }
+
+        .group:hover~main {
+            filter: blur(4px);
+        }
+
+        .sidebar-menu .treeview-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            background-color: transparent;
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .sidebar-menu .treeview>a .material-icons-outlined:last-child {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-menu .treeview:hover>a .material-icons-outlined:last-child {
+            transform: rotate(180deg);
+        }
+
+        /* Remove default dropdown indicator styles */
+        .sidebar-menu .toggle-child-menu {
+            cursor: default;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .sidebar-menu .treeview:hover .treeview-menu {
+                display: block !important;
+            }
+
+            .sidebar-menu .treeview.active .treeview-menu {
+                display: block !important;
+            }
+        }
+
+        .previewblank {
+            color: #2563eb;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .previewblank:hover {
+            color: #1d4ed8;
+        }
+
+        .section-container {
+            /* border: 1px solid #e5e7eb; */
+            border: 1px solid #3c8dbc;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        .dark-mode .section-container {
+            border-color: #4a5568;
+            background-color: #2d3748;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.2);
+        }
+
+        .punch-in {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .punch-in:hover {
+            background-color: #059669;
+        }
+
+        .punch-out {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .punch-out:hover {
+            background-color: #dc2626;
+        }
+
+        /* ==== Custom Scrollbar for Sidebar ==== */
+        .sidebar {
+            scrollbar-width: thin;
+            /* Firefox */
+            scrollbar-color: #90a4ae #1f2937;
+            /* thumb color | track color */
+        }
+
+        /* Chrome, Edge, Safari */
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+            /* slim scrollbar */
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937;
+            /* dark gray background */
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #64748b;
+            /* light slate thumb */
+            border-radius: 10px;
+            border: 2px solid #1f2937;
+            /* gives spacing around thumb */
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+            /* lighter on hover */
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-color: #f1f1f1;
+        }
+
+        :root[data-theme='light'] .sidebar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Dark Mode Scrollbar */
+        .dark-mode .sidebar::-webkit-scrollbar-track {
+            background: #2d3748;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb {
+            background: #4a5568;
+        }
+
+        .dark-mode .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #718096;
+        }
+
+        .dark-mode .sidebar {
+            scrollbar-color: #4a5568 #2d3748;
+        }
+
+        div#Resiglistpage {
+            border: 1px solid #3c8dbc;
+        }
+
+        .bg-white.p-6.rounded-lg.shadow-lg {
+            border: 1px solid #3c8dbc;
+        }
+    </style>
+</head>
+
+<body class="flex bg-gray-50" style="--sidebar-width: 280px;">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-white shadow-md">
+        <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+    <aside
+        class="main-sidebar bg-gray-800 h-screen p-6 shadow-lg flex flex-col fixed border-r border-gray-700 dark:bg-gray-800 dark:border-gray-700 hidden md:flex"
+        style="width: var(--sidebar-width);">
+        <div id="companyNameDiv" class="text-2xl font-bold text-white mb-5 dark:text-white-400"
+            data-bind="text: displayCompanyName" style="cursor: help;"></div>
+        <hr />
+        <section class="sidebar flex-grow overflow-auto">
+            <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+
+            </ul>
+        </section>
+
+    </aside>
+
+    <main class="flex-1 p-8 ml-0 md:ml-[calc(var(--sidebar-width)+20px)]" style="padding-left: 20px;">
+        <script>
+            function parseMenu(menu) {
+                var ul = document.getElementById('sidebarmenu');
+                ul.innerHTML = '';
+                var DashVariant = 0;
+
+                for (var i = 0; i < menu.length; i++) {
+
+                    if (!_logValidation(menu[i].fileId)) {
+                        menu[i].viewUrl = "";
+                    }
+
+                    var Subli = "";
+
+                    for (var j = 0; j < menu.length; j++) {
+                        if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                            Subli += '<li class="relative group"><a href="' + menu[j].viewUrl + '" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 transition-colors duration-200 dark:hover:bg-gray-700">' + menu[j].title + '</a></li>';
+                        }
+                    }
+
+                    var Sublistr = '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;">' + Subli + '</ul></div></div></div>';
+
+                    if (menu[i].ChkHeader === true && !["My Profile V2"].includes(menu[i].title)) {
+                        if (Sublistr == '<div class="group-hover:opacity-100 group-hover:scale-100 pointer-events-none opacity-0 scale-95 absolute top-0 left-0 w-full z-50 transition-all duration-300 transform"><div class="w-full bg-slate-200/50 dark:bg-slate-900/50 backdrop-blur-xl border border-white/20 dark:border-slate-700 rounded-lg shadow-2xl p-2"><div class="grid grid-cols-1 gap-1"><ul class="treeview-menu" id="' + DashVariant + '" style="display:none;"></ul></div></div></div>') {
+                            var isActive = "";
+                            if (menu[i].title == "Resignation Form") {
+                                isActive = "bg-gray-700 text-white font-semibold rounded-lg";
+                            }
+                            var li = document.createElement('li');
+                            if (isActive) li.className = isActive;
+                            li.innerHTML = '<a href="' + menu[i].viewUrl + '" class="flex items-center p-3 rounded-lg ' + (isActive ? 'text-white' : 'text-gray-300 hover:bg-gray-700  dark:text-gray-300 dark:hover:bg-gray-700') + '"><span>' + menu[i].title + '</span></a>';
+                            ul.appendChild(li);
+
+                        }
+                        else {
+                            var li = document.createElement('li');
+                            li.className = "treeview group";
+                            li.innerHTML = '<a href="#" class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700  transition-colors duration-200 dark:text-gray-300 dark:hover:bg-gray-700"><span>' + menu[i].title + '</span><span class="ml-auto"><i class="material-icons-outlined">expand_more</i></span></a>' + Sublistr;
+                            ul.appendChild(li);
+                        }
+                    }
+                    DashVariant = DashVariant + 1;
+                }
+
+                var supportItem = document.createElement('li');
+                supportItem.innerHTML = `
+    <a class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+       href="#">
+        <span class="material-icons-outlined mr-4">support_agent</span>
+        Support
+    </a>
+`;
+
+                var darkModeItem = document.createElement('li');
+                darkModeItem.innerHTML = `
+<a>  <button
+            class="flex items-center p-3 rounded-lg text-gray-300 hover:bg-gray-700 w-full dark:text-gray-300 dark:hover:bg-gray-700"
+            id="dark-mode-toggle">
+            <span class="material-icons-outlined mr-4">dark_mode</span>Dark Mode
+        </button>
+    </a>
+`;
+
+                // Append them to the same UL
+                ul.appendChild(supportItem);
+                ul.appendChild(darkModeItem);
+                $(document).trigger("resize");
+
+                // Add click event listeners to toggle child menus
+                var toggles = document.querySelectorAll('.toggle-child-menu');
+                toggles.forEach(function (toggle) {
+                    toggle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var nextUl = this.nextElementSibling;
+                        if (nextUl.style.display === 'none' || nextUl.style.display === '') {
+                            nextUl.style.display = 'block';
+                        } else {
+                            nextUl.style.display = 'none';
+                        }
+                    });
+                });
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const sidebar = document.querySelector('.main-sidebar');
+                mobileMenuButton.addEventListener('click', () => {
+                    if (sidebar.classList.contains('hidden')) {
+                        sidebar.classList.remove('hidden');
+                    } else {
+                        sidebar.classList.add('hidden');
+                    }
+                });
+            }
+        </script>
+        <main>
+            <header class="flex justify-between items-center mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 heading">Resignation Hub</h1>
+                    <h1 class="text-3xl font-bold text-gray-800 heading_resgData">Resignation-Data</h1>
+
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative w-96 mb-hidden">
+                        <input id="search-input"
+                            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                            placeholder="Search for Payslip, Leave Request..." type="text" />
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <div id="search-suggestions"
+                            class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button class="flex items-center focus:outline-none" onclick="toggleProfileDropdown()">
+                            <span class="material-icons-outlined text-4xl text-gray-600">account_circle</span>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl z-20 hidden neumorphism-card p-4"
+                            id="profile-dropdown">
+                            <div class="flex items-center gap-4 mb-4 border-b pb-4">
+                                <img data-bind="attr : { src : userimageUrl}" alt="User avatar"
+                                    class="w-16 h-16 rounded-full">
+                                <div>
+                                    <p class="font-bold text-gray-800" data-bind="text: userName"></p>
+                                    <p class="text-sm text-gray-500">Since</p>
+                                    <p class="text-sm text-gray-500" data-bind="text: userjoiningDate"></p>
+                                </div>
+                            </div>
+                            <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+            data-bind="attr: { href:empprofilecheck}">
+            <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171513&c=TSTDRV2067005&h=ptNr_1W5v3ypagwONTWptHVCQYZb8QIHePzU9HeWmUMKtQQv" width="26" height="26" alt="myspace"/></span>My Space
+        </a>
+        <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+        data-bind="attr: { href:menulistchangereq}">
+        <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171515&c=TSTDRV2067005&h=pVqqsiWMYh556OVAC-E_uKmjqqQP07u7OJg76au5Ym-8L8Ex" width="26" height="26" alt="changereq"/></span>Change Request Form
+    </a>
+    <a class="flex items-center p-2 rounded-lg text-gray-600 hover:bg-gray-100"
+    data-bind="attr: { href:menulistorgchart}">
+    <span class="material-icons-outlined mr-3"><img src="https://tstdrv2067005.app.netsuite.com/core/media/media.nl?id=171512&c=TSTDRV2067005&h=VHWsbING8fJKPybsV-VzaKOa4fhzY-QTN9JTw9_DXdRfM0QR" width="26" height="26" alt="orgchart"/></span>Organizational Chart
+</a>
+                            <div class="border-t mt-2 pt-2">
+                                <a id="logoutButton"
+                                    class="flex items-center p-2 rounded-lg text-red-500 hover:bg-red-50" href="#">
+                                    <span class="material-icons-outlined mr-3">logout</span>Logout
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="relative w-100 desk-hidden">
+                <input id="search-input-new"
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent neumorphism-card"
+                    placeholder="Search for Payslip, Leave Request..." type="text" />
+                <span
+                    class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                <div id="search-suggestions-new"
+                    class="absolute top-full left-0 right-0 bg-white border border-gray-300 rounded-lg shadow-lg z-10 hidden max-h-40 overflow-y-auto">
+                </div>
+            </div>
+            <div class="neumorphism-card p-5 mb-4" hidden>
+                <div>
+
+                    <div>
+                        <input type="text" id="hdvalue" name="hdvalue">
+                        <input type="text" id="hhdjobtype" name="hhdjobtype">
+                        <input type="text" id="empcodes" name="empcodes" data-bind="value: EmpID" />
+                        <input type="text" id="expurls" name="expurls">
+                        <input type="checkbox" id="checkhalfday" data-bind="checked: checkhalfday" />
+
+                        <input type="text" id="shiftidval" name="shiftidval" data-bind="value: shiftid" />
+                        <select id="holidayList" name="holidayList"
+                            data-bind="options : holidayList, optionsText : 'holidayDate', optionsValue : 'id', optionsCaption: '---Select---'"
+                            class="form-control"></select>
+
+                    </div>
+
+
+                </div>
+            </div>
+            <section class="grid grid-cols-1 gap-8">
+                <!-- ravikumar -->
+
+                <div class="flex-1 p-0">
+                    <div class="flex items-end justify-end space-x-4 col-start-4">
+
+                        <button id="applyResigBtn"
+                            class="flex items-center justify-center px-4 py-3 text-white bg-blue-600 rounded-lg hover:bg-blue-700"><b>Apply
+                                Resignation</b></button>
+                    </div>
+
+                    <!-- Summary Cards Section -->
+                    <div id="summaryCardsSection" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5 mb-5"
+                        style="display: none;">
+                        <!-- Total Card -->
+                        <div class="bg-white rounded-lg p-4 flex items-center space-x-4 hover:shadow-md transition-shadow"
+                            style="border: 1px solid #3c8dbc;">
+                            <div class="bg-blue-100 p-3 rounded-lg">
+                                <span class="material-icons text-blue-600 text-3xl">description</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Total</p>
+                                <p class="text-2xl font-bold text-gray-800" data-bind="text: totalCount">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Pending Approval Card -->
+                        <div class="bg-white rounded-lg p-4 flex items-center space-x-4 hover:shadow-md transition-shadow"
+                            style="border: 1px solid #3c8dbc;">
+                            <div class="bg-orange-100 p-3 rounded-lg">
+                                <span class="material-icons text-orange-600 text-3xl">schedule</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Pending Approval</p>
+                                <p class="text-2xl font-bold text-gray-800" data-bind="text: pendingCount">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Approved Card -->
+                        <div class="bg-white rounded-lg p-4 flex items-center space-x-4 hover:shadow-md transition-shadow"
+                            style="border: 1px solid #3c8dbc;">
+                            <div class="bg-green-100 p-3 rounded-lg">
+                                <span class="material-icons text-green-600 text-3xl">check_circle</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Approved</p>
+                                <p class="text-2xl font-bold text-gray-800" data-bind="text: approvedCount">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Rejected Card -->
+                        <div class="bg-white rounded-lg p-4 flex items-center space-x-4 hover:shadow-md transition-shadow"
+                            style="border: 1px solid #3c8dbc;">
+                            <div class="bg-red-100 p-3 rounded-lg">
+                                <span class="material-icons text-red-600 text-3xl">cancel</span>
+                            </div>
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Rejected</p>
+                                <p class="text-2xl font-bold text-gray-800" data-bind="text: rejectedCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm mt-5" id="Resiglistpage">
+
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white" id="Resigloadtable">
+                                <thead>
+                                    <tr
+                                        class="w-full bg-gray-50 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                                        <th class="py-3 px-6" hidden>Id</th>
+                                        <th class="py-3 px-6">Document No</th>
+                                        <th class="py-3 px-6">Resigned Date</th>
+                                        <th class="py-3 px-6">Designation</th>
+                                        <th class="py-3 px-6">Joined Date</th>
+                                        <th class="py-3 px-6">Relieving Date</th>
+                                        <th class="py-3 px-6">Status</th>
+                                        <!-- <th class="py-3 px-6">Actions</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-700 text-sm" id="Ed" data-bind="foreach: paginatedResinList">
+                                    <tr class="border-b border-gray-200">
+                                        <td class="py-3 px-6" hidden data-bind="text: id"></td>
+                                        <td class="py-3 px-6 cursor-pointer text-blue-600 hover:text-blue-800 hover:underline"
+                                            data-bind="text: docNo, click: function() {
+        // Set the ID to the hidden field before opening modal
+        $('#hdvalue').val(id);
+        var RegData = {
+            id: id,
+            Design: Designation,
+            docNo: docNo,
+            regdate: resigndate,
+            reason: regreason || '',
+            status: status||'',
+            days:notic ||'',
+             joindt:joineddate ||'',
+             revDate:relivdate ||'',
+             attachname:AttfileName,
+             attachurl:AttfileUrl
+        };
+        openModal(status, RegData);
+    }"></td>
+                                        <td class="py-3 px-6" data-bind="text: resigndate"></td>
+                                        <td class="py-3 px-6" data-bind="text: Designation"></td>
+                                        <td class="py-3 px-6" data-bind="text: joineddate"></td>
+                                        <td class="py-3 px-6" data-bind="text: relivdate"></td>
+                                        <td class="py-3 px-6">
+                                            <span class="py-1 px-3 rounded-full text-xs font-semibold" data-bind="style: status === 'Approved' ? {'background-color': '#66BB6A', 'color': '#FFFFFF'} :
+                                                                   status === 'Pending Approval' ? {'background-color': '#FFCA28', 'color': '#000000'} :
+                                                                   (status === 'Reject' || status === 'Rejected') ? {'background-color': '#EF5350', 'color': '#FFFFFF'} :
+                                                                   {'background-color': '#FF9800', 'color': '#FFFFFF'},
+                                                                   text: status"></span>
+                                            <!-- <span class="material-icons text-sm mr-1"
+                                                data-bind="text: status === 'Pending Approval' ? 'schedule' : status === 'Approved' ? 'check_circle' : 'cancel'"></span> -->
+                                        </td>
+                                        <!-- <td class="py-3 px-6">
+                                            <button class="text-blue-600" data-bind="click: function() {
+        // Set the ID to the hidden field before opening modal
+        $('#hdvalue').val(id);
+        var RegData = {
+            id: id,
+            Design: Designation,
+            docNo: docNo,
+            regdate: resigndate,
+            reason: regreason || '',
+            status: status||'',
+            days:notic ||'',
+             joindt:joineddate ||'',
+             revDate:relivdate ||'',
+             attachname:AttfileName,
+             attachurl:AttfileUrl
+        };
+        openModal(status, RegData);
+    }">
+                                                <span class="material-icons">visibility</span>
+                                            </button>
+                                            <button class="text-red-600 btndeleteResigAppl"
+                                                data-bind="attr: { 'data-btn-id': id }, visible: status === 'Pending for Approval'"
+                                                title="Delete">
+                                                <span class="material-icons">delete</span>
+                                            </button>
+                                          
+                                        </td> -->
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="flex justify-between items-center mt-6" id="Resigpagenum">
+                            <span class="text-sm text-gray-600"
+                                data-bind="text: 'Showing ' + (Math.min((currentPage() - 1) * itemsPerPage + 1, loadEmpresignationlist().length)) + ' to ' + Math.min(currentPage() * itemsPerPage, loadEmpresignationlist().length) + ' of ' + loadEmpresignationlist().length + ' results'"></span>
+                            <div class="flex items-center">
+                                <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                    data-bind="click: function() { if (currentPage() > 1) currentPage(currentPage() - 1); }">Previous</button>
+                                <!-- ko foreach: Array(Math.ceil(loadEmpresignationlist().length / itemsPerPage)).fill().map((_, i) => i + 1) -->
+                                <button class="px-3 py-1 mx-1 rounded-md" data-bind="text: $data, 
+                                               css: { 'bg-blue-600 text-white': $root.currentPage() === $data, 
+                                                      'bg-gray-200 text-gray-700': $root.currentPage() !== $data },
+                                               click: function() { $root.currentPage($data); }"></button>
+                                <!-- /ko -->
+                                <button class="px-3 py-1 mx-1 rounded-md bg-gray-200 text-gray-700"
+                                    data-bind="click: function() { if (currentPage() < Math.ceil(loadEmpresignationlist().length / itemsPerPage)) currentPage(currentPage() + 1); }">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-2" id="Entrypage">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <!-- <h2 class="text-xl font-semibold text-[var(--gray-800)] mb-6">Resignation-Data</h2> -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                                <!-- Employee Name -->
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--gray-700)] mb-1">Employee Name
+                                        <span class="text-[var(--red-500)]">*</span>
+                                    </label>
+                                    <select id="idemplist" name="idemplist" disabled
+                                        data-bind="options: employeelist, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: EmpID"
+                                        class="form-input w-full p-2 bg-[var(--gray-100)]">
+                                    </select>
+                                </div>
+
+                                <!-- Date -->
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--gray-700)] mb-1"
+                                        for="headdate">Date</label>
+                                    <input class="form-input w-full p-2 bg-[var(--gray-100)]" id="headdate" type="text"
+                                        data-bind="value: headtranDate" disabled />
+                                </div>
+
+                                <!-- Resignation Approver -->
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--gray-700)] mb-1"
+                                        for="approver">Resignation Approver</label>
+                                    <select id="idemplistsuper" name="idemplist" disabled
+                                        data-bind="options: employeelist, optionsText: 'name', optionsValue: 'id', optionsCaption: '---Select---', value: nextapprove"
+                                        class="form-input w-full p-2 bg-[var(--gray-100)]">
+                                    </select>
+                                </div>
+
+                                <!-- Joined Date -->
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--gray-700)] mb-1"
+                                        for="JoinedDateid">Joined Date</label>
+                                    <input class="form-input w-full p-2 bg-[var(--gray-100)]" id="JoinedDateid"
+                                        type="text" data-bind="value: JoinedDate" disabled />
+                                </div>
+
+                                <!-- Notice Period -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="total-days">Notice
+                                        Period</label>
+                                    <input class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md"
+                                        disabled id="total-days" type="text" value="0" data-bind="value: totaldays" />
+                                </div>
+
+                                <!-- Resign Reason -->
+
+
+                                <!-- Resignation Date & Relieving Date -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:col-span-1">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1" for="from-date">
+                                            Resig Date <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <input class="form-input w-full" id="from-date" placeholder="yyyy-MM-dd"
+                                                required type="date" data-bind="value: fromDate" />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1" for="to-date">
+                                            Reliving Date
+                                        </label>
+                                        <div class="relative">
+                                            <input disabled class="form-input w-full" id="to-date"
+                                                placeholder="yyyy-MM-dd" required type="date"
+                                                data-bind="value: ToDate" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="headmemos">
+                                        Resign Reason <span class="text-red-500">*</span>
+                                    </label>
+                                    <textarea
+                                        class="w-full bg-gray-100 p-2 border border-gray-300 sm:text-sm rounded-md"
+                                        id="headmemos" rows="3" data-bind="value: Headmemos"></textarea>
+                                </div>
+
+                                <!-- Attachment Section -->
+                                <div id="attachmentSection" class="mt-4 hidden md:col-span-3">
+                                    <div id="dragDropZone"
+                                        class="drag-drop-zone bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer transition-all duration-300">
+                                        <div class="cloud-upload-icon">
+                                            <span class="material-icons text-6xl text-gray-400">cloud_upload</span>
+                                        </div>
+                                        <p class="text-lg text-gray-600 mt-4">Drag and drop files here or
+                                            <span class="text-blue-600 underline">browse</span>
+                                        </p>
+                                        <p class="text-sm text-gray-500 mt-2">Supported formats: PDF, DOC, DOCX, JPG,
+                                            PNG (Max 10MB each)</p>
+                                        <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.png"
+                                            class="hidden">
+                                    </div>
+
+                                    <!-- File Preview -->
+                                    <div id="fileList" class="mt-4 space-y-2"></div>
+                                    <div class="mt-4 space-y-2" id="priviewdoc">
+                                        <div data-bind="if: attaches()">
+                                            <div
+                                                class="flex items-center justify-between bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                                                <div class="flex items-center space-x-3">
+                                                    <span class="material-icons text-blue-600"
+                                                        data-bind="text: attaches().toLowerCase().endsWith('.pdf') ? 'picture_as_pdf' : attaches().toLowerCase().match(/\\.(jpg|jpeg|png|gif)$/i) ? 'image' : 'insert_drive_file'"></span>
+                                                    <div>
+                                                        <p class="text-sm font-medium text-gray-800"
+                                                            data-bind="text: attaches"></p>
+                                                        <p class="text-xs text-gray-500">Attachment</p>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <button
+                                                        class="flex items-center px-3 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors duration-200"
+                                                        data-bind="click: function() { previewAttachment(attachesurl(), attaches()); }"
+                                                        title="Preview">
+                                                        <span class="material-icons text-lg mr-1">visibility</span>
+                                                        Preview
+                                                    </button>
+                                                    <a class="flex items-center px-3 py-2 text-sm font-medium text-green-600 bg-green-50 rounded-lg hover:bg-green-100 transition-colors duration-200"
+                                                        data-bind="attr: { href: attachesurl }" target="_blank"
+                                                        title="Download">
+                                                        <span class="material-icons text-lg mr-1">download</span>
+                                                        Download
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="flex space-x-6 mb-6">
+
+                            <div id="buttonsContainer" class="w-full">
+                                <div class="flex justify-between items-center mt-4">
+
+                                    <div class="flex space-x-4">
+                                        <button
+                                            class="btn-submit text-white font-semibold py-2 px-6 rounded-md transition duration-300 flex items-center space-x-2"
+                                            data-bind="click: validationSave.bind(this, 'Save')" id='idSave'>
+                                            <span class="material-icons">send</span>
+                                            <span>Submit-It</span>
+                                        </button>
+                                        <button
+                                            class="btn-cancel bg-gray-500 text-white font-semibold py-2 px-6 rounded-md transition duration-300 flex items-center space-x-2 hover:bg-gray-600"
+                                            onclick="cancelbtn()" id='idCancel'>
+                                            <span class="material-icons">close</span>
+                                            <span>Withdraw</span>
+                                        </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div hidden id="shiftdata">
+                    <!-- style="display:none" -->
+                    <div class="">
+                        <label>0 :</label>
+                        <span data-bind="text : Sunday" id="sunday"></span>
+                    </div>
+                    <div class="">
+                        <label>1 :</label>
+                        <span data-bind="text : Monday" id="monday"></span>
+                    </div>
+                    <div class="">
+                        <label>2 :</label>
+                        <span data-bind="text : Tuesday" id="tuesday"></span>
+                    </div>
+                    <div class="">
+                        <label>3 :</label>
+                        <span data-bind="text : Wednesday" id="wednesday"></span>
+                    </div>
+                    <div class="">
+                        <label>4 :</label>
+                        <span data-bind="text : Thursday" id="thursday"></span>
+                    </div>
+                    <div class="">
+                        <label>5 :</label>
+                        <span data-bind="text : Friday" id="friday"></span>
+                    </div>
+                    <div class="">
+                        <label>6 :</label>
+                        <span data-bind="text : Saturday" id="saturday"></span>
+                    </div>
+                    <div class="">
+                        <label>0 :</label>
+                        <span data-bind="text : Hlf_Sunday" id="Hlf_Sunday"></span>
+                    </div>
+                    <div class="">
+                        <label>1 :</label>
+                        <span data-bind="text : Hlf_Monday" id="Hlf_Monday"></span>
+                    </div>
+                    <div class="">
+                        <label>2 :</label>
+                        <span data-bind="text : Hlf_Tuesday" id="Hlf_Tuesday"></span>
+                    </div>
+                    <div class="">
+                        <label>3 :</label>
+                        <span data-bind="text : Hlf_Wednesday" id="Hlf_Wednesday"></span>
+                    </div>
+                    <div class="">
+                        <label>4 :</label>
+                        <span data-bind="text : Hlf_Thursday" id="Hlf_Thursday"></span>
+                    </div>
+                    <div class="">
+                        <label>5 :</label>
+                        <span data-bind="text : Hlf_Friday" id="Hlf_Friday"></span>
+                    </div>
+                    <div class="">
+                        <label>6 :</label>
+                        <span data-bind="text : Hlf_Saturday" id="Hlf_Saturday"></span>
+                    </div>
+                </div>
+                </div>
+
+        </main>
+
+
+        </div>
+        <!-- Preview Modal -->
+        <div class="modal fixed inset-0 bg-black bg-opacity-80 items-center justify-center z-50 hidden"
+            id="previewModal">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden mx-4">
+                <div
+                    class="flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                    <h3 class="text-2xl font-bold">File Preview</h3>
+                    <button
+                        class="text-white hover:text-blue-200 transition-colors duration-200 p-1 rounded-full hover:bg-blue-800"
+                        onclick="closePreviewModal()">
+                        <span class="material-icons text-2xl">close</span>
+                    </button>
+                </div>
+                <div class="p-6 bg-gray-50" id="previewContent">
+                    <!-- Preview content will be inserted here -->
+                </div>
+                <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3">
+                    <button
+                        class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors duration-200 font-medium"
+                        onclick="closePreviewModal()">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fixed inset-0 bg-black bg-opacity-60 items-center justify-center z-50 hidden" id="ResigModal">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden mx-4">
+                <div
+                    class="flex justify-between items-center bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6">
+                    <h3 class="text-2xl font-bold">Resignation Details</h3>
+                    <button
+                        class="text-white hover:text-blue-200 transition-colors duration-200 p-1 rounded-full hover:bg-blue-800"
+                        onclick="closeModal()">
+                        <span class="material-icons text-2xl">close</span>
+                    </button>
+                </div>
+
+                <!-- Resignation Summary Section -->
+                <div class="p-6 bg-gray-50 border-b">
+                    <table class="w-full max-w-3xl bg-white border border-gray-200 rounded-lg">
+                        <tbody>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Designation</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalDesignation">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Document No</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalDocumentNo">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Resign Date</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalregdate">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Status</td>
+                                <td class="px-4 py-2 text-sm font-medium" id="modalleaveStatus">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    NoticePeriod</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modalreuestdays">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Reason</td>
+                                <td class="px-4 py-2">
+                                    <textarea
+                                        class="w-full text-sm font-medium text-gray-800 border border-gray-300 rounded p-2 resize-none"
+                                        id="modalreason" rows="3" disabled>-</textarea>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Joined date</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modeljoindt">-</td>
+                            </tr>
+                            <tr class="border-b border-gray-200">
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    relative date</td>
+                                <td class="px-4 py-2 text-sm font-medium text-green-600" id="modelrevDate">-</td>
+                            </tr>
+                            <tr>
+                                <td
+                                    class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50">
+                                    Attachment</td>
+                                <td class="px-4 py-2 text-sm font-medium text-gray-800" id="modalAttachment">
+                                    <a id="modalAttachmenturl" href="#"
+                                        onclick="if(this.href !== '#') { window.open(this.href, 'attachment', 'width=800,height=600'); return false; }"
+                                        class="text-blue-600 hover:text-blue-800 underline"></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-gray-800" hidden id="recid"></p>
+                </div>
+
+
+
+                <!-- Actions Section -->
+                <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3" id="modalActions">
+                    <button
+                        class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors duration-200 font-medium"
+                        onclick="closeModal()">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+        <script>
+            const modal = document.getElementById('ResigModal');
+            const modalleavests = document.getElementById('modalleaveStatus');
+            const modalActions = document.getElementById('modalActions');
+
+            // Elements for dynamic content
+            const modalDesignation = document.getElementById('modalDesignation');
+            const recid = document.getElementById('recid');
+
+            const modalDocumentNo = document.getElementById('modalDocumentNo');
+            const modalreuestdays = document.getElementById('modalreuestdays');
+
+            const modalreason = document.getElementById('modalreason');
+            const modeljoindt = document.getElementById('modeljoindt');
+            const modelrevDate = document.getElementById('modelrevDate');
+
+            const modelattachname = document.getElementById('modalAttachment');
+            const modalAttachmenturl = document.getElementById('modalAttachmenturl');
+
+
+
+
+
+
+            function openModal(status, RegData) {
+                modal.style.display = '';
+                modal.classList.add('active');
+                let statusText = '';
+                let statusClass = '';
+                modalActions.innerHTML = ''; // Clear previous buttons
+
+                // Populate modal with dynamic data if provided
+                if (RegData) {
+
+                    recid.textContent = RegData.id || '';
+
+                    modalleavests.textContent = RegData.status || '';
+                    modalDesignation.textContent = RegData.Design || '';
+                    modalDocumentNo.textContent = RegData.docNo || '';
+                    modalreason.value = RegData.reason || '';
+                    if (RegData.attachurl && RegData.attachurl.trim() !== '') {
+                        modalAttachmenturl.textContent = RegData.attachname || 'No Attachment';
+                        modalAttachmenturl.href = RegData.attachurl;
+                        modalAttachmenturl.style.pointerEvents = 'auto';
+                        modalAttachmenturl.style.color = '#2563eb'; // Tailwind blue-600
+                        modalAttachmenturl.style.textDecoration = 'underline';
+                    } else {
+                        modalAttachmenturl.textContent = 'No Attachment';
+                        modalAttachmenturl.href = '#';
+                        modalAttachmenturl.style.pointerEvents = 'none';
+                        modalAttachmenturl.style.color = 'inherit';
+                        modalAttachmenturl.style.textDecoration = 'none';
+                    }
+
+                    modalregdate.textContent = RegData.regdate || '';
+                    modelrevDate.textContent = RegData.revDate || '';
+                    modeljoindt.textContent = RegData.joindt || '';
+                    modalreuestdays.textContent = RegData.days || '';
+
+                }
+
+
+                //here need to delet button functionalities in model
+                if (modalleavests.textContent === 'Pending for Approval') {
+                    const editButton = document.createElement('button');
+                    editButton.className = 'px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center';
+                    editButton.innerHTML = '<span class="material-icons mr-2">edit</span> Edit';
+                    editButton.onclick = function () { viewModel.editResigMethod(); };
+                    modalActions.appendChild(editButton);
+
+                    const cancelButton = document.createElement('button');
+                    cancelButton.className = 'ml-4 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 flex items-center';
+                    cancelButton.innerHTML = '<span class="material-icons mr-2">cancel</span> Delete';
+                    cancelButton.setAttribute('data-btn-id', RegData.id);
+                    cancelButton.onclick = function () {
+                        var res = confirm("Are you sure you want to delete this resignation application?");
+                        if (res == true) {
+                            viewModel.cancelResigAppl(RegData.id);
+                            closeModal();
+                        }
+                    };
+                    modalActions.appendChild(cancelButton);
+                }
+
+                const closeButton = document.createElement('button');
+                closeButton.className = 'ml-4 px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300';
+                closeButton.textContent = 'Close';
+                closeButton.onclick = closeModal;
+                modalActions.appendChild(closeButton);
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                modal.style.display = 'none';
+            }
+
+            // Close modal if escape key is pressed
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+            // Close modal if clicked outside of it
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Preview modal functions
+            function previewFile(index) {
+                const file = selectedFiles[index];
+                const previewContent = document.getElementById('previewContent');
+                const previewModal = document.getElementById('previewModal');
+
+                if (file.type.startsWith('image/')) {
+                    previewContent.innerHTML = `<img src="${URL.createObjectURL(file)}" alt="Image Preview" class="max-w-full max-h-full object-contain">`;
+                } else if (file.type === 'application/pdf') {
+                    previewContent.innerHTML = `<iframe src="${URL.createObjectURL(file)}" width="100%" height="600px" class="border-0"></iframe>`;
+                } else {
+                    previewContent.innerHTML = `<div class="text-center"><p class="text-gray-600 mb-4">Preview not available for this file type.</p><a href="${URL.createObjectURL(file)}" download="${file.name}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Download File</a></div>`;
+                }
+
+                previewModal.classList.add('active');
+            }
+
+            function previewAttachment(url, filename) {
+                const previewContent = document.getElementById('previewContent');
+                const previewModal = document.getElementById('previewModal');
+
+                if (filename.toLowerCase().endsWith('.pdf')) {
+                    previewContent.innerHTML = `<iframe src="${url}" width="100%" height="600px" class="border-0"></iframe>`;
+                } else if (filename.toLowerCase().match(/\.(jpg|jpeg|png|gif)$/i)) {
+                    previewContent.innerHTML = `<img src="${url}" alt="Attachment Preview" class="max-w-full max-h-full object-contain">`;
+                } else {
+                    previewContent.innerHTML = `<div class="text-center"><p class="text-gray-600 mb-4">Preview not available for this file type.</p><a href="${url}" download="${filename}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Download File</a></div>`;
+                }
+
+                previewModal.classList.add('active');
+            }
+
+            function closePreviewModal() {
+                const previewModal = document.getElementById('previewModal');
+                previewModal.classList.remove('active');
+                document.getElementById('previewContent').innerHTML = '';
+            }
+
+            // Close preview modal if escape key is pressed
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') {
+                    closePreviewModal();
+                }
+            });
+            // Close preview modal if clicked outside of it
+            document.getElementById('previewModal').addEventListener('click', (event) => {
+                if (event.target === document.getElementById('previewModal')) {
+                    closePreviewModal();
+                }
+            });
+        </script>
+
+
+        <!-- ravikumar -->
+        </section>
+
+        <div class="p-8">
+
+
+        </div>
+        <div id="customModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+            <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-lg shadow-lg p-6 max-w-sm mx-4">
+                <h2 class="text-lg font-semibold mb-4">Session Expired</h2>
+                <p class="text-gray-600 mb-6">Your session has expired. Please login again.</p>
+                <div class="flex justify-end">
+                    <button id="modalOkButton"
+                        class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <div data-bind="visible: AjaxLoading" id="rk-spinner"
+            style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+
+            <span class="material-icons-outlined"
+                style="font-size: 3rem; color: #4edc23; animation: rk-spin 1.5s linear infinite; margin-left: 0.5rem;">wb_sunny</span>
+        </div>
+
+
+        <style>
+            /* RK letter spinner styles */
+            #rk-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-weight: 900;
+                font-size: 3rem;
+                color: #3b82f6;
+                /* blue-500 */
+                height: 100px;
+                user-select: none;
+                letter-spacing: 0.5rem;
+                animation: rk-spin 1.5s linear infinite;
+            }
+
+            @keyframes rk-spin {
+                0% {
+                    transform: rotate(0deg);
+                    color: #3b82f6;
+                }
+
+                50% {
+                    transform: rotate(180deg);
+                    color: #2563eb;
+                    /* blue-600 */
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                    color: #3b82f6;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+            var head = document.getElementsByTagName('body')[0];
+            var DataExchange = document.createElement('script');
+            DataExchange.src = sessionStorage.getItem('Url');
+            head.append(DataExchange);
+
+            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = sessionStorage.getItem('LogoUrl');
+            document.getElementsByTagName('head')[0].appendChild(link);
+
+
+        </script>
+        <script type="text/javascript">
+            var viewModel;
+            function ViewModel() {
+
+                var self = this;
+                self.userName = ko.observable('');
+                self.menulistforsearch = ko.observableArray();
+                self.empprofilecheck = ko.observable('');
+                self.menulistorgchart = ko.observable('');
+                self.menulistchangereq = ko.observable('');
+                self.userimageUrl = ko.observable('');
+                self.usersupervisor = ko.observable('');
+                self.userdepartment = ko.observable('');
+                self.userjoiningDate = ko.observable('');
+                self.userExpenseor = ko.observable('');
+                self.userinternalId = ko.observable('');
+
+                self.usercompanyname = ko.observable('');
+                self.displayCompanyName = ko.computed(function () {
+                    var fullName = self.usercompanyname() || '';
+                    if (fullName && fullName.includes('JCV')) {
+                        // Extract "JCV & Associates" from the full name
+                        var match = fullName.match(/JCV\s*&\s*Associates?/i);
+                        if (match) {
+                            return match[0]; // Return "JCV & Associates" or "JCV & Associate"
+                        }
+                        // Fallback: if it starts with "JCV & Associate", return that part
+                        if (fullName.indexOf('JCV & Associate') === 0) {
+                            return 'JCV & Associates';
+                        }
+                    }
+                    return fullName; // Return full name if pattern doesn't match
+                });
+                self.companyNameTitle = ko.computed(function () {
+                    return self.usercompanyname() || '';
+                });
+                // Helper function to update company name title tooltip
+                self.updateCompanyNameTitle = function (companyName) {
+                    if (!companyName) return;
+                    var attempts = 0;
+                    var maxAttempts = 5;
+                    var updateTitle = function () {
+                        attempts++;
+                        var companyNameElement = document.getElementById('companyNameDiv');
+                        if (companyNameElement) {
+                            // Use data-tooltip instead of title to prevent native browser tooltip
+                            companyNameElement.setAttribute('data-tooltip', companyName);
+                            // Remove title attribute to prevent native tooltip
+                            companyNameElement.removeAttribute('title');
+                            // Verify it was set
+                            if (companyNameElement.getAttribute('data-tooltip') !== companyName && attempts < maxAttempts) {
+                                setTimeout(updateTitle, 100);
+                            }
+                        } else if (attempts < maxAttempts) {
+                            setTimeout(updateTitle, 100);
+                        }
+                    };
+                    setTimeout(updateTitle, 50);
+                };
+                // Subscription to update title attribute directly
+                self.usercompanyname.subscribe(function (newValue) {
+                    if (newValue) {
+                        self.updateCompanyNameTitle(newValue);
+                    }
+                });
+                self.employeelist = ko.observableArray();
+                self.EmpID = ko.observable();
+                self.headtranDate = ko.observable();
+                self.attaches = ko.observable();
+                self.attachesurl = ko.observable();
+
+                self.nextapprove = ko.observable();
+
+                self.approverNew = ko.observable();
+                self.Headmemos = ko.observable();
+                self.fromDate = ko.observable();
+                self.ToDate = ko.observable();
+
+                self.totaldays = ko.observable();
+                self.JoinedDate = ko.observable();
+                self.shiftid = ko.observable();
+                self.Sunday = ko.observable();
+                self.Monday = ko.observable();
+                self.Tuesday = ko.observable();
+                self.Wednesday = ko.observable();
+                self.Thursday = ko.observable();
+                self.Friday = ko.observable();
+                self.Saturday = ko.observable();
+                self.Hlf_Sunday = ko.observable();
+                self.Hlf_Monday = ko.observable();
+                self.Hlf_Tuesday = ko.observable();
+                self.Hlf_Wednesday = ko.observable();
+                self.Hlf_Thursday = ko.observable();
+                self.Hlf_Friday = ko.observable();
+                self.Hlf_Saturday = ko.observable();
+
+                self.holidayList = ko.observableArray();
+
+                self.loadEmpresignationlist = ko.observableArray();
+
+                self.currentPage = ko.observable(1);
+                self.itemsPerPage = 10;
+
+                self.paginatedResinList = ko.computed(function () {
+                    var start = (self.currentPage() - 1) * self.itemsPerPage;
+                    return self.loadEmpresignationlist.slice(start, start + self.itemsPerPage);
+                });
+
+                // Computed observables for count cards
+                self.totalCount = ko.computed(function () {
+                    return self.loadEmpresignationlist().length;
+                });
+
+                self.pendingCount = ko.computed(function () {
+                    return self.loadEmpresignationlist().filter(function (item) {
+                        return item.status === 'Pending Approval' || item.status === 'Pending for Approval';
+                    }).length;
+                });
+
+                self.approvedCount = ko.computed(function () {
+                    return self.loadEmpresignationlist().filter(function (item) {
+                        return item.status === 'Approved';
+                    }).length;
+                });
+
+                self.rejectedCount = ko.computed(function () {
+                    return self.loadEmpresignationlist().filter(function (item) {
+                        return item.status === 'Reject' || item.status === 'Rejected';
+                    }).length;
+                });
+
+                self.Error = ko.observable('');
+                self.AjaxLoading = ko.observable(false);
+
+                self.loadMenues = function () {
+                    self.AjaxLoading(true);
+                    self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                        function (result) {
+                            parseMenu(result.data.menuList);
+                            self.menulistforsearch(result.data.menuList);
+                            searchOptions = self.menulistforsearch().filter(item => item.viewUrl && item.viewUrl !== '').map(item => ({ name: item.title, url: item.viewUrl }));
+                            for (var j = 0; j < result.data.menuList.length; j++) {
+                               if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j].title == "My Space") {
+                                    self.empprofilecheck(result.data.menuList[j].viewUrl)
+                                }else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Organizational Chart") {
+                                    self.menulistorgchart(result.data.menuList[j].viewUrl)
+                                }     
+                                else if (result.data.menuList[j].ChkHeader === true && result.data.menuList[j]
+                                    .title == "Emp Changes Request Form V2") {
+                                    self.menulistchangereq(result.data.menuList[j].viewUrl)
+                                }
+                            }
+                            self.userName(result.data.username);
+                            self.usersupervisor(result.data.supervisor);
+                            self.userdepartment(result.data.department);
+                            self.userjoiningDate(result.data.joiningDate);
+                            self.userinternalId(result.data.internalId);
+                            self.usercompanyname(result.data.companyname);
+                            if (result.data.companyname) {
+                                self.updateCompanyNameTitle(result.data.companyname);
+                            }
+                            self.userExpenseor(result.data.Expenseor);
+
+                            self.userimageUrl(sessionStorage.getItem('imageURL'));
+
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                        });
+                };
+                self.LoadEmpResignationlist = function () {
+                    $("#Entrypage").hide();
+                    $("#summaryCardsSection").show();
+                    $(".heading_resgData").hide();
+
+                    self.AjaxLoading(true);
+
+                    self.LoadViaAjax({
+                        command: 'LoadEmpResignationlist',
+                        record: {}
+                    },
+                        function (result) {
+                            self.loadEmpresignationlist(result.data.loadresignationlist);
+                            self.employeelist(result.data.employeelist);
+                            self.nextapprove(result.data.SupervisorID);
+                            self.EmpID(result.data.EmpID);
+                            self.totaldays(result.data.NoticePeriod);
+                            self.JoinedDate(result.data.JoiningDate);
+                            self.holidayList(result.data.holidayList);
+
+                            self.Sunday(result.data.Sunday);
+                            self.Monday(result.data.Monday);
+                            self.Tuesday(result.data.Tuesday);
+                            self.Wednesday(result.data.Wednesday);
+                            self.Thursday(result.data.Thursday);
+                            self.Friday(result.data.Friday);
+                            self.Saturday(result.data.Saturday);
+                            self.Hlf_Sunday(result.data.Hlf_Sunday);
+                            self.Hlf_Monday(result.data.Hlf_Monday);
+                            self.Hlf_Tuesday(result.data.Hlf_Tuesday);
+                            self.Hlf_Wednesday(result.data.Hlf_Wednesday);
+                            self.Hlf_Thursday(result.data.Hlf_Thursday);
+                            self.Hlf_Friday(result.data.Hlf_Friday);
+                            self.Hlf_Saturday(result.data.Hlf_Saturday);
+
+                            $("#expurls").val(result.data.expuploadurl);
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+
+
+                        });
+
+
+                }
+
+                self.deleteResigAppl = $(document).on("click", ".btndeleteResigAppl", function () {
+                    var res = confirm("Are you sure you want to delete this record?");
+                    if ((res == true)) {
+                        self.AjaxLoading(true);
+                        var vls = $(this).attr('data-btn-id');
+                        alert("vls"+vls);
+                        //return;
+                        self.LoadViaAjax({
+                            command: 'Deleteregentry',
+                            id: vls,
+                            record: {}
+                        }, //obj.id
+                            function (result) {
+
+                                for (var i in result.data.data.success) {
+                                    self.Message(result.data.data.success[i].message);
+                                    self.LoadEmpResignationlist();
+                                    self.AjaxLoading(false);
+                                }
+                                for (var i in result.data.data.failed) {
+                                    self.Error(result.data.data.failed[i].message);
+                                }
+
+                            });
+                    } else {
+                        return false;
+                    }
+                });
+
+                self.cancelResigAppl = function (id) {
+                    // var res = confirm("Are you sure you want to Delete this resignation application?");
+                    // if ((res == true)) 
+                    {
+                        self.AjaxLoading(true);
+                        var vls = id || $(this).attr('data-btn-id');
+                        //return;
+                        self.LoadViaAjax({
+                            command: 'Deleteregentry',
+                            id: vls,
+                            record: {}
+                        },
+                            function (result) {
+
+                                for (var i in result.data.data.success) {
+                                    self.Message(result.data.data.success[i].message);
+                                    self.LoadEmpResignationlist();
+                                    self.AjaxLoading(false);
+                                }
+                                for (var i in result.data.data.failed) {
+                                    self.Error(result.data.data.failed[i].message);
+                                }
+
+                            });
+                    }
+                };
+
+
+
+
+                self.validationSave = function (str) {
+
+                    var cmdName = str;
+                    var vls = $("#hdvalue").val();
+
+                    if (_logValidation(vls)) {
+
+                        cmdName = "update";
+                    }
+                    var id = $("#hdvalue").val();
+                 
+
+                    var fdate = formatDate($("#from-date").val());
+                    var tdate = formatDate($("#to-date").val());
+                    if (!_logValidation(fdate) || !_logValidation(fdate)) {
+
+                        toastr.error("Date is mandatory");
+
+                        return;
+
+                    }
+                    var Regreason = $('#headmemos').val();
+                    if (!Regreason || Regreason === '') {
+                        toastr.error("Please write a Reason of Resignation");
+                        fromDateInput.value = '';
+                        return;
+                    }
+
+                    // Validate that resignation date is not in the past
+                    const fromDateInput = document.getElementById('from-date');
+                    const fromDateValue = fromDateInput.value;
+                    if (fromDateValue) {
+                        const today = new Date();
+                        today.setHours(0, 0, 0, 0);
+                        const selectedDate = new Date(fromDateValue);
+                        selectedDate.setHours(0, 0, 0, 0);
+
+                        if (selectedDate < today) {
+                            toastr.error("Cannot select past dates. Please select today's date or a future date for Resign Date");
+                            return;
+                        }
+                    }
+
+
+                    if (uploadedFileIds.length === 0) {
+
+                        toastr.error("Attachment is mandatory");
+
+                        return;
+
+                    }
+
+                    var recordData = {
+                        applyDate: $('#headdate').val(),
+                        empname: $("#idemplist option:selected").val(),
+                        super_empid: $("#idemplistsuper option:selected").val(),
+                        reason: $("#headmemos").val(),
+                        resgDate: formatDate($("#from-date").val()),
+
+                        reliveDate: formatDate($("#to-date").val()),
+                        noticeDays: $("#total-days").val(),
+                        joineddate: $("#JoinedDateid").val(),
+                        fileData: uploadedFileIds
+
+                    };
+
+
+                    self.AjaxLoading(true);
+                    var data = {
+                        command: "submit_resignation",
+                        records: recordData,
+                        id: id,
+                        cmdname: cmdName
+                    };
+                    self.LoadViaAjax(data, function (result) {
+                        if (result && result.data) {
+                            // ✅ Handle success messages
+                            if (result.data.data.success && result.data.data.success.length > 0) {
+                                result.data.data.success.forEach(function (item) {
+                                    toastr.success(item.message);
+                                });
+                            }
+                            // ✅ Handle failed messages
+                            if (result.data.data.failed && result.data.data.failed.length > 0) {
+                                result.data.data.failed.forEach(function (item) {
+                                    toastr.error(item.message);
+                                });
+                            }
+                        } else {
+                            toastr.error("Unexpected response from server.");
+                        }
+                        // Always stop loading spinner
+                        self.AjaxLoading(false);
+                        // UI refresh
+                        viewModel.LoadEmpResignationlist();
+                        $("#Resigloadtable").show();
+                        $("#Resigloadlist").show();
+                        $("#Resigpagenum").show();
+                        $("#applyResigBtn").show();
+                        $("#Resiglistpage").show();
+                    });
+
+
+                };
+
+
+
+                self.editResigMethod = function () {
+
+                    $("#Entrypage").show();
+                    $("#Resigloadtable").hide();
+                    closeModal();
+                    $("#Resigloadlist").hide();
+                    $("#Resigpagenum").hide();
+                    $("#applyResigBtn").hide();
+                    $("#Resiglistpage").hide();
+                    $("#summaryCardsSection").hide();
+                    self.AjaxLoading(true);
+                    var vls = $("#hdvalue").val();
+                    $("#idSave").text('Update');
+                    self.LoadViaAjax({
+                        command: 'ViewEditEmpResignationlist',
+                        id: vls,
+                        mode: 1,
+                        record: {}
+                    },
+                        function (result) {
+                            if (result.data.loadvieweditresignlist.length > 0) {
+                                var resignationData = result.data.loadvieweditresignlist[0];
+                                self.EmpID(resignationData.EmpID);
+                                self.headtranDate(resignationData.DesignationName)
+                                self.nextapprove(resignationData.SupervisorName);
+                                self.JoinedDate(resignationData.JoiningDate);
+                                self.totaldays(resignationData.NoticePeriod);
+                                self.fromDate(convertToYYYYMMDD(resignationData.ResignationDate));
+                                self.ToDate(convertToYYYYMMDD(resignationData.Relivingdate));
+                                self.Headmemos(resignationData.Remark);
+
+                                self.attaches(resignationData.AttfileName);
+
+                                if (_logValidation(resignationData.AttfileName)) {
+
+                                    $("#attachmentSection").show();
+                                }
+
+                                self.attachesurl(resignationData.AttfileUrl);
+                                if (_logValidation(resignationData.fileidview)) {
+                                    uploadedFileIds.push(resignationData.fileidview);
+                                    $("#priviewdoc").show();
+                                    // Hide fileList when showing existing attachment
+                                    $("#fileList").hide();
+                                }
+                            }
+
+                            self.Error(result.data.error);
+                            self.AjaxLoading(false);
+                            setMinDateForResignation(); // Set min date when editing form opens
+
+
+                        });
+                };
+
+                self.EditResig = $(document).on("click", ".btnEditResig", function () {
+                    self.editResigMethod();
+
+                });
+
+
+
+            }
+
+
+        </script>
+        <script>
+
+            $(window).on("load", function () {
+                if (sessionStorage.getItem('key') == null) {
+                    $('#customModal').show();
+                    $('#modalOkButton').on('click', function () {
+                        $('#customModal').hide();
+                        window.location.href = sessionStorage.getItem('LoginUrl') || 'https://11644962.extforms.netsuite.com/app/site/hosting/scriptlet.nl?script=1495&deploy=1&compid=11644962&ns-at=AAEJ7tMQbj2l5DX9kI3uKC1fGXtyfkq0U9KEsHyA7P4ab3gVSSM';
+                    });
+                }
+                ViewModel.prototype = new BaseViewModel();
+                viewModel = new ViewModel();
+                ko.applyBindings(viewModel);
+                setTimeout(function () {
+                    if (viewModel.usercompanyname()) {
+                        viewModel.updateCompanyNameTitle(viewModel.usercompanyname());
+                    }
+                }, 300);
+                viewModel.AjaxLoading(false);
+                viewModel.loadMenues();
+                viewModel.LoadEmpResignationlist();
+
+                // Set current date for the date input field in DD/MM/YYYY format
+                const today = new Date();
+                const day = String(today.getDate()).padStart(2, '0');
+                const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+                const year = today.getFullYear();
+                const formattedDate = `${day}/${month}/${year}`;
+
+                document.getElementById('headdate').value = formattedDate;
+
+
+                // Dark mode functionality with event delegation
+                document.addEventListener('click', function (event) {
+                    if (event.target.id === 'dark-mode-toggle' || event.target.closest('#dark-mode-toggle')) {
+                        document.body.classList.toggle('dark-mode');
+
+                        // Optional: Save preference to localStorage
+                        const isDarkMode = document.body.classList.contains('dark-mode');
+                        localStorage.setItem('darkMode', isDarkMode);
+                    }
+                });
+
+                // Optional: Load saved dark mode preference on page load
+                document.addEventListener('DOMContentLoaded', function () {
+                    const savedDarkMode = localStorage.getItem('darkMode');
+                    if (savedDarkMode === 'true') {
+                        document.body.classList.add('dark-mode');
+                    }
+                });
+            });
+
+            document.getElementById('applyResigBtn').addEventListener('click', function () {
+                $("#Entrypage").show();
+                $("#Resigloadtable").hide();
+                $("#Resigloadlist").hide();
+                $("#Resigpagenum").hide();
+                $("#applyResigBtn").hide();
+                $(".heading").hide();
+                $(".heading_resgData").show();
+                $("#Resiglistpage").hide();
+                $("#summaryCardsSection").hide();
+                $(".btn-submit").text("Submit-It");
+                clearResigFormFields();
+                setMinDateForResignation(); // Set min date when form opens
+            });
+
+
+            function clearResigFormFields() {
+
+                $("#headmemos").val('');
+                $("#hdvalue").val('');
+                $("#from-date").val('');
+                $("#to-date").val('');
+                $("#priviewdoc").hide(); // Hide old preview when clearing
+                $("#attachmentSection").show(); // Keep attachment section visible for new uploads
+
+                selectedFiles = [];
+                uploadedFileIds = [];
+                updateFileList(); // This will handle hiding fileList
+
+                // Clear observables for disabled fields
+                viewModel.EmpID('');
+
+                viewModel.nextapprove('');
+
+
+                viewModel.fromDate('');
+                viewModel.ToDate('');
+                viewModel.Headmemos('');
+                viewModel.attaches('');
+                viewModel.attachesurl('');
+
+            }
+
+
+            function cancelbtn() {
+                clearResigFormFields();
+                closeModal();
+                $("#Entrypage").hide();
+                $("#Resigloadtable").show();
+                $("#Resigloadlist").show();
+                $("#Resigpagenum").show();
+                $("#applyResigBtn").show();
+                $("#Resiglistpage").show();
+                $("#summaryCardsSection").hide();
+                $(".heading").show();
+                $(".heading_resgData").hide();
+
+                viewModel.LoadEmpResignationlist();
+            }
+
+        </script>
+        <script>
+            // Helper functions
+            function formatDate(dateString) {
+                if (!dateString) return '';
+                const date = new Date(dateString);
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            function convertToYYYYMMDD(dateString) {
+                if (!dateString) return '';
+                // Assume dateString is in DD/MM/YYYY format
+                const parts = dateString.split('/');
+                if (parts.length === 3) {
+                    const day = parts[0].padStart(2, '0');
+                    const month = parts[1].padStart(2, '0');
+                    const year = parts[2];
+                    return `${year}-${month}-${day}`;
+                }
+                return dateString; // Return as is if not in expected format
+            }
+
+            function isHoliday(date) {
+                var dateStr = String(date.getDate()).padStart(2, '0') + '/' + String(date.getMonth() + 1).padStart(2, '0') + '/' + date.getFullYear();
+
+                return viewModel.holidayList().some(h => h.holidayDate === dateStr);
+            }
+
+            function isWorkingDay(date) {
+                var dayOfWeek = date.getDay();
+                var shiftData = [
+                    viewModel.Sunday(),
+                    viewModel.Monday(),
+                    viewModel.Tuesday(),
+                    viewModel.Wednesday(),
+                    viewModel.Thursday(),
+                    viewModel.Friday(),
+                    viewModel.Saturday()
+                ];
+                return shiftData[dayOfWeek] == '1' && !isHoliday(date);
+            }
+
+
+            function calculateDays() {
+                const fromDateInput = document.getElementById('from-date');
+                const toDateInput = document.getElementById('to-date');
+                const noticedays = document.getElementById('total-days');
+
+
+
+
+                const fromDateValue = fromDateInput.value;
+
+                const noticeper = noticedays.value;
+
+
+                const fromDate = new Date(fromDateValue);
+
+                // Validate that the date is not in the past
+                const today = new Date();
+                today.setHours(0, 0, 0, 0); // Set to start of day for accurate comparison
+                const selectedDate = new Date(fromDate);
+                selectedDate.setHours(0, 0, 0, 0);
+
+                if (selectedDate < today) {
+                    toastr.error("Cannot select past dates. Please select today's date or a future date for Resign Date");
+                    fromDateInput.value = '';
+                    return;
+                }
+
+                // Validate selected dates are weekends
+                if (fromDate.getDay() === 0 || fromDate.getDay() === 6) {
+                    toastr.warning("Weekends are not allowed. Please select another date for Resign Date");
+                    fromDateInput.value = '';
+
+                    return;
+                }
+
+
+                // Validate selected dates are holidays
+                if (isHoliday(fromDate)) {
+                    toastr.warning("Please select another date for Resign Date - Selected date is a holiday");
+                    fromDateInput.value = '';
+
+                    return;
+                }
+
+                var relvdate = moment(fromDate).add(noticeper, 'days').format("YYYY-MM-DD");
+                toDateInput.value = relvdate;
+
+
+
+            }
+
+            // Function to set minimum date for resignation date input
+            function setMinDateForResignation() {
+                const fromDateInput = document.getElementById('from-date');
+                if (fromDateInput) {
+                    const today = new Date();
+                    const year = today.getFullYear();
+                    const month = String(today.getMonth() + 1).padStart(2, '0');
+                    const day = String(today.getDate()).padStart(2, '0');
+                    const minDate = `${year}-${month}-${day}`;
+                    fromDateInput.setAttribute('min', minDate);
+                }
+            }
+
+            // Add event listeners
+            document.addEventListener('DOMContentLoaded', function () {
+                document.getElementById('from-date').addEventListener('change', calculateDays);
+                setMinDateForResignation();
+            });
+
+            function _logValidation(value) {
+                return value != null && value !== '' && value !== undefined && value !== 'NaN';
+            }
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+
+
+
+            // Toggle profile dropdown
+            function toggleProfileDropdown() {
+                const dropdown = document.getElementById('profile-dropdown');
+                dropdown.classList.toggle('hidden');
+            }
+            // Search functionality
+            const searchInput = document.getElementById('search-input');
+            const searchSuggestions = document.getElementById('search-suggestions');
+
+            const searchInputNew = document.getElementById('search-input-new');
+            const searchSuggestionsNew = document.getElementById('search-suggestions-new');
+
+            // Dynamic search options populated from menu data
+            let searchOptions = [];
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestions.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestions.appendChild(suggestionItem);
+                        });
+                        searchSuggestions.classList.remove('hidden');
+                    } else {
+                        searchSuggestions.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestions.classList.add('hidden');
+                }
+            });
+
+            searchInput.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestions.classList.remove('hidden');
+                }
+            });
+
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestions.classList.add('hidden');
+                }, 150);
+            });
+
+            searchInputNew.addEventListener('input', function () {
+                const query = this.value.toLowerCase();
+                searchSuggestionsNew.innerHTML = '';
+                if (query) {
+                    const filteredOptions = searchOptions.filter(option => option.name.toLowerCase().includes(query));
+                    if (filteredOptions.length > 0) {
+                        filteredOptions.forEach(option => {
+                            const suggestionItem = document.createElement('div');
+                            suggestionItem.className = 'p-2 hover:bg-gray-100 cursor-pointer';
+                            suggestionItem.textContent = option.name;
+                            suggestionItem.addEventListener('mousedown', function () {
+                                window.location.href = option.url;
+                            });
+                            searchSuggestionsNew.appendChild(suggestionItem);
+                        });
+                        searchSuggestionsNew.classList.remove('hidden');
+                    } else {
+                        searchSuggestionsNew.classList.add('hidden');
+                    }
+                } else {
+                    searchSuggestionsNew.classList.add('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('focus', function () {
+                if (this.value) {
+                    searchSuggestionsNew.classList.remove('hidden');
+                }
+            });
+
+            searchInputNew.addEventListener('blur', function () {
+                // Delay hiding to allow click on suggestions
+                setTimeout(() => {
+                    searchSuggestionsNew.classList.add('hidden');
+                }, 150);
+            });
+        </script>
+
+        <script>
+            // Attachment functionality
+            let selectedFiles = [];
+            let uploadedFileIds = []; // To store uploaded file IDs from server
+            const maxFileSize = 10 * 1024 * 1024; // 10MB
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'image/jpeg', 'image/png'];
+
+
+
+            // File input change handler
+            document.getElementById('fileInput').addEventListener('change', function (e) {
+                handleFiles(e.target.files);
+            });
+
+            // Drag and drop handlers
+            const dragDropZone = document.getElementById('dragDropZone');
+
+            dragDropZone.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+
+            dragDropZone.addEventListener('dragleave', function (e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+            });
+
+            dragDropZone.addEventListener('drop', function (e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            // Click to browse
+            dragDropZone.addEventListener('click', function () {
+                document.getElementById('fileInput').click();
+            });
+
+            function handleFiles(files) {
+                // Only handle the first file since we allow single file upload only
+                if (files.length > 0) {
+                    const file = files[0];
+                    const extension = file.name.split('.').pop();
+                    const baseName = file.name.replace(/\.[^/.]+$/, "");
+                    const newFileName = `${baseName}.${extension}`;
+                    const newFile = new File([file], newFileName, { type: file.type });
+
+                    if (validateFile(newFile)) {
+                        // Clear old attachment data when new file is selected
+                        uploadedFileIds = []; // Clear old file IDs
+                        viewModel.attaches(''); // Clear old attachment name
+                        viewModel.attachesurl(''); // Clear old attachment URL
+                        $("#priviewdoc").hide(); // Hide old attachment preview
+                        
+                        // Replace existing file instead of adding to array
+                        selectedFiles = [newFile];
+                    }
+                }
+                updateFileList();
+                // Pass only the first file to uploadFiles
+                uploadFiles(selectedFiles.length > 0 ? [selectedFiles[0]] : []);
+            }
+
+            function validateFile(file) {
+                if (!allowedTypes.includes(file.type)) {
+                    toastr.error(`File type not supported: ${file.name}. Supported formats: PDF, DOC, DOCX, JPG, PNG`);
+                    return false;
+                }
+
+                if (file.size > maxFileSize) {
+                    toastr.error(`File too large: ${file.name}. Maximum size: 10MB`);
+                    return false;
+                }
+
+                // Check for duplicate files
+                // if (selectedFiles.some(f => f.name === file.name && f.size === file.size)) {
+                //     toastr.warning(`Duplicate file: ${file.name}`);
+                //     return false;
+                // }
+
+                return true;
+            }
+
+            function updateFileList() {
+                const fileList = document.getElementById('fileList');
+                fileList.innerHTML = '';
+
+                // If there are new files selected, show fileList and hide old preview
+                if (selectedFiles.length > 0) {
+                    $("#priviewdoc").hide(); // Hide old attachment preview
+                    fileList.style.display = 'block'; // Show new file list
+                    
+                    selectedFiles.forEach((file, index) => {
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'flex items-center justify-between bg-white p-3 rounded-lg border border-gray-200';
+                        const isImage = file.type.startsWith('image/');
+                        const isPDF = file.type === 'application/pdf';
+                        const previewButton = `<button class="text-blue-500 hover:text-blue-700 p-1" onclick="previewFile(${index})" title="Preview">
+                                <span class="material-icons text-lg">visibility</span>
+                            </button>`;
+
+                        fileItem.innerHTML = `
+                            <div class="flex items-center space-x-3">
+                                <span class="material-icons text-blue-600">${isImage ? 'image' : isPDF ? 'picture_as_pdf' : 'insert_drive_file'}</span>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-800">${file.name}</p>
+                                    <p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                ${previewButton}
+                                <button class="text-red-500 hover:text-red-700 p-1" onclick="removeFile(${index})" title="Remove">
+                                    <span class="material-icons text-lg">delete</span>
+                                </button>
+                            </div>
+                        `;
+                        fileList.appendChild(fileItem);
+                    });
+                } else {
+                    // No new files, hide fileList
+                    fileList.style.display = 'none';
+                    // Show old preview if there's an existing attachment
+                    if (viewModel.attaches() && viewModel.attachesurl()) {
+                        $("#priviewdoc").show();
+                    }
+                }
+            }
+
+            function removeFile(index) {
+                selectedFiles.splice(index, 1);
+                // Clear attachment data when file is removed
+                uploadedFileIds = [];
+                updateFileList(); // This will handle showing/hiding sections
+            }
+
+            // Upload files to server and get uploaded file IDs
+            function uploadFiles(files) {
+                viewModel.AjaxLoading(true);
+                for (let file of files) {
+                    if (!validateFile(file)) continue;
+                    var ajaxurlsuite = $("#expurls").val();
+
+
+                    const extension = file.name.split('.').pop();
+                    const baseName = file.name.replace(/\.[^/.]+$/, "");
+                    const newFileName = `${baseName}.${extension}`;
+                    const newFile = new File([file], newFileName, { type: file.type });
+
+                    const formData = new FormData();
+                    // Change 'file' to 'uploadFile' to match backend expected field name
+                    formData.append('uploadFile', newFile);
+
+                    // Example AJAX upload - adjust URL and headers as needed
+                    $.ajax({
+                        url: ajaxurlsuite + "&flag=" + "leave",
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function (response) {
+                            // Parse the JSON response string
+                            var data = JSON.parse(response);
+                            // Assuming response contains uploaded file ID
+                            if (data && data.fileId) {
+                                // Replace old file ID with new one (single file upload)
+                                uploadedFileIds = [data.fileId];
+                                
+                                // Update attachment observables with new file data
+                                if (data.fileName) {
+                                    viewModel.attaches(data.fileName);
+                                } else {
+                                    viewModel.attaches(newFileName);
+                                }
+                                
+                                if (data.fileUrl) {
+                                    viewModel.attachesurl(data.fileUrl);
+                                }
+                                
+                                toastr.success(`Uploaded: ${newFileName}`);
+                                // Keep fileList visible (showing new file), hide old preview
+                                $("#priviewdoc").hide();
+                                $("#attachmentSection").show();
+                                viewModel.AjaxLoading(false);
+                            } else {
+                                toastr.error(`Upload failed for: ${newFileName}`);
+                                viewModel.AjaxLoading(false);
+                            }
+                        },
+                        error: function () {
+                            toastr.error(`Upload error for: ${newFileName}`);
+                            viewModel.AjaxLoading(false);
+                        }
+                    });
+                }
+            }
+
+        </script>
+
+        <footer class="text-center text-gray-500 text-sm py-4">
+            © 2025 NuSmart Pte Ltd All Rights Reserved
+        </footer>
+</body>
+
+</html>

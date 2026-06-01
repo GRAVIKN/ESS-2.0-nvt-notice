@@ -1,0 +1,630 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Dashboard</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.0/css/ionicons.min.css" />
+    <script>
+        if (sessionStorage.getItem('key') == null) {
+            if (confirm("Session has been expired. Please login again.")) {
+                // window.location.href = viewModel.LoginUrl();
+
+                window.location.href = sessionStorage.getItem('LoginUrl');
+
+            }
+
+        }
+    </script>
+    <style type="text/css">
+        .skin-blue .sidebar-menu>li.active>a {
+            border-left-color: #ecf0f3;
+        }
+
+        .content-header h4 {
+            line-height: 45px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .content-header h4 span {
+            margin-left: 0px;
+        }
+
+        .modalss {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .centers {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+      height: 100%;
+      width: 100%;
+    } */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        .tddisable {
+            display: none;
+        }
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        .display_error {
+            display: none;
+            color: #a94442;
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            font-size: 85%;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+
+        .custom-table {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modalss loading" id="MyDivId">
+        <div class="centers">
+            <!-- <img alt="progress" data-bind="attr : { src : SpinnerUrl}" style="height: 100%; width: 100%" /> -->
+            <!-- <div class="spinner"></div> -->
+            <span class="spinner"></span>
+
+            <!-- <img alt="progress" style="width: 100%" src="https://system.na0.netsuite.com/core/media/media.nl?id=6888&c=TSTDRV2067005&h=e5ad13733b8851961542"/> -->
+            <!-- <b style="color:white">Loading Please Wait...!!!</b> -->
+        </div>
+    </div>
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageURL}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageURL}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :empCode"> </span> - <span data-bind="text :title"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        <!-- <a href="#" class="btn btn-default btn-flat">Profile</a> -->
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat"><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <!-- <small>Control panel</small> -->
+                </h4>
+                <ol class="breadcrumb">
+                    <li class="active"><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                </ol>
+                <p>
+                    <input type="hidden" id="Loginurl" />
+                </p>
+                <div class="row">
+                    <!-- tab 1 start -->
+                    <div class="col-lg-3 col-xs-6">
+                        <div class="small-box bg-green">
+                            <div class="inner">
+                                <h3 data-bind="text:ApproveLeavesCount">0</h3>
+
+                                <p>Leaves To Approve</p>
+                            </div>
+                            <div class="icon" style="margin-top: 10px;">
+                                <i class="ion ion-bag"></i>
+                            </div>
+                            <a data-bind="attr: { href: LinkYourLeavesToApprove }" class="small-box-footer">More
+                                info <i class="fa fa-arrow-circle-right"></i></a>
+
+                        </div>
+                    </div>
+                    <!-- tab 1 end -->
+                    <!-- tab 2 start -->
+                    <div class="col-lg-3 col-xs-6">
+                        <div class="small-box bg-yellow">
+                            <div class="inner">
+                                <h3 data-bind="text:PendingLeavesCount">0<sup style="font-size: 20px"></sup></h3>
+
+                                <p>Leaves Pending for Approval</p>
+                            </div>
+                            <div class="icon" style="margin-top: 10px;">
+                                <i class="ion ion-stats-bars"></i>
+                            </div>
+                            <a data-bind="attr: { href: LinkLeavesPendingToYourApproval }" class="small-box-footer">More
+                                info <i class="fa fa-arrow-circle-right"></i></a>
+
+                        </div>
+                    </div>
+                    <!-- tab 2 end -->
+
+                    <!-- tab 3 start -->
+                    <div class="col-lg-3 col-xs-6">
+                        <div class="small-box bg-red">
+                            <div class="inner">
+                                <h3 data-bind="text:GetRejectLeaveCount">0</h3>
+
+                                <p>Reject Leave</p>
+                            </div>
+                            <div class="icon" style="margin-top: 10px;">
+                                <i class="ion ion-pie-graph"></i>
+                            </div>
+                            <a data-bind="attr: { href: LinkLeavesPendingToYourApproval }" class="small-box-footer">More
+                                info <i class="fa fa-arrow-circle-right"></i></a>
+
+                         
+                        </div>
+                    </div>
+                    <!-- tab 3 end -->
+
+                    <!-- tab 4 start -->
+                    <div class="col-lg-3 col-xs-6">
+                        <div class="small-box bg-aqua">
+                            <div class="inner">
+                                <h3 data-bind="text:ExpenceCount">0</h3>
+
+                                <p>Expense Pending for Approval</p>
+                            </div>
+                            <div class="icon" style="margin-top: 10px;">
+                                <i class="fa fa-money"></i>
+                            </div>
+                            <a data-bind="attr: { href: LinkExpensePendingforApproval }" class="small-box-footer">More
+                                info <i class="fa fa-arrow-circle-right"></i></a>
+                           
+                        </div>
+                    </div>
+
+                    <!-- tab 4 end -->
+
+                    <!-- tab 5 start -->
+                    <div class="col-lg-3 col-xs-6">
+                        <div class="small-box bg-aqua">
+                            <div class="inner">
+                                <h3 data-bind="text:Approveexpcount">0</h3>
+
+                                <p>Expense to Approve</p>
+                            </div>
+                            <div class="icon" style="margin-top: 10px;">
+                                <i class="fa fa-money"></i>
+                            </div>
+                            <a data-bind="attr: { href: LinkExpenseforApproval }" class="small-box-footer">More
+                                info <i class="fa fa-arrow-circle-right"></i></a>
+                           
+                        </div>
+                    </div>
+
+                    <!-- tab 5 end -->
+
+                </div>
+            </section>
+
+            <section class="content">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="box box-success">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Leave Balance</h3>
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                                            class="fa fa-minus"></i>
+                                    </button>
+                                    <!-- <button type="button" class="btn btn-box-tool" data-widget="remove"><i
+                      class="fa fa-times"></i></button> -->
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-striped dataTable custom-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 10px">#</th>
+                                                <th class="text-center">Leave&nbsp;Type</th>
+                                                <th class="text-center">Balance&nbsp;Leave</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach : leaveTypeList">
+                                            <tr>
+                                                <td data-bind="text :cnt"></td>
+                                                <td class="text-center" data-bind="text :leaveType"></td>
+                                                <td class="text-center" data-bind="text :leaveBal"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </section>
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b></b>
+            </div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script type="text/javascript">
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+        window.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+
+
+        window.addEventListener('keydown', function (e) {
+            if (
+                // Check for F12 key
+                e.key === 'F12' ||
+                // Check for Ctrl+Shift+I or Cmd+Option+I on Mac
+                (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                // Check for other shortcuts you want to disable
+                (e.ctrlKey && e.shiftKey && e.key === 'C') || // Ctrl+Shift+C
+                (e.ctrlKey && e.shiftKey && e.key === 'J') || // Ctrl+Shift+J
+                (e.ctrlKey && e.shiftKey && e.key === 'K') || // Ctrl+Shift+K
+                (e.ctrlKey && e.shiftKey && e.key === 'U') || // Ctrl+Shift+U
+                (e.ctrlKey && e.shiftKey && e.key === 'S')    // Ctrl+Shift+S
+            ) {
+                e.preventDefault();
+            }
+        });
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.append(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.imageUrl = ko.observable();
+            self.imageURL = ko.observable();
+            self.empCode = ko.observable();
+            self.userName = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.companyname = ko.observable();
+            self.joiningDate = ko.observable();
+            self.loadCalenderList = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.title = ko.observable();
+            self.GetPendingLeaveCount = ko.observableArray();
+            self.GetPendingLeaveApplList = ko.observableArray();
+            self.ApproveLeavesCount = ko.observableArray();
+            self.PendingLeavesCount = ko.observableArray();
+            self.pendingLeaveApplList = ko.observableArray();
+            self.ApproveLeaveslist = ko.observableArray();
+            self.header = ko.observable();
+            self.GetRejectLeaveCount = ko.observableArray();
+            self.RejectLeavesCount = ko.observableArray();
+            self.GetRejectLeavelist = ko.observableArray();
+            self.ExpenseList = ko.observable();
+            self.ExpenceCount = ko.observableArray();
+            self.leaveTypeList = ko.observableArray();
+            self.CompanyObjective = ko.observableArray();
+            self.companyokrper = ko.observableArray();
+
+            self.selfkracount = ko.observable();
+            self.firstreviewercount = ko.observable();
+            self.secondeviewercount = ko.observable();
+            self.thirdreviewercount = ko.observable();
+            self.pendingacknwldgecount = ko.observable();
+
+            self.Linkselfkra = ko.observable();
+            self.Linkfirstapproval = ko.observable();
+            self.linksecondapproval = ko.observable();
+            self.linkthirdapproval = ko.observable();
+            self.linkacknwldgeform = ko.observable();
+            self.YearList = ko.observable();
+            self.MonthList = ko.observable();
+            self.paysliplistList = ko.observable();
+            self.LinkYourLeavesToApprove = ko.observable();
+            self.LinkLeavesPendingToYourApproval = ko.observable();
+            self.LinkExpensePendingforApproval = ko.observable();
+            self.LinkExpenseforApproval = ko.observable();
+            self.Approveexpcount = ko.observableArray();
+
+            self.LoadDashboardHomeList = function () {
+                DisplayLoadingDiv();
+                self.LoadViaAjax({
+                    command: 'LoadDashboardHomeList',
+                    record: {}
+                },
+                    function (result) {
+                        self.ApproveLeavesCount(result.data.ApproveLeavesCount)
+                        self.PendingLeavesCount(result.data.PendingLeavesCount)
+                        self.GetRejectLeaveCount(result.data.GetRejectLeaveCount)
+                        self.ExpenceCount(result.data.ExpenceCount);
+                        self.Approveexpcount(result.data.Approveexpcount);
+                        self.YearList(result.data.YearList);
+                        HideLoadingDiv();
+                    });
+            }
+
+            self.LoadMenues = function () {
+                self.LoadViaAjax({
+                    command: 'LoadMenues',
+                    record: {}
+                },
+                    function (result) {
+                        self.userName(result.data.username);
+                        self.imageURL(sessionStorage.getItem('imageURL'));
+
+                        self.LoginUrl(result.data.LoginUrl);
+
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.title(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        parseMenu(result.data.menuList);
+                        self.Error(result.data.error);
+                        for (var j = 0; j < result.data.menuList.length; j++) {
+                            if (result.data.menuList[j].ChkChild === true && result.data.menuList[j].title ==
+                                "Approve Leave") {
+                                self.LinkYourLeavesToApprove(result.data.menuList[j].viewUrl)
+                            } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                .title == "Apply Leave") {
+                                self.LinkLeavesPendingToYourApproval(result.data.menuList[j].viewUrl)
+                            } else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                .title == "Apply Expenses") {
+                                self.LinkExpensePendingforApproval(result.data.menuList[j].viewUrl)
+                            }
+                            else if (result.data.menuList[j].ChkChild === true && result.data.menuList[j]
+                                .title == "Approve Expenses") {
+                                self.LinkExpenseforApproval(result.data.menuList[j].viewUrl)
+                            }
+
+
+
+
+
+                        }
+                    });
+            }
+
+
+
+
+            self.loadLeaveBalances = function () {
+                self.LoadViaAjax({
+                    command: 'loadLeaveBalances',
+                    record: {}
+                },
+                    function (result) {
+                        self.leaveTypeList(result.data.leaveTypeList);
+                        self.Error(result.data.error);
+                    });
+            }
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+            $('#myModal').on('hidden.bs.modal', function () {
+                self.ApproveLeaveslist('');
+                self.header('');
+            })
+        };
+
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var isActive = "";
+                        if (menu[i].title == "Dashboard") {
+                            isActive = "active";
+                        }
+                        var li = $(ul).append('<li class="' + isActive + '"><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+
+                    } else {
+                        var li = $(ul).append('<li class="treeview" ><a href="' + menu[i].viewUrl + '" ><i class="fa fa-list-ul"></i><span> ' + menu[i].title + '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' + Sublistr + '</li>');
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+
+        function mypage(obj) {
+            //var hrefval = this.firstChild.href;
+            window.location = obj.firstChild.href;
+        }
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+
+
+        $(window).on("load", function (event) {
+            event.preventDefault();
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.LoadMenues();
+            viewModel.LoadDashboardHomeList();
+            viewModel.loadLeaveBalances();
+            $('[rel="tooltip"]').tooltip();
+
+        });
+    </script>
+
+</body>

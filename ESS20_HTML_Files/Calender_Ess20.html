@@ -1,0 +1,1204 @@
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>NuSmart | Employee Daily Attendance Calendar</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" />
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/2.3.1/fullcalendar.min.css" rel="stylesheet" />  -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.print.min.css" rel="stylesheet"
+        media="print" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/_all-skins.min.css" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <script>
+if (sessionStorage.getItem('key') == null) {
+    if (confirm("Session has been expired. Please login again.")) {
+        window.location.href = sessionStorage.getItem('LoginUrl');
+
+    }
+}
+</script>
+<style type="text/css">
+        .skin-blue .sidebar-menu>li.active>a {
+            border-left-color: #ecf0f3;
+        }
+
+        .fc-button {
+            background: #ffffff;
+            background-image: none;
+            color: #0ca9f5;
+            border-color: #0ca9f5;
+            border-bottom-color: #0ca9f5;
+        }
+
+        .fc-button:hover,
+        .fc-button:active,
+        .fc-button.hover {
+            background-color: #e9e9e9;
+        }
+
+        .content-header h4 {
+                line-height: 45px;
+                margin: 0;
+                margin-bottom: 10px;
+            }
+    
+            .content-header h4 span {
+                margin-left: 0px;
+ line-height: 29px;
+            }
+    
+        .modalss {
+            position: fixed;
+            z-index: 999;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            background-color: Black;
+            filter: alpha(opacity=60);
+            opacity: 0.6;
+            -moz-opacity: 0.8;
+        }
+
+        .centers {
+            z-index: 1000;
+            margin: 300px auto;
+            padding: 10px;
+            width: 10%;
+            border-radius: 10px;
+            filter: alpha(opacity=100);
+            opacity: 1;
+            -moz-opacity: 1;
+        }
+
+        /* .center img {
+      height: 100%;
+      width: 100%;
+    } */
+
+        #toast-container>.toast-success {
+            opacity: 5;
+        }
+
+        #toast-container>.toast-error {
+            opacity: 5;
+        }
+
+        .skin-blue .sidebar-menu>li:hover>a,
+        .skin-blue .sidebar-menu>li.active>a,
+        .skin-blue .sidebar-menu>li.menu-open>a {
+            color: #fff;
+            background: #017cfb;
+        }
+
+        .tddisable {
+            display: none;
+        }
+
+        .has-error {
+            border-style: solid;
+            border-color: #ff0000;
+        }
+
+        .display_error {
+            display: none;
+            color: #a94442;
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.42857143;
+            font-size: 85%;
+        }
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinner:before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin-top: -10px;
+            margin-left: -10px;
+            border-radius: 50%;
+            border: 3px solid #f6f;
+            border-top-color: #0e0;
+            border-right-color: #0dd;
+            border-bottom-color: #f90;
+            animation: spinner .6s linear infinite;
+        }
+    </style>
+
+
+</head>
+
+<body class="hold-transition skin-blue sidebar-mini">
+    <div class="modalss loading" id="MyDivId">
+        <div class="center">
+            <span class="spinner"></span>
+
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <header class="main-header">
+            <a href="" class="logo">
+                <span class="logo-mini"><b></b></span>
+                <span class="logo-lg">
+                    <img data-bind="attr : { src : LogoUrl}" alt="logo" />
+                </span>
+            </a>
+            <nav class="navbar navbar-static-top">
+                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button" data-toggle="tooltip"
+                    rel="tooltip" data-placement="bottom" title="Collapse">
+                    <span class="sr-only">Toggle navigation</span> <span data-bind="text : companyname"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </a>
+
+                <div class="navbar-custom-menu">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown user user-menu">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                <img data-bind="attr : { src : imageUrl}" class="user-image" alt="User Image">
+                                <span class="hidden-xs" data-bind="text : userName"></span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li class="user-header">
+                                    <img data-bind="attr : { src : imageUrl}" class="img-circle" alt="User Image">
+                                    <p>
+                                        <span data-bind="text :empCode"> </span> - <span data-bind="text :title"></span>
+                                        <small> Member since <span data-bind="text : joiningDate"></span></small>
+                                    </p>
+                                </li>
+                                <li class="user-footer">
+                                    <div class="pull-left">
+                                        <!-- <a href="#" class="btn btn-default btn-flat">Profile</a> -->
+                                    </div>
+                                    <div class="pull-right">
+                                        <a id="logoutButton" class="btn btn-default btn-flat" ><i
+                                                class="fa fa-power-off m-r-5 m-l-5" aria-hidden="true"></i> Sign out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <aside class="main-sidebar">
+            <section class="sidebar">
+                <ul class="sidebar-menu" data-widget="tree" id="sidebarmenu">
+                    <li class="header">MAIN NAVIGATION</li>
+
+                </ul>
+            </section>
+        </aside>
+
+        <div class="content-wrapper">
+            <section class="content-header">
+                <h4>
+                    <span class="small label label-primary margin">Emp Code : <span
+                            data-bind="text : empCode"></span></span>
+                    <span class="small label label-primary margin">Department : <span
+                            data-bind="text : department"></span></span>
+                    <span class="small label label-primary margin">Supervisor : <span
+                            data-bind="text : supervisor"></span></span>
+                    <!-- <small>Control panel</small> -->
+                </h4>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+                    <li class="active">Calender</li>
+                </ol>
+                <p><input type="hidden" id="Loginurl" /></p>
+            </section>
+
+
+            <section class="content">
+
+                <div class="row">
+                    <div class="col-md-2 ">
+                        <button type="button" class="btn btn-primary " id="idsummary" style="display:none"
+                            data-bind="click: loadattendancesummary.bind(this, 'chart')">View Attendance Summary Graph</button>
+                        <button type="button" class="btn btn-primary " id="idclosechart" onclick="Showcalendar();"> Back
+                            to
+                            Calendar</button>
+
+                    </div>
+                    <!-- <div class="col-md-2 " id='idmonthwiselabel'>
+                        <h4>
+                            <span class="small label label-info margin">Month-Wise Selction</span></h4>
+
+                    </div>
+                    <div class="col-md-2 " id='idmonthwise'>
+                        <select class="form-control" id="idmonth"
+                            data-bind="options: monthlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---', event : { change : loadattendancesummarymonthwise }"></select>
+                    </div>
+
+
+
+                    <div class="col-md-2 " id='idyearwiselabel'>
+                        <h4>
+                            <span class="small label label-success margin">Year-Wise Selction</span></h4>
+
+                    </div>
+                    <div class="col-md-2 " id='idyearwise'>
+
+                        <select class="form-control" id="idyear"
+                            data-bind="options: yearList, optionsText: 'yearName', optionsValue: 'yearId' , optionsCaption: '---Select---', event : { change : loadattendanceyearwise} "></select>
+                    </div> -->
+                </div>
+
+                <div class="row" id="divcalender">
+                    <div class="col-md-9">
+                        <div class="box box-info">
+                            <div class="box-body no-padding">
+                                <div id="calendar"></div>
+                            </div>
+                           
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-3">
+                        <div class="box box-primary">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Calendar Indication</h3>
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                                            class="fa fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-box-tool" data-widget="remove"><i
+                                            class="fa fa-times"></i></button>
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="chart-legend clearfix">
+                                            <li><i class="fa fa-circle text-green"></i> Present</li>
+                                            <li><i class="fa fa-circle" style="color:maroon"></i> Holiday </li>
+                                            <li><i class="fa fa-circle text-red"></i> Absent </li>
+                                            <li><i class="fa fa-circle" style="color:blue"></i> WO</li>
+                                            <li><i class="fa fa-circle" style="color:purple"></i> Leave</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- <section class="content">
+
+                <div class="row">
+                    <div class="col-md-2 ">
+                        <button type="button" class="btn btn-primary " id="idsummary"
+                            data-bind="click: loadattendancesummary.bind(this, 'chart')">View Attendance Summary Graph</button>
+                        <button type="button" class="btn btn-primary " id="idclosechart" onclick="Showcalendar();"> Back
+                            to
+                            Calendar</button>
+
+                    </div>
+
+                    <div class="col-md-2 " id='idmonthwiselabel'>
+                        <h4>
+                            <span class="small label label-info margin">Month-Wise Selction</span></h4>
+
+                    </div>
+                    <div class="col-md-2 " id='idmonthwise'>
+                        <select class="form-control" id="idmonth"
+                            data-bind="options: monthlist, optionsText: 'name', optionsValue: 'id' , optionsCaption: '---Select---', event : { change : loadattendancesummarymonthwise }"></select>
+                    </div>
+
+
+
+                    <div class="col-md-2 " id='idyearwiselabel'>
+                        <h4>
+                            <span class="small label label-success margin">Year-Wise Selction</span></h4>
+
+                    </div>
+                    <div class="col-md-2 " id='idyearwise'>
+
+                        <select class="form-control" id="idyear"
+                            data-bind="options: yearList, optionsText: 'yearName', optionsValue: 'yearId' , optionsCaption: '---Select---', event : { change : loadattendanceyearwise} "></select>
+                    </div>
+
+                <div class="row" id="divcalender">
+					
+                    <div class="col-md-6">
+                        <div class="box box-info">
+                            <div class="box-body no-padding">
+                                <div id="calendar"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="box box-primary">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Calendar Indication</h3>
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i
+                                            class="fa fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-box-tool" data-widget="remove"><i
+                                            class="fa fa-times"></i></button>
+                                </div>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="chart-legend clearfix">
+                                            <li><i class="fa fa-circle-o text-green"></i> Approved</li>
+                                            <li><i class="fa fa-circle-o text-yellow"></i> Leaves Pending for Approval
+                                            </li>
+                                            <li><i class="fa fa-circle-o text-blue"></i> Cancelled</li>
+                                            <li><i class="fa fa-circle-o text-Malibu"></i> Public Holidays</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                </div>
+
+
+                <div class="row" id="divchart">
+                    <div class="container" style="width: 80%; margin: 15px auto;">
+                        <div>
+                            <div id="chartdiv"></div>
+                            <!-- <canvas id="myChart"></canvas> -->
+                        </div>
+                    </div>
+                    <!-- <div id="chartdiv"></div> -->
+                </div>
+
+            </section> -->
+        </div>
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs"><b></b></div>
+            <strong>Copyright &copy; <a href="http://nuvsmart.com/" target="_blank"> NuSmart Pte. Ltd. </a></strong>
+        </footer>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-slimScroll/1.3.8/jquery.slimscroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fastclick/1.0.6/fastclick.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/demo.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.0.1/fullcalendar.js"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/angularjs-toaster/2.0.0/toaster.css" /> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.2/toastr.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js'></script>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript" src=" https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.3/Chart.js"></script>
+
+
+    <script src="https://www.amcharts.com/lib/4/core.js"></script>
+    <script src="https://www.amcharts.com/lib/4/charts.js"></script>
+    <script src="https://www.amcharts.com/lib/4/themes/material.js"></script>
+    <script src="https://www.amcharts.com/lib/4/themes/animated.js"></script>
+
+    <script type="text/javascript">
+        var head = document.getElementsByTagName('body')[0];
+        var DataExchange = document.createElement('script');
+        DataExchange.src = sessionStorage.getItem('Url');
+        head.appendChild(DataExchange);
+
+        var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'shortcut icon';
+        link.href = sessionStorage.getItem('LogoUrl');
+        document.getElementsByTagName('head')[0].appendChild(link);
+
+        function DisplayLoadingDiv() {
+            var loading = $(".loading");
+            loading.show();
+        }
+
+        function HideLoadingDiv() {
+            var loading = $(".loading");
+            loading.hide();
+        }
+    </script>
+
+
+
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> -->
+    <!-- <script src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script> -->
+
+    <script type="text/javascript">
+        var viewModel;
+        var loginUrl = "";
+        function ViewModel() {
+            var self = this;
+            self.imageUrl = ko.observable();
+            self.empCode = ko.observable();
+            self.userName = ko.observable();
+            self.department = ko.observable();
+            self.supervisor = ko.observable();
+            self.companyname = ko.observable();
+            self.joiningDate = ko.observable();
+            self.loadAttendanceList = ko.observable();
+            self.LoginUrl = ko.observable();
+            self.LogoUrl = ko.observable();
+            self.title = ko.observable();
+            self.monthlist = ko.observable();
+            self.yearList = ko.observable();
+            self.absetncount = ko.observable();
+            self.presentCount = ko.observable();
+            self.presentHalf = ko.observable();
+            self.loadsavesearchlist = ko.observable();
+            self.yearinternalid = ko.observable();
+            self.FilterByText = ko.observable('Subordinate');
+
+            self.loadMenues = function () {
+                self.LoadViaAjax({
+                        command: 'LoadMenues',
+                        record: {}
+                    },
+                    function (result) {
+                        self.userName(result.data.username);
+                     self.imageUrl(sessionStorage.getItem('imageURL'));
+                        self.LoginUrl(result.data.LoginUrl);
+                        self.department(result.data.department);
+                        self.supervisor(result.data.supervisor);
+                        self.empCode(result.data.empCode);
+                        self.companyname(result.data.companyname);
+                        self.LogoUrl(result.data.LogoUrl);
+                        self.title(result.data.Jobtitle);
+                        self.joiningDate(result.data.joiningDate);
+                        $("#Loginurl").val(result.data.LoginUrl);
+                        loginUrl = result.data.LoginUrl;
+                        var root = createTreeView(result.data.menuList);
+                        CreateUlTreeView(root.sort(function (a, b) {
+                            return a.sequense - b.sequense
+                        }), document.getElementById("sidebarmenu"));
+
+                        var url = window.location;
+                        $('ul.sidebar-menu a').filter(function () {
+                            return this.href != url;
+                        }).parent().removeClass('active');
+
+                        $('ul.sidebar-menu a').filter(function () {
+                            return this.href == url;
+                        }).parent().addClass('active');
+
+                        $('ul.treeview-menu a').filter(function () {
+                            return this.href == url;
+                        }).parentsUntil(".sidebar-menu > .treeview-menu").addClass('active menu-open');
+                        $(document).trigger("resize");
+                        // parseMenu(result.data.menuList);
+                        // $("#divchart").hide();
+                        // $("#myChart").hide();
+                        // $("#idclosechart").hide();
+                        self.Error(result.data.error);
+                    });
+            }
+
+
+            function createTreeView(location) {
+                var tree = [],
+                    object = {},
+                    parent,
+                    child;
+
+                for (var i = 0; i < location.length; i++) {
+                    parent = location[i];
+
+                    object[parent.id] = parent;
+                    object[parent.id]["children"] = [];
+                }
+
+                for (var id in object) {
+                    if (object.hasOwnProperty(id)) {
+                        child = object[id];
+                        // i made some changes here incase some element is missing so you dont get error and just append th tree insetad 
+                        if (child.HeaderId && object[child["HeaderId"]]) {
+                            object[child["HeaderId"]]["children"].push(child);
+                        } else {
+                            tree.push(child);
+                        }
+                    }
+                }
+                return tree;
+            }
+
+
+            // here is how you build your UL treeview recursively
+            function CreateUlTreeView(items, parent) {
+                debugger;
+                var ul = document.createElement("ul");
+                ul.setAttribute("class", "treeview-menu");
+                if (parent)
+
+
+                    items.forEach(function (x) {
+                        if (x.ChkHeader === true) {
+                            if (x.children.length != 0) {
+                                var li = document.createElement("li");
+                                li.setAttribute("class", "treeview")
+                                li.setAttribute("id", x.id)
+                                li.innerHTML = '<a href="#" ><i class="fa fa-list-ul"></i><span> ' + x.title +
+                                    '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>'
+                            } else {
+                                var li = document.createElement("li");
+                                li.setAttribute("id", x.id)
+                                li.innerHTML = '<a href="' + x.viewUrl +
+                                    '" ><i class="fa fa-dashboard"></i><span> ' + x.title +
+                                    '</span></a>';
+                            }
+                        } else {
+                            var li = document.createElement("li");
+                            li.setAttribute("id", x.id)
+
+                            if (!_logValidation(x.fileId)) {
+                                li.setAttribute("class", "treeview");
+                                li.innerHTML = '<a href="#" ><i class="fa fa-circle-o"></i> ' + x.title +
+                                    '  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i></span></a>';
+                            } else {
+                                li.innerHTML = '<a href="' + x.viewUrl + '" ><i class="fa fa-edit"></i> ' + x
+                                    .title + '</a>';
+                            }
+                        }
+
+                        if (x.children && x.children.length > 0) {
+                            CreateUlTreeView(x.children, li);
+                        }
+
+                        if (x.ChkHeader === true) {
+                            parent.appendChild(li);
+                        } else {
+                            parent.appendChild(ul);
+                            ul.appendChild(li);
+                        }
+
+                    });
+
+                return ul;
+            }
+
+            self.loadAttendanceList = function () {
+                DisplayLoadingDiv();
+
+                self.LoadViaAjax({
+                        command: 'loadAttendanceList',//okk
+                        record: {}
+                    },
+                    function (result) {
+                        //self.loadAttendanceList(result.data.loadAttendanceList)
+                        $("#idclosechart").hide();
+                        $("#idmonthwise").hide();
+                        $("#idyearwise").hide();
+                        $("#idmonthwiselabel").hide();
+                        $("#idyearwiselabel").hide();
+                        self.Error(result.data.error);
+                        self.monthlist(result.data.monthlist);
+                        self.yearList(result.data.yearList);
+
+                        var date = new Date();
+                        var nowdate = new Date(date);
+                        var monthStartDay = new Date(nowdate.getFullYear(), nowdate.getMonth(), 1);
+                        var monthEndDay = new Date(nowdate.getFullYear(), nowdate.getMonth() + 1, 0);
+
+                        var start_month = monthStartDay.getMonth() + 1;
+                        var start_year = monthStartDay.getFullYear();
+
+                        $("#idmonth").val(start_month);
+
+                        $("#idyear").val(result.data.yearinternalid);
+                        var curSource = new Array();
+                        //curSource[0] = result.data.loadAttendanceList_dept;
+                        curSource[0] = result.data.loadattndlist;
+                        curSource[1] = result.data.loadempmissentrielsList;
+                        curSource[2] = result.data.loadtrainingdetaillist;
+                        // alert(JSON.stringify(result.data.loadempmissentrielsList));
+                        // alert(JSON.stringify(result.data.loadtrainingdetaillist));
+                        'use strict';
+                        //   self.calendar = document.getElementById('calendar').fullCalendar({       
+                        //  self.calendar = $('#calendar').fullCalendar({     
+                        jQuery('#calendar').fullCalendar({
+                            eventSources: [curSource[0]],
+
+                            customButtons: {
+                                add_event: {
+                                    text: 'Attendance',
+                                    click: function () {
+                                        $(this).text('Attendance')
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            0]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            1]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            2]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[0]);
+                                        $('#calendar').fullCalendar(
+                                        'refetchEvents'); //refetchEvents                 
+                                    }
+                                },
+
+                                details: {
+                                    text: 'Miss-Punch Entry',
+                                    click: function () {
+                                        $(this).text('Miss-Punch Entry');
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            0]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            1]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            2]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[1]);
+                                        $('#calendar').fullCalendar('refetchEvents');
+                                    }
+                                },
+
+                                details1: {
+                                    text: 'Training Details',
+                                    click: function () {
+                                        $(this).text('Training Details');
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            0]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            1]);
+                                        $('#calendar').fullCalendar('removeEventSource', curSource[
+                                            2]);
+                                        $('#calendar').fullCalendar('addEventSource', curSource[2]);
+                                        $('#calendar').fullCalendar('refetchEvents');
+                                    }
+                                },
+                            },
+
+                            header: {
+                                left: 'prev,next today',
+                                center: 'title',
+                                right: 'month, add_event,details,details1'
+                            },
+
+                            buttonText: {
+                                today: 'today',
+                                month: 'month',
+                                //  week: 'week',
+                                //  day: 'day'
+                            },
+
+                            //  events    : result.data.loadAttendanceList,
+                            editable: false,
+                            droppable: false,
+                            displayEventTime: false,
+                            contentHeight: "auto",
+
+                            eventRender: function (eventObj, element) {
+
+                                //alert(eventObj.title);
+                                if (eventObj.title == "Biometric Attendance Details") {
+                                    element.popover({
+
+                                        title: "<b>" + eventObj.title + "</b> ",
+
+                                        content: "<b> In Time : </b>" + eventObj.location +
+                                            "<br/><b>Out Time : </b>" +
+                                            eventObj
+                                                .description + "<br/><b>Status : </b>" +
+                                            eventObj.Status +
+                                            "<br/><b>NetHours : </b>" +
+                                            eventObj.NetHours +
+                                            "<br/><b>Shift : </b>" +
+                                            eventObj.shiftname,
+                                        trigger: 'hover',
+                                        html: 'true',
+                                        animation: 'true',
+                                        placement: 'top',
+                                        container: 'body',
+                                        color: '#000000'
+
+                                    });
+
+                                } else if ((eventObj.title == "ESS Attendance Details")) {
+                                    element.popover({
+
+                                        title: "<b>" + eventObj.title + "</b> ",
+
+                                        content: "<b> In Time : </b>" + eventObj.location +
+                                            "<br/><b>Out Time : </b>" +
+                                            eventObj
+                                                .description + "<br/><b>Status : </b>" +
+                                            eventObj.Status +
+                                            "<br/><b>NetHours : </b>" +
+                                            eventObj.NetHours +
+                                            "<br/><b>Shift : </b>" +
+                                            eventObj.shiftname,
+                                        trigger: 'hover',
+                                        html: 'true',
+                                        animation: 'true',
+                                        placement: 'top',
+                                        container: 'body',
+                                        color: '#000000'
+
+                                    });
+                                } else if((eventObj.title == "Swipe Attendance Details")){
+                                    element.popover({
+
+                                        title: "<b>" + eventObj.title + "</b> ",
+
+                                        content: "<b> In Time : </b>" + eventObj.location +
+                                            "<br/><b>Out Time : </b>" +
+                                            eventObj
+                                                .description + "<br/><b>Status : </b>" +
+                                            eventObj.Status +
+                                            "<br/><b>NetHours : </b>" +
+                                            eventObj.NetHours +
+                                            "<br/><b>Shift : </b>" +
+                                            eventObj.shiftname,
+                                        trigger: 'hover',
+                                        html: 'true',
+                                        animation: 'true',
+                                        placement: 'top',
+                                        container: 'body',
+                                        color: '#000000'
+
+                                    });
+                                }
+                                if (eventObj.title == "Miss-Punch Details") {
+                                    element.popover({
+
+                                        title: "<b>" + eventObj.title + "</b> ",
+
+                                        content: "<b> In Time : </b>" + eventObj.location +
+                                            "<br/><b>Out Time : </b>" +
+                                            eventObj
+                                            .description + "<br/><b>Status : </b>" +
+                                            eventObj.Status,
+
+                                        trigger: 'hover',
+                                        html: 'true',
+                                        animation: 'true',
+                                        placement: 'top',
+                                        container: 'body'
+                                    });
+                                }
+                                if (eventObj.title == "Training Details") {
+                                    // alert( "Training Details");
+                                    element.popover({
+
+                                        title: "<b>" + eventObj.title + "</b> ",
+
+                                        content: "<b> Training Title : </b>" + eventObj
+                                            .trainingTitle + "<br/><b> Start Time : </b>" +
+                                            eventObj.starttime + "<br/><b>End Time : </b>" +
+                                            eventObj
+                                            .endtime + "<br/><b>Trainer : </b>" + eventObj
+                                            .trainername,
+
+                                        trigger: 'hover',
+                                        html: 'true',
+                                        animation: 'true',
+                                        placement: 'top',
+                                        container: 'body'
+                                    });
+                                }
+
+
+                            },
+                           
+
+                        });
+                        HideLoadingDiv();
+                    });
+
+            }
+
+
+
+            self.loadattendancesummary = function (str) {
+                DisplayLoadingDiv();
+                var date = new Date();
+                var nowdate = new Date(date);
+                var monthStartDay = new Date(nowdate.getFullYear(), nowdate.getMonth(), 1);
+                var monthEndDay = new Date(nowdate.getFullYear(), nowdate.getMonth() + 1, 0);
+
+                var start_day = monthStartDay.getDate();
+                var start_month = monthStartDay.getMonth() + 1;
+                var start_year = monthStartDay.getFullYear();
+
+                var end_day = monthEndDay.getDate();
+                var end_month = monthEndDay.getMonth() + 1;
+                var end_year = monthEndDay.getFullYear();
+
+                var startdate = start_day + "/" + start_month + "/" + start_year;
+                var enddate = end_day + "/" + end_month + "/" + end_year;
+
+
+                self.LoadViaAjax({
+                        command: 'loadattendancesummary',//okk
+                        record: {},
+                        startdate: startdate,
+                        enddate: enddate,
+                    },
+                    function (result) {
+
+                        //self.loadAttendanceList(result.data.loadAttendanceList)
+                        $("#idclosechart").hide();
+                        $('#divcalender').hide();
+                        $("#idclosechart").show();
+                        $("#divchart").show();
+                        $("#idsummary").hide();
+                        $("#myChart").show();
+                        $("#idmonthwise").show();
+                        $("#idyearwise").show();
+
+                        $("#idmonthwiselabel").show();
+                        $("#idyearwiselabel").show();
+                        // $("divcalender").hide();
+                        self.Error(result.data.error);
+                        self.absetncount(result.data.absetncount);
+                        self.presentCount(result.data.presentCount);
+                        self.loadsavesearchlist(result.data.loadsavesearchlist);
+                        //   console.log(JSON.stringify(result.data.loadsavesearchlist[0].lableArr));
+                        // console.log(JSON.stringify(result.data.loadsavesearchlist[0].valueArr));
+                        // console.log(JSON.stringify(result.data.loadsavesearchlist[0].colorCodeArr));
+
+                        var attendancelist = [];
+                        am4core.useTheme(am4themes_material);
+                        am4core.useTheme(am4themes_animated);
+                        // Themes end
+                        var chart = am4core.create("chartdiv", am4charts.PieChart3D);
+                        chart.hiddenState.properties.opacity = 0; // this creates initial fade-in
+
+                        chart.legend = new am4charts.Legend();
+                        for (i = 0; i < result.data.loadsavesearchlist[0].lableArr.length; i++) {
+                            var Statusname = result.data.loadsavesearchlist[0].lableArr[i];
+
+                            var data = {
+
+                                label: result.data.loadsavesearchlist[0].lableArr[i],
+                                value: result.data.loadsavesearchlist[0].valueArr[i],
+
+                            }
+                            attendancelist.push(data);
+
+                        }
+
+                        chart.data = attendancelist; //z[
+
+                        // {label: "Absent", value: "2"},
+                        // {label: "Present", value: "1"}
+
+                        //];
+                        console.log(chart.data);
+                        var series = chart.series.push(new am4charts.PieSeries3D());
+                        series.dataFields.value = "value"; //attendancelist[0].value;  
+                        series.dataFields.category = "label"; //attendancelist[0].label;  
+
+                        // var ctx = document.getElementById("myChart").getContext('2d');
+                        // var myChart = new Chart(ctx, {
+
+                        //   //type: 'polarArea', polarArea
+                        //   type: 'pie',
+                        //   data: {
+                        //     labels: result.data.loadsavesearchlist[0].lableArr,
+                        //     datasets: [{
+                        //       backgroundColor: result.data.loadsavesearchlist[0].colorCodeArr,
+                        //       /*[
+                        //         "#2ecc71",
+                        //         "#e74c3c",
+                        //         "#95a5a6",
+                        //         "#9b59b6",
+                        //         "#f1c40f",
+                        //         "#e74c3c",
+                        //         "#34495e"
+                        //       ],*/
+                        //       data: result.data.loadsavesearchlist[0].valueArr
+                        //     }]
+                        //   }
+                        // });
+
+                        HideLoadingDiv();
+                    });
+
+            }
+
+
+
+
+            self.loadattendancesummarymonthwise = function (str) {
+                DisplayLoadingDiv();
+                $("#idyear").val('');
+                $("#idyear option:selected").val('');
+                var month = $("#idmonth option:selected").val();
+
+                var d = new Date();
+                var year = d.getFullYear();
+
+                var date = month + "/" + 1 + "/" + year;
+                var nowdate = new Date(date);
+                var monthStartDay = new Date(nowdate.getFullYear(), nowdate.getMonth(), 1);
+                var monthEndDay = new Date(nowdate.getFullYear(), nowdate.getMonth() + 1, 0);
+
+                var start_day = monthStartDay.getDate();
+                var start_month = monthStartDay.getMonth() + 1;
+                var start_year = monthStartDay.getFullYear();
+
+                var end_day = monthEndDay.getDate();
+                var end_month = monthEndDay.getMonth() + 1;
+                var end_year = monthEndDay.getFullYear();
+
+                var startdate = start_day + "/" + start_month + "/" + start_year;
+                var enddate = end_day + "/" + end_month + "/" + end_year;
+
+
+                self.LoadViaAjax({
+                        command: 'loadattendancesummary',//ok
+                        record: {},
+                        startdate: startdate,
+                        enddate: enddate,
+                    },
+                    function (result) {
+
+                        //self.loadAttendanceList(result.data.loadAttendanceList)
+                        $("#idclosechart").hide();
+                        $('#divcalender').hide();
+                        $("#idclosechart").show();
+                        $("#divchart").show();
+                        $("#idsummary").hide();
+                        $("#myChart").show();
+                        $("#idmonthwise").show();
+                        $("#idyearwise").show();
+                        // $("divcalender").hide();
+                        self.Error(result.data.error);
+
+                        self.loadsavesearchlist(result.data.loadsavesearchlist);
+
+
+                        var attendancelist = [];
+                        am4core.useTheme(am4themes_material);
+                        am4core.useTheme(am4themes_animated);
+                        // Themes end
+                        var chart = am4core.create("chartdiv", am4charts.PieChart3D);
+                        chart.hiddenState.properties.opacity = 0; // this creates initial fade-in
+
+                        chart.legend = new am4charts.Legend();
+                        for (i = 0; i < result.data.loadsavesearchlist[0].lableArr.length; i++) {
+                            var Statusname = result.data.loadsavesearchlist[0].lableArr[i];
+
+                            var data = {
+
+                                label: result.data.loadsavesearchlist[0].lableArr[i],
+                                value: result.data.loadsavesearchlist[0].valueArr[i],
+
+                            }
+                            attendancelist.push(data);
+
+                        }
+
+                        chart.data = attendancelist;
+
+                        console.log(chart.data);
+                        var series = chart.series.push(new am4charts.PieSeries3D());
+                        series.dataFields.value = "value"; //attendancelist[0].value;  
+                        series.dataFields.category = "label"; //attendancelist[0].label;  
+
+
+                        HideLoadingDiv();
+                    });
+
+            }
+
+            self.loadattendanceyearwise = function (str) {
+                DisplayLoadingDiv();
+                $("#idmonth").val();
+                var year = $("#idyear option:selected").text();
+
+                var startdate = "01/01/" + year;
+                var enddate = "31/12/" + year;
+
+
+                self.LoadViaAjax({
+                        command: 'loadattendancesummary',//ok
+                        record: {},
+                        startdate: startdate,
+                        enddate: enddate
+                    },
+                    function (result) {
+
+                        //self.loadAttendanceList(result.data.loadAttendanceList)
+                        $("#idclosechart").hide();
+                        $('#divcalender').hide();
+                        $("#idclosechart").show();
+                        $("#divchart").show();
+                        $("#idsummary").hide();
+                        $("#myChart").show();
+                        $("#idmonthwise").show();
+                        $("#idyearwise").show();
+                        $("#idyearwiselabe").show();
+            $("#idyearwiselabel").show();
+                        // $("divcalender").hide();
+                        self.Error(result.data.error);
+
+                        self.loadsavesearchlist(result.data.loadsavesearchlist);
+                        var attendancelist = [];
+                        am4core.useTheme(am4themes_material);
+                        am4core.useTheme(am4themes_animated);
+                        // Themes end
+                        var chart = am4core.create("chartdiv", am4charts.PieChart3D);
+                        chart.hiddenState.properties.opacity = 0; // this creates initial fade-in
+
+                        chart.legend = new am4charts.Legend();
+                        for (i = 0; i < result.data.loadsavesearchlist[0].lableArr.length; i++) {
+                            var Statusname = result.data.loadsavesearchlist[0].lableArr[i];
+                            console.log(Statusname);
+                            var data = {
+
+                                label: result.data.loadsavesearchlist[0].lableArr[i],
+                                value: result.data.loadsavesearchlist[0].valueArr[i],
+
+                            }
+                            attendancelist.push(data);
+                            console.log(JSON.stringify(attendancelist));
+                        }
+
+                        chart.data = attendancelist;
+
+                        console.log(chart.data);
+                        var series = chart.series.push(new am4charts.PieSeries3D());
+                        series.dataFields.value = "value"; //attendancelist[0].value;  
+                        series.dataFields.category = "label"; //attendancelist[0].label;  
+
+
+                        HideLoadingDiv();
+                    });
+
+            }
+
+
+            self.ExitUrl = ko.computed(function () {
+                var url = $('#Loginurl').val();
+                return url;
+            });
+
+        };
+    </script>
+
+    <script>
+        function parseMenu(menu) {
+            var ul = document.getElementById('sidebarmenu');
+
+            var DashVariant = 0;
+            for (var i = 0; i < menu.length; i++) {
+
+                if (!_logValidation(menu[i].fileId)) {
+                    menu[i].viewUrl = "";
+                }
+                var Subli = "";
+
+                for (var j = 0; j < menu.length; j++) {
+                    if (menu[j].ChkChild === true && menu[i].id == menu[j].HeaderId) {
+                        Subli += '<li><a href="' + menu[j].viewUrl + '" ><i class="fa fa-edit"></i> ' + menu[j].title +
+                            '</a></li>'
+                    }
+                }
+
+                var Sublistr = '<ul class="treeview-menu" id="' + DashVariant + '">' + Subli + '</ul>';
+
+                if (menu[i].ChkHeader === true) {
+                    if (Sublistr == '<ul class="treeview-menu" id="' + DashVariant + '"></ul>') {
+                        var isActive = "";
+                        if (menu[i].title == "Employee Daily Attendance") {
+                            isActive = "active";
+                        }
+                        var li = $(ul).appendChild('<li class="' + isActive + '"><a href="' + menu[i].viewUrl +
+                            '" ><i class="fa fa-dashboard"></i><span> ' + menu[i].title + '</span></a></li>');
+
+                    } else {
+                        var li = $(ul).appendChild('<li class="treeview"><a href="#" ><i class="fa fa-list-ul"></i><span> ' +
+                            menu[i]
+                            .title +
+                            '</span>  <span class="pull-right-container"><i class="fa fa-angle-left pull-right"></i> </span></a>' +
+                            Sublistr + '</li>');
+                    }
+                }
+                DashVariant = DashVariant + 1;
+            }
+            $(document).trigger("resize");
+
+        }
+
+        function Hidecalendar() {
+            $('#divcalender').hide();
+            $("#idclosechart").show();
+            $("#divchart").show();
+            $("#idsummary").hide();
+            $("#idyear").show();
+            $("#myChart").show();
+        }
+
+        function Showcalendar() {
+            $('#divcalender').show();
+            $("#idclosechart").hide();
+            $("#divchart").hide();
+            $("#idsummary").show();
+            $("#myChart").hide();
+            $("#idmonthwiselabel").hide();
+            $("#idmonthwise").hide();
+            $("#idyearwiselabe").hide();
+            $("#idyearwiselabel").hide();
+            $("#idyear").hide();
+
+        }
+
+        function _logValidation(value) {
+            if (value != null && value != '' && value != undefined && value != 'NaN') {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+
+
+    <script>
+        $(window).on("load", function (event) {
+            event.preventDefault();
+            ViewModel.prototype = new BaseViewModel();
+            viewModel = new ViewModel();
+            ko.applyBindings(viewModel);
+            viewModel.AjaxLoading(false);
+            viewModel.loadMenues();
+            viewModel.loadAttendanceList();
+            moment.suppressDeprecationWarnings = true;
+            $('[rel="tooltip"]').tooltip();
+
+        });
+    </script>
+ <!-- Cr 14-12-2023 new added -->
+
+</body>
+
+</html>
